@@ -822,3 +822,77 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 
   **PASS** node --check cho JS Admin, git diff --check, ID/heading/alt/label, ARIA và link/tài nguyên cục bộ. Hai HTML sửa được gửi lại W3C, cùng 0 lỗi và 0 cảnh báo, SHA-256 khớp báo cáo. checks/static-booking-review-2026-11-11.json lưu kết quả và hash code/ảnh. **NOT RUN** thiết bị thật và screen reader thủ công.
 - **Rejected:** Bỏ disabled cho nút submit khi chưa có handler, dùng JS để điều hướng liên trang hoặc tự khóa Gửi của Admin trái với yêu cầu giữ chức năng ở lượt trước.
+
+## PA#3
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:17 ICT (UTC+7)
+
+- **Asked for:** Lập kế hoạch hoàn thành issue #26 và bắt đầu ghi prompt của phiên này vào `brief.md`.
+- **Tool:** Codex, Git, PowerShell và GitHub REST API.
+- **Changed:** Thêm prompt nguyên văn vào `brief.md` và ghi nhận lượt lập kế hoạch này. Đối chiếu phạm vi contract, mock, frontend, kiểm thử và bàn giao M02 với các gói M01 và M03.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Trước khi sửa, `git status --short --branch` cho thấy `main` sạch tại `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, trùng SHA của `main` trên GitHub. Đã kiểm tra cấu trúc repo và các issue #25–#27. Chưa tìm thấy rubric PA3 trong workspace. Kiểm thử chức năng PA3 **NOT RUN**.
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:20 ICT (UTC+7)
+
+- **Asked for:** Xuất kế hoạch issue #26 thành file Markdown có checklist chi tiết.
+- **Tool:** Codex, Git và PowerShell.
+- **Changed:** Tạo [kế hoạch M02](docs/plans/pa3-m02.md) với checklist phụ thuộc, contract, mock, React G4/G5/G6 Admin/G10/G11, kiểm thử và bàn giao. Ghi prompt nguyên văn trong `brief.md`.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Trước khi sửa, nhánh `feature/Nguyen_Issue` ở `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, với `brief.md` và `AI-LOG.md` đã sửa từ lượt lập kế hoạch. Kiểm thử chức năng PA3 **NOT RUN**.
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:33 ICT (UTC+7)
+
+- **Asked for:** Soạn nháp contract chat, đề xuất, phản hồi của khách và điều kiện Admin tạo booking. Nêu các quyết định còn cần xác nhận.
+- **Tool:** Codex, Git, PowerShell và GitHub REST API.
+- **Changed:** Tạo [bản nháp API chat](docs/api/03-chat.md) với endpoint/quyền, dữ liệu đề xuất, luồng đồng ý/từ chối, điều kiện tạo booking, ca kiểm tra và các điểm cần chốt với Vinh/Tân. Ghi nguyên văn prompt triển khai trong `brief.md`.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Trước khi sửa, nhánh `feature/Nguyen_Issue` ở `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, với hai file log đã sửa và plan chưa được Git theo dõi. Đối chiếu issue #25–#27 và các mục tham chiếu #6, #9, #13. Đọc được cả hai ví dụ JSON và xác nhận ID, giờ, trạng thái mở tạo booking nhất quán. `git diff --check` đạt. Mock, contract checker và frontend **NOT RUN**.
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:43 ICT (UTC+7)
+
+- **Asked for:** Ghi các điểm Vinh cần review và chốt trong `03-chat.md`, sau đó thực hiện bước contract kế tiếp.
+- **Tool:** Codex, Git, PowerShell và GitHub REST API.
+- **Changed:** Thêm checklist review cho Vinh vào [contract chat](docs/api/03-chat.md). Tạo [bản nháp contract tài nguyên G5](docs/api/04-schedule.md), gồm danh sách tài nguyên, check, gợi ý và recheck dùng chung cho chat, booking và payment. Ghi nguyên văn prompt trong `brief.md`.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Trước khi sửa, nhánh `feature/Nguyen_Issue` ở `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, hai log đã sửa và plan cùng bản nháp chat chưa được Git theo dõi. Đối chiếu issue #26 và các mục tham chiếu #10, #12. Kiểm tra sáu ví dụ JSON của hai bản nháp, khớp ID tài nguyên, khoảng xung đột, thời lượng và payload từ gợi ý sang chat. `git diff --check` đạt. Mock, contract checker và frontend **NOT RUN**.
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:49 ICT (UTC+7)
+
+- **Asked for:** Thêm checklist các điểm Tân và Vinh cần chốt trong `04-schedule.md`, rồi thực hiện bước contract kế tiếp.
+- **Tool:** Codex, Git, PowerShell và GitHub REST API.
+- **Changed:** Tách checklist Vinh/Tân trong [bản nháp G5](docs/api/04-schedule.md). Thêm [bản nháp API booking](docs/api/05-bookings.md) cho G6/G10 và dữ liệu dùng chung với G7–G9. Đồng bộ điều kiện chốt gói trong `03-chat.md` và ghi prompt trong `brief.md`.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Trước khi sửa, nhánh `feature/Nguyen_Issue` ở `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, hai log đã sửa và plan cùng hai contract chưa được Git theo dõi. Đối chiếu issue #26, #27 và các mục tham chiếu #14, #15, #19, #20, #22. Kiểm tra 10 ví dụ JSON, khớp ID, lịch, nhãn tài nguyên và số tiền giữa chat, schedule và booking. `git diff --check` báo một khoảng trắng cuối prompt đã lưu nguyên văn trong `brief.md`. Mock, contract checker và frontend **NOT RUN**.
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:02 ICT (UTC+7)
+
+- **Asked for:** Bổ sung checklist booking cho Tân/Vinh, hoàn thiện contract quản trị G11 và báo các quyết định còn mở theo tài liệu PA3 mới.
+- **Tool:** Codex, Git, PowerShell, PDF/MiKTeX và PyMuPDF, Node.js.
+- **Changed:** Mở rộng checklist Vinh/Tân và đối chiếu yêu cầu cọc/link ảnh trong [booking](docs/api/05-bookings.md). Soạn contract [Admin accounts](docs/api/10-admins.md) và [settings](docs/api/11-settings.md), có ví dụ `http` theo checker và các điểm cần chốt. Ghi nguyên văn prompt trong `brief.md`.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Trước khi sửa, nhánh `feature/Nguyen_Issue` ở `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, hai log đã sửa, ba contract cùng plan và bốn tệp yêu cầu PA3 chưa được Git theo dõi. Đã đọc rubric, final brief và hướng dẫn checker. Parser của checker đọc được tám ví dụ `http` phủ bốn endpoint G11 và chưa có ví dụ chạy được trong `03`–`05`. Đã đối chiếu payload, mã HTTP và link nội bộ. G11 trên mock và frontend **NOT RUN**.
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:15 ICT (UTC+7)
+
+- **Asked for:** Chốt mặc định 08:00–19:00 hằng ngày, giữ nhắc lịch đã lập khi Superadmin đổi offset và tính lại theo cấu hình mới nhất khi đổi lịch.
+- **Tool:** Codex, Git, PowerShell và Node.js.
+- **Changed:** Áp dụng các quyết định vào [settings](docs/api/11-settings.md) và [booking](docs/api/05-bookings.md). Cập nhật seed trong ví dụ HTTP và ba ca kiểm tra liên gói. Ghi nguyên văn quyết định trong `brief.md`.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Trước khi sửa, nhánh `feature/Nguyen_Issue` ở `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`. Hai log đã sửa, năm contract, plan và các tệp yêu cầu PA3 chưa được Git theo dõi. Parser đọc cả tám ví dụ G11. Kiểm tra giá trị mặc định 08:00–19:00, payload cập nhật và phép tính thời điểm của ba ca nhắc lịch. Mock và kiểm thử luồng nhắc lịch **NOT RUN**.
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:17 ICT (UTC+7)
+
+- **Asked for:** Commit tài liệu hiện tại và tiếp tục triển khai theo kế hoạch M02.
+- **Tool:** Codex, Git và PowerShell.
+- **Changed:** Ghi nhận yêu cầu và chuẩn bị commit các contract, plan, tài liệu/rubric/checker PA3 và hai file log. Các contract đang ở giai đoạn review.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Trước khi commit, `feature/Nguyen_Issue` ở `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, index rỗng. Workspace có hai log đã sửa, năm contract, plan và bốn tệp yêu cầu PA3 mới. Chưa có mock core hay React PA3 trong workspace.
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:18 ICT (UTC+7)
+
+- **Asked for:** Tạo pull request để Vinh và Tân review.
+- **Tool:** Codex, Git, PowerShell và GitHub REST API.
+- **Changed:** Xác định nhánh nguồn `feature/Nguyen_Issue`, nhánh đích `main` và reviewer theo phân công #25/#27. Ghi nguyên văn yêu cầu trong `brief.md`.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Trước khi tạo PR, GitHub có `main` tại `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, chưa có nhánh nguồn hoặc PR mở từ nhánh đó. Reviewer xác nhận qua assignee là Vinh (`thVinhne`) và Tân (`TLXT`).
