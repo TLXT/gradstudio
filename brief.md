@@ -994,3 +994,27 @@ Commit lại các file docs hiện tại. Tiến hành triển khai các phần 
 ```text
 Hãy tạo PR để Vinh và Tân check lun nhé 
 ```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:28 ICT (UTC+7)
+
+```text
+Tiếp tục các công việc kế 
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:36 ICT (UTC+7)
+
+```text
+Lên plan và thực hiện các task còn lại trong plan 
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:51 ICT (UTC+7)
+
+```text
+Hoàn thiện các task còn lại
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 01/12/2026 00:34 ICT (UTC+7)
+
+```text
+Commit push tạo PR cho tôi 
+```

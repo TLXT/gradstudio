@@ -1,0 +1,29 @@
+{
+  "makeupStaff": [
+    {
+      "id": "staff-mai",
+      "name": "Mai",
+      "busy": [
+        {
+          "startsAt": "2026-10-24T08:00:00+07:00",
+          "endsAt": "2026-10-24T12:00:00+07:00"
+        }
+      ]
+    }
+  ],
+  "photographers": [
+    {
+      "id": "staff-tuan",
+      "name": "Tuấn",
+      "busy": []
+    }
+  ],
+  "preferredShootStarts": ["2026-10-24T14:00:00+07:00"],
+  "rooms": [
+    {
+      "id": "room-b",
+      "name": "Phòng B",
+      "busy": []
+    }
+  ]
+}

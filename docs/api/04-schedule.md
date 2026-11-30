@@ -21,8 +21,8 @@ Cả hai thao tác chỉ đọc dữ liệu lịch. Gửi đề xuất vào chat
 | `makeupStaff`, `photographers`, `rooms` | Mảng tài nguyên. Mỗi mục có `id`, `name`, `busy` là các khoảng bận giao với ngày yêu cầu. Mỗi khoảng bận trả `startsAt`, `endsAt`. Mảng trống dùng `[]`. |
 | `schedule.makeup` | Bắt buộc có trường. Giá trị là `null` khi không đặt makeup, hoặc object có `staffId`, `startsAt`, `endsAt`. Nhân sự phải hỗ trợ makeup. |
 | `schedule.shoot` | Object bắt buộc có `staffId`, `roomId`, `startsAt`, `endsAt`. Nhân sự phải hỗ trợ chụp và phòng phải tồn tại. |
-| `startsAt`, `endsAt` | Chuỗi ISO 8601 có độ lệch múi giờ. Giờ bắt đầu phải trước giờ kết thúc. Ví dụ dùng `+07:00` cho giờ Việt Nam. |
-| `conflicts` | Mảng các khoảng bận trùng trên đúng tài nguyên. Mỗi mục có `resourceType` (`staff` hoặc `room`), `resourceId`, `startsAt`, `endsAt` của khoảng bận và `reason` để Admin đọc được. |
+| `startsAt`, `endsAt` | Chuỗi ISO 8601 có độ lệch múi giờ. Giờ bắt đầu phải trước giờ kết thúc. Makeup kết thúc trước hoặc đúng lúc chụp bắt đầu. API chuẩn hóa giờ theo `+07:00`. |
+| `conflicts` | Mảng các khoảng bận trùng trên đúng tài nguyên. Mỗi mục có `resourceType` (`staff` hoặc `room`), `resourceId`, `startsAt`, `endsAt` của khoảng bận và `reason` để Admin đọc được. Nếu nằm ngoài giờ mở cửa, mục xung đột dùng `resourceType: "studio"`, `resourceId: "studio"` và khoảng giờ mở cửa của ngày đó. |
 | `alternatives` | Mảng object có đúng shape của `schedule` và đã qua kiểm tra. Với dữ liệu story, trả khung hợp lệ 14:00 khi 09:00 bị trùng. Dùng `[]` khi không có gợi ý phù hợp. |
 
 ### Ví dụ danh sách tài nguyên cho ngày 24/10/2026
@@ -189,7 +189,7 @@ Envelope và field errors theo API chung. Với `available: false`, UI giữ tr�
 | 5 | Thử giờ kết thúc bằng/trước giờ bắt đầu, thiếu múi giờ, ID phòng sai, thiếu token và role Khách. | Lỗi trường trả `400`; thiếu token trả `401`; role sai trả `403`. |
 | 6 | Ít nhất một ca đổi booking và một ca cọc dùng dữ liệu đã đổi sau phép check ban đầu. | Kiểm tra lại trên state hiện tại. Với clash, slot/phân công mới chưa được ghi. Kết quả đổi/hủy/cọc theo contract booking và payment. |
 
-Các cặp HTTP dùng ID của seed dự kiến và giữ nguyên `schedule` từ gợi ý sang chat. Chạy checker trên mock **NOT RUN**.
+Các cặp HTTP dùng ID seed và giữ nguyên `schedule` từ gợi ý sang chat. Checker đã chạy với bộ kiểm thử M02. Lần chạy trên mock chung còn chờ tích hợp. [Kết quả checker M02](../../checks/pa3/nguyen/m02-mock-check.md)
 
 ## Cần Vinh xem lại và chốt
 
@@ -217,3 +217,4 @@ Các cặp HTTP dùng ID của seed dự kiến và giữ nguyên `schedule` t�
 | 30/11/2026 | Tạo bản nháp G5 cho danh sách tài nguyên, kiểm tra xung đột, gợi ý giờ và quy tắc recheck dùng chung. |
 | 30/11/2026 | Thêm checklist riêng cho Vinh và Tân, dẫn chiếu contract booking. |
 | 30/11/2026 | Đổi ví dụ roster, clash và check gợi ý sang cặp HTTP theo trình tự checker. |
+| 30/11/2026 | Ghi thêm kiểm tra giờ mở cửa, giờ kết thúc makeup và cách chuẩn hóa múi giờ. |

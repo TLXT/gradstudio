@@ -115,7 +115,7 @@ Content-Type: application/json
 - [ ] **Tân:** Đồng bộ `reminderOffsetHours`, cách chọn mốc sớm nhất và shape nhắc lịch G7. Chạy các ca lưu offset, lập nhắc mới và đổi lịch ở trên.
 - [ ] **Nhóm:** Chốt giới hạn offset trước khi chốt baseline.
 
-Chạy HTTP qua mock và kiểm thử G11/G7 **NOT RUN**.
+Các ví dụ đã chạy qua checker M02. Preview đã kiểm tra form G11. Kiểm thử G7 với luồng nhắc lịch của nhóm còn chờ tích hợp. [Kết quả checker M02](../../checks/pa3/nguyen/m02-mock-check.md) · [Kiểm thử React](../../checks/pa3/nguyen/m02-ui-check.md)
 
 ## Changes
 

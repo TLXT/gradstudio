@@ -1,0 +1,8 @@
+{
+  "openingHours": {
+    "opensAt": "08:00",
+    "closesAt": "19:00"
+  },
+  "reminderOffsetHours": 24,
+  "timeZone": "Asia/Ho_Chi_Minh"
+}

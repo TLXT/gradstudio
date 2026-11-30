@@ -353,7 +353,7 @@ Content-Type: application/json
 
 ### Admin lưu link ảnh cuối
 
-Seed `GS-1027` đã trả đủ, ảnh đã sẵn sàng và lịch của booking nằm ở ngày khác với 24/10. Bổ sung file tương ứng với đường dẫn cục bộ bên dưới vào bản build khi kiểm thử G9/G10. Booking vẫn ở `booked` sau khi lưu link.
+Seed `GS-1027` đã trả đủ, ảnh đã sẵn sàng và lịch của booking nằm ở ngày khác với 24/10. Ảnh mẫu nằm trong [thư mục public của Vite](../../client/public/demo/gs-1027-final.webp) để dùng cục bộ khi kiểm thử G9/G10. Booking vẫn ở `booked` sau khi lưu link.
 
 ```http
 PATCH /api/bookings/GS-1027/final-link
@@ -361,7 +361,7 @@ Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
 {
-  "finalFileUrl": "/demo/gs-1027-final.jpg"
+  "finalFileUrl": "/demo/gs-1027-final.webp"
 }
 ```
 
@@ -372,7 +372,7 @@ Content-Type: application/json
 {
   "id": "GS-1027",
   "status": "booked",
-  "finalFileUrl": "/demo/gs-1027-final.jpg",
+  "finalFileUrl": "/demo/gs-1027-final.webp",
   …
 }
 ```
@@ -399,7 +399,7 @@ Envelope, trường lỗi và mã máy đọc được theo quy ước API chung
 | 6 | Với booking của luồng chính, hoàn tất thanh toán và đánh dấu ảnh sẵn sàng. Thử link sai rồi lưu link cục bộ. Tiếp tục luồng nhận ảnh của Tân. | Link sai trả `400`. Link hợp lệ được gallery đọc. Trạng thái giữ nguyên khi Admin lưu. Khách đủ điều kiện và bấm **Nhận ảnh** mới thấy **Hoàn thành**. |
 | 7 | Thử list/detail bằng Khách sở hữu, Khách khác và lệnh ghi bằng Khách. | List chỉ có booking của mình. Detail ngoài quyền sở hữu trả `404`. Quyền ghi sai trả `403`. |
 
-Giữ state giữa các bước của story. Ca clash ở bước xác nhận cọc và ca hủy dùng seed hoặc booking riêng. Ví dụ trên mock và contract checker **NOT RUN**.
+Giữ state giữa các bước của story. Ca clash ở bước xác nhận cọc và ca hủy dùng seed hoặc booking riêng. Các ví dụ booking đã chạy qua checker với bộ kiểm thử M02. Lần chạy xuyên suốt G6–G10 còn chờ tích hợp. [Kết quả checker M02](../../checks/pa3/nguyen/m02-mock-check.md)
 
 ## Cần Vinh xem lại và chốt
 
@@ -426,3 +426,4 @@ Rubric yêu cầu mỗi endpoint có ít nhất một cặp ví dụ `http`. B�
 | 30/11/2026 | Mở rộng checklist Vinh/Tân, bổ sung yêu cầu ví dụ `http` và đối chiếu nhãn cọc cùng điều kiện lưu link ảnh với tài liệu PA3. |
 | 30/11/2026 | Đồng bộ việc tính lại nhắc lịch khi đổi lịch thành công với contract settings. |
 | 30/11/2026 | Thêm cặp HTTP cho sáu endpoint và dùng seed G10 riêng để GS-1024 còn nguyên cho G7–G9. |
+| 30/11/2026 | Nối ví dụ link ảnh GS-1027 tới file WebP cục bộ để kiểm thử mà không cần mạng. |

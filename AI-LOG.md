@@ -896,3 +896,34 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Đẩy `feature/Nguyen_Issue`, mở [PR #28](https://github.com/TLXT/gradstudio/pull/28) vào `main` và gửi yêu cầu review chính thức cho Vinh và Tân. Ghi nguyên văn yêu cầu trong `brief.md`.
 - **Rejected:** Không có yêu cầu nào bị từ chối.
 - **Checks:** Trước khi tạo PR, GitHub có `main` tại `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, chưa có nhánh nguồn hoặc PR mở từ nhánh đó. Phản hồi GitHub xác nhận PR mở với reviewer Vinh (`thVinhne`) và Tân (`TLXT`).
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:28 ICT (UTC+7)
+
+- **Asked for:** Tiếp tục các công việc kế tiếp của M02.
+- **Tool:** Codex, Git, PowerShell, GitHub REST API và Node.js.
+- **Changed:** Bổ sung đề xuất mở hội thoại G3 và hai cặp HTTP. Chuẩn bị seed tài nguyên và settings. Tạo [handoff M02](docs/handoffs/nguyen.md) cho endpoint, thứ tự fixture và các điểm cần tích hợp. Ghi nguyên văn prompt trong `brief.md`.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Trước khi sửa, `feature/Nguyen_Issue` sạch tại `fd78d86a0365a557522bff24f4b1ccf39b86b459`. PR #28 vẫn mở, chưa có review hoặc bình luận. Parser đọc được 30 cặp HTTP cho 18 endpoint. Đã đối chiếu hai payload G3, hai seed và bảng endpoint trong handoff với contract. Chưa có API index/auth và mock core chung trên nhánh. HTTP qua mock và UI **NOT RUN**.
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:36 ICT (UTC+7)
+
+- **Asked for:** Cập nhật kế hoạch và thực hiện các phần M02 còn lại.
+- **Tool:** Codex, Git, PowerShell, GitHub REST API và Node.js.
+- **Changed:** Viết 18 handler M02, hai seed hội thoại/booking, helper chuyển trạng thái và bộ kiểm thử. Bổ sung quy tắc gắn gói G3 và check giờ mở cửa vào contract dự thảo. Thêm ảnh link G10 cục bộ, cập nhật plan/handoff và ghi nguyên văn prompt.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Trước khi sửa, `feature/Nguyen_Issue` ở `fd78d86a0365a557522bff24f4b1ccf39b86b459`, có bản nháp G3, plan, handoff và hai seed chưa commit. PR #28 chưa có review. `node --check` đạt cho các module M02. `node --test checks/pa3/nguyen/check-m02.mjs` đạt 6/6, trong đó 30 ví dụ HTTP khớp 18 route trên bộ nối thử. Core Vinh, payment/jobs/gallery của Tân, bốn mode tích hợp và React **NOT RUN**.
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:51 ICT (UTC+7)
+
+- **Asked for:** Hoàn thiện các công việc còn lại trong plan M02.
+- **Tool:** Codex, Git, Node.js, esbuild, Playwright, Chrome headless, Nu Checker, ui-ux-pro-max và ui-styling.
+- **Changed:** Viết bảy route React cho hội thoại, lịch, booking, tài khoản Admin và settings. Xuất hai nhóm route theo role để core đăng ký. Thêm quy trình kiểm thử React dùng lại fixture M02, lưu ảnh ba độ rộng và cập nhật handoff.
+- **Rejected:** Hai đề xuất thiết kế từ công cụ UI là storytelling và bảng màu khác vì màn Admin vận hành dùng nhận diện GradStudio hiện có.
+- **Checks:** Nhánh bắt đầu tại `fd78d86a0365a557522bff24f4b1ccf39b86b459`, mock M02 còn local. PR #28 chưa có review và các nhánh công khai chưa có core PA3. Ngày 01/12/2026, mock đạt 6/6. React chạy qua G4–G6 Admin/G10/G11, loading/error/Retry/empty, bàn phím và 7 route ở 360/768/1280 px. Chrome không lỗi JavaScript. Nu Checker 26.11.28 trả `messages: []` cho 7 HTML render. Build Vite, auth/core dùng chung và G7–G9 của nhóm **NOT RUN**.
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 01/12/2026 00:34 ICT (UTC+7)
+
+- **Asked for:** Commit, push và đưa phần triển khai M02 lên PR.
+- **Tool:** Codex, Git, PowerShell, GitHub REST API, Node.js, esbuild và Chrome headless.
+- **Changed:** Đồng bộ trạng thái kiểm thử trong contract và handoff. Thêm lệnh mở preview vào tài liệu kiểm thử để reviewer chạy lại. Ghi nguyên văn yêu cầu trong `brief.md`.
+- **Checks:** PR #28 đang mở từ `feature/Nguyen_Issue` vào `main`, đã yêu cầu Vinh và Tân review. Node test runner đạt 6/6 và CLI checker đạt 30/30 ví dụ M02, cộng một ví dụ đăng nhập fixture. Chrome kiểm tra lại cả bảy route trên preview ở 360/768/1280 px. Core/auth chung và G7–G9 **NOT RUN**.

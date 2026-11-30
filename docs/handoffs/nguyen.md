@@ -1,0 +1,97 @@
+# Handoff M02 · Admin tư vấn, xử lý lịch và Superadmin
+
+**Nguyễn Đặng Khôi Nguyên (24120394)** · G4, G5, phần Admin của G6, G10, G11. Contract đang chờ review. Handler và các route React M02 đã chạy với bộ nối kiểm thử. UI khách ở G3/G6 do Vinh triển khai và dùng chung API chat. [Issue #26](https://github.com/TLXT/gradstudio/issues/26) · [PR #28](https://github.com/TLXT/gradstudio/pull/28)
+
+## Tài liệu và dữ liệu đã chuẩn bị
+
+| Tệp | Nội dung |
+| --- | --- |
+| [03-chat.md](../api/03-chat.md) | G3 mở chat/form yêu cầu, G4 danh sách/chi tiết/trả lời và luồng gửi, đồng ý hoặc từ chối đề xuất. |
+| [04-schedule.md](../api/04-schedule.md) | Chọn tài nguyên, kiểm tra clash và gợi ý khung giờ G5. |
+| [05-bookings.md](../api/05-bookings.md) | G6 tạo booking, G10 đọc/đổi/hủy/lưu link ảnh và dữ liệu chung cho G7–G9. |
+| [10-admins.md](../api/10-admins.md), [11-settings.md](../api/11-settings.md) | G11 danh sách/tạo Admin, đọc/lưu giờ mở cửa và thời gian nhắc. |
+| [availability.json](../../mock/data/availability.json) | Seed giờ bận của Mai, các ID tài nguyên và mốc 14:00 được ưu tiên khi gợi ý giờ của story. |
+| [settings.json](../../mock/data/settings.json) | Seed mặc định 08:00–19:00, nhắc 24 giờ, múi giờ `Asia/Ho_Chi_Minh`. |
+| [conversations.json](../../mock/data/conversations.json), [bookings.json](../../mock/data/bookings.json) | Seed hội thoại trước agreement và hai booking dùng cho đổi/hủy/lưu link. GS-1024 được tạo qua API trong quá trình kiểm thử. |
+| [m02-routes.mjs](../../mock/lib/m02-routes.mjs) | Xuất `m02Routes` từ năm handler chat, schedule, bookings, admins và settings để core đăng ký 18 route. |
+| [booking-transitions.mjs](../../mock/lib/booking-transitions.mjs) | Tạo booking, kiểm tra lại khi cọc, đổi/hủy, tính giờ nhắc và chuyển hoàn thành khi khách nhận ảnh. |
+| [gs-1027-final.webp](../../client/public/demo/gs-1027-final.webp) | Ảnh demo cục bộ cho link giao ảnh, lấy từ ảnh mũ và bằng tốt nghiệp của Feyza Tuğba. [Nguồn và giấy phép](../../PROTOTYPE.md) |
+| [check-m02.mjs](../../checks/pa3/nguyen/check-m02.mjs) | Kiểm tra HTTP, dữ liệu trả về và các chuyển trạng thái trên Node. |
+| [M02 routes](../../client/src/features/m02/routes.jsx) | Bảy route React, tập hợp từ các feature `admin-conversations`, `admin-scheduling`, `admin-bookings` và `superadmin`. |
+| [check-m02-ui.mjs](../../checks/pa3/nguyen/check-m02-ui.mjs) | Build và kiểm thử giao diện trên Chrome headless với bộ nối mock trên loopback. |
+
+## Giao diện kết nối React
+
+Import `createM02Routes({ request, loadPackages })` từ `client/src/features/m02/routes.jsx` một lần khi đăng ký router. Hàm trả `{ admin, superadmin }` là hai mảng route objects cho guard tương ứng của app. Layout chung cung cấp landmark `main`.
+
+- `request(path, { method, body, signal })` nhận đường dẫn tương đối `/api/…`. Mặc định GET. `body` là object JS nếu có. Adapter dùng auth chung, trả dữ liệu JSON đã tách khỏi envelope và ném lỗi có `message`, `fieldErrors`, `conflicts` khi có. Có thể gắn metadata qua `error.body`. Truyền `signal` khi đọc để đóng request cũ khi đổi route.
+- `loadPackages(_key, { signal })` dùng catalogue chung. Trả mảng `[{ id, name }]` cho hội thoại G3 chưa gắn gói. UI chỉ gọi loader nếu cần chọn gói.
+- `m02.css` scope theo `.m02-page` và ưu tiên token nhận diện có sẵn. Không cần cài component library riêng cho M02.
+
+| Browser path | Role | Bước | API |
+| --- | --- | --- | --- |
+| `/admin/conversations` | Admin | G4 | GET danh sách và lọc theo `status`. |
+| `/admin/conversations/:conversationId` | Admin | G4, G5 | GET chi tiết, POST tin nhắn, link tới tư vấn. |
+| `/admin/conversations/:conversationId/schedule` | Admin | G5, G6 | GET chi tiết/tài nguyên, POST check/proposal/create booking. Dùng catalogue cho hội thoại chưa có gói. |
+| `/admin/bookings` | Admin | G10 | GET danh sách booking và lọc trạng thái. |
+| `/admin/bookings/:bookingId` | Admin | G10 | GET chi tiết/tài nguyên, PATCH đổi lịch, POST hủy, PATCH link ảnh. |
+| `/superadmin/admins` | Superadmin | G11 | GET/POST `/api/admins`. |
+| `/superadmin/settings` | Superadmin | G11 | GET/PUT `/api/settings`. |
+
+Đường dẫn đã kiểm trên bộ nối thử dùng seed `conv-linh-01`, `GS-1026`, `GS-1027`. Route `/admin/bookings/GS-1024` đến được sau khi Admin tạo booking G6. Khi nhập vào bảng Routes của `FRONTEND.md`, ghi điều kiện sau G6 cho ID này.
+
+## Giao diện kết nối mock core
+
+- **Vinh:** Import `m02Routes` và đăng ký theo `method`, `path`, `roles`. Gọi `handle({ state, user, params, query, body, planBookingWork })`. `query` là `URLSearchParams`, `params` là object tham số đường dẫn, `user` lấy từ auth chung. Handler trả `{ status, body }` và ném `M02Error` có `status`, `message`, tùy trường hợp có `fieldErrors` hoặc `conflicts`. Core áp dụng error envelope, mode và request log chung.
+- **State:** Nạp bốn seed vào `state.availability`, `state.settings`, `state.conversations` và `state.bookings`. Handler cần `state.users` dạng mảng dùng chung với đăng nhập. Catalogue cần `state.catalogue.packages`, `shootTypes`, `extras`; package có `id`, `name`, `price` là số nguyên VND. Kiểm tra ID Linh của auth khớp `customer-linh` hoặc chuyển về cùng ID trong seed.
+- **Tân:** Gọi `confirmDeposit(state, bookingId, planBookingWork)` sau phản hồi thành công từ test gateway. Helper kiểm tra lịch trước khi ghi. Khi cập nhật booking đã giữ slot, `planBookingWork({ state, previous, next, reminderAt })` nhận bản sao của state và trả đầy đủ hai mảng `{ jobs, reminders }`. Adapter phải dùng đồng bộ và giữ các bản ghi của booking khác. Helper chỉ ghi booking, job và reminder sau khi adapter trả thành công.
+- **Giao ảnh:** Gallery dùng `finalFileUrl` qua state chung và gọi `receiveFinalFiles(state, bookingId, customerId)` khi khách bấm **Nhận ảnh**. Tân cần nối trạng thái chuẩn bị ảnh với `photosReady` và thanh toán 70% với `payment.balanceStatus`. Khi thiếu bộ nối công việc, thao tác cần cập nhật job/reminder dừng với `503` và giữ dữ liệu hiện tại.
+
+## Endpoint để Vinh ghép vào index
+
+Các endpoint dưới đây là bản nháp để review. Auth dùng Bearer, role và error envelope từ API chung. Khách chỉ thao tác trên hội thoại và đọc booking thuộc tài khoản mình.
+
+| Method | Path | Role | Bước | Contract |
+| --- | --- | --- | --- | --- |
+| GET | `/api/conversations` | Admin, Khách | G3, G4 | [Chat](../api/03-chat.md) |
+| POST | `/api/conversations` | Khách | G3 | [Chat](../api/03-chat.md) |
+| GET | `/api/conversations/{conversationId}` | Admin, Khách sở hữu | G3, G4, G6 | [Chat](../api/03-chat.md) |
+| POST | `/api/conversations/{conversationId}/messages` | Admin, Khách sở hữu | G3, G4 | [Chat](../api/03-chat.md) |
+| POST | `/api/conversations/{conversationId}/proposals` | Admin | G5 | [Chat](../api/03-chat.md) |
+| POST | `/api/conversations/{conversationId}/proposals/{proposalId}/decision` | Khách sở hữu | G6 | [Chat](../api/03-chat.md) |
+| GET | `/api/schedule/resources` | Admin | G5, G10 | [Schedule](../api/04-schedule.md) |
+| POST | `/api/schedule/check` | Admin | G5, G10 | [Schedule](../api/04-schedule.md) |
+| GET | `/api/bookings` | Admin, Khách | G7, G10 | [Bookings](../api/05-bookings.md) |
+| GET | `/api/bookings/{bookingId}` | Admin, Khách sở hữu | G7, G10 | [Bookings](../api/05-bookings.md) |
+| POST | `/api/bookings` | Admin | G6 | [Bookings](../api/05-bookings.md) |
+| PATCH | `/api/bookings/{bookingId}/schedule` | Admin | G10 | [Bookings](../api/05-bookings.md) |
+| POST | `/api/bookings/{bookingId}/cancel` | Admin | G10 | [Bookings](../api/05-bookings.md) |
+| PATCH | `/api/bookings/{bookingId}/final-link` | Admin | G10 | [Bookings](../api/05-bookings.md) |
+| GET | `/api/admins` | Superadmin | G11 | [Admins](../api/10-admins.md) |
+| POST | `/api/admins` | Superadmin | G11 | [Admins](../api/10-admins.md) |
+| GET | `/api/settings` | Superadmin | G11 | [Settings](../api/11-settings.md) |
+| PUT | `/api/settings` | Superadmin | G11 | [Settings](../api/11-settings.md) |
+
+## Thứ tự checker và fixture cần tích hợp
+
+1. **Auth/catalogue** cần ví dụ login cho checker lấy token từ `FRONTEND.md`, dùng tên `linh`, `thao` và `superadmin`. Xác nhận ID catalogue `graduation-premium`, `graduation-individual` và `makeup`.
+2. **Chat** bắt đầu từ `conv-linh-01` chưa trả lời. Chuỗi dự kiến tạo `proposal-01` và `proposal-02` cho hội thoại này. Linh từ chối đề xuất đầu, đồng ý đề xuất sau. Hai ca mở hội thoại G3 tạo ID mới và chạy sau chuỗi này.
+3. **Schedule** check 09:00 xung đột với Mai bận 08:00–12:00. Gợi ý makeup 13:00–14:00 với Mai, chụp 14:00–16:00 với Tuấn ở Phòng B. Đến lúc này GS-1024 chưa được tạo.
+4. **Bookings** dùng `conv-check-pending` và `proposal-check-pending` cho ca tạo khi chưa có agreement. Tạo GS-1024 từ `conv-linh-01` và `proposal-02`. Dùng seed `GS-1026` đã đặt cho thử đổi/hủy, `GS-1027` đã trả đủ và có ảnh sẵn sàng cho thử lưu link. Cả hai seed bắt đầu ở ngày khác 24/10.
+5. **G7–G9** tiếp tục từ GS-1024 Chờ cọc 30%. Tân cần một fixture riêng cho cọc xung đột để giữ luồng chính có thể chạy đến Nhận ảnh.
+6. **G11** dùng email thử `admin-g11@gradstudio.test` chưa tồn tại. Ví dụ settings đổi offset sau các ví dụ G7. Khi đổi offset giữ các nhắc đã lập, khi đổi booking thành công lập lại từ cấu hình hiện tại.
+
+## Điểm chốt cùng Vinh và Tân
+
+- [ ] **Vinh:** Chốt endpoint và dạng payload G3, nguồn type/extra/package từ catalogue. Kiểm tra form Admin truyền `packageId` khi gửi đề xuất đầu tiên cho hội thoại chưa có gói.
+- [ ] **Vinh:** Ghép method/path/role vào API index và thống nhất shape lỗi, ID user từ auth, cách đăng ký handler và cách seed được nạp vào state chung.
+- [ ] **Tân:** Đối chiếu booking ID và shape payment/jobs/gallery, thứ tự recheck, tác động của đổi/hủy lên công việc và dữ liệu nhắc lịch. Chốt fixture G7–G9 dành riêng và link ảnh có file trong bản build.
+- [x] **Nguyên:** Chuẩn bị manifest mock, handler exports, seed và kiểm thử M02 bằng bộ nối thử.
+- [x] **Nguyên:** Viết route React M02 và kiểm thử trên ứng dụng thử.
+- [ ] **Nguyên và Vinh:** Đăng ký các route vào router, auth và API client chung. Chạy lại kiểm thử trên app và mock tích hợp.
+
+## Kiểm tra và phần còn thiếu
+
+- `node --test checks/pa3/nguyen/check-m02.mjs` đạt **6/6**. Lệnh chạy CLI contract checker với 30 ví dụ qua 18 route M02 và một ví dụ đăng nhập fixture. CLI báo 31/31 ví dụ, 19/19 route và 0 FAIL. [Kết quả](../../checks/pa3/nguyen/m02-mock-check.md)
+- Kiểm tra G4–G6 phía Admin, G10, G11 và 7 route ở 360/768/1280 px trên Chrome headless với bộ nối thử. Nu Checker không báo lỗi trên cả 7 bản HTML đã render. [Kết quả và ảnh](../../checks/pa3/nguyen/m02-ui-check.md)
+- API index, auth, catalogue, mock server chung và ứng dụng React của nhóm chưa có trên nhánh. Chạy checker ở entry point chính, bốn mode mock tích hợp, build Vite của nhóm và luồng G7–G9 trên code của Tân **NOT RUN**.

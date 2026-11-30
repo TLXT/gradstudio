@@ -101,7 +101,7 @@ HTTP/1.1 403 Forbidden
 - [ ] Chốt trường đăng nhập, chuẩn hóa email, giới hạn mật khẩu demo, error envelope và quy tắc lỗi email trùng.
 - [ ] Ghi hai endpoint vào index, chuẩn bị seed/tên demo account và kiểm tra tài khoản vừa tạo xuất hiện trong danh sách, đăng nhập được ở vai trò Admin.
 
-Chạy trên mock và chức năng G11 **NOT RUN**.
+Các ví dụ đã chạy qua checker M02. G11 đã thử trên preview, còn chờ kiểm tra đăng nhập Admin mới qua auth chung. [Kết quả checker M02](../../checks/pa3/nguyen/m02-mock-check.md) · [Kiểm thử React](../../checks/pa3/nguyen/m02-ui-check.md)
 
 ## Changes
 

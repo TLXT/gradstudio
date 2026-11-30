@@ -1,6 +1,6 @@
 # API chat và đề xuất lịch — PA3 M02
 
-**Trạng thái: bản nháp để review.** Phạm vi gồm đọc hội thoại, gửi tin nhắn, gửi đề xuất, khách phản hồi và dữ liệu Admin cần để tạo booking. Tên endpoint, tên trường và payload bên dưới là đề xuất để Nguyên, Vinh và Tân thống nhất với contract chung. [M02 · Issue #26](https://github.com/TLXT/gradstudio/issues/26) · [M01 · Issue #25](https://github.com/TLXT/gradstudio/issues/25) · [M03 · Issue #27](https://github.com/TLXT/gradstudio/issues/27)
+**Trạng thái: bản nháp để review.** Phạm vi gồm mở/đọc hội thoại, gửi tin nhắn, gửi đề xuất, khách phản hồi và dữ liệu Admin cần để tạo booking. Tên endpoint, tên trường và payload bên dưới là đề xuất để Nguyên, Vinh và Tân thống nhất với contract chung. [M02 · Issue #26](https://github.com/TLXT/gradstudio/issues/26) · [M01 · Issue #25](https://github.com/TLXT/gradstudio/issues/25) · [M03 · Issue #27](https://github.com/TLXT/gradstudio/issues/27)
 
 ## Endpoint và quyền
 
@@ -9,12 +9,29 @@ Mọi request dùng đường dẫn tương đối `/api` và `Authorization: Be
 | Method và path dự kiến | Quyền | Request | Kết quả thành công |
 | --- | --- | --- | --- |
 | `GET /api/conversations` | Admin, Khách | Query `status` tùy chọn theo enum trạng thái bên dưới | `200` và mảng hội thoại trong phạm vi được đọc. Mỗi mục gồm `id`, `customer`, `packageId`, `status`, `bookingId`, `updatedAt`. |
+| `POST /api/conversations` | Khách | Body gồm `message` và `packageId` tùy chọn. | `201` và chi tiết hội thoại mới, gồm nội dung Khách vừa gửi. |
 | `GET /api/conversations/{conversationId}` | Admin, Khách sở hữu | ID hội thoại | `200` và chi tiết hội thoại, gồm các trường trong danh sách, `activeProposal` và `messages`. |
 | `POST /api/conversations/{conversationId}/messages` | Admin, Khách sở hữu | `{ "text": "..." }` | `201` và tin nhắn vừa ghi. Tin nhắn xuất hiện trong chi tiết hội thoại của cả hai phía. |
-| `POST /api/conversations/{conversationId}/proposals` | Admin | `{ "schedule": { ... } }` | `201` và đề xuất mới ở `pending`. API đồng thời thêm một mục đề xuất vào hội thoại. |
+| `POST /api/conversations/{conversationId}/proposals` | Admin | `{ "schedule": { ... }, "packageId": "..." }`. Gửi `packageId` khi hội thoại chưa có gói. | `201` và đề xuất mới ở `pending`. API đồng thời thêm một mục đề xuất vào hội thoại. |
 | `POST /api/conversations/{conversationId}/proposals/{proposalId}/decision` | Khách sở hữu | `{ "decision": "accept" }` hoặc `{ "decision": "decline" }` | `200` và đề xuất sau khi hệ thống ghi nhận phản hồi. |
 
-Route khởi tạo hội thoại và payload form tư vấn G3 (loại buổi chụp, ngày, giờ, dịch vụ thêm) cần Vinh chốt để bổ sung vào contract chung. Ví dụ bên dưới bắt đầu từ một hội thoại có sẵn trong seed. [Phần khách · Issue #25](https://github.com/TLXT/gradstudio/issues/25)
+Endpoint khởi tạo và payload G3 bên dưới là đề xuất để Vinh đối chiếu với catalogue và UI khách trước baseline. [Rubric PA3 · G3](../pa3/requirements/PA3-rubric-react-front-end.pdf) · [Phần khách · Issue #25](https://github.com/TLXT/gradstudio/issues/25)
+
+### Khách mở hội thoại (G3)
+
+Endpoint lấy danh tính Khách từ token và lưu hội thoại mới với `status: "unanswered"`, `activeProposal: null` và `bookingId: null`. Tin mở đầu có thể là văn bản hoặc form yêu cầu chụp. Admin đọc nội dung đó qua API chi tiết hội thoại. Kiểm tra tài nguyên và tạo booking vẫn diễn ra ở G5/G6.
+
+| Trường trong request | Quy tắc |
+| --- | --- |
+| `packageId` | Tùy chọn. Chuỗi ID có trong catalogue nếu Khách mở chat từ gói đã chọn. Bỏ qua hoặc truyền `null` khi chưa có gói. |
+| `message.type` | Chuỗi bắt buộc, `text` hoặc `booking_request`. |
+| `message.text` | Bắt buộc với loại `text`. Chuỗi 1–3.000 ký tự sau trim. |
+| `message.request.shootTypeId` | Bắt buộc với loại `booking_request`. Chuỗi ID loại buổi chụp có trong catalogue. |
+| `message.request.preferredDate` | Bắt buộc với loại `booking_request`. Ngày hợp lệ theo định dạng `YYYY-MM-DD`. |
+| `message.request.preferredTime` | Bắt buộc với loại `booking_request`. Giờ `HH:mm` từ 00:00 đến 23:59, theo múi giờ studio. |
+| `message.request.extraIds` | Bắt buộc với loại `booking_request`. Mảng ID dịch vụ thêm có trong catalogue, từng ID xuất hiện một lần. Dùng `[]` khi Khách chưa chọn dịch vụ thêm. |
+
+Khi khởi tạo từ gói hoặc form, Vinh cần chốt ID dùng chung trong catalogue. Với hội thoại chưa có gói, bản triển khai M02 nhận `packageId` từ Admin lúc gửi đề xuất. Mã phải tồn tại trong catalogue. Sau khi gắn, các đề xuất sau dùng lại gói hội thoại. Vinh cần đối chiếu cách này với form G3/G6.
 
 ## Dữ liệu và kiểm tra đầu vào
 
@@ -24,7 +41,7 @@ Route khởi tạo hội thoại và payload form tư vấn G3 (loại buổi ch
 | `customer` | Object gồm `id` và `name`. |
 | `packageId`, `bookingId` | Chuỗi ID hoặc `null` khi chưa xác định. `bookingId` lấy từ booking đã tạo. |
 | `activeProposal` | Object đề xuất đang có hiệu lực hoặc `null`. Cả Admin và Khách đọc cùng giá trị. |
-| `messages` | Mảng theo thứ tự gửi. Mỗi mục có `id`, `type`, `sender` ({ `id`, `role`, `name` }) và `createdAt`. `type: "text"` có `text`. `type: "proposal"` có `proposalId` để đối chiếu với `activeProposal.id`, cùng `schedule` đọc từ đề xuất gốc để hiển thị lại giờ trong lịch sử chat. Mảng trống dùng `[]`. |
+| `messages` | Mảng theo thứ tự gửi. Mỗi mục có `id`, `type`, `sender` ({ `id`, `role`, `name` }) và `createdAt`. `type: "text"` có `text`. `type: "booking_request"` có `request` với dữ liệu form G3 đã lưu. `type: "proposal"` có `proposalId` để đối chiếu với `activeProposal.id`, cùng `schedule` đọc từ đề xuất gốc để hiển thị lại giờ trong lịch sử chat. Mảng trống dùng `[]`. |
 | Tin nhắn `text` | Chuỗi bắt buộc, 1–3.000 ký tự sau khi bỏ khoảng trắng đầu/cuối. Giới hạn 3.000 lấy từ form PA2 làm đề xuất. |
 | `schedule` | Object bắt buộc có cả `makeup` và `shoot`. `makeup` là object với `staffId`, `startsAt`, `endsAt` khi có makeup, hoặc `null`. `shoot` là object có `staffId`, `roomId`, `startsAt`, `endsAt`. Các ID tài nguyên phải tồn tại. |
 | `startsAt`, `endsAt` | Chuỗi ISO 8601 có độ lệch múi giờ. Mỗi khoảng có giờ bắt đầu trước giờ kết thúc. Bản nháp dùng `+07:00` cho dữ liệu lịch của studio. |
@@ -428,11 +445,98 @@ Content-Type: application/json
 }
 ```
 
+### G3 · Khách tạo hội thoại từ tin nhắn
+
+Hai ca G3 chạy sau chuỗi chat từ seed phía trên. Mỗi ca tạo một hội thoại mới và dùng ID do API trả. `conv-linh-01` giữ agreement để ví dụ booking chạy tiếp ở file 05.
+
+```http
+POST /api/conversations
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{"packageId":"graduation-premium","message":{"type":"text","text":"Em muốn tư vấn gói tốt nghiệp ạ."}}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": "…",
+  "customer": {"id": "…", "name": "…"},
+  "packageId": "graduation-premium",
+  "status": "unanswered",
+  "bookingId": null,
+  "activeProposal": null,
+  "updatedAt": "…",
+  "messages": [
+    {
+      "id": "…",
+      "type": "text",
+      "sender": {"id": "…", "role": "customer", "name": "…"},
+      "createdAt": "…",
+      "text": "Em muốn tư vấn gói tốt nghiệp ạ."
+    }
+  ]
+}
+```
+
+### G3 · Khách gửi form yêu cầu
+
+`graduation-individual` và `makeup` là ID dự kiến để Vinh đối chiếu catalogue cho loại buổi chụp **Tốt nghiệp cá nhân** và dịch vụ **Makeup**.
+
+```http
+POST /api/conversations
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{
+  "message": {
+    "type": "booking_request",
+    "request": {
+      "shootTypeId": "graduation-individual",
+      "preferredDate": "2026-10-24",
+      "preferredTime": "09:00",
+      "extraIds": ["makeup"]
+    }
+  }
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": "…",
+  "customer": {"id": "…", "name": "…"},
+  "packageId": null,
+  "status": "unanswered",
+  "bookingId": null,
+  "activeProposal": null,
+  "updatedAt": "…",
+  "messages": [
+    {
+      "id": "…",
+      "type": "booking_request",
+      "sender": {"id": "…", "role": "customer", "name": "…"},
+      "createdAt": "…",
+      "request": {
+        "shootTypeId": "graduation-individual",
+        "preferredDate": "2026-10-24",
+        "preferredTime": "09:00",
+        "extraIds": ["makeup"]
+      }
+    }
+  ]
+}
+```
+
 ## Lỗi và ca kiểm tra theo thứ tự
 
 | HTTP | Trường hợp |
 | --- | --- |
-| `400` | Body/field sai hoặc thiếu, giá trị `status` hoặc `decision` ngoài enum, `text` rỗng/quá dài, khoảng giờ sai. Trả lỗi theo trường, ví dụ `text`, `decision` hoặc `schedule.shoot.endsAt`. |
+| `400` | Body/field sai hoặc thiếu, giá trị `status`, `message.type` hoặc `decision` ngoài enum, tin nhắn rỗng/quá dài, ID catalogue hoặc ngày/giờ không hợp lệ. Trả lỗi theo trường, ví dụ `message.request.preferredDate`, `message.request.extraIds`, `text`, `decision` hoặc `schedule.shoot.endsAt`. |
 | `401` | Thiếu token hoặc token không hợp lệ. |
 | `403` | Token hợp lệ nhưng role không được thực hiện hành động, ví dụ Admin gọi endpoint phản hồi của khách. |
 | `404` | Không có hội thoại/proposal, proposal thuộc hội thoại khác, hoặc khách truy cập hội thoại của người khác. |
@@ -450,12 +554,12 @@ Envelope lỗi, cách biểu diễn lỗi theo trường và mã máy đọc đ�
 | 6 | Dùng API booking với ID hội thoại và `P2`. Thử tạo lại và đọc lại hội thoại. | Một booking GS-1024 ở Chờ cọc. Tạo lặp trả `409`. `bookingId` có giá trị. |
 | 7 | Gọi endpoint decision bằng Admin, rồi thử từ một khách khác. | Admin nhận `403`. Khách khác nhận `404`. Trạng thái giữ nguyên. |
 
-Các cặp HTTP phía trên là bộ ví dụ để checker đọc. Bảng này hướng dẫn ca tích hợp liên gói. Kiểm tra qua mock **NOT RUN**.
+Các cặp HTTP phía trên đã chạy qua bộ kiểm thử M02. Bảng này hướng dẫn ca tích hợp liên gói, còn chờ chạy với mock chung. [Kết quả checker M02](../../checks/pa3/nguyen/m02-mock-check.md)
 
 ## Cần Vinh xem lại và chốt
 
 - [ ] **Endpoint và quyền.** Xác nhận method/path cho danh sách, chi tiết, gửi tin, gửi đề xuất và phản hồi. Chốt enum role, quyền Khách đọc/phản hồi hội thoại của chính mình và cách dùng `403`/`404` theo auth chung.
-- [ ] **Mở hội thoại G3.** Chốt endpoint khởi tạo, payload chat/yêu cầu tư vấn và kiểu trường loại buổi chụp, ngày, giờ, dịch vụ thêm. Xác nhận yêu cầu đầu được biểu diễn ở đâu trong chi tiết hội thoại và nguồn `packageId` từ catalogue.
+- [ ] **Mở hội thoại G3.** Review `POST /api/conversations` và hai payload `text`/`booking_request`, cách UI Admin đọc request trong `messages` và ID loại buổi chụp/dịch vụ thêm từ catalogue. Chốt cách Admin gắn gói cho hội thoại chưa có `packageId` trước G6.
 - [ ] **Dữ liệu dùng chung giữa hai màn.** Xác nhận `conversationId`, `proposalId`, `activeProposal`, enum hội thoại, shape tin nhắn và response decision. Review đề xuất một proposal hiệu lực để UI khách nhận biết đúng đề xuất được phản hồi.
 - [ ] **Làm mới trạng thái.** Chốt khi nào màn Khách và Admin đọc lại chi tiết hội thoại, nhất là sau khi Linh quyết định hoặc Admin mở lại hội thoại. Nút **Tạo booking** đọc trạng thái đã ghi qua API.
 - [ ] **Chuẩn API và ví dụ.** Chốt envelope thành công/lỗi, lỗi theo trường, mã máy đọc được cho xung đột và cấu trúc mảng rỗng. Xác nhận ID seed, thứ tự examples và đưa method/path/role đã chốt vào `docs/api/README.md`.
@@ -464,7 +568,7 @@ Các cặp HTTP phía trên là bộ ví dụ để checker đọc. Bảng này 
 
 - **Nguyên:** Đối chiếu cấu trúc lịch, ID Mai/Tuấn/Phòng B và quy tắc báo clash với [bản nháp G5](04-schedule.md). Đồng bộ điều kiện create, trả lỗi `409` và cách trả ID booking với `05-bookings.md`.
 - **Tân với Nguyên:** Review quy tắc một đề xuất hiệu lực, dữ liệu gắn với booking và thời điểm cập nhật hội thoại `completed` trong luồng nhận ảnh.
-- Đối chiếu rubric/final brief PA3 và chuẩn examples của checker trước khi chốt contract. Các tài liệu này chưa tìm thấy trong workspace ở lượt soạn nháp.
+- Đối chiếu rule G3/G6 với [rubric PA3](../pa3/requirements/PA3-rubric-react-front-end.pdf) và chạy chuẩn examples của checker trên mock trước khi chốt baseline.
 
 ## Changes
 
@@ -474,3 +578,5 @@ Các cặp HTTP phía trên là bộ ví dụ để checker đọc. Bảng này 
 | 30/11/2026 | Thêm checklist để Vinh review và dẫn chiếu bản nháp kiểm tra tài nguyên G5. |
 | 30/11/2026 | Đồng bộ điều kiện gắn gói và dẫn chiếu bản nháp booking. |
 | 30/11/2026 | Thêm cặp HTTP cho danh sách, tin nhắn, đề xuất, phản hồi và chi tiết theo trình tự checker. |
+| 30/11/2026 | Bổ sung đề xuất endpoint G3 và hai ví dụ HTTP cho tin nhắn mở đầu và form yêu cầu. |
+| 30/11/2026 | Ghi cách Admin gắn gói cho hội thoại G3 khi gửi đề xuất đầu tiên. |
