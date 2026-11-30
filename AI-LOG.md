@@ -885,14 +885,14 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 
 - **Asked for:** Commit tài liệu hiện tại và tiếp tục triển khai theo kế hoạch M02.
 - **Tool:** Codex, Git và PowerShell.
-- **Changed:** Ghi nhận yêu cầu và chuẩn bị commit các contract, plan, tài liệu/rubric/checker PA3 và hai file log. Các contract đang ở giai đoạn review.
+- **Changed:** Commit tài liệu, plan, bộ yêu cầu PA3 và hai file log tại `51b2563`. Sau commit, bổ sung 20 cặp HTTP cho chat, schedule và bookings, dùng seed G10 riêng để giữ GS-1024 cho G7–G9 và cập nhật tiến độ plan. Các contract đang ở giai đoạn review.
 - **Rejected:** Không có yêu cầu nào bị từ chối.
-- **Checks:** Trước khi commit, `feature/Nguyen_Issue` ở `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, index rỗng. Workspace có hai log đã sửa, năm contract, plan và bốn tệp yêu cầu PA3 mới. Chưa có mock core hay React PA3 trong workspace.
+- **Checks:** Trước khi commit, `feature/Nguyen_Issue` ở `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, index rỗng. Sau khi cập nhật, parser của checker đọc đủ 28 cặp HTTP và phủ 17 endpoint đang mô tả. Đã đối chiếu thứ tự ID/proposal, lịch, số tiền và seed riêng trong các response. Chưa có API index/auth chung, mock core và React PA3 trong workspace. Chạy checker qua mock **NOT RUN**.
 
 ### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:18 ICT (UTC+7)
 
 - **Asked for:** Tạo pull request để Vinh và Tân review.
 - **Tool:** Codex, Git, PowerShell và GitHub REST API.
-- **Changed:** Xác định nhánh nguồn `feature/Nguyen_Issue`, nhánh đích `main` và reviewer theo phân công #25/#27. Ghi nguyên văn yêu cầu trong `brief.md`.
+- **Changed:** Đẩy `feature/Nguyen_Issue`, mở [PR #28](https://github.com/TLXT/gradstudio/pull/28) vào `main` và gửi yêu cầu review chính thức cho Vinh và Tân. Ghi nguyên văn yêu cầu trong `brief.md`.
 - **Rejected:** Không có yêu cầu nào bị từ chối.
-- **Checks:** Trước khi tạo PR, GitHub có `main` tại `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, chưa có nhánh nguồn hoặc PR mở từ nhánh đó. Reviewer xác nhận qua assignee là Vinh (`thVinhne`) và Tân (`TLXT`).
+- **Checks:** Trước khi tạo PR, GitHub có `main` tại `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, chưa có nhánh nguồn hoặc PR mở từ nhánh đó. Phản hồi GitHub xác nhận PR mở với reviewer Vinh (`thVinhne`) và Tân (`TLXT`).

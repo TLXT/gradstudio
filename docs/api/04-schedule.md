@@ -27,7 +27,15 @@ Cả hai thao tác chỉ đọc dữ liệu lịch. Gửi đề xuất vào chat
 
 ### Ví dụ danh sách tài nguyên cho ngày 24/10/2026
 
-```json
+```http
+GET /api/schedule/resources?date=2026-10-24
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
 {
   "date": "2026-10-24",
   "makeupStaff": [
@@ -43,10 +51,18 @@ Cả hai thao tác chỉ đọc dữ liệu lịch. Gửi đề xuất vào chat
     }
   ],
   "photographers": [
-    { "id": "staff-tuan", "name": "Tuấn", "busy": [] }
+    {
+      "id": "staff-tuan",
+      "name": "Tuấn",
+      "busy": []
+    }
   ],
   "rooms": [
-    { "id": "room-b", "name": "Phòng B", "busy": [] }
+    {
+      "id": "room-b",
+      "name": "Phòng B",
+      "busy": []
+    }
   ]
 }
 ```
@@ -59,9 +75,13 @@ Cả hai thao tác chỉ đọc dữ liệu lịch. Gửi đề xuất vào chat
 4. Khi Admin chọn một gợi ý, UI điền lại lịch từ response. Nếu form đổi ngày/giờ, người hoặc phòng, kết quả check cũ hết hiệu lực. Khi gửi vào chat, backend kiểm tra lại lịch trước khi lưu proposal. Nếu đã có lịch trùng, trả `409`, giữ dữ liệu đã nhập và hiện lý do từ API.
 5. Dùng lại cùng quy tắc trong [G10 và luồng cọc](05-bookings.md). Khi đổi một booking đã giữ slot, chỉ loại slot của chính booking đang được cập nhật khỏi phép đối chiếu phía server. Tại bước cọc, kiểm tra lại trước khi chốt slot và phân công, rồi cập nhật qua luồng chuyển trạng thái dùng chung với Tân. [Issue #26](https://github.com/TLXT/gradstudio/issues/26) · [Mock và chuyển trạng thái · Issue #10](https://github.com/TLXT/gradstudio/issues/10)
 
-### Request kiểm tra giờ chụp 09:00
+### Kiểm tra giờ chụp 09:00 và nhận gợi ý 14:00
 
-```json
+```http
+POST /api/schedule/check
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
 {
   "schedule": {
     "makeup": {
@@ -79,9 +99,10 @@ Cả hai thao tác chỉ đọc dữ liệu lịch. Gửi đề xuất vào chat
 }
 ```
 
-### Response 200 khi trùng lịch Mai
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
 
-```json
 {
   "available": false,
   "conflicts": [
@@ -111,9 +132,36 @@ Cả hai thao tác chỉ đọc dữ liệu lịch. Gửi đề xuất vào chat
 }
 ```
 
-Để kiểm lại gợi ý, lấy `alternatives[0]` làm `schedule` trong request tiếp theo. Response `200` dự kiến ở seed còn trống.
+### Kiểm lại giờ gợi ý 14:00
 
-```json
+Lấy `alternatives[0]` từ ca trước làm `schedule` trong request bên dưới. Sau ca chat, GS-1024 vẫn chưa tạo và chưa có slot giữ cho câu chuyện này.
+
+```http
+POST /api/schedule/check
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "schedule": {
+    "makeup": {
+      "staffId": "staff-mai",
+      "startsAt": "2026-10-24T13:00:00+07:00",
+      "endsAt": "2026-10-24T14:00:00+07:00"
+    },
+    "shoot": {
+      "staffId": "staff-tuan",
+      "roomId": "room-b",
+      "startsAt": "2026-10-24T14:00:00+07:00",
+      "endsAt": "2026-10-24T16:00:00+07:00"
+    }
+  }
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
 {
   "available": true,
   "conflicts": [],
@@ -141,7 +189,7 @@ Envelope và field errors theo API chung. Với `available: false`, UI giữ tr�
 | 5 | Thử giờ kết thúc bằng/trước giờ bắt đầu, thiếu múi giờ, ID phòng sai, thiếu token và role Khách. | Lỗi trường trả `400`; thiếu token trả `401`; role sai trả `403`. |
 | 6 | Ít nhất một ca đổi booking và một ca cọc dùng dữ liệu đã đổi sau phép check ban đầu. | Kiểm tra lại trên state hiện tại. Với clash, slot/phân công mới chưa được ghi. Kết quả đổi/hủy/cọc theo contract booking và payment. |
 
-Ví dụ dùng ID minh họa của bản nháp. Chạy mock và contract checker **NOT RUN**.
+Các cặp HTTP dùng ID của seed dự kiến và giữ nguyên `schedule` từ gợi ý sang chat. Chạy checker trên mock **NOT RUN**.
 
 ## Cần Vinh xem lại và chốt
 
@@ -168,3 +216,4 @@ Ví dụ dùng ID minh họa của bản nháp. Chạy mock và contract checker
 | --- | --- |
 | 30/11/2026 | Tạo bản nháp G5 cho danh sách tài nguyên, kiểm tra xung đột, gợi ý giờ và quy tắc recheck dùng chung. |
 | 30/11/2026 | Thêm checklist riêng cho Vinh và Tân, dẫn chiếu contract booking. |
+| 30/11/2026 | Đổi ví dụ roster, clash và check gợi ý sang cặp HTTP theo trình tự checker. |

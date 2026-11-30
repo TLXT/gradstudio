@@ -9,7 +9,7 @@ Dùng đường dẫn tương đối `/api` và `Authorization: Bearer <token>`.
 | Method và path dự kiến | Quyền | Request | Kết quả thành công |
 | --- | --- | --- | --- |
 | `GET /api/bookings` | Admin, Khách | Query `status` tùy chọn theo enum booking. | `200` và danh sách trong phạm vi quyền. Mỗi mục có mã booking, khách/gói, lịch, nhãn tài nguyên, trạng thái booking và thanh toán. |
-| `GET /api/bookings/{bookingId}` | Admin, Khách sở hữu | Mã booking. | `200` và chi tiết booking. |
+| `GET /api/bookings/{bookingId}` | Admin, Khách sở hữu | Mã booking. | `200` và chi tiết booking. Admin có thêm `finalFileUrl`; Khách lấy link theo điều kiện gallery. |
 | `POST /api/bookings` | Admin | `{ "conversationId": "...", "proposalId": "..." }`. | `201` và booking mới ở trạng thái **Chờ cọc 30%**. |
 | `PATCH /api/bookings/{bookingId}/schedule` | Admin | `{ "schedule": { ... } }` theo [contract kiểm tra tài nguyên](04-schedule.md). | `200` và booking sau khi đổi lịch thành công. |
 | `POST /api/bookings/{bookingId}/cancel` | Admin | Mã booking, body rỗng. | `200` và booking sau khi hủy. |
@@ -43,24 +43,56 @@ Dùng đường dẫn tương đối `/api` và `Authorization: Bearer <token>`.
 3. API lấy lịch, người và phòng từ proposal đã lưu, tạo booking từ gói trên hội thoại, cập nhật `conversation.bookingId` và trả `201`. Booking mới hiện cho khách ở **Chờ cọc 30%**. Slot và công việc phân công được tạo khi cọc thành công và recheck thành công.
 4. Proposal đang chờ, đã từ chối hoặc đã bị thay làm request trả `409`. Gửi tạo lặp cũng trả `409` và giữ nguyên booking đã tạo. Frontend đọc lại chi tiết để hiện lối vào booking nếu request trước đã thành công.
 
-### Request tạo booking sau khi có agreement
+## Ví dụ HTTP cho checker
 
-```json
+Chạy sau `03-chat.md` và `04-schedule.md`. Chuỗi chat để lại `conv-linh-01` đã đồng ý `proposal-02`. Seed dành riêng `conv-check-pending` có gói hợp lệ và proposal `proposal-check-pending` chưa quyết định. Hai booking seed `GS-1026` và `GS-1027` dùng cho G10 để giữ nguyên GS-1024 cho G7–G9.
+
+### Chặn tạo booking khi chưa có agreement
+
+```http
+POST /api/bookings
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "conversationId": "conv-check-pending",
+  "proposalId": "proposal-check-pending"
+}
+```
+
+```http
+HTTP/1.1 409 Conflict
+```
+
+### Tạo GS-1024 sau agreement
+
+```http
+POST /api/bookings
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
 {
   "conversationId": "conv-linh-01",
   "proposalId": "proposal-02"
 }
 ```
 
-### Response 201 cho story GS-1024
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
 
-```json
 {
   "id": "GS-1024",
   "conversationId": "conv-linh-01",
   "proposalId": "proposal-02",
-  "customer": { "id": "customer-linh", "name": "Nguyễn Thùy Linh" },
-  "package": { "id": "graduation-premium", "name": "Tốt nghiệp Premium" },
+  "customer": {
+    "id": "customer-linh",
+    "name": "Nguyễn Thùy Linh"
+  },
+  "package": {
+    "id": "graduation-premium",
+    "name": "Tốt nghiệp Premium"
+  },
   "status": "pending_deposit",
   "schedule": {
     "makeup": {
@@ -89,8 +121,130 @@ Dùng đường dẫn tương đối `/api` và `Authorization: Bearer <token>`.
     "balanceStatus": "pending"
   },
   "finalFileUrl": null,
-  "createdAt": "2026-10-23T15:06:00+07:00",
-  "updatedAt": "2026-10-23T15:06:00+07:00"
+  "createdAt": "…",
+  "updatedAt": "…"
+}
+```
+
+### Từ chối tạo lặp cho cùng hội thoại
+
+```http
+POST /api/bookings
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "conversationId": "conv-linh-01",
+  "proposalId": "proposal-02"
+}
+```
+
+```http
+HTTP/1.1 409 Conflict
+```
+
+### Admin đọc các booking Chờ cọc 30%
+
+```http
+GET /api/bookings?status=pending_deposit
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+[
+  {
+    "id": "…",
+    "customer": {
+      "id": "…",
+      "name": "…"
+    },
+    "package": {
+      "id": "…",
+      "name": "…"
+    },
+    "status": "pending_deposit",
+    "schedule": {
+      "makeup": "…",
+      "shoot": {
+        "staffId": "…",
+        "roomId": "…",
+        "startsAt": "…",
+        "endsAt": "…"
+      }
+    },
+    "resourceLabels": {
+      "makeupStaff": "…",
+      "photographer": "…",
+      "room": "…"
+    },
+    "payment": {
+      "currency": "…",
+      "totalAmount": "…",
+      "depositAmount": "…",
+      "balanceAmount": "…",
+      "depositStatus": "…",
+      "balanceStatus": "…"
+    }
+  },
+  …
+]
+```
+
+### Linh đọc booking của mình
+
+```http
+GET /api/bookings/GS-1024
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "GS-1024",
+  "conversationId": "conv-linh-01",
+  "proposalId": "proposal-02",
+  "customer": {
+    "id": "customer-linh",
+    "name": "Nguyễn Thùy Linh"
+  },
+  "package": {
+    "id": "graduation-premium",
+    "name": "Tốt nghiệp Premium"
+  },
+  "status": "pending_deposit",
+  "schedule": {
+    "makeup": {
+      "staffId": "staff-mai",
+      "startsAt": "2026-10-24T13:00:00+07:00",
+      "endsAt": "2026-10-24T14:00:00+07:00"
+    },
+    "shoot": {
+      "staffId": "staff-tuan",
+      "roomId": "room-b",
+      "startsAt": "2026-10-24T14:00:00+07:00",
+      "endsAt": "2026-10-24T16:00:00+07:00"
+    }
+  },
+  "resourceLabels": {
+    "makeupStaff": "Mai",
+    "photographer": "Tuấn",
+    "room": "Phòng B"
+  },
+  "payment": {
+    "currency": "VND",
+    "totalAmount": 1800000,
+    "depositAmount": 540000,
+    "balanceAmount": 1260000,
+    "depositStatus": "pending",
+    "balanceStatus": "pending"
+  },
+  "createdAt": "…",
+  "updatedAt": "…"
 }
 ```
 
@@ -101,11 +255,43 @@ Dùng đường dẫn tương đối `/api` và `Authorization: Bearer <token>`.
 - **Hủy.** Draft cho phép hủy booking `pending_deposit` hoặc `booked`. Lưu trạng thái hủy, giải phóng slot nếu có và cập nhật công việc liên quan trong cùng lượt ghi. Tân và Nguyên chốt trạng thái công việc và cách API payment xử lý một booking đã hủy. Giao dịch hoàn tiền cần quy tắc riêng nếu rubric yêu cầu.
 - **Lưu link ảnh.** Admin lưu link khi đã hoàn tất thanh toán và ảnh đã sẵn sàng. Chốt với Tân các trường API chứng minh hai điều kiện này. `finalFileUrl` là chuỗi bắt buộc, sau khi trim dài 1–2.048 ký tự, là đường dẫn cùng origin bắt đầu bằng một dấu `/` hoặc URL `https` hợp lệ. Giá trị sai trả `400` theo trường. Dữ liệu chấm dùng đường dẫn cục bộ và cần có tài nguyên tương ứng trong bản build. Sau khi lưu, gallery đọc link từ booking. Chỉ thao tác **Nhận ảnh** của khách đủ điều kiện theo G9 mới cập nhật `completed`. [Final brief · Main flow](../pa3/requirements/GradStudio-final-project-brief.pdf) · [Link ảnh · Issue #15](https://github.com/TLXT/gradstudio/issues/15) · [Nhận ảnh · Issue #22](https://github.com/TLXT/gradstudio/issues/22)
 
-### Request mẫu đổi lịch sang 15:00
+### Chặn đổi lịch sang khung 09:00 bị trùng
 
-Ca này cần seed không có xung đột sau 14:00 và một booking đủ điều kiện đổi lịch.
+Seed `GS-1026` là booking đã cọc, giữ slot ở ngày khác trước khi checker chạy. Ca 09:00 trùng giờ bận của Mai. Ca 15:00 phía dưới cần slot trống trên seed.
 
-```json
+```http
+PATCH /api/bookings/GS-1026/schedule
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "schedule": {
+    "makeup": {
+      "staffId": "staff-mai",
+      "startsAt": "2026-10-24T08:00:00+07:00",
+      "endsAt": "2026-10-24T09:00:00+07:00"
+    },
+    "shoot": {
+      "staffId": "staff-tuan",
+      "roomId": "room-b",
+      "startsAt": "2026-10-24T09:00:00+07:00",
+      "endsAt": "2026-10-24T11:00:00+07:00"
+    }
+  }
+}
+```
+
+```http
+HTTP/1.1 409 Conflict
+```
+
+### Đổi lịch sang khung trống 15:00
+
+```http
+PATCH /api/bookings/GS-1026/schedule
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
 {
   "schedule": {
     "makeup": {
@@ -123,15 +309,73 @@ Ca này cần seed không có xung đột sau 14:00 và một booking đủ đi�
 }
 ```
 
-### Request mẫu lưu link ảnh cuối
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
 
-```json
 {
-  "finalFileUrl": "/demo/gs-1024-final.jpg"
+  "id": "GS-1026",
+  "status": "booked",
+  "schedule": {
+    "makeup": {
+      "staffId": "staff-mai",
+      "startsAt": "2026-10-24T14:00:00+07:00",
+      "endsAt": "2026-10-24T15:00:00+07:00"
+    },
+    "shoot": {
+      "staffId": "staff-tuan",
+      "roomId": "room-b",
+      "startsAt": "2026-10-24T15:00:00+07:00",
+      "endsAt": "2026-10-24T17:00:00+07:00"
+    }
+  },
+  …
 }
 ```
 
-`/demo/gs-1024-final.jpg` là đường dẫn dự kiến để phối hợp với Tân bổ sung tài nguyên cục bộ. Kiểm tra link trên bản build khi chặn mạng ngoài localhost.
+### Hủy booking thử sau khi đổi lịch
+
+```http
+POST /api/bookings/GS-1026/cancel
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "GS-1026",
+  "status": "cancelled",
+  …
+}
+```
+
+### Admin lưu link ảnh cuối
+
+Seed `GS-1027` đã trả đủ, ảnh đã sẵn sàng và lịch của booking nằm ở ngày khác với 24/10. Bổ sung file tương ứng với đường dẫn cục bộ bên dưới vào bản build khi kiểm thử G9/G10. Booking vẫn ở `booked` sau khi lưu link.
+
+```http
+PATCH /api/bookings/GS-1027/final-link
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "finalFileUrl": "/demo/gs-1027-final.jpg"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "GS-1027",
+  "status": "booked",
+  "finalFileUrl": "/demo/gs-1027-final.jpg",
+  …
+}
+```
 
 ## Lỗi và ca kiểm tra theo thứ tự
 
@@ -162,7 +406,7 @@ Giữ state giữa các bước của story. Ca clash ở bước xác nhận c�
 - [ ] **Endpoint và quyền.** Xác nhận đủ sáu method/path trong index, phạm vi list/detail của Khách, quyền ghi riêng cho Admin và quy ước `401/403/404`.
 - [ ] **Dữ liệu tạo booking.** Chốt nguồn `packageId` từ G3/catalogue, cách lấy giá, ID kết nối hội thoại/booking và payload lúc đã có agreement. Kiểm tra ca proposal cũ hoặc tạo lặp trả `409`.
 - [ ] **Dữ liệu trả về và lỗi.** Chốt response list/detail theo role, envelope dùng chung, lỗi theo trường và cách gắn lý do trùng tài nguyên vào `409`.
-- [ ] **Ví dụ checker.** Xác nhận seed và tài khoản ví dụ, thứ tự chat → check → booking, và endpoint nào cần ID có sẵn hoặc điều kiện sau bước. Chuyển ví dụ JSON trong file này thành cặp request/response `http`, tối thiểu một cặp cho mỗi endpoint đã đăng ký trong index.
+- [ ] **Ví dụ checker.** Xác nhận seed và tài khoản ví dụ, thứ tự chat → check → booking và ID có sẵn/điều kiện sau bước. Đối chiếu các cặp `http` với endpoint đã đăng ký trong index.
 
 ## Cần Tân xem lại và chốt
 
@@ -172,7 +416,7 @@ Giữ state giữa các bước của story. Ca clash ở bước xác nhận c�
 - [ ] **Giao ảnh.** Chốt trường xác nhận đã thanh toán và ảnh sẵn sàng, dữ liệu gallery đọc và điều kiện **Nhận ảnh**. Chọn đường dẫn ảnh cục bộ có file trên bản build.
 - [ ] **Nghiệm thu chung.** Rà ví dụ theo thứ tự trên mock mới khởi động, kiểm tra booking ID của G7–G9 và chạy checker sau khi các cặp `http` và index đã chốt.
 
-Rubric yêu cầu mỗi endpoint có ít nhất một cặp ví dụ `http`. Các khối `json` hiện tại dùng để review dữ liệu. Checker bỏ qua các khối đó. [Rubric PA3 · The contract](../pa3/requirements/PA3-rubric-react-front-end.pdf) · [Hướng dẫn checker](../pa3/requirements/contract-check-README.md)
+Rubric yêu cầu mỗi endpoint có ít nhất một cặp ví dụ `http`. Bản nháp đã có cặp cho cả sáu endpoint. Cần chốt seed và chạy checker trên mock mới khởi động. [Rubric PA3 · The contract](../pa3/requirements/PA3-rubric-react-front-end.pdf) · [Hướng dẫn checker](../pa3/requirements/contract-check-README.md)
 
 ## Changes
 
@@ -181,3 +425,4 @@ Rubric yêu cầu mỗi endpoint có ít nhất một cặp ví dụ `http`. Cá
 | 30/11/2026 | Tạo bản nháp API booking cho G6/G10 và dữ liệu dùng chung với payment, jobs, gallery. |
 | 30/11/2026 | Mở rộng checklist Vinh/Tân, bổ sung yêu cầu ví dụ `http` và đối chiếu nhãn cọc cùng điều kiện lưu link ảnh với tài liệu PA3. |
 | 30/11/2026 | Đồng bộ việc tính lại nhắc lịch khi đổi lịch thành công với contract settings. |
+| 30/11/2026 | Thêm cặp HTTP cho sáu endpoint và dùng seed G10 riêng để GS-1024 còn nguyên cho G7–G9. |

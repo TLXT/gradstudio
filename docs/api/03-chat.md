@@ -48,11 +48,90 @@ Route khởi tạo hội thoại và payload form tư vấn G3 (loại buổi ch
 3. Khách gửi phản hồi với ID của đề xuất đó. API kiểm tra quyền, liên kết với hội thoại và tình trạng hiệu lực trước khi cập nhật. `accept` chuyển đề xuất sang `accepted` và hội thoại sang `confirmed`. `decline` chuyển đề xuất sang `declined` và hội thoại sang `advising`. Kết quả hiện trên mục đề xuất khi hai phía đọc lại hội thoại.
 4. Gửi lại đúng quyết định cho đề xuất còn hiệu lực trả kết quả đã ghi với `200`. Gửi quyết định ngược lại, phản hồi đề xuất đã bị thay thế hoặc gửi đề xuất mới sau khi hội thoại đã có booking trả `409`. Lịch mới sau khi đã tạo booking đi qua luồng đổi lịch G10.
 
-### Request gửi đề xuất
+Khung hợp lệ của story là **24/10/2026**, makeup với **Mai 13:00–14:00** và chụp với **Tuấn 14:00–16:00 tại Phòng B**. Nếu khung chụp **09:00** cần makeup trong giờ Mai bận **08:00–12:00**, API gửi đề xuất trả `409` cùng lý do, giữ nguyên hội thoại và đề xuất hiệu lực trước đó.
 
-Các ID sau là ví dụ để chốt cùng seed và API kiểm tra lịch. Lịch hợp lệ của story là ngày **24/10/2026**, makeup với **Mai 13:00–14:00** và chụp với **Tuấn 14:00–16:00 tại Phòng B**.
+## Admin mở nút Tạo booking
 
-```json
+Admin gọi lại `GET /api/conversations/{conversationId}` để đọc trạng thái chung trước khi tạo booking. Hai phía cần thống nhất thời điểm làm mới khi mở lại hội thoại. Điều kiện UI dựa trên `activeProposal.status` và `bookingId`.
+
+| Dữ liệu từ API | Hành động Admin |
+| --- | --- |
+| `activeProposal: null` | Khóa nút. Hiện “Cần gửi đề xuất lịch”. |
+| `activeProposal.status: "pending"` | Khóa nút. Hiện “Đang chờ khách phản hồi”. |
+| `activeProposal.status: "declined"` | Khóa nút. Hiện “Khách đã từ chối. Hãy gửi đề xuất mới”. |
+| `activeProposal.status: "accepted"`, `bookingId: null`, hội thoại đã gắn gói | Mở nút cho lịch trong đề xuất đã được đồng ý. Nếu Admin đổi lịch trong form, cần gửi đề xuất mới và có phản hồi mới. |
+| `activeProposal.status: "accepted"`, `bookingId: null`, `packageId: null` | Khóa nút và báo cần chốt gói. Cách gắn gói vào hội thoại chờ Vinh xác nhận trong G3. |
+| `bookingId` có giá trị | Khóa tạo lại và hiển thị lối vào booking đã tạo. |
+
+Contract booking nhận `conversationId` và `proposalId`, kiểm tra lại quyền Admin và điều kiện ngay khi ghi. Proposal phải là đề xuất hiệu lực, đã được khách đồng ý và hội thoại đã gắn gói nhưng chưa có booking. Giờ, người và phòng đến từ đề xuất đã lưu. Request cũ hoặc tạo lặp trả `409` và giữ nguyên booking đã có. Thành công tạo **GS-1024 · Chờ cọc 30%** trong story. Việc giữ slot và phân công chỉ diễn ra sau khi cọc thành công và kiểm tra lại tài nguyên thành công. [Contract tạo booking](05-bookings.md) · [Issue #26](https://github.com/TLXT/gradstudio/issues/26)
+
+## Ví dụ HTTP cho checker
+
+Chuỗi ví dụ bắt đầu từ `conv-linh-01`, có tin nhắn hỏi 09:00 của Linh và gói `graduation-premium`. Hội thoại bắt đầu ở `unanswered` với `activeProposal: null` và `bookingId: null`. Để các ca chạy nối tiếp, seed hoặc cách cấp ID phải cho hai đề xuất của hội thoại này lần lượt là `proposal-01` và `proposal-02`. Dùng tài khoản demo `thao` và `linh` trong `FRONTEND.md`. Các ca chỉ có mã HTTP xác minh trạng thái. Định dạng lỗi cần theo index API chung.
+
+### Đọc danh sách chưa trả lời
+
+```http
+GET /api/conversations?status=unanswered
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+[
+  {
+    "id": "…",
+    "customer": {
+      "id": "…",
+      "name": "…"
+    },
+    "packageId": "…",
+    "status": "unanswered",
+    "bookingId": "…",
+    "updatedAt": "…"
+  },
+  …
+]
+```
+
+### Admin trả lời Linh
+
+```http
+POST /api/conversations/conv-linh-01/messages
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "text": "Để mình kiểm tra lịch cho bạn nhé."
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": "…",
+  "type": "text",
+  "sender": {
+    "id": "…",
+    "role": "admin",
+    "name": "…"
+  },
+  "text": "Để mình kiểm tra lịch cho bạn nhé.",
+  "createdAt": "…"
+}
+```
+
+### Admin gửi đề xuất thứ nhất
+
+```http
+POST /api/conversations/conv-linh-01/proposals
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
 {
   "schedule": {
     "makeup": {
@@ -70,38 +149,196 @@ Các ID sau là ví dụ để chốt cùng seed và API kiểm tra lịch. Lị
 }
 ```
 
-`201` trả một object đề xuất có cấu trúc như `activeProposal` bên dưới, với `status: "pending"` và `decidedAt: null`. Nếu khung chụp **09:00** cần makeup trong giờ Mai bận **08:00–12:00**, API trả `409` và lý do tài nguyên bị trùng. Giữ nguyên hội thoại và đề xuất hiệu lực trước đó.
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
 
-## Admin mở nút Tạo booking
+{
+  "id": "proposal-01",
+  "status": "pending",
+  "createdAt": "…",
+  "decidedAt": null,
+  "schedule": {
+    "makeup": {
+      "staffId": "staff-mai",
+      "startsAt": "2026-10-24T13:00:00+07:00",
+      "endsAt": "2026-10-24T14:00:00+07:00"
+    },
+    "shoot": {
+      "staffId": "staff-tuan",
+      "roomId": "room-b",
+      "startsAt": "2026-10-24T14:00:00+07:00",
+      "endsAt": "2026-10-24T16:00:00+07:00"
+    }
+  }
+}
+```
 
-Admin gọi lại `GET /api/conversations/{conversationId}` để đọc trạng thái chung trước khi tạo booking. Hai phía cần thống nhất thời điểm làm mới khi mở lại hội thoại. Điều kiện UI dựa trên `activeProposal.status` và `bookingId`.
+### Linh từ chối đề xuất thứ nhất
 
-| Dữ liệu từ API | Hành động Admin |
-| --- | --- |
-| `activeProposal: null` | Khóa nút. Hiện “Cần gửi đề xuất lịch”. |
-| `activeProposal.status: "pending"` | Khóa nút. Hiện “Đang chờ khách phản hồi”. |
-| `activeProposal.status: "declined"` | Khóa nút. Hiện “Khách đã từ chối. Hãy gửi đề xuất mới”. |
-| `activeProposal.status: "accepted"`, `bookingId: null`, hội thoại đã gắn gói | Mở nút cho lịch trong đề xuất đã được đồng ý. Nếu Admin đổi lịch trong form, cần gửi đề xuất mới và có phản hồi mới. |
-| `activeProposal.status: "accepted"`, `bookingId: null`, `packageId: null` | Khóa nút và báo cần chốt gói. Cách gắn gói vào hội thoại chờ Vinh xác nhận trong G3. |
-| `bookingId` có giá trị | Khóa tạo lại và hiển thị lối vào booking đã tạo. |
+```http
+POST /api/conversations/conv-linh-01/proposals/proposal-01/decision
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
 
-Contract booking nhận `conversationId` và `proposalId`, kiểm tra lại quyền Admin và điều kiện ngay khi ghi. Proposal phải là đề xuất hiệu lực, đã được khách đồng ý và hội thoại đã gắn gói nhưng chưa có booking. Giờ, người và phòng đến từ đề xuất đã lưu. Request cũ hoặc tạo lặp trả `409` và giữ nguyên booking đã có. Thành công tạo **GS-1024 · Chờ cọc 30%** trong story. Việc giữ slot và phân công chỉ diễn ra sau khi cọc thành công và kiểm tra lại tài nguyên thành công. [Contract tạo booking](05-bookings.md) · [Issue #26](https://github.com/TLXT/gradstudio/issues/26)
+{
+  "decision": "decline"
+}
+```
 
-### Response chi tiết sau khi Linh đồng ý
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
 
-```json
+{
+  "id": "proposal-01",
+  "status": "declined",
+  "createdAt": "…",
+  "decidedAt": "…",
+  "schedule": {
+    "makeup": {
+      "staffId": "staff-mai",
+      "startsAt": "2026-10-24T13:00:00+07:00",
+      "endsAt": "2026-10-24T14:00:00+07:00"
+    },
+    "shoot": {
+      "staffId": "staff-tuan",
+      "roomId": "room-b",
+      "startsAt": "2026-10-24T14:00:00+07:00",
+      "endsAt": "2026-10-24T16:00:00+07:00"
+    }
+  }
+}
+```
+
+### Admin gửi đề xuất mới
+
+```http
+POST /api/conversations/conv-linh-01/proposals
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "schedule": {
+    "makeup": {
+      "staffId": "staff-mai",
+      "startsAt": "2026-10-24T13:00:00+07:00",
+      "endsAt": "2026-10-24T14:00:00+07:00"
+    },
+    "shoot": {
+      "staffId": "staff-tuan",
+      "roomId": "room-b",
+      "startsAt": "2026-10-24T14:00:00+07:00",
+      "endsAt": "2026-10-24T16:00:00+07:00"
+    }
+  }
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": "proposal-02",
+  "status": "pending",
+  "createdAt": "…",
+  "decidedAt": null,
+  "schedule": {
+    "makeup": {
+      "staffId": "staff-mai",
+      "startsAt": "2026-10-24T13:00:00+07:00",
+      "endsAt": "2026-10-24T14:00:00+07:00"
+    },
+    "shoot": {
+      "staffId": "staff-tuan",
+      "roomId": "room-b",
+      "startsAt": "2026-10-24T14:00:00+07:00",
+      "endsAt": "2026-10-24T16:00:00+07:00"
+    }
+  }
+}
+```
+
+### Linh thử phản hồi đề xuất đã hết hiệu lực
+
+```http
+POST /api/conversations/conv-linh-01/proposals/proposal-01/decision
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{
+  "decision": "accept"
+}
+```
+
+```http
+HTTP/1.1 409 Conflict
+```
+
+### Linh đồng ý đề xuất hiện tại
+
+```http
+POST /api/conversations/conv-linh-01/proposals/proposal-02/decision
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{
+  "decision": "accept"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "proposal-02",
+  "status": "accepted",
+  "createdAt": "…",
+  "decidedAt": "…",
+  "schedule": {
+    "makeup": {
+      "staffId": "staff-mai",
+      "startsAt": "2026-10-24T13:00:00+07:00",
+      "endsAt": "2026-10-24T14:00:00+07:00"
+    },
+    "shoot": {
+      "staffId": "staff-tuan",
+      "roomId": "room-b",
+      "startsAt": "2026-10-24T14:00:00+07:00",
+      "endsAt": "2026-10-24T16:00:00+07:00"
+    }
+  }
+}
+```
+
+### Admin đọc hội thoại đã chốt lịch
+
+```http
+GET /api/conversations/conv-linh-01
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
 {
   "id": "conv-linh-01",
-  "customer": { "id": "customer-linh", "name": "Nguyễn Thùy Linh" },
+  "customer": {
+    "id": "customer-linh",
+    "name": "Nguyễn Thùy Linh"
+  },
   "packageId": "graduation-premium",
   "status": "confirmed",
   "bookingId": null,
-  "updatedAt": "2026-10-23T15:05:00+07:00",
+  "updatedAt": "…",
   "activeProposal": {
     "id": "proposal-02",
     "status": "accepted",
-    "createdAt": "2026-10-23T15:00:00+07:00",
-    "decidedAt": "2026-10-23T15:05:00+07:00",
+    "createdAt": "…",
+    "decidedAt": "…",
     "schedule": {
       "makeup": {
         "staffId": "staff-mai",
@@ -118,18 +355,61 @@ Contract booking nhận `conversationId` và `proposalId`, kiểm tra lại quy�
   },
   "messages": [
     {
-      "id": "msg-01",
+      "id": "…",
       "type": "text",
-      "sender": { "id": "customer-linh", "role": "customer", "name": "Linh" },
+      "sender": {
+        "id": "customer-linh",
+        "role": "customer",
+        "name": "Linh"
+      },
       "text": "Dạ gói tốt nghiệp có makeup còn lịch lúc 09:00 ngày 24/10 không ạ?",
-      "createdAt": "2026-10-23T14:55:00+07:00"
+      "createdAt": "…"
     },
     {
-      "id": "msg-02",
+      "id": "…",
+      "type": "text",
+      "sender": {
+        "id": "…",
+        "role": "admin",
+        "name": "…"
+      },
+      "text": "Để mình kiểm tra lịch cho bạn nhé.",
+      "createdAt": "…"
+    },
+    {
+      "id": "…",
       "type": "proposal",
-      "sender": { "id": "admin-thao", "role": "admin", "name": "Thảo" },
+      "sender": {
+        "id": "…",
+        "role": "admin",
+        "name": "…"
+      },
+      "proposalId": "proposal-01",
+      "createdAt": "…",
+      "schedule": {
+        "makeup": {
+          "staffId": "staff-mai",
+          "startsAt": "2026-10-24T13:00:00+07:00",
+          "endsAt": "2026-10-24T14:00:00+07:00"
+        },
+        "shoot": {
+          "staffId": "staff-tuan",
+          "roomId": "room-b",
+          "startsAt": "2026-10-24T14:00:00+07:00",
+          "endsAt": "2026-10-24T16:00:00+07:00"
+        }
+      }
+    },
+    {
+      "id": "…",
+      "type": "proposal",
+      "sender": {
+        "id": "…",
+        "role": "admin",
+        "name": "…"
+      },
       "proposalId": "proposal-02",
-      "createdAt": "2026-10-23T15:00:00+07:00",
+      "createdAt": "…",
       "schedule": {
         "makeup": {
           "staffId": "staff-mai",
@@ -170,7 +450,7 @@ Envelope lỗi, cách biểu diễn lỗi theo trường và mã máy đọc đ�
 | 6 | Dùng API booking với ID hội thoại và `P2`. Thử tạo lại và đọc lại hội thoại. | Một booking GS-1024 ở Chờ cọc. Tạo lặp trả `409`. `bookingId` có giá trị. |
 | 7 | Gọi endpoint decision bằng Admin, rồi thử từ một khách khác. | Admin nhận `403`. Khách khác nhận `404`. Trạng thái giữ nguyên. |
 
-Các ca này là ví dụ hợp đồng. Kiểm tra trên mock và định dạng cho checker **NOT RUN**.
+Các cặp HTTP phía trên là bộ ví dụ để checker đọc. Bảng này hướng dẫn ca tích hợp liên gói. Kiểm tra qua mock **NOT RUN**.
 
 ## Cần Vinh xem lại và chốt
 
@@ -193,3 +473,4 @@ Các ca này là ví dụ hợp đồng. Kiểm tra trên mock và định dạn
 | 30/11/2026 | Tạo bản nháp chat, proposal, phản hồi khách và điều kiện tạo booking cho M02. |
 | 30/11/2026 | Thêm checklist để Vinh review và dẫn chiếu bản nháp kiểm tra tài nguyên G5. |
 | 30/11/2026 | Đồng bộ điều kiện gắn gói và dẫn chiếu bản nháp booking. |
+| 30/11/2026 | Thêm cặp HTTP cho danh sách, tin nhắn, đề xuất, phản hồi và chi tiết theo trình tự checker. |
