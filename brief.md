@@ -1184,3 +1184,30 @@ Dùng GET /api/bookings và GET /api/bookings/{bookingId} của PR #28 khi đã 
 \
 Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
 ```
+
+### 2026-12-02 · M03 · Frontend G8
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.\
+\
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc file:// hoặc công nghệ PA2, áp dụng yêu cầu PA3 của tôi cho phần này: React/Vite trong client/, API-first và contract trước mock/React. Ghi mâu thuẫn để cập nhật mục PA3 trong quy tắc repo, rồi tiếp tục công việc. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.\
+\
+Nguồn dùng cho lượt này:\
+\- Issue #27: https\://github.com/TLXT/gradstudio/issues/27\
+\- PR #28 của Nguyên: https\://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)\
+\- Discussion #29: https\://github.com/TLXT/gradstudio/discussions/29\
+\- Bối cảnh quyết định M03 của Tân: https\://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601\
+\
+Điều kiện và phạm vi: dùng contract rồi mock đã commit theo thứ tự. Chỉ sửa feature M03 được giao và handoff/log của tôi. Giữ docs/api và mock ở chế độ chỉ đọc. Dùng React Router, auth hook và API client chung, chỉ gọi relative /api đã có contract và gửi Bearer qua client. Nếu thiếu endpoint hoặc interface, nêu chính xác và tiếp tục phần độc lập. Không thêm dependency, sửa lockfile, router hoặc core chung.\
+Nghiệm thu chung: dữ liệu nghiệp vụ từ API, route trực tiếp/F5/Back và role guard, loading/error có Retry/empty kể cả danh sách lồng, label và lỗi 400 theo field, giữ input và chống gửi đôi. Kiểm 360/768/1280 px, không tràn ngang, một h1, heading đúng cấp, link/button semantic, mục bấm đứng riêng ≥44 px ở 360 px và asset cục bộ. Ghi kết quả chạy thật.\
+\
+Thực hiện riêng frontend G8 trong client/src/features/staff-jobs/ cùng assets/styles thực sự cần, handoff và log của tôi. Dùng contract jobs/gallery hiện có; docs/api và mock chỉ đọc; không sửa config/router/auth chung, gửi route exports cho Vinh.\
+Staff xem list/detail công việc của chính tài khoản: when/where/task/booking/progress từ API, trạng thái chuyển hợp lệ theo contract. Mai không xem/sửa việc Tuấn và ngược lại theo quyền API. Có link quay lại/home thật, direct/F5/Back hoạt động sau đăng ký router.\
+Update job và upload preview bằng form có label hiện rõ, validation trước gửi theo contract. File sai MIME/size bị chặn trước request và có lỗi cạnh field; server400 ánh xạ field/aria-describedby, giữ input có thể giữ được, chặn submit đôi. Với file input không được giả lập browser cho phép gán lại file; lỗi phải giữ lựa chọn nếu browser còn giữ và hướng dẫn chọn lại khi cần.\
+Upload hợp lệ cập nhật gallery booking chung theo API, không tạo gallery cục bộ riêng; ảnh dùng asset local/bundled hoặc đường dẫn API nội bộ theo contract. Mỗi data area có loading/error+Retry/empty, không fallback sang array hardcode.\
+Kiểm normal/invalid file/400/slow double-click/role/direct routes/build khi có thể; ghi setup và kết quả thật, không tự đánh PASS cho kiểm bằng tay chưa chạy. Báo route/endpoint/export và phần cần tích hợp.\
+\
+Dùng staff IDs và job/preview endpoint đã commit. Kiểm ma trận phân quyền Mai/Tuấn, xác nhận preview do Staff upload hiện trong gallery của Linh sau đổi tài khoản, trên cùng mock chưa restart. Kiểm mime/size theo contract hiện hành, áp dụng JPEG/PNG 5 MiB nếu bản đã duyệt dùng đúng mức này.\
+\
+Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```

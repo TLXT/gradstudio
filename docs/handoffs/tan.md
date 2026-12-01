@@ -36,6 +36,43 @@ G7 có năm route export từ ba feature. App entry ở checkout hiện mới c�
 - `npm.cmd ci` và `npm.cmd run build` tại `client/` thành công. Lần `ci` đầu gặp `EPERM` vì tiến trình Vite đang giữ executable esbuild và thư viện Rollup. Đã tạm dừng đúng hai server GradStudio, chạy lại thành công rồi mở lại dev và bản xem thử. Dev `localhost:5173` và preview fixture `127.0.0.1:5174/bookings` đều trả HTTP 200. Bundle preview import cả năm route G7 cũng build thành công.
 - Luồng G7 qua HTTP/trình duyệt với mock chung **NOT RUN** tại mốc commit vì thiếu `mock/server.mjs`, auth/API client và đăng ký route chung. Kiểm HTTP 200 ở trên là kiểm khởi động. Kết quả luồng fixture ở lượt trước được ghi riêng.
 
+## Frontend G8 · bàn giao cho Vinh
+
+Import `createStaffJobRoutes` từ [staff-jobs/routes.jsx](../../client/src/features/staff-jobs/routes.jsx) và đăng ký hai `RouteObject` trả về trong BrowserRouter. Truyền `createStaffJobRoutes({ request, useAuth, signInPath, homePath })`. `homePath` mặc định là `/`; truyền đường dẫn trang chủ Staff nếu core có route riêng. Menu Staff trỏ đến `/staff/jobs`. Cấu hình phục vụ SPA cần trả app shell cho cả hai URL khi mở trực tiếp hoặc F5.
+
+- `useAuth()` đọc `{ status, user }` từ core. Trong lúc `status === 'loading'`, G8 đợi phiên. Khi thiếu `user`, route chuyển đến `signInPath` của core và lưu `location.state.from`. Sign-in cần đọc giá trị này để quay lại URL đã mở. Với `user.role !== 'staff'`, G8 hiện thông báo và không gọi API công việc. Khi `user.id` đổi, màn hình bỏ dữ liệu và form từ tài khoản trước.
+- `request(path, { method?, body?, signal? })` là callback ổn định theo phiên từ API client chung. Client gửi `Authorization: Bearer <token>`, trả body JSON đã parse và khi lỗi giữ `status` cùng `body.error` theo envelope M03. Serialize object PATCH thành JSON. Với `body instanceof FormData`, chuyển nguyên body cho `fetch` để trình duyệt đặt `Content-Type` kèm boundary. G8 truyền `AbortSignal` khi đọc, sửa và tải tệp.
+
+| Route | Ai dùng và khi nào | Endpoint |
+| --- | --- | --- |
+| `/staff/jobs` | Staff, mở được từ menu hoặc URL trực tiếp. Liệt kê công việc của phiên hiện tại. | `GET /api/me/jobs` |
+| `/staff/jobs/:jobId` | Staff được giao. Tuấn có thể mở `/staff/jobs/job-GS-1031-edit` từ seed. `job-GS-1024-makeup` của Mai và `job-GS-1024-shoot` của Tuấn xuất hiện sau khi G6 tạo booking và G7 cọc thành công. | `GET /api/jobs/{jobId}`, `PATCH /api/jobs/{jobId}`, `POST /api/jobs/{jobId}/previews` |
+
+[staff-jobs/api.js](../../client/src/features/staff-jobs/api.js) dựng relative paths và gửi body theo [contract jobs](../api/08-jobs.md). [job-forms.jsx](../../client/src/features/staff-jobs/job-forms.jsx) xác thực bước tiến độ và ảnh trước gửi, giữ giá trị khi lỗi và khóa request đang chạy. [staff-jobs.css](../../client/src/features/staff-jobs/staff-jobs.css) chỉ áp dụng trong G8. List/detail dùng lại helper đọc dữ liệu, múi giờ và lỗi đã có từ G7.
+
+G8 cập nhật giao diện từ chi tiết trả về sau PATCH. Job detail không có cờ riêng để biết khóa PATCH theo trạng thái booking hoặc thanh toán; UI chỉ đưa bước kế tiếp và hiển thị `409 JOB_NOT_EDITABLE` từ API khi vòng đời chặn. Form upload dùng `previewUpload.enabled`, MIME và giới hạn do GET detail cấp. File sai giữ lựa chọn mà trình duyệt còn giữ, lỗi API có hướng dẫn chọn lại khi ô trống. Khi upload trả `201`, ảnh đã nằm trong gallery booking chung. G9 đọc `GET /api/bookings/{bookingId}/gallery` dưới phiên chủ booking ở lần vào trang tiếp theo. G8 đọc ảnh khách đã chọn từ `selectedPhotos` của job edit.
+
+### Điểm còn thiếu trong checkout G8
+
+- Checkout đang ở `105150d`, có bốn endpoint G8 trong handler nhưng thiếu `mock/server.mjs` để đăng ký `m03Routes` cùng auth, state, serializer, mode và parser `multipart/form-data`. Chưa có thông tin đăng nhập demo của core, auth hook/API client chung hoặc đăng ký route G8 ở app entry. Mapping ID đã commit dùng `staff-mai`, `staff-tuan`, `customer-linh`.
+- [Ảnh minh họa](../../client/public/demo/gs-1027-final.webp) dùng đúng blob M02 `ad1405a` ở `client/public/demo/` để Vite phục vụ URL `/demo/gs-1027-final.webp` do mock trả. Nguồn ảnh Feyza Tuğba và giấy phép có trong [PROTOTYPE.md](../../PROTOTYPE.md).
+- `AGENTS.md` hiện ghi React/build/fetch bị cấm và nghiệm thu qua `file://` với JS tắt cho PA2. Đề nghị mục PA3 của Vinh ghi React/Vite trong `client/`, API-first theo commit contract → mock → React, React Router/auth/API client chung và nghiệm thu qua app chạy trên localhost với JS bật. Lượt G8 áp dụng chỉ dẫn PA3 trực tiếp.
+
+### Kiểm tra G8 · 02/12/2026
+
+- `node.exe --test checks/pa3/tan/m03-mock.test.mjs` tại gốc repo đạt 51/51 ca, gồm 40 ví dụ contract replay trực tiếp qua handler. `npm.cmd run build` tại `client/` thành công cho shell hiện tại. `npm.cmd run build -- --config .g8-verification/vite.config.js` thành công cho bundle import cả hai route G8 và chứa asset WebP trùng blob `ad1405a`.
+- `node.exe .g8-verification/check.mjs` tại `client/` dùng Node v26.10.0, Edge headless và Playwright có sẵn. Harness tạm phục vụ bundle qua HTTP loopback với SPA fallback, tài khoản/Bearer và multipart wrapper thử. Nó nạp handler M03 đã commit và helper/seed M02 nguyên bản từ `ad1405a`, tạo GS-1024 qua handler booking và cọc qua handler payment. Cùng một tiến trình mock và một state RAM suốt lượt. Lần chạy trong sandbox bị `EACCES` khi kết nối loopback. Lần cuối ngoài sandbox hoàn thành 8 nhóm kiểm tra, exit 0. Đã gỡ harness tạm sau lượt kiểm.
+
+| Kiểm tra trên harness | Kết quả thực tế |
+| --- | --- |
+| Phân quyền Mai/Tuấn | `GET /api/me/jobs` chỉ có việc của người gọi. GET chi tiết việc mình trả `200`. Cả GET, PATCH và POST preview cho việc người kia trả `404` theo hai chiều. Thiếu Bearer trả `401`, Linh gọi jobs trả `403`. UI của cả hai Staff mở URL việc của nhau hiện lỗi và không hiện form. |
+| Tiến độ | Mai cập nhật việc makeup, Tuấn cập nhật việc chụp. Bỏ bước và upload trước khi chụp xong trả `409`. Form trống không gửi PATCH. `400` thử ở field `status` giữ lựa chọn và liên kết lỗi qua ARIA. Hai submit liên tiếp dưới phản hồi chậm chỉ gửi một PATCH. |
+| Upload và gallery chung | Không gửi request khi thiếu tệp, sai MIME, 0 byte hoặc 5.242.881 byte. Đúng 5.242.880 byte đi qua kiểm client. `400` thử ở field `file` giữ tệp và hiện hướng dẫn chọn lại. Handler thật trả `400` với `error.fields.file` cho MIME hoặc kích thước sai. Double-click với PNG hợp lệ dưới phản hồi chậm gửi đúng một POST multipart chứa một field `file`. Sau khi Tuấn đăng xuất và Linh đăng nhập fixture, `GET /api/bookings/GS-1024/gallery` của Linh trả đúng một `preview-GS-1024-1`, ảnh WebP hiển thị trong màn gallery thử trên cùng mock chưa restart. |
+| Điều hướng và trạng thái | URL trực tiếp, F5, Back, link trang chủ và danh sách, đưa phiên chưa đăng nhập tới sign-in rồi quay lại URL, chặn role khách trước request. Loading, lỗi GET và Retry, list rỗng, detail không có dữ liệu, `selectedPhotos` rỗng và lỗi ảnh có Retry đều đã chạy với phản hồi thử. |
+| Responsive và DOM | List, detail shoot và detail edit ở 360/768/1280 px vừa viewport. Đo vùng bấm G8 đứng riêng ở 360 px đạt tối thiểu 44 × 44 px. Đã kiểm một `h1`, heading, label, link/button, `datetime`, thứ tự Tab và focus, reduced motion, chữ dài và zoom CSS 200%. Không ghi nhận lỗi JS hay request ngoài origin. |
+
+**NOT RUN** app tích hợp với `mock/server.mjs`, đăng nhập và token thật của core, chế độ server chung, UI gallery G9 thật, checker HTTP toàn repo, W3C Nu và luồng thao tác bằng tay. Các mode, 400 theo field trên UI và màn gallery ở trên được kiểm bằng harness. Hai route G8 chỉ xuất hiện trong app chính sau khi Vinh đăng ký factory.
+
 ## Phạm vi contract và mock đã bàn giao
 
 | File | Thay đổi |
@@ -52,7 +89,7 @@ G7 có năm route export từ ba feature. App entry ở checkout hiện mới c�
 
 ## Routes trình duyệt và hàng endpoint cho index
 
-Các path dưới đây dùng BrowserRouter. Năm path G7 đã có export React; các path Staff và gallery chờ frontend G8–G9. Mock đã xuất registry M03.
+Các path dưới đây dùng BrowserRouter. Năm path G7 và hai path G8 đã có export React. Gallery chờ frontend G9. Mock đã xuất registry M03.
 
 | Browser path | Role | Bước | Method và endpoint |
 | --- | --- | --- | --- |
