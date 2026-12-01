@@ -822,3 +822,70 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 
   **PASS** node --check cho JS Admin, git diff --check, ID/heading/alt/label, ARIA và link/tài nguyên cục bộ. Hai HTML sửa được gửi lại W3C, cùng 0 lỗi và 0 cảnh báo, SHA-256 khớp báo cáo. checks/static-booking-review-2026-11-11.json lưu kết quả và hash code/ảnh. **NOT RUN** thiết bị thật và screen reader thủ công.
 - **Rejected:** Bỏ disabled cho nút submit khi chưa có handler, dùng JS để điều hướng liên trang hoặc tự khóa Gửi của Admin trái với yêu cầu giữ chức năng ở lượt trước.
+
+
+## PA#3
+
+<a id="pa3-m01-p01"></a>
+
+### 2026-12-02T02:00:46.006+07:00 — M01/P01 — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex desktop; PowerShell/Git chỉ đọc, Python/pypdf từ runtime có sẵn
+  để đọc rubric; công cụ sửa file. Dùng skills executing-plans, humanizer và
+  verification-before-completion; systematic-debugging để xác định lỗi phạm vi
+  bộ kiểm link tài liệu. Không cài dependency.
+- **Asked:** Chỉ chuẩn bị tài liệu PA03: rules/ownership, README trạng thái thật,
+  DESIGN chờ nhóm chốt, handoff và log. [Toàn message P01](brief.md#pa3-m01-p01)
+  ghi đúng một entry; thời gian gửi 2026-12-02T02:00:46.006+07:00 lấy từ bản ghi hội thoại.
+- **Kept:** Code và hồ sơ PA02; toàn bộ prompt/entries cũ; nội dung rules/design/
+  README PA02 giữ trong phần lịch sử, chỉ hạ cấp headings để tách phạm vi.
+- **Changed:** AGENTS chuyển quy tắc hiện hành sang React/Vite/React Router,
+  contract trước mock/consumer và ownership #25–#27, giữ shared state/users;
+  ghi Nguyên sở hữu toàn bộ G11. README ghi PA03 chưa có source/cách chạy.
+  DESIGN ghi "Chưa thống nhất, cần nhóm xác nhận" và các việc cần chốt.
+  Thêm handoff Vinh, một entry prompt P01 và entry log này.
+- **Rejected:** Không phát sinh đầu ra AI bị người dùng/reviewer từ chối trong P01.
+  Placeholder quyết định thiết kế chưa có dữ liệu được giữ nguyên trong bản ghi
+  prompt; tài liệu ghi chưa thống nhất, không tự nhận đề xuất thành quyết định nhóm.
+- **Checks:** Git trước sửa: nhánh `Vinh_issue`, HEAD `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`,
+  status/diff/staged diff sạch. `client/`, `mock/`, `docs/api/` chưa tồn tại.
+  Python đối chiếu HEAD/bản ghi hội thoại: giữ đủ nội dung PA02, nguyên văn P01
+  4526 ký tự và thời gian Việt Nam thật, đúng một entry P01 ở mỗi log root.
+  Kiểm link/anchor mới và phạm vi sáu file: đạt; HEAD/nhánh/staging không đổi.
+  `git diff --check`: exit 0, chỉ có thông báo chính sách LF/CRLF hiện có.
+  Quét link lần đầu thất bại vì tính cả đường dẫn máy cá nhân trong prompt PA02;
+  `git show HEAD:brief.md` xác nhận nội dung có sẵn. Đã sửa bộ kiểm để bỏ fences/
+  lịch sử khi kiểm link mới, chạy lại đạt; giữ nguyên prompt lịch sử.
+  Build/mock/contract checker/browser/HTML validator PA03: **NOT RUN**,
+  chưa có ứng dụng và ngoài phạm vi P01.
+- **Review:** Chưa gửi PR, chưa nhận review Nguyên/Tân, chưa commit.
+  Dừng tại P01; [handoff](docs/handoffs/vinh.md) liệt kê việc cần nhóm xác nhận.
+
+
+<a id="pa3-m01-p01-design"></a>
+
+### 02/12/2026 03:45:39 UTC+7 — M01/P01-design — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex desktop, PowerShell/Git chỉ đọc, Python và công cụ sửa tài liệu;
+  đồng hồ công cụ UTC đổi sang UTC+7. Đây là thời điểm ghi nhận, không tự nhận
+  timestamp gửi prompt. Không cài thư viện hoặc thao tác ghi Git.
+- **Asked:** Vinh muốn giữ thiết kế PA02 và yêu cầu sửa các chỗ tương ứng;
+  [hai message thật](brief.md#pa3-m01-p01-design) ghi theo thứ tự, không thay
+  nguyên văn P01 đã lưu trước đó.
+- **Kept:** Thay đổi P01 chưa commit; nội dung PA02 và prompt/log cũ;
+  React/Vite/React Router, API và yêu cầu nghiệm thu PA03. Khối chung cũ đã
+  chèn trong mỗi prompt hướng dẫn và các prompt ngoài P01 giữ nguyên.
+- **Changed:** DESIGN chuyển từ chưa chọn thiết kế sang kế thừa diện mạo/bố cục
+  PA02 theo yêu cầu Vinh, giữ giá trị màu/font/spacing ở nguồn gốc trong cùng file;
+  tách lựa chọn CSS/routes/libs còn mở. Sửa AGENTS, mô tả README và handoff cho
+  nhất quán; cập nhật phần thiết kế và prompt P01 trong file hướng dẫn Downloads.
+- **Rejected:** Không có review đồng đội mới để ghi là đã duyệt. Không tự chọn
+  CSS framework/phiên bản hoặc coi giữ style là áp dụng lại HTML tĩnh/state demo.
+- **Checks:** Python đã kiểm giữ nguyên phần PA02 và mọi entry brief/AI-LOG cũ,
+  link/anchor tài liệu hiện hành, UTF-8/code fences; đủ 15 prompt hướng dẫn,
+  khối chung và mọi prompt ngoài P01 không đổi. File hướng dẫn Downloads khớp
+  bản đã kiểm. Không tạo client/mock/docs/api. `git diff --check`: exit 0,
+  chỉ thông báo LF/CRLF theo cấu hình có sẵn; nhánh/HEAD giữ nguyên, staging
+  không có thay đổi. Build/mock/contract checker/browser/W3C PA03: **NOT RUN**,
+  chỉ sửa tài liệu, chưa triển khai ứng dụng.
+- **Review:** Chưa nhận review Nguyên/Tân, chưa commit/push/merge.

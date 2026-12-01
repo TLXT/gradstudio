@@ -1,9 +1,87 @@
-# Thiết kế chung — GradStudio PA02
+# Quy ước thiết kế GradStudio
+
+Cập nhật ngày 02/12/2026 theo yêu cầu bổ sung của Vinh sau P01.
+Phần PA03 dưới đây quy định thiết kế được kế thừa; phần PA02 giữ nguyên
+để tra cứu các giá trị gốc và lịch sử. Các giới hạn công nghệ PA02 không
+áp dụng cho ứng dụng React trong `client/`.
+
+## PA03 — kế thừa thiết kế PA02
+
+Theo yêu cầu trực tiếp của Lê Thái Vinh (24120157), PA03 giữ diện mạo,
+bố cục và cách trình bày PA02 làm cơ sở triển khai, không thiết kế lại từ đầu.
+Đây là yêu cầu thiết kế của Vinh, thay trạng thái chưa chọn thiết kế ở P01;
+chưa có ghi nhận Nguyên/Tân đã review hoặc xác nhận toàn bộ lựa chọn kỹ thuật.
+
+### 1. Những phần giữ lại
+
+- Phong cách nhật ký ảnh phim: nền giấy ngà, xanh rêu, đỏ rượu, ảnh có
+  chú thích, đường nét mảnh và cách trình bày Polaroid.
+- Bảng màu, font Merriweather và Be Vietnam Pro, spacing, bo góc, nút,
+  ô nhập, focus, cách thể hiện trạng thái, ảnh/icon và chuyển động phù hợp.
+  Các giá trị cụ thể dùng theo mục 3–7 trong phần PA02 của chính file này;
+  không tạo bảng màu/font khác hoặc chép thành nhiều bộ quy ước.
+- Bố cục các màn đang có trong `index.html`, `admin-scheduling.html`,
+  `my-appointments.html` và đặc tả tương ứng trong `docs/design/` làm cơ sở.
+  Giữ các tương tác trình bày như xem ảnh/album khi phù hợp yêu cầu PA03.
+  Nếu code cuối và mô tả cũ khác nhau, kiểm code thực tế và ghi rõ chỗ điều chỉnh.
+- Responsive mobile first, bàn phím, focus, tương phản trên nền thực tế,
+  vùng bấm và giảm chuyển động; kiểm lại khi chuyển sang React.
+
+Tài nguyên kế thừa vẫn phải có nguồn/quyền dùng phù hợp, nằm local/bundled
+trong bản build. Không coi mọi ảnh PA02 mặc nhiên đã đáp ứng quyền sử dụng.
+
+### 2. Những phần phải bổ sung hoặc điều chỉnh cho PA03
+
+- Viết ứng dụng React/Vite/React Router trong `client/`, lấy dữ liệu nghiệp vụ
+  từ API. Việc giữ giao diện không buộc sao chép nguyên HTML/CSS/JS cũ.
+  Có thể tái sử dụng CSS/asset phù hợp sau khi kiểm đường dẫn, phạm vi và bản build.
+- Chuyển các khối dùng lại thành component; thống nhất styles/thành phần chung
+  để tránh mỗi gói có một bộ nút, form hoặc theme riêng.
+- Bổ sung đăng nhập, home theo role, Forbidden, NotFound và các màn còn thiếu
+  cùng phong cách PA02; không giới hạn ứng dụng ở ba màn.
+- Mỗi màn tải dữ liệu và nested list có loading, error + Retry, empty.
+  Form có label, field errors, giữ nội dung khi lỗi và chống gửi đôi.
+- Thao tác chính hoạt động qua API theo rubric PA03. Bỏ link đổi vai,
+  mô phỏng phản hồi khách và điều khiển demo không còn phù hợp. Đổi vai
+  bằng logout/login; test gateway của PA03 vẫn ghi rõ là thanh toán thử nghiệm.
+- Điều chỉnh menu, bố cục hoặc tương tác khi cần cho chức năng mới,
+  phân quyền hoặc khả năng sử dụng; giữ nhận diện PA02 và ghi lý do thay đổi.
+  Không hứa giữ lịch trước deposit success và resource recheck.
+
+Các quy tắc PA02 về HTML có sẵn toàn bộ dữ liệu, JS chỉ nâng cấp DOM,
+mở `file://`, tắt JavaScript để nghiệm thu, điều hướng giữa file HTML và
+state demo riêng từng trang không áp dụng cho ứng dụng PA03.
+
+### 3. Những lựa chọn kỹ thuật còn cần thống nhất
+
+| Nội dung cần chốt | Phạm vi còn mở |
+| --- | --- |
+| Cách viết CSS | CSS thuần hoặc một framework bundle; vị trí styles chung và scope theo feature. Giữ thiết kế PA02 chưa có nghĩa đã chọn công cụ viết CSS. |
+| Trang và bố cục mới | Routes thực theo role/G, home/sign-in/Forbidden/NotFound, điểm nối gói và bố cục chi tiết màn chưa có trong PA02; cùng phong cách kế thừa. |
+| Cách chuyển trang | React Router bắt buộc; BrowserRouter hay HashRouter, route exports/layouts, returnTo, direct routes/F5/Back. |
+| Thư viện và phiên bản | React/Vite/React Router tương thích môi trường; form/CSS/icon libs nếu cần, lý do và xác nhận trước khi cài. |
+| Tài nguyên và tích hợp styles | Asset thực sự dùng, quyền dùng/đường dẫn build, cách chia component và tác động của shared changes. Không chọn lại palette/font mặc định. |
+
+Vinh điều phối phần dùng chung; Nguyên/Tân gửi nhu cầu gói mình và review
+các thay đổi liên quan. Ghi xác nhận và link review/commit thật khi có;
+không ghi lời duyệt của đồng đội hoặc quyết định PO chưa xảy ra.
+Semantic/responsive/accessibility và dữ liệu API tiếp tục theo `AGENTS.md`
+và rubric PA03. Lượt bổ sung này chỉ sửa tài liệu, chưa triển khai giao diện.
+
+<a id="lich-su-pa02"></a>
+
+## PA02 — lịch sử thiết kế
+
+Quy ước gốc PA02 được giữ bên dưới, chỉ hạ cấp heading để nằm trong phần này.
+Các mô tả "hiện hành", "phải giữ", HTML có sẵn nội dung hoặc JS chỉ nâng cấp DOM
+ở phần lịch sử nói về PA02, không điều khiển ứng dụng React PA03.
+
+### Thiết kế chung — GradStudio PA02
 
 Phiên bản 1.0, ngày 06/11/2026. Áp dụng cho cả ba màn hình.
 Được tổng hợp từ thiết kế màn Lịch chụp của tôi do thành viên nhóm cung cấp.
 
-## 1. Phạm vi và nguồn quy ước
+#### 1. Phạm vi và nguồn quy ước
 
 - File này lưu các quyết định thiết kế dùng chung: nhận diện, màu,
   typography, khoảng cách, thành phần tái sử dụng và nguyên tắc tương tác.
@@ -20,7 +98,7 @@ câu chuyện nghiệp vụ; bố cục, màu, font và hiệu ứng trong đó 
 quy chuẩn giao diện PA02. Prompt/log trước ngày đổi hướng chỉ ghi lịch sử,
 không dùng để khôi phục quy ước đã thay thế.
 
-## 2. Hướng thị giác chung và quyền tự thiết kế
+#### 2. Hướng thị giác chung và quyền tự thiết kế
 
 Nhật ký ảnh phim hoài niệm nhẹ: giấy ngà, mực xanh rêu, đỏ rượu cho ghi chú
 và trạng thái, ảnh có chú thích, đường nét mảnh. Ưu tiên đọc thông tin,
@@ -37,7 +115,7 @@ Dây treo ảnh, kéo/thả Polaroid, máy ảnh nhả ảnh, vé hẹn và nh�
 chụp thuộc màn 3; không bắt buộc xuất hiện ở các màn khác. Màn Admin có
 thể dùng bố cục nhiều dữ liệu, nhưng giữ nhận diện và thành phần chung.
 
-## 3. Bảng màu và design tokens
+#### 3. Bảng màu và design tokens
 
 Định nghĩa trong `:root` của `css/common.css`. CSS riêng dùng `var(...)`,
 không chép mã màu hoặc tự thay palette cho từng trang.
@@ -73,7 +151,7 @@ nhất nhận biết input. Chữ nội dung/nút cần tương phản 4.5:1 tr�
 tế, kể cả hover và chữ trên ảnh. Kiểm tra cặp token không thay thế kiểm
 tra giao diện đã triển khai.
 
-## 4. Typography và tài nguyên font
+#### 4. Typography và tài nguyên font
 
 | Vai trò | Font / weight | Kích thước | Line-height |
 | --- | --- | --- | --- |
@@ -108,7 +186,7 @@ thật nạp qua `file://`,
 Rendered Fonts, dấu tiếng Việt và xuống dòng trên Windows. Không đổi bảo mật
 trình duyệt để làm kiểm tra có vẻ đạt.
 
-## 5. Khung trang, khoảng cách và responsive
+#### 5. Khung trang, khoảng cách và responsive
 
 | Thuộc tính | Quy ước chung |
 | --- | --- |
@@ -126,7 +204,7 @@ Root giữ `100%` để tôn trọng cỡ chữ người xem. Nội dung dài xu
 `min-inline-size: 0`. Không cuộn ngang toàn trang, cắt chữ hoặc dùng
 `overflow-x: hidden` để che lỗi. Bảng rộng có thể cuộn trong wrapper riêng.
 
-## 6. Thành phần dùng chung
+#### 6. Thành phần dùng chung
 
 | Thành phần | Quy ước |
 | --- | --- |
@@ -145,7 +223,7 @@ Giữ tên và đích liên kết thống nhất; không bắt màn khách và A
 toàn bộ menu. Header/footer là quy ước cần thực hiện khi xây trang, chưa
 có component HTML dùng chung trong lần cập nhật nền tảng này.
 
-## 7. Ảnh, icon và chuyển động
+#### 7. Ảnh, icon và chuyển động
 
 - Ảnh có chú thích đúng ngữ cảnh; ảnh tham khảo không trình bày như ảnh
   đã chụp của khách. Dùng ảnh cục bộ, ghi nguồn; không dùng screenshot UI
@@ -161,7 +239,7 @@ có component HTML dùng chung trong lần cập nhật nền tảng này.
 - Tôn trọng `prefers-reduced-motion`; thao tác vẫn dùng được bằng thay
   đổi trạng thái tức thời. Không tự phát âm thanh hoặc chớp trắng màn hình.
 
-## 8. CSS, tương tác và tích hợp
+#### 8. CSS, tương tác và tích hợp
 
 Nạp `css/common.css` trước CSS riêng. Component chung dùng token toàn cục;
 biến riêng dành cho hình học/trang trí đặc thù. Nếu cần `--ap-*` ở màn 3,

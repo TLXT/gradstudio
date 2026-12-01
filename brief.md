@@ -1,3 +1,10 @@
+# Prompt thực tế — GradStudio
+
+## PA02 — lịch sử prompt
+
+Các prompt cũ dưới đây giữ nguyên để lưu vết PA02; không phải yêu cầu hiện hành
+cho `client/` PA03. Prompt PA03 bắt đầu ở heading `## PA#3` cuối file.
+
 ```text
 Đọc và tuân thủ AGENTS.md trong repository hiện tại. Thực hiện bước 5: chuẩn bị nền tảng CSS chung cho ba thành viên.
 
@@ -937,4 +944,130 @@ Bỏ qua vấn đề 3
 
 ```text
 Là sao
+```
+
+
+## PA#3
+
+<a id="pa3-m01-p01"></a>
+
+### 2026-12-02T02:00:46.006+07:00 — M01/P01 — chuẩn bị tài liệu PA03
+
+- Người: Lê Thái Vinh — MSSV 24120157 — M01 / issue #25.
+- Công cụ: Codex desktop.
+- Thời gian gửi: 2026-12-02T02:00:46.006+07:00 (giờ Việt Nam, UTC+7), từ timestamp user message.
+- Git trước lượt: `Vinh_issue`, `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, working tree sạch.
+- Bản ghi dưới đây là toàn message đã gửi, gồm khối chung và yêu cầu P01;
+  giữ nguyên ký tự escape, entity và placeholder trong message gốc.
+- SHA-256 của nội dung prompt UTF-8: `5de4fa12e9e611c7e37e199c300b289a7d58b2ee528384b7570aa51b3fb2461f`.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.\
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.\
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.\
+Mọi data screen và nested list có loading, error + Retry và empty.\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.\
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.\
+\
+Yêu cầu cụ thể của bước P01:\
+\
+Tôi muốn thực hiện Bước 01: chuẩn bị tài liệu làm việc cho PA03.\
+Lượt này chỉ sửa tài liệu, chưa tạo ứng dụng React, chưa viết server giả\
+và chưa cài thêm thư viện.\
+\
+1\. Cập nhật AGENTS.md — quy tắc làm việc của dự án\
+Ghi rõ PA03 dùng React, Vite và React Router. Đánh dấu các quy tắc HTML/CSS\
+tĩnh PA02 là quy tắc cũ, không áp dụng nhầm cho ứng dụng trong client/.\
+Quy trình API: viết và thống nhất tài liệu trước; sau đó mới viết server giả\
+và giao diện gọi API. Người làm giao diện không tự sửa tài liệu/server giả\
+để giao diện chạy; thiếu API hoặc chưa rõ dữ liệu thì báo người phụ trách.\
+\
+Ghi đầy đủ phân công theo issue #25:\
+\- Vinh phụ trách nền chung: cấu hình ứng dụng và thư viện cài đặt; đăng ký các\
+&#x20; trang và bố cục chung; đăng nhập, phần gọi API, CSS dùng chung; dữ liệu\
+&#x20; dùng chung, danh sách tài khoản và docs/api/README.md tổng hợp các API.\
+\- Nguyên phụ trách chat, đề xuất lịch (proposals), phần mã dùng chung quy định\
+&#x20; cách đổi trạng thái booking (booking-transitions), và toàn bộ Superadmin G11.\
+\- Tân phụ trách thanh toán, công việc nhân viên và thư viện ảnh.\
+\- Mỗi người tự làm tài liệu API, server giả, giao diện và kiểm tra phần mình;\
+&#x20; Vinh không làm toàn bộ server giả thay cả nhóm.\
+Không cài thư viện mới khi nhóm chưa thống nhất. Giữ đầy đủ nhật ký của mọi\
+người; không tự commit/push/merge/đổi nhánh hoặc sửa cấu hình Git.\
+\
+2\. Cập nhật README.md — hướng dẫn xem và chạy dự án\
+Phân biệt PA02 mở HTML trực tiếp bằng trình duyệt và PA03 cần chạy ứng dụng\
+React bằng công cụ của dự án. PA03 chưa có source thì ghi rõ chưa có;\
+không viết như thể ứng dụng đã chạy hoặc đã được kiểm tra.\
+\
+3\. Cập nhật DESIGN.md — quy ước thiết kế\
+Giữ nội dung PA02 trong phần riêng có nhãn lịch sử; thêm phần PA03.\
+Tình trạng thống nhất của nhóm: <điền các quyết định thật; nếu chưa bàn,\
+ghi “Chưa thống nhất, cần nhóm xác nhận”>.\
+Ghi rõ những việc cần nhóm chốt: màu/font/bố cục, cách viết CSS, danh sách\
+trang và địa chỉ trang, cách chuyển trang, các thư viện được dùng.\
+Không ghi đề xuất của AI thành quyết định nhóm đã chốt.\
+\
+4\. Ghi bàn giao và nhật ký\
+Cập nhật docs/handoffs/vinh.md: tài liệu đã sửa và nội dung chờ Nguyên/Tân\
+xác nhận. Ghi brief.md và AI-LOG.md theo khối chung, giữ lịch sử PA02.\
+Cuối lượt nêu file đã sửa và phần tôi cần gửi Nguyên/Tân kiểm tra, rồi dừng.\
+```
+
+
+<a id="pa3-m01-p01-design"></a>
+
+### 02/12/2026 — M01/P01-design — bổ sung yêu cầu kế thừa thiết kế
+
+- Người: Lê Thái Vinh — 24120157 — M01 / #25; công cụ: Codex desktop.
+- Thời điểm ghi nhận: 02/12/2026 03:45:39 UTC+7 theo đồng hồ công cụ;
+  không có timestamp gửi từng message để khẳng định thời gian gửi chính xác.
+- Git trước lượt: `Vinh_issue`, HEAD `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`;
+  AGENTS/AI-LOG/DESIGN/README/brief đang có thay đổi P01 chưa commit,
+  `docs/handoffs/` chưa được theo dõi. Không commit hoặc dựng lại lịch sử.
+- Hai message dưới đây được giữ theo thứ tự: câu hỏi nêu mong muốn thiết kế,
+  sau đó yêu cầu thực hiện. Không chép prompt mẫu chưa gửi thành prompt đã dùng.
+
+#### Message 1 — yêu cầu giải thích, có nội dung được chọn
+
+```text
+# Selected text:
+
+## Selection 1
+giữ thiết kế PA02; PA03 ghi “Chưa thống nhất, cần nhóm xác nhận
+
+## My request:
+design tôi muốn giữ thiết kế như hồi PA02 thì phải chỉnh trong design như thế nào
+```
+
+#### Message 2 — yêu cầu thực hiện
+
+```text
+thực hiện chỉnh sửa các chỗ tương ứng cho tôi
 ```
