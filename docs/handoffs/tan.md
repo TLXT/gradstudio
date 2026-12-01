@@ -1,0 +1,156 @@
+# Handoff PA#3 M03 · G7–G9
+
+Trần Lê Xuân Tân · 24120136 · [Issue #27](https://github.com/TLXT/gradstudio/issues/27). Contract M03 commit cục bộ tại `003c0d1d4d575c16b28ec2060f94d61d0e462ee1` trên `feature/pa3-m03-tan`, trước commit mock M03. Source M02 đối chiếu tại `origin/feature/Nguyen_Issue` (`ad1405a`). [PR #28](https://github.com/TLXT/gradstudio/pull/28)
+
+Lần kiểm tra qua GitHub API công khai đọc được [Discussion #29](https://github.com/TLXT/gradstudio/discussions/29) và [bình luận cập nhật](https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601) của Tân. Các quyết định M03 áp dụng theo yêu cầu hiện hành đã lưu trong `brief.md`.
+
+## Phạm vi lượt này
+
+| File | Thay đổi |
+| --- | --- |
+| [06-payments.md](../api/06-payments.md) | Phiên thanh toán thử cho cọc và phần còn lại, đọc kết quả, thất bại, replay và recheck. |
+| [07-reminders.md](../api/07-reminders.md) | Danh sách nhắc lịch theo chủ booking, thời điểm, kênh và trạng thái email. |
+| [08-jobs.md](../api/08-jobs.md) | Công việc theo tài khoản Staff, chuyển trạng thái, upload và kiểm MIME/kích thước. |
+| [09-gallery.md](../api/09-gallery.md) | Preview, quota, lựa chọn, điều kiện trả 70% và nhận link sau khi nhận ảnh. |
+| [tan.md](tan.md) | Điểm nối tích hợp, thứ tự ví dụ và các dữ kiện còn thiếu trong checkout. |
+| [brief.md](../../brief.md) | Lưu prompt thật đã gửi cho lượt này. |
+| [AI-LOG.md](../../AI-LOG.md) | Ghi thay đổi và kiểm tra của lượt contract. |
+
+`AGENTS.md`, `README.md`, `DESIGN.md` và `PROTOTYPE.md` hiện mô tả PA2 với HTML/CSS tĩnh qua `file://`, JS tắt, dữ liệu tách theo trang và lối chuyển vai trò demo. Áp dụng yêu cầu PA3 cho M03 với React/Vite trong `client/`, router/auth/API chung, đăng xuất rồi đăng nhập để đổi vai trò và trình tự commit contract → mock → React. Ghi các quy tắc này vào mục PA3 của `AGENTS.md` khi tích hợp quy tắc chung.
+
+## Routes dự kiến và hàng endpoint cho index
+
+Các path dưới đây dùng BrowserRouter theo quyết định M03 khi chưa có router chung. Khi tích hợp với core đã có router, giữ hai màn thanh toán và kết quả, rồi ánh xạ `targetUrl`/`returnUrl` theo router đó. Browser routes thuộc lượt frontend. Mock đã xuất registry M03.
+
+| Browser path đề xuất | Role | Bước | Method và endpoint |
+| --- | --- | --- | --- |
+| `/bookings` | Khách | G7 | `GET /api/bookings` (M02) |
+| `/bookings/:bookingId` | Khách sở hữu | G7 | `GET /api/bookings/{bookingId}` (M02), `POST /api/bookings/{bookingId}/payments` ([06](../api/06-payments.md)). |
+| `/account/reminders` | Khách | G7 | `GET /api/me/reminders` ([07](../api/07-reminders.md)) |
+| `/payments/test/:paymentId` | Khách sở hữu | G7, G9 | `GET /api/payments/{paymentId}`, `POST /api/payments/{paymentId}/test-result` ([06](../api/06-payments.md)). Chỉ có phiên sau initiation. |
+| `/payments/result/:paymentId` | Khách sở hữu | G7, G9 | `GET /api/payments/{paymentId}` rồi `GET /api/bookings/{bookingId}` cho cọc hoặc `GET /api/bookings/{bookingId}/gallery` cho 70%. Mở sau khi có phiên. |
+| `/staff/jobs` | Staff | G8 | `GET /api/me/jobs` ([08](../api/08-jobs.md)) |
+| `/staff/jobs/:jobId` | Staff được giao | G8 | `GET /api/jobs/{jobId}`, `PATCH /api/jobs/{jobId}`, `POST /api/jobs/{jobId}/previews` ([08](../api/08-jobs.md)) |
+| `/bookings/:bookingId/gallery` | Khách sở hữu | G9 | `GET /api/bookings/{bookingId}/gallery`, `PUT /api/bookings/{bookingId}/gallery/selection`, `POST /api/bookings/{bookingId}/receive` ([09](../api/09-gallery.md)), `POST /api/bookings/{bookingId}/payments` ([06](../api/06-payments.md)). |
+
+Admin lưu link bằng `PATCH /api/bookings/{bookingId}/final-link` của M02 G10. Chi tiết GS-1024 và gallery của nó tồn tại sau G6. Job makeup/chụp của GS-1024 tồn tại sau cọc G7, job chỉnh sau khi khách lưu lựa chọn có ảnh. Các route chi tiết cần ghi fixture có sẵn hoặc bước trước tương ứng trong FRONTEND. ID chưa tồn tại cần hiện thông báo từ API.
+
+| Method | Path | Role | Export handler | Contract |
+| --- | --- | --- | --- | --- |
+| POST | `/api/bookings/{bookingId}/payments` | customer sở hữu | `paymentRoutes` | [06](../api/06-payments.md) |
+| GET | `/api/payments/{paymentId}` | customer sở hữu | `paymentRoutes` | [06](../api/06-payments.md) |
+| POST | `/api/payments/{paymentId}/test-result` | customer sở hữu | `paymentRoutes` | [06](../api/06-payments.md) |
+| GET | `/api/me/reminders` | customer | `reminderRoutes` | [07](../api/07-reminders.md) |
+| GET | `/api/me/jobs` | staff | `jobRoutes` | [08](../api/08-jobs.md) |
+| GET | `/api/jobs/{jobId}` | staff được giao | `jobRoutes` | [08](../api/08-jobs.md) |
+| PATCH | `/api/jobs/{jobId}` | staff được giao | `jobRoutes` | [08](../api/08-jobs.md) |
+| POST | `/api/jobs/{jobId}/previews` | staff được giao việc chụp hoặc chỉnh | `jobRoutes` | [08](../api/08-jobs.md) |
+| GET | `/api/bookings/{bookingId}/gallery` | customer sở hữu | `galleryRoutes` | [09](../api/09-gallery.md) |
+| PUT | `/api/bookings/{bookingId}/gallery/selection` | customer sở hữu | `galleryRoutes` | [09](../api/09-gallery.md) |
+| POST | `/api/bookings/{bookingId}/receive` | customer sở hữu | `galleryRoutes` | [09](../api/09-gallery.md) |
+
+Giữ ba route M02 từ `bookingRoutes` trong registry chung. `POST /api/bookings` tạo GS-1024 từ proposal đã đồng ý trước chuỗi M03. Các ví dụ M03 cũng gọi `GET /api/bookings/{bookingId}` để đọc lại trạng thái và `PATCH /api/bookings/{bookingId}/final-link` để kiểm giao ảnh qua G10. Bộ replay đã gọi trực tiếp cả ba route M02.
+
+## Điểm nối tích hợp
+
+| File và chủ sở hữu | Interface và mapping |
+| --- | --- |
+| `mock/lib/m02-routes.mjs` (Nguyên), `mock/lib/m03-routes.mjs` (Tân), `mock/server.mjs` (Vinh) | Core ghép `[...m02Routes, ...m03Routes]` theo descriptor `{ method, path, roles, handle }`. Gọi `handle({ state, user, params, query, body, planBookingWork, bookingTransitions })` và nhận `{ status, body }`. Truyền `bookingTransitions: { confirmDeposit, receiveFinalFiles }` lấy từ M02. Với upload, core parse multipart và đặt `body = { file: { mimeType, size } }`, trong đó `size` là số byte đọc được. Core chặn multipart sai hoặc vượt 5 MiB trong lúc đọc, trả `400` tại field `file`. |
+| `mock/lib/booking-transitions.mjs`, `mock/handlers/bookings.mjs` (Nguyên), `mock/lib/m03-booking-work.mjs` (Tân) | `mock/lib/m03-routes.mjs` cũng export callback đồng bộ `planBookingWork({ state, previous, next, reminderAt })`, trả đủ `{ jobs, reminders }` và giữ bản ghi của booking khác. Handler M03 truyền callback khi gọi `confirmDeposit`. Core truyền cùng callback cho route đổi/hủy M02. |
+| `mock/lib/m03-request.mjs` (Tân), serializer của core (Vinh) | Đọc `status`, `code`, `message` và hai trường tùy chọn `fieldErrors`, `conflicts` trên `M03Error`. Serialize thành envelope bên dưới. Roles lấy từ auth chung. Handler trả bản sao response để wrapper empty có thể làm rỗng danh sách lồng mà giữ nguyên state. |
+| Booking và catalogue chung (Nguyên, Vinh), handlers G8–G9 (Tân) | Chủ sở hữu lấy từ `booking.customer.id`. Makeup và chụp lấy nhân sự/mốc từ `schedule.makeup` và `schedule.shoot`, phòng chụp từ `resourceLabels.room`. Edit lấy `assigneeId` từ `schedule.shoot.staffId`. Gallery tra `booking.package.id` → `state.catalogue.packages[].photoQuota`. Payment ghi `payment.balanceStatus`, job chỉnh hoàn thành ghi `photosReady`, G10 ghi `finalFileUrl`, G9 gọi `receiveFinalFiles(state, bookingId, customerId)`. |
+| Auth/API client/React Router trong `client/` (Vinh), consumer G7–G9 (Tân) | Client dùng đường dẫn tương đối `/api`, Bearer từ auth chung, `FormData` với boundary do trình duyệt đặt. Token demo lấy qua login của core và còn dùng được sau restart. Router dùng `/payments/test/:paymentId` và `/payments/result/:paymentId` theo BrowserRouter khi chưa có router chung. Cả hai route lấy ID từ URL và gọi GET phiên. |
+| `docs/api/README.md`, `FRONTEND.md` (Vinh) | Dùng bảng 11 endpoint phía trên, thêm login example và bảng Demo accounts. Mapping `linh → customer-linh`, `mai → staff-mai`, `tuan → staff-tuan`. Ref M02 có demo fixture `thao → admin-thao` và `superadmin → user-superadmin` trong `checks/pa3/nguyen/m02-test-fixture.mjs`. Giữ các ID seed auth chung theo vai trò khi nối vào, dùng các ID fixture M02 đang có cho hai tài khoản đó khi core dùng cùng seed. |
+
+### Envelope lỗi
+
+Dùng schema của core khi đã có. Trong checkout này chưa có serializer chung, nên contract M03 dùng `{ error: { code, message, fields?, conflicts? } }`. `code` và `message` là string. Chỉ trả hai trường tùy chọn khi áp dụng. Map `M02Error.fieldErrors` vào `error.fields`, một map tên trường → thông báo string, và giữ `M02Error.conflicts` trong `error.conflicts`. Mỗi conflict có `resourceType`, `resourceId`, `startsAt`, `endsAt` và `reason` từ helper G5.
+
+| HTTP | Code mặc định hoặc nghiệp vụ | Ví dụ |
+| --- | --- | --- |
+| 400 | `VALIDATION_ERROR` | `{"error":{"code":"VALIDATION_ERROR","message":"Dữ liệu chưa hợp lệ.","fields":{"file":"Ảnh vượt quá 5 MiB."}}}` |
+| 401 | `UNAUTHENTICATED` | Thiếu Bearer hoặc token không hợp lệ. |
+| 403 | `FORBIDDEN` | Tài khoản hợp lệ gọi endpoint của role khác. |
+| 404 | `NOT_FOUND` | Không có bản ghi, hoặc job, booking hay phiên thuộc tài khoản khác. |
+| 409 | Mã nghiệp vụ theo resource | `RESOURCE_CONFLICT` kèm `conflicts` hoặc `PAYMENT_ALREADY_FINALIZED`, xem cặp HTTP trong [06](../api/06-payments.md). |
+| 500 | `INTERNAL_ERROR` | Mock ở mode lỗi. |
+| 503 | `BOOKING_WORK_UNAVAILABLE` | `{"error":{"code":"BOOKING_WORK_UNAVAILABLE","message":"Chưa kết nối phần phân công và nhắc lịch."}}` |
+
+### Dữ kiện còn thiếu trong checkout
+
+Chưa có core M01, serializer, user store, catalogue, `docs/api/README.md`, `FRONTEND.md` hoặc entry router/auth chung trong checkout. Helper và asset M02 vẫn nằm ở ref `ad1405a`. Các dữ kiện này giới hạn kiểm thử tích hợp.
+
+Callback M02 ở `ad1405a` chỉ nhận bản sao booking và trả hai mảng. Nó không cập nhật `booking.photosReady` khi đổi lịch. M03 vì vậy đối chiếu tiến độ job chỉnh hiện tại trước khi báo ảnh sẵn sàng hoặc gọi helper nhận ảnh, kể cả khi cờ cũ vẫn còn trong aggregate.
+
+## Thứ tự ví dụ và fixture
+
+Checker đọc README trước. `01-auth` cần login example; `03-chat` và `04-schedule` cung cấp dữ liệu cho `05-bookings` tạo GS-1024. `06-payments` cọc cho story và dùng fixture riêng cho clash/trả 70%. `07-reminders` đọc với offset 24 giờ. `08-jobs` đưa việc chụp từ chờ đến xong rồi thêm preview. `09-gallery` kiểm đọc preview, lưu lựa chọn, chỉnh ảnh, link và nhận ảnh. `11-settings` mới thay offset. Dùng cùng mock normal mới từ đầu chuỗi.
+
+| Booking | Điều kiện trước | Thao tác và kết quả kỳ vọng trong ví dụ |
+| --- | --- | --- |
+| GS-1024 | M02 tạo qua G6 sau agreement. Không seed sẵn. Cùng khách Linh, Mai, Tuấn, Phòng B và giá trong brief. | `06` thất bại → giữ Chờ cọc, tạo phiên mới → cọc thành công, replay. `07` chỉ đọc nhắc lịch. `08` cập nhật job chụp và thêm preview số 1. `09` từ chối nhận sớm/lựa chọn trùng, lưu một ảnh và đọc lại. |
+| GS-1026, GS-1027 | Seed thuộc M02. | `05` đổi/hủy hoặc lưu link. Dành riêng cho M02. |
+| GS-1030 | Seed Linh, gói Premium, `pending_deposit`, khoản cọc chờ, chưa có job/nhắc. Đề xuất makeup Mai 08:00–09:00 và chụp 09:00–11:00 ngày 24/10, dùng khoảng Mai đã bận 08:00–12:00 từ seed M02. | `06` tạo phiên cọc, recheck `409 RESOURCE_CONFLICT`, đọc lại phiên và booking vẫn chờ. Không tạo slot/job/nhắc cho fixture. |
+| GS-1031 | Seed Linh, gói Premium, `booked`, đã cọc, job chụp hoàn thành, ít nhất một preview đã chọn hợp lệ, `balanceStatus=pending`, có job `job-GS-1031-edit` của Tuấn ở `pending`, chưa sẵn sàng và chưa có link. | `06` tạo và hoàn tất phiên 70%. `09` bắt đầu rồi hoàn thành job chỉnh và dùng G10 lưu link. |
+| GS-1032 | Seed Linh, `booked`, đã cọc và trả 70%, job chụp và chỉnh đã hoàn thành, `photosReady=true`, `finalFileUrl=/demo/gs-1027-final.webp`. | `09` nhận ảnh → `completed`, mở lại gallery vẫn đọc được link. |
+| GS-1033 | Seed Linh, gói Premium quota 30, `booked`, đã cọc, job chụp hoàn thành, 70% còn chờ, 31 preview ID từ `preview-GS-1033-1` đến `preview-GS-1033-31`, chưa chọn. | `09` chặn 31 ảnh, lưu 30 ảnh rồi xóa lựa chọn. |
+
+Đề xuất đặt giờ chụp 14:00–16:00 (UTC+7) ở Phòng B cho GS-1031 ngày 27/10/2026, GS-1032 ngày 28/10 và GS-1033 ngày 29/10. Các fixture dùng Tuấn, tách khỏi slot ngày 23–25/10 của M02 và story. Ví dụ upload dùng PNG có sẵn trong repo làm dữ liệu gửi. URL preview do mock cấp, cần asset cục bộ có nguồn rõ ở bản tích hợp. URL giao cuối trong ví dụ trỏ tới ảnh đã xác minh có tại ref M02.
+
+## Kiểm tra lúc soạn contract
+
+- Đã đọc rubric, brief, kế hoạch M03, hướng dẫn checker và điểm nối booking/schedule/settings trong source M02.
+- Kiểm tra tĩnh bằng Python đã đọc 40 cặp ví dụ, phủ đủ 11 endpoint M03 và 2 endpoint M02 được gọi lại. Script đối chiếu JSON, wildcard response, curl upload, token placeholder, hai route thanh toán trong response, chênh lệch 24 giờ của lời nhắc, thứ tự fixture và số lượng ID duy nhất ở biên 30/31. PNG upload có chữ ký PNG và nhỏ hơn 5 MiB. Đã đối chiếu ID demo trong fixture M02 và nguyên văn prompt trong `brief.md`. `git diff --check` không báo lỗi.
+- **NOT RUN** checker HTTP, tích hợp state, bốn mock mode, T01–T22, build, trình duyệt, 360/768/1280 và W3C. Thiếu mock M03 và app chung để chạy các phép thử đó.
+- Mốc kế tiếp là review diff và commit contract bằng GitHub Desktop. Sau đó mới viết mock. Frontend cần commit mock trước lượt consumer.
+
+## Kiểm tra trước commit contract · 01/12/2026
+
+**BLOCKED.** `feature/pa3-m03-tan` vẫn ở `cc6b027`. `git ls-tree -r --name-only HEAD -- docs/api mock` không liệt kê file nào, và `git status --short -- docs/api` cho thấy bốn contract M03 ở trạng thái untracked. Lượt này dừng trước handler và seed theo yêu cầu contract đã commit trước mock.
+
+Điểm nối đã đọc lại từ `ad1405a` là `confirmDeposit(state, bookingId, planBookingWork)`, `receiveFinalFiles(state, bookingId, customerId)` và registry `m02Routes`. Để chạy mock trên checkout M03, cần nhận core M01 và các file M02 dùng chung, đăng ký `m03Routes` và truyền `planBookingWork` qua core cho đổi/hủy. Core cần auth, parser multipart, serializer, wrapper mode, catalogue có `photoQuota`, API index và bảng tài khoản kiểm thử trong `FRONTEND.md`. Các export M03 trong phần Điểm nối tích hợp là tên dự kiến. Chưa có file triển khai để import.
+
+### Ca kiểm thử chuẩn bị cho lượt triển khai
+
+| Ca | Thao tác | Kết quả cần kiểm |
+| --- | --- | --- |
+| Cọc và replay · GS-1024 | Tạo booking bằng G6. Thử cọc thất bại, mở phiên mới, thử thành công rồi gửi lại cùng kết quả và kết quả ngược. | Fail giữ Chờ cọc và chưa có slot/job/nhắc. Success tạo đúng một bộ job/nhắc. Replay trả cùng kết quả. Kết quả ngược trả `409 PAYMENT_ALREADY_FINALIZED`. |
+| Clash · GS-1030 | Tạo phiên rồi gửi success khi Mai đang bận. Đọc lại phiên, booking và dữ liệu công việc. | `409 RESOURCE_CONFLICT` có chi tiết tài nguyên. Phiên và cọc còn pending. Slot/job/nhắc giữ nguyên. |
+| Đổi và hủy · booking đã cọc | Đổi lịch sang slot trùng rồi thử một slot hợp lệ. So sánh job có năm trường giữ nguyên với job đổi giờ hoặc đổi người. Hủy một booking thử riêng. | Clash giữ nguyên booking/job/nhắc. Đổi thành công giữ tiến độ ở job không đổi, reset job bị đổi và tính lại nhắc. Hủy chặn cập nhật job và đặt nhắc `cancelled`. |
+| Quyền và upload · GS-1024 | Mai mở job chụp của Tuấn. Tuấn hoàn thành job rồi gửi ảnh vượt giới hạn, sau đó gửi PNG hợp lệ. Linh đọc gallery và tài khoản khách khác gọi detail. | Sai chủ sở hữu/job trả 404. File quá lớn trả lỗi field `file`. PNG hợp lệ xuất hiện đúng một lần trong gallery của Linh. Khách khác nhận 404. |
+| Quota · GS-1033 | Chọn 31 ID hợp lệ, chọn 30, đọc lại gallery rồi gửi `[]`. | 31 trả 400 và giữ lựa chọn cũ. 30 lưu và đọc lại đúng. `[]` xóa lựa chọn, chặn trả 70%. |
+| Trả 70% và nhận giao ảnh · GS-1031, GS-1032 | GS-1031 thử thành công 70% rồi đọc booking. Hoàn thành job edit và lưu link từ G10. GS-1032 gọi Nhận ảnh hai lần và đọc lại gallery. | Khoản còn lại chỉ ghi một lần. Job edit đặt `photosReady`. Nhận ảnh đổi booking thành `completed`, lặp trả trạng thái cũ và chủ booking tiếp tục đọc được link. |
+| Bốn mode và restart | Dùng cùng token trước và sau restart. Mở list và detail trong normal/slow/error/empty. | RAM trở về seed sau restart, token vẫn hợp lệ, mode empty làm rỗng cả mảng lồng mà vẫn trả object detail, mode error dùng envelope chung. |
+
+**Đã chạy:** `git status`, `git log --all --oneline -- <bốn file contract>`, `git ls-tree` và kiểm cú pháp checker bằng `git show ad1405a:docs/pa3/requirements/contract-check.mjs | node --input-type=module --check` với Node v24.22.3, exit 0. **NOT RUN:** các ca hành vi ở trên, toàn bộ HTTP examples, bốn mock mode và kiểm tra coverage từ checker. Cú pháp checker không xác nhận response của server.
+
+## Mock triển khai sau commit · 02/12/2026
+
+| File | Nội dung |
+| --- | --- |
+| `mock/handlers/payments.mjs` | Export `paymentRoutes`. Phiên trong RAM, cọc qua helper M02, recheck 70%, replay, thất bại và clash. |
+| `mock/handlers/reminders.mjs` | Export `reminderRoutes`. Lập nội dung theo mốc booking và chỉ trả nhắc lịch của khách. |
+| `mock/handlers/jobs.mjs` | Export `jobRoutes`. Quyền theo assignee, tiến độ và upload preview. |
+| `mock/handlers/gallery.mjs` | Export `galleryRoutes`. Quota theo catalogue, lựa chọn trong RAM và link sau khi nhận ảnh. |
+| `mock/lib/m03-booking-work.mjs` | Callback tạo, đổi và hủy job/nhắc qua transition chung. |
+| `mock/lib/m03-request.mjs`, `mock/lib/m03-routes.mjs` | Kiểm quyền và lỗi có mã. Export `m03Routes` và `planBookingWork` để core nối. |
+| `mock/data/m03.json` | Fixture GS-1030–GS-1033. GS-1024 do G6 tạo. |
+| `checks/pa3/tan/m03-mock.test.mjs` | Kiểm thử qua route descriptors. Test đọc helper và seed gốc từ `ad1405a` vào thư mục tạm. |
+
+Khi khởi động, core nối `m03.json.bookings` vào booking seed chính theo ID, giữ GS-1026/GS-1027 của M02. Nạp `jobs`, `galleries`, `payments` và `reminders` vào state chung bằng bản sao RAM. Áp `packagePhotoQuotas` theo ID gói lên catalogue chung để gói `graduation-premium` có `photoQuota=30`. Core phục vụ `/demo/gs-1027-final.webp` từ asset có nguồn trong M02. Mock dùng cùng file đó làm ảnh minh họa cho preview và chỉ nhận metadata MIME/kích thước ảnh upload.
+
+Từ gốc repo, `node --test checks/pa3/tan/m03-mock.test.mjs` với Node v24.22.3 và ref `ad1405a` trả **10 pass, 0 fail**. Lần đầu, kỳ vọng UTC của ca đổi lịch lệch 7 giờ. Đã sửa kỳ vọng và chạy lại cả bộ. Đối chiếu tĩnh 40 ví dụ xác nhận phủ cả 11 route M03, bốn fixture và 31 ID preview duy nhất trong ca vượt quota. `node --check` cho 8 module, `git diff --check` và `git diff --exit-code HEAD -- docs/api` đều trả mã 0.
+
+**NOT RUN** checker HTTP toàn repo, normal/slow/error/empty qua HTTP, multipart parser và xác thực Bearer qua HTTP. Khi core đã ghép routes, khởi động mock normal từ seed mới rồi chạy checker gốc trước khi thao tác trên UI.
+
+## Rà lỗi checker trên checkout M03 · 02/12/2026
+
+- Checkout ở `003c0d1`. Danh sách nhánh công khai vẫn có `main` và `Vinh_issue` ở `cc6b027`, M02 ở `ad1405a`. Checkout và các ref đã kiểm chưa có `mock/server.mjs`, handler/contract đăng nhập M01, user seed kèm mật khẩu demo, `FRONTEND.md` hoặc `docs/api/README.md`. Thiếu cả chỗ nối registry và middleware auth/error/mode/multipart. Thông tin Linh/Thảo trong fixture M02 và ID Mai/Tuấn trong seed tài nguyên dùng để kiểm logic handler, chưa chứng minh tài khoản đăng nhập thật.
+- Checker gốc có blob hash giống bản `ad1405a`. Chạy lệnh `node docs/pa3/requirements/contract-check.mjs --base http://localhost:3001` ngoài sandbox xác nhận cổng 3001 có 0 listener. Trong 40 ví dụ, 39 bị dừng ở bước thay token vì thiếu Demo accounts và ví dụ sign-in. Ví dụ GET nhắc lịch không có Bearer thử kết nối, nhận `ECONNREFUSED` trước khi gửi HTTP. Checker báo 0/40, 41 dòng FAIL gồm dòng API index thiếu, exit 1. Lần chạy trong sandbox báo `EACCES` ở kết nối đó. Cả hai lần đều có 0 phản hồi HTTP, nên chưa đo được API lệch contract qua HTTP.
+- `node --test checks/pa3/tan/m03-mock.test.mjs` replay 40 ví dụ đã commit trên cùng state theo thứ tự file. Test tạo GS-1024 bằng route M02 sau khi chuẩn bị proposal đã đồng ý, dùng user fixture trực tiếp, và gọi cả hai endpoint M02 mà ví dụ M03 tham chiếu. Cả 40 status/body khớp phần tài liệu mô tả. Bộ test báo 51 pass gồm 10 ca hành vi, 40 ca ví dụ và nhóm replay. Kiểm này diễn ra ở handler, gồm metadata upload và lỗi handler; chưa đi qua auth, serializer hoặc parser của server chung.
+- **NOT RUN** checker trên mock tích hợp normal, đăng nhập với thông tin demo thật, bốn mock mode và kiểm coverage của index qua HTTP. Khi nhận core, dùng đúng login path và credentials từ user seed để điền Demo accounts, thêm ví dụ HTTP đăng nhập và bảng index. Giữ tên placeholder `linh`, `mai`, `tuan`, `thao`.
+
+## Review trước commit mock · 02/12/2026
+
+- **PASS ở handler:** Chạy lại `node --test checks/pa3/tan/m03-mock.test.mjs` đạt 51 pass, gồm 40 ví dụ replay chung state và 10 ca hành vi. Các ID test dùng thật là `customer-linh`, `staff-mai`, `staff-tuan` và `admin-thao`. Tên trong ví dụ vẫn lấy token từ auth chung khi có core.
+- **NOT RUN qua HTTP tích hợp:** Lần chẩn đoán không có listener báo 0 phản hồi HTTP. Sau khi ghép core, bật `MOCK_MODE=normal` với state mới, xác nhận cổng 3001 đang lắng nghe, rồi chạy `node docs/pa3/requirements/contract-check.mjs --base http://localhost:3001`. Lưu số ví dụ nhận được status/body và các lệch contract riêng với lỗi kết nối/đăng nhập. Checker thực hiện mutation. Restart mock hoặc nạp seed mới trước khi kiểm browser để giữ hai lượt tách biệt.
