@@ -876,3 +876,25 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Asked for** Review, kiểm lại và commit cục bộ mock M03 rồi fetch ref tích hợp. Prompt lưu trong `brief.md`.
 - **Changed** Đối chiếu bảng method/path với các export handler, thêm ba route phụ thuộc M02, ghi interface nối callback và thứ tự chạy checker/browser trong handoff.
 - **Checks** HEAD trước lượt mock là `003c0d1`, chỉ chứa bốn contract. Chạy lại `node --test checks/pa3/tan/m03-mock.test.mjs` đạt 51 pass, 0 fail, gồm 40 ví dụ chạy trực tiếp. Checker trùng blob `ad1405a`. Trước commit, checkout chưa có core M01. Kết quả này xác nhận handler. Checker qua HTTP tích hợp vẫn **NOT RUN** tại mốc review.
+
+### 2026-12-02 · PA3 · Khôi phục nền frontend
+
+- **Tool** Codex, Git chỉ đọc, PowerShell, Node v26.10.0, npm.cmd 11.19.1, Edge headless và Playwright.
+- **Asked for** Tìm nền frontend để tái sử dụng hoặc tạo nền tối thiểu, rồi kiểm tra cài đặt, build và URL Local trên Windows. Prompt lưu trong `brief.md`.
+- **Changed** Tạo nền React/Vite trên `feature/pa3-m03-tan` tại HEAD `bb00afe`. Ref `origin/feature/Nguyen_Issue` (`ad1405a`) có module M02 và ảnh demo. Các ref đã kiểm thiếu bộ khởi động dùng chung. Entry dùng React Router với trang chủ và trang báo đường dẫn lạ. Proxy `/api` chuyển tiếp nguyên đường dẫn đến `http://localhost:3001` ở dev và preview. Lockfile được tạo bằng `npm.cmd install`. Bundle `client/dist/` có sẵn sau build và được Git bỏ qua.
+- **Checks** `npm.cmd ci` và `npm.cmd run build` thành công. Edge xác nhận hai URL `http://localhost:5173/` và `http://localhost:4173/` trả HTTP 200, render React, mở trực tiếp đường dẫn lạ và quay về trang chủ. Phép thử proxy tạm ở cổng 3001 xác nhận dev và preview giữ nguyên path và query. **NOT RUN** API G7 vì checkout thiếu `mock/server.mjs` và phần giao diện G7 thuộc lượt triển khai sau.
+
+### 2026-12-02 · M03 · Frontend G7
+
+- **Tool** Codex, Git và GitHub API chỉ đọc, PowerShell, Python/pypdf, Node, npm.cmd, Vite, Edge headless và Playwright.
+- **Asked for** Làm list/chi tiết lịch khách, nhắc lịch, mở phiên cọc và hai màn thanh toán thử. Bàn giao route cho Vinh, giữ contract, mock, checker và core ở chế độ chỉ đọc. Prompt lưu trong `brief.md`.
+- **Changed** Thêm ba feature `customer-bookings`, `customer-reminders` và `payments` với năm route có guard nhận hook auth chung và nhận `request` qua factory. Giao diện đọc API booking M02 cùng các contract 06/07 của `003c0d1`, dùng lại flow cho khoản còn lại và đọc gallery để đối chiếu kết quả 70%. Handoff ghi exports, endpoint, seed/tiền điều kiện và điểm cần cập nhật trong quy tắc PA3. Branch ở `bb00afe`. Router, config, dependency, lockfile, contract, mock và checker khớp bản trước lượt sửa.
+- **Checks** Build shell và build tạm import cả năm route đều pass. Edge với fixture Bearer gọi handler thật M02 (`ad1405a`) và M03 (`bb00afe`) kiểm GS-1024, fail/success và nhắc lịch, clash GS-1030, tái dùng flow 70% và recheck gallery GS-1031, Back/F5/direct, guard và khác chủ, lỗi 400/Retry, loading, empty lồng, chống gửi đôi và 360/768/1280 px. `node.exe --test checks/pa3/tan/m03-mock.test.mjs` đạt 51/51. **NOT RUN** core chung normal/các mode, đăng nhập/token thật, G1–G6 qua UI và checker HTTP tích hợp. Handoff ghi thiết lập các ca fixture.
+- **HTML** Kiểm DOM cục bộ với lxml đạt cấu trúc ngữ nghĩa của cả năm màn. **NOT RUN** W3C Nu trực tuyến. Auto-review chặn upload DOM fixture có dữ liệu booking/khách sang bên thứ ba.
+
+### 2026-12-02 · M03 · Review và commit React G7
+
+- **Tool** Codex, Git, PowerShell và npm.cmd.
+- **Asked for** Rà và commit cục bộ bước React G7, gồm feature, nền client cần thiết và hồ sơ liên quan. Prompt lưu trong `brief.md`.
+- **Changed** Rà list/chi tiết lịch, nhắc lịch và cọc 30%. Lịch sử nhánh xác nhận contract `003c0d1` → mock `bb00afe` trước G7. Handoff ghi kết quả kiểm lại và điểm nối còn chờ core.
+- **Checks** `npm.cmd ci` thành công sau khi tạm dừng hai server giữ file native esbuild/Rollup trên Windows. `npm.cmd run build` và build bản xem thử có đủ route G7 thành công. Cả hai server được mở lại và trả HTTP 200. **NOT RUN** luồng G7 qua HTTP/trình duyệt trên mock chung trong lượt commit vì checkout thiếu `mock/server.mjs` và phần tích hợp frontend chung.

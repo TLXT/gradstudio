@@ -1,0 +1,248 @@
+.g7-page {
+  --g7-paper: var(--color-background, #f5f0e6);
+  --g7-surface: var(--color-surface, #fffcf5);
+  --g7-ink: var(--color-text, #262b28);
+  --g7-muted: var(--color-text-muted, #62655b);
+  --g7-brand: var(--color-brand, #284c3f);
+  --g7-brand-hover: var(--color-brand-hover, #1b392f);
+  --g7-wine: var(--color-wine, #7a3734);
+  --g7-line: var(--color-border, #d3c9b9);
+  --g7-control: var(--color-control-border, #8a8171);
+  --g7-focus: var(--color-focus, #175e92);
+  --g7-heading-font: var(--font-heading, "GS Merriweather", Georgia, serif);
+
+  box-sizing: border-box;
+  inline-size: min(100%, 74rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  color: var(--g7-ink);
+  background: var(--g7-paper);
+  font: 1rem / 1.6 var(--font-body, "GS Be Vietnam", "Segoe UI", sans-serif);
+  overflow-wrap: anywhere;
+}
+
+.g7-page *,
+.g7-page *::before,
+.g7-page *::after {
+  box-sizing: inherit;
+}
+
+.g7-page :where(h1, h2, h3, p, dl, dt, dd, ul, fieldset) {
+  margin: 0;
+}
+
+.g7-page :is(h1, h2, h3) {
+  font-family: var(--g7-heading-font);
+  font-weight: 500;
+  line-height: 1.24;
+}
+
+.g7-page h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.g7-page h2 {
+  font-size: clamp(1.5rem, 3vw, 1.8rem);
+}
+
+.g7-page h3 {
+  font-size: 1.25rem;
+}
+
+.g7-header {
+  padding-block: 1.5rem;
+  margin-block-end: 1.5rem;
+  border-block-end: 1px solid var(--g7-line);
+}
+
+.g7-nav,
+.g7-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+
+.g7-nav a,
+.g7-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  max-inline-size: 100%;
+  padding: .5rem .875rem;
+  border-radius: .625rem;
+  font: inherit;
+  font-weight: 600;
+}
+
+.g7-nav a {
+  color: var(--g7-brand);
+  text-underline-offset: .2em;
+}
+
+.g7-nav a[aria-current="page"] {
+  background: var(--g7-brand);
+  color: var(--g7-surface);
+  text-decoration: none;
+}
+
+.g7-button {
+  min-block-size: 3rem;
+  border: 1px solid var(--g7-brand);
+  background: var(--g7-brand);
+  color: var(--g7-surface);
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.g7-button--secondary {
+  background: var(--g7-surface);
+  color: var(--g7-brand);
+}
+
+.g7-button:hover:not(:disabled) {
+  background: var(--g7-brand-hover);
+  color: var(--g7-surface);
+}
+
+.g7-button:disabled {
+  background: var(--g7-line);
+  color: var(--g7-ink);
+  border-color: var(--g7-control);
+  cursor: default;
+}
+
+.g7-page :focus-visible {
+  outline: 3px solid var(--g7-focus);
+  outline-offset: 3px;
+}
+
+.g7-stack,
+.g7-card-list,
+.g7-details-grid {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+}
+
+.g7-page .g7-card-list {
+  padding: 0;
+  list-style: none;
+}
+
+.g7-card {
+  min-inline-size: 0;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--g7-line);
+  border-radius: 1rem;
+  background: var(--g7-surface);
+}
+
+.g7-card > * + * {
+  margin-block-start: 1rem;
+}
+
+.g7-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  align-items: baseline;
+}
+
+.g7-muted,
+.g7-facts dt {
+  color: var(--g7-muted);
+}
+
+.g7-status {
+  display: inline-block;
+  max-inline-size: 100%;
+  padding: .125rem .5rem;
+  border: 1px solid currentColor;
+  border-radius: .375rem;
+  color: var(--g7-brand);
+  font-weight: 600;
+}
+
+.g7-status[data-status="pending_deposit"],
+.g7-status[data-status="cancelled"],
+.g7-error {
+  color: var(--g7-wine);
+}
+
+.g7-facts > div + div {
+  margin-block-start: .625rem;
+}
+
+.g7-slot + .g7-slot {
+  padding-block-start: .75rem;
+  border-block-start: 1px solid var(--g7-line);
+}
+
+.g7-notice {
+  padding: 1rem;
+  border-inline-start: .25rem solid var(--g7-line);
+  background: var(--g7-surface);
+}
+
+.g7-notice > * + * {
+  margin-block-start: .75rem;
+}
+
+.g7-form fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+.g7-form legend {
+  padding: 0;
+  margin-block-end: .5rem;
+  font-weight: 600;
+}
+
+.g7-choice {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  min-block-size: 2.75rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--g7-control);
+  border-radius: .625rem;
+  cursor: pointer;
+}
+
+.g7-choice input {
+  margin: 0;
+  accent-color: var(--g7-brand);
+}
+
+.g7-choice:has(:checked) {
+  border-color: var(--g7-brand);
+  background: var(--g7-paper);
+}
+
+.g7-choice + .g7-choice {
+  margin-block-start: .5rem;
+}
+
+.g7-choice:focus-within {
+  outline: 3px solid var(--g7-focus);
+  outline-offset: 2px;
+}
+
+.g7-form .g7-error {
+  margin-block-start: .5rem;
+}
+
+@media (min-width: 48rem) {
+  .g7-card-list,
+  .g7-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

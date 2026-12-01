@@ -4,7 +4,39 @@ Trần Lê Xuân Tân · 24120136 · [Issue #27](https://github.com/TLXT/gradstu
 
 Lần kiểm tra qua GitHub API công khai đọc được [Discussion #29](https://github.com/TLXT/gradstudio/discussions/29) và [bình luận cập nhật](https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601) của Tân. Các quyết định M03 áp dụng theo yêu cầu hiện hành đã lưu trong `brief.md`.
 
-## Phạm vi lượt này
+## Frontend G7 · đăng ký vào core
+
+G7 có năm route export từ ba feature. App entry ở checkout hiện mới có trang chủ và route không tìm thấy. Vinh đăng ký các route G7 dưới layout khách khi ghép auth và API client chung. Mỗi factory trả `RouteObject[]` với path tuyệt đối, dùng với `useRoutes` hoặc registry React Router hiện có.
+
+| File | Export |
+| --- | --- |
+| [customer-bookings/routes.jsx](../../client/src/features/customer-bookings/routes.jsx) | `createCustomerBookingRoutes({ request, useAuth, signInPath })`. List, detail, lịch theo giờ studio, giá và thao tác mở phiên cọc. |
+| [customer-bookings/g7-data.js](../../client/src/features/customer-bookings/g7-data.js), [g7-state.js](../../client/src/features/customer-bookings/g7-state.js), [g7-ui.jsx](../../client/src/features/customer-bookings/g7-ui.jsx), [g7.css](../../client/src/features/customer-bookings/g7.css) | Định dạng dữ liệu và lỗi, đọc có Retry/abort, khóa thao tác đang gửi, guard và giao diện chỉ trong các màn G7. |
+| [customer-reminders/routes.jsx](../../client/src/features/customer-reminders/routes.jsx) | `createCustomerReminderRoutes({ request, useAuth, signInPath })`. Mốc gửi, mốc chuẩn bị, kênh và trạng thái email từ API. |
+| [payments/routes.jsx](../../client/src/features/payments/routes.jsx) | `createPaymentRoutes({ request, useAuth, signInPath })`. Hai route đọc phiên theo ID. Trang kết quả đọc lại booking cho cọc hoặc gallery cho khoản còn lại. |
+| [payments/payment-start.jsx](../../client/src/features/payments/payment-start.jsx), [payments/api.js](../../client/src/features/payments/api.js) | `PaymentStart({ request, bookingId, kind, onRecheck? })` và các hàm đọc đường dẫn phiên/gửi request theo contract. G9 đặt nút này trong trang gallery khi API trả `canPayBalance=true`, với `kind="balance"`. |
+
+- `request(path, { method?, body?, signal? })` có chữ ký giống request truyền cho factory M02. Client chung gửi Bearer, mặc định GET, encode body object thành JSON và trả body JSON khi HTTP thành công. Khi lỗi, giữ HTTP status và envelope `error.code/message/fields/conflicts`, ví dụ `Error` có `status` và `body`. Giữ callback `request` ổn định qua các lần render của cùng phiên.
+- Truyền hook auth chung qua `useAuth`. Giá trị feature đọc là `{ status, user }`, trong đó `status="loading"` khi đang khôi phục phiên và `user=null` khi chưa đăng nhập. Với người dùng đã xác thực, `user` có `id` và `role`. Role `customer` mới mount các màn và gửi API. Nếu core dùng tên trường khác, chuẩn hóa ở chỗ gọi factory. `signInPath` là path đăng nhập thật của core nếu đã có. Link gửi `location.state.from` để đăng nhập xong có thể quay lại URL trực tiếp.
+- Đăng ký cả ba factory với cùng object tham số. Giữ BrowserRouter và dùng menu khách trỏ `/bookings`, `/account/reminders`. Payment đi theo `targetUrl` và `returnUrl` cùng origin của API. Sau gửi kết quả thử, thay entry test bằng entry result để Back quay lại bước trước. G7 đọc lại API khi vào trang, gồm mở trực tiếp và F5.
+- Khi khởi tạo hoặc POST kết quả lỗi, giữ dữ liệu nhập, hiện lỗi cạnh trường và cho thử lại. `RESOURCE_CONFLICT` lấy lý do từ API và giữ phiên chờ. Nếu phiên đã chốt bởi lần gửi khác, mở trang kết quả để đọc trạng thái đã lưu. Booking chỉ hiển thị “Đã đặt lịch” từ GET booking. Sau lỗi hoặc hủy/thoát, links quay về booking nếu biết ID, hoặc về danh sách.
+
+### Dữ kiện còn thiếu và xác minh G7
+
+- `GET /api/bookings` và `GET /api/bookings/{bookingId}` đã có ở `bookingRoutes` của `ad1405a`, chưa vào checkout này. Mock M03 đã export routes cho payments và reminders. Cần `mock/server.mjs` M01 đăng ký cả M02/M03 cùng auth, state, mode, serializer và helper `confirmDeposit`. Frontend còn thiếu auth hook/API client chung và đăng ký route trong shell. Phần này chỉ bàn giao interface.
+- Quy tắc HTML/CSS tĩnh qua `file://`, JS tùy chọn và đổi vai demo trong `AGENTS.md` áp dụng PA2. Khi Vinh cập nhật mục PA3, ghi React/Vite trong `client/`, React Router, auth hook/API client chung, API-first với contract → mock → frontend, routes chạy qua localhost và đổi tài khoản qua đăng xuất/đăng nhập. Lượt G7 áp dụng yêu cầu PA3 trực tiếp.
+- `npm.cmd run build` ở `client/` pass cho shell. Kiểm riêng phần G7 bằng `npm.cmd run build -- --config .g7-verification-20261202/vite.config.js` rồi `node.exe .g7-verification-20261202/check.mjs` với Playwright có sẵn trong môi trường Codex. Harness tạm đã được gỡ sau kiểm tra. Edge headless chạy bản đó với request fixture gửi Bearer và điều phối HTTP qua handler M02 lấy nguyên từ `ad1405a` và handler M03 tại `bb00afe`. Tạo GS-1024 qua POST booking M02 từ proposal đã đặt ở trạng thái accepted trong fixture.
+- Harness đạt list/detail, số tiền/giờ/Phòng B từ response, fail → vẫn Chờ cọc, success → recheck Đã đặt lịch, reminder của GS-1024, clash `409` và phiên hết điều kiện sau khi hủy GS-1030, recheck gallery sau phiên 70% trên GS-1031. Đạt mở trực tiếp, F5, Back, query giả, phiên thiếu, chặn sai role, `404` khác chủ, lỗi 400 theo trường giữ lựa chọn, chặn gửi đôi và loading/error–Retry/empty lồng. Năm route tại 360/768/1280 px đều có một h1, vừa viewport và vùng bấm đứng riêng ít nhất 44 × 44 px tại 360. Không ghi nhận lỗi JavaScript hoặc request ngoài origin trong lượt này.
+- Kiểm DOM cục bộ của cả năm route với lxml đạt thứ tự heading, landmark, nhãn, tham chiếu ARIA, `button type`, `time datetime` có múi giờ và link nội bộ. **NOT RUN** W3C Nu trực tuyến vì auto-review chặn upload HTML fixture có dữ liệu booking/khách sang bên thứ ba. Kiểm DOM cục bộ có phạm vi giới hạn.
+- `node.exe --test checks/pa3/tan/m03-mock.test.mjs` đạt 51/51. **NOT RUN** luồng tích hợp trên server chung normal và các mode, đăng nhập/khôi phục token thực, G1–G6 qua UI, checker HTTP chung. Lỗi và empty của UI ở trên được bơm vào harness để kiểm render và Retry.
+
+### Rà soát trước commit Bước 3
+
+- Nhánh `feature/pa3-m03-tan` có contract `003c0d1` trước mock `bb00afe`. Đã rà mã năm route G7, gồm list/chi tiết lịch, nhắc lịch, khởi tạo cọc 30%, thanh toán thử và đọc lại kết quả từ API.
+- `npm.cmd ci` và `npm.cmd run build` tại `client/` thành công. Lần `ci` đầu gặp `EPERM` vì tiến trình Vite đang giữ executable esbuild và thư viện Rollup. Đã tạm dừng đúng hai server GradStudio, chạy lại thành công rồi mở lại dev và bản xem thử. Dev `localhost:5173` và preview fixture `127.0.0.1:5174/bookings` đều trả HTTP 200. Bundle preview import cả năm route G7 cũng build thành công.
+- Luồng G7 qua HTTP/trình duyệt với mock chung **NOT RUN** tại mốc commit vì thiếu `mock/server.mjs`, auth/API client và đăng ký route chung. Kiểm HTTP 200 ở trên là kiểm khởi động. Kết quả luồng fixture ở lượt trước được ghi riêng.
+
+## Phạm vi contract và mock đã bàn giao
 
 | File | Thay đổi |
 | --- | --- |
@@ -18,11 +50,11 @@ Lần kiểm tra qua GitHub API công khai đọc được [Discussion #29](http
 
 `AGENTS.md`, `README.md`, `DESIGN.md` và `PROTOTYPE.md` hiện mô tả PA2 với HTML/CSS tĩnh qua `file://`, JS tắt, dữ liệu tách theo trang và lối chuyển vai trò demo. Áp dụng yêu cầu PA3 cho M03 với React/Vite trong `client/`, router/auth/API chung, đăng xuất rồi đăng nhập để đổi vai trò và trình tự commit contract → mock → React. Ghi các quy tắc này vào mục PA3 của `AGENTS.md` khi tích hợp quy tắc chung.
 
-## Routes dự kiến và hàng endpoint cho index
+## Routes trình duyệt và hàng endpoint cho index
 
-Các path dưới đây dùng BrowserRouter theo quyết định M03 khi chưa có router chung. Khi tích hợp với core đã có router, giữ hai màn thanh toán và kết quả, rồi ánh xạ `targetUrl`/`returnUrl` theo router đó. Browser routes thuộc lượt frontend. Mock đã xuất registry M03.
+Các path dưới đây dùng BrowserRouter. Năm path G7 đã có export React; các path Staff và gallery chờ frontend G8–G9. Mock đã xuất registry M03.
 
-| Browser path đề xuất | Role | Bước | Method và endpoint |
+| Browser path | Role | Bước | Method và endpoint |
 | --- | --- | --- | --- |
 | `/bookings` | Khách | G7 | `GET /api/bookings` (M02) |
 | `/bookings/:bookingId` | Khách sở hữu | G7 | `GET /api/bookings/{bookingId}` (M02), `POST /api/bookings/{bookingId}/payments` ([06](../api/06-payments.md)). |
@@ -34,6 +66,8 @@ Các path dưới đây dùng BrowserRouter theo quyết định M03 khi chưa c
 | `/bookings/:bookingId/gallery` | Khách sở hữu | G9 | `GET /api/bookings/{bookingId}/gallery`, `PUT /api/bookings/{bookingId}/gallery/selection`, `POST /api/bookings/{bookingId}/receive` ([09](../api/09-gallery.md)), `POST /api/bookings/{bookingId}/payments` ([06](../api/06-payments.md)). |
 
 Admin lưu link bằng `PATCH /api/bookings/{bookingId}/final-link` của M02 G10. Chi tiết GS-1024 và gallery của nó tồn tại sau G6. Job makeup/chụp của GS-1024 tồn tại sau cọc G7, job chỉnh sau khi khách lưu lựa chọn có ảnh. Các route chi tiết cần ghi fixture có sẵn hoặc bước trước tương ứng trong FRONTEND. ID chưa tồn tại cần hiện thông báo từ API.
+
+Các URL mở trực tiếp khi core đã đăng ký và khách đã đăng nhập gồm `/bookings`, `/account/reminders` và `/bookings/GS-1030` (seed Linh, thử clash). `/bookings/GS-1024` cần bước G6 tạo booking. Hai route có `:paymentId` chỉ có dữ liệu sau khi API khởi tạo phiên. Dùng ID và URL thực trả về, kể cả với fixture GS-1030 hoặc GS-1031.
 
 | Method | Path | Role | Export handler | Contract |
 | --- | --- | --- | --- | --- |
