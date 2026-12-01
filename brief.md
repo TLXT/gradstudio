@@ -1071,3 +1071,95 @@ design tôi muốn giữ thiết kế như hồi PA02 thì phải chỉnh trong 
 ```text
 thực hiện chỉnh sửa các chỗ tương ứng cho tôi
 ```
+
+
+<a id="pa3-m01-p02"></a>
+
+### 2026-12-02T04:10:52.658+07:00 — M01/P02 — tài liệu auth/catalogue
+
+- Người: Lê Thái Vinh — 24120157 — M01/#25.
+- Tool: Codex desktop. Git trước lượt: `Vinh_issue`, `137560bb07dd9f58d86473c7a603ef6984a1f7db`, working tree sạch.
+- Thời gian gửi lấy từ user message, đổi UTC sang UTC+7. Nội dung giữ nguyên
+  placeholder/escape/entity, không thay bằng bảng assistant đề xuất.
+- SHA-256 prompt UTF-8: `5cd43eaa74a782a799112d92556ec00992652df10b7b7ddb56f2690edadb2be8`.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.\
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.\
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.\
+Mọi data screen và nested list có loading, error + Retry và empty.\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.\
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.\
+\
+Yêu cầu cụ thể của bước P02:\
+\
+Thực hiện Bước 02: viết tài liệu API cho đăng nhập và danh mục dịch vụ.\
+Được sửa phần tài liệu này; chưa viết server giả hoặc giao diện gọi API.\
+\
+1\. Viết docs/api/01-auth.md và docs/api/02-catalogue.md\
+Với mỗi cách gọi API (endpoint), mô tả rõ:\
+\- Địa chỉ và phương thức gọi, ví dụ GET để đọc hoặc POST để gửi.\
+\- Vai trò nào được gọi; thông tin trên đường dẫn hoặc phần tìm kiếm nếu có.\
+\- Dữ liệu phải gửi: tên trường, kiểu dữ liệu, bắt buộc hay không, giới hạn.\
+\- Kết quả thành công và các lỗi có thể xảy ra: 400 với lỗi từng ô nhập,\
+&#x20; 401 chưa đăng nhập, 403 sai quyền, 404 không tìm thấy, 409 xung đột nếu áp dụng.\
+\- Ví dụ gửi được và câu trả lời tương ứng, đặt trong hai khối mã ghi http.\
+&#x20; Không dùng dấu … thay dữ liệu phải gửi thật.\
+Mỗi file có mục ## Changes để ghi lịch sử thay đổi.\
+\
+2\. Thống nhất năm tài khoản dùng thử\
+Dữ liệu nhóm đã chốt: <điền bảng tài khoản, mã ID, email và mật khẩu thật>.\
+Tài khoản được API cấp token, tức mã dùng để nhận biết người đã đăng nhập.\
+Token đó phải còn dùng được sau khi khởi động lại server giả.\
+\
+3\. Tạo tài liệu tổng hợp\
+Trong docs/api/README.md, ghi đường dẫn chung /api, cách gửi token bằng\
+Authorization: Bearer, các mã kết quả và một cấu trúc báo lỗi chung.\
+Chỉ ghi API đăng nhập/danh mục đã mô tả; phần khác chờ Nguyên/Tân bàn giao.\
+Trong FRONTEND.md tạo 7 mục theo rubric; điền Team và Demo accounts trước.\
+Bảng tài khoản dùng đúng cột Name in examples | Role | E-mail | Password\
+để công cụ của đề tự đăng nhập. Phần chưa làm ghi tình trạng thật.\
+\
+4\. Làm rõ dữ liệu và phần chờ nhóm xác nhận\
+Gói, giá, dịch vụ thêm, ảnh mẫu, đánh giá và thông tin mô tả ảnh phải lấy\
+từ API; file ảnh/font vẫn nằm trong dự án hoặc được đóng gói trong bản build.\
+Liệt kê việc cần Nguyên/Tân xác nhận; cập nhật bàn giao và nhật ký rồi dừng.\
+```
+
+#### Phản hồi làm rõ trong cùng task P02 — 2026-12-02T04:12:22.195+07:00
+
+Nguyên văn message phản hồi user-input của người dùng; đây là quyền đề xuất,
+không phải nhóm đã chốt credentials:
+
+```text
+<send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_8ea229c3e38f4b1dad420909e5d6fd83\",0]","question":"Bảng 5 tài khoản trong P02 vẫn là placeholder và repo chưa có credentials. Bạn muốn cung cấp bảng đã chốt (ID, tên, role, email, mật khẩu cho linh/thao/mai/tuan/superadmin), hay cho phép tôi đề xuất một bảng tài khoản demo để bạn và nhóm review?","answer":"Cho phép đề xuất bảng demo, ghi rõ chưa được nhóm chốt"}]
+</send_user_message_question_reply>
+```

@@ -131,3 +131,87 @@ Sau khi tự đọc diff, người dùng commit bằng GitHub Desktop với tên
   Build/mock/browser/W3C PA03: **NOT RUN**; chưa có ứng dụng, ngoài phạm vi.
 - Nguyên/Tân chưa review bổ sung này; người dùng tự commit bằng GitHub Desktop,
   có thể dùng tên `docs(pa3): retain PA02 design for React implementation`.
+
+
+<a id="pa3-m01-p02"></a>
+
+## P02 — draft auth/catalogue và demo accounts
+
+- Vinh — 24120157 — M01/#25. Message P02: `2026-12-02T04:10:52.658+07:00` (UTC+7, timestamp hội thoại).
+- Git trước lượt: `Vinh_issue`, HEAD `137560bb07dd9f58d86473c7a603ef6984a1f7db`; status/diff/staged diff sạch.
+  Các phần P01/P01-design đã có trong commit mốc; giữ nguyên mọi nội dung đó.
+- Người dùng cho phép đề xuất account lúc `2026-12-02T04:12:22.195+07:00`; ghi rõ **chưa nhóm chốt**.
+  Không thay placeholder trong prompt gốc bằng dữ liệu assistant đề xuất.
+- Trạng thái: draft chờ Nguyên/Tân review, không baseline chung; chưa chuyển P03/P04.
+
+### File P02 thực sự thêm/sửa
+
+| File | Thay đổi | Nội dung |
+| --- | --- | --- |
+| `docs/api/README.md` | Thêm | /api/Bearer/error/status/index 3 endpoints, example order/modes/Changes và mục chờ xác nhận. |
+| `docs/api/01-auth.md` | Thêm | Login/me/User/token, 5 account đề xuất, validation/error/http examples/Changes; không làm G11. |
+| `docs/api/02-catalogue.md` | Thêm | Public aggregate catalogue, schema/giá/null/nested lists/ảnh/review demo, http examples/Changes. |
+| `FRONTEND.md` | Thêm | Đủ 7 mục rubric; Team/Demo accounts điền từ phạm vi thật và bảng đề xuất; phần chưa có ghi rõ. |
+| `brief.md` | Sửa, nối thêm | Đúng một entry P02 chứa toàn message nguyên văn, kèm phản hồi làm rõ thật theo thứ tự. |
+| `AI-LOG.md` | Sửa, nối thêm | Một entry P02 dưới PA#3 với Changes/Rejected/Checks thật. |
+| `docs/handoffs/vinh.md` | Sửa, nối thêm | Manifest này, interfaces dự thảo, dependencies/checks/blockers. |
+
+Không sửa AGENTS/DESIGN/README hoặc source PA02; không tạo mock/client/seed,
+cài thư viện, copy checker hoặc ghi Git. Không viết contract chat/payments/G11 thay owner.
+
+### Endpoints, schema và điểm nối cần review
+
+- POST `/api/auth/login` public: email/password → token + User(id/name/email/role).
+- GET `/api/auth/me`: Bearer của mọi role → User; missing/invalid token 401.
+- GET `/api/catalogue` public: studio/services(packages nested)/extras/photos/reviews.
+- Error envelope: error.code/message/fieldErrors (object key → string, lỗi chung {}).
+- Account proposal IDs: u-linh/u-thao/u-mai/u-tuan/u-superadmin; credentials tại
+  FRONTEND và auth; chưa được nhóm chốt hoặc seed thật. Token đề xuất token-<id>,
+  seed accounts vẫn hợp lệ qua restart. Logout phía client, chưa revoke endpoint.
+- Catalogue IDs: service-graduation/yearbook/portrait; package-graduation-premium/
+  yearbook/portrait; extra-makeup/costume; photo-graduation/yearbook/portrait.
+  Chưa có entity runtime/seed thật. Nguyên cần chốt G3/proposals/booking references;
+  Tân chốt giá snapshot/payment/jobs references qua booking-transitions của Nguyên.
+- Premium 1.800.000đ, 120 phút chụp, 30 ảnh chỉnh, makeup included; extras giá
+  riêng chưa biết là null, không cộng makeup lần hai; starting prices không phải quote.
+- Reviews chỉ là mẫu isDemo; metadata source/alt/caption/size từ repo, src đích
+  /shared/catalogue dự kiến chưa bundle. Cần kiểm quyền/đường dẫn trước triển khai.
+- Browser routes/route exports/handler exports/props chưa có trong P02;
+  dependencies thêm: không. Chưa có đóng góp evidence app/self-assessment để nhận điểm.
+
+### Cần Nguyên/Tân xác nhận trước baseline
+
+1. Bảng 5 accounts/IDs/credentials/tên hiển thị; User/token/error schema dùng chung.
+2. Một users store auth/G11; một state/booking aggregate/transitions, không store riêng.
+3. Service/package/extra IDs/shootType và nullable fields/starting price; contract
+   request/proposals của Nguyên không suy validation từ catalogue response.
+4. Cách quote/payment giữ snapshot giá và chỉ giữ slot sau deposit + recheck.
+5. Catalogue metadata đủ cho UI kế thừa album; chấp thuận review mẫu và target assets.
+6. Resource docs/endpoint index/ordering toàn nhóm ở P03. Credentials được phép
+   đề xuất không đồng nghĩa Nguyên/Tân đã review hoặc contract đã approved.
+
+### Checks P02
+
+- Đã đọc Git/rules/design/handoff hiện hành, rubric và README checker; repo chưa có credentials.
+- Đã kiểm ba file ảnh nguồn tồn tại và kích thước thật; credit từ PROTOTYPE,
+  chưa duyệt giấy phép ngoài web hoặc bundle asset target.
+- Kiểm tĩnh bằng Python đã chạy đạt: 11 cặp http request/response có JSON hợp lệ,
+  đủ coverage cho 3 endpoints trong index, token/error envelope thống nhất;
+  5 accounts/4 roles khớp giữa auth examples và FRONTEND. IDs/references catalogue,
+  Premium 1.800.000đ/120 phút/30 ảnh và kích thước 3 ảnh nguồn khớp dữ liệu đã đọc.
+- Đã chạy riêng hai hàm parser `demoAccounts` và `endpointTable` nguyên bản của
+  checker đề bằng Node: đọc được đúng 5 account và 3 endpoint. Không chạy main,
+  không gọi HTTP/server, không sửa/copy công cụ checker vào repo ở P02.
+- Đã kiểm link/anchor, code fences/UTF-8, 7 mục FRONTEND, Changes ở cả 3 API docs;
+  prompt P02 nguyên văn 3997 ký tự và phản hồi làm rõ khớp bản ghi/timestamp thật.
+  Mỗi log root có đúng một entry P02, mọi nội dung cũ giữ nguyên ở đầu file.
+- `git diff --check`: exit 0; đúng 7 tài liệu thay đổi, HEAD/nhánh/staging giữ
+  nguyên. Git chỉ thông báo LF/CRLF theo cấu hình hiện có; không đổi cấu hình.
+- HTTP/contract checker/mock restart/modes/build/browser/W3C: **NOT RUN**,
+  chưa có server/client và ngoài P02. Không có PASS chức năng.
+- PR/commit/review P02: chưa tạo/chưa nhận. Dừng để Nguyên review auth/catalogue,
+  Tân review error/accounts/IDs; không viết mock/consumer trước contract commit/review.
+
+Prompt: [brief P02](../../brief.md#pa3-m01-p02); [AI-LOG P02](../../AI-LOG.md#pa3-m01-p02).
+Commit đề nghị sau khi người dùng đọc diff: `docs(api): define auth catalogue and demo accounts`.
+Đây là commit draft có thể review, không tự ghi baseline toàn nhóm hoặc Done #25.

@@ -889,3 +889,37 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
   không có thay đổi. Build/mock/contract checker/browser/W3C PA03: **NOT RUN**,
   chỉ sửa tài liệu, chưa triển khai ứng dụng.
 - **Review:** Chưa nhận review Nguyên/Tân, chưa commit/push/merge.
+
+
+<a id="pa3-m01-p02"></a>
+
+### 2026-12-02T04:10:52.658+07:00 — M01/P02 — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex desktop, PowerShell/Git chỉ đọc, Python/pypdf/Pillow từ runtime
+  có sẵn, công cụ sửa file; executing-plans/humanizer/verification-before-completion.
+  Không cài thư viện.
+- **Asked:** Viết contract auth/catalogue, 5 accounts, API README/FRONTEND và hồ sơ,
+  chưa mock/consumer. [Toàn message + phản hồi làm rõ](brief.md#pa3-m01-p02)
+  có timestamp Việt Nam thật. Người dùng cho phép đề xuất bảng demo, chưa nhóm chốt.
+- **Kept:** Mọi file/entry P01/P01-design/PA02, yêu cầu giữ thiết kế PA02 và
+  ownership của Nguyên/Tân. Không biến placeholder credentials thành dữ liệu đã chốt.
+- **Changed:** Thêm 3 docs API draft với /api/Bearer/error shape, login/me/catalogue,
+  fields/limits/errors/http examples và Changes; thêm FRONTEND đủ 7 mục,
+  Team/Demo accounts đề xuất. Catalogue metadata local, nullable giá/thông số
+  chưa biết và reviews isDemo; bổ sung handoff/log thật, đúng một entry prompt P02.
+- **Rejected:** Không có output bị người dùng/reviewer từ chối. Khi thấy placeholder
+  accounts và repo không có credentials, đã hỏi; chỉ đề xuất sau khi người dùng cho phép.
+  Không tự ghi Nguyên/Tân đã chốt, không tạo mock/seed hoặc hardcode consumer.
+- **Checks:** Trước sửa Git sạch trên `Vinh_issue`, HEAD `137560bb07dd9f58d86473c7a603ef6984a1f7db`.
+  Đọc rubric/checker và đo 3 ảnh nguồn thật. Python kiểm tĩnh đạt: 11 cặp http
+  với JSON hợp lệ, index đủ 3 endpoint, 5 account/4 role và token/error/IDs khớp,
+  Premium/ảnh nguồn nhất quán, links/anchors/Changes/7 mục FRONTEND hợp lệ.
+  Chạy riêng parser demoAccounts/endpointTable nguyên bản từ checker bằng Node:
+  đọc đúng 5 account/3 endpoint; không chạy checker main/HTTP hoặc sửa tool.
+  Prompt P02 nguyên văn 3997 ký tự và clarification/timestamps khớp bản ghi;
+  entries cũ giữ nguyên, mỗi root log thêm một entry P02. `git diff --check`
+  exit 0; đúng 7 file tài liệu, HEAD/nhánh/staging giữ nguyên, chỉ thông báo LF/CRLF.
+  HTTP/contract checker/modes/token-restart/build/browser/W3C: **NOT RUN**,
+  chưa có ứng dụng/server. Kết quả kiểm tĩnh không là PASS chức năng.
+- **Review:** Chưa commit/push/merge hoặc nhận review nhóm; accounts/schema
+  và asset mapping cần Nguyên/Tân xác nhận. Dừng P02.
