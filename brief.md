@@ -1163,3 +1163,233 @@ không phải nhóm đã chốt credentials:
 [{"questionItemId":"[\"request_user_input_async\",\"call_8ea229c3e38f4b1dad420909e5d6fd83\",0]","question":"Bảng 5 tài khoản trong P02 vẫn là placeholder và repo chưa có credentials. Bạn muốn cung cấp bảng đã chốt (ID, tên, role, email, mật khẩu cho linh/thao/mai/tuan/superadmin), hay cho phép tôi đề xuất một bảng tài khoản demo để bạn và nhóm review?","answer":"Cho phép đề xuất bảng demo, ghi rõ chưa được nhóm chốt"}]
 </send_user_message_question_reply>
 ```
+
+
+<a id="pa3-m01-p03"></a>
+
+### 2026-12-02T04:41:42.174+07:00 — M01/P03 — review contract và điểm nối
+
+- Người: Lê Thái Vinh — 24120157 — M01/#25; Tool: Codex desktop.
+- Git trước lượt: `Vinh_issue`, `22c5e0b8f868bd5509db6cbfea46841956bda6f2`, working tree/staging sạch.
+- Thời gian gửi từ timestamp user message, đổi UTC → UTC+7, không đoán.
+- Giữ nguyên toàn message, gồm CR/escape/entity thực sự gửi; không sửa link hoặc
+  placeholder trong bản ghi. SHA-256 prompt UTF-8: `856eae4c81282526e29bfe7c21be1deeb4a011f6229ae28d8881203dcc948f4f`.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.\
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.\
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.\
+Mọi data screen và nested list có loading, error + Retry và empty.\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.\
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.\
+\
+Yêu cầu cụ thể của bước P03:\
+\
+Thực hiện Bước 03: review contract và điểm nối dùng chung; chuẩn bị\
+điều chỉnh phần tài liệu của Vinh theo quy ước nhóm. Không tự tuyên bố\
+baseline đã chốt khi chưa có xác nhận. Chưa viết mock hoặc frontend.\
+\
+Nguồn cần đọc:\
+\- AGENTS.md, docs/api/README.md, 01-auth.md, 02-catalogue.md,\
+&#x20; FRONTEND.md và docs/handoffs/vinh.md trong repo hiện tại.\
+\- PR của Nguyên, chưa merge: https\://github.com/TLXT/gradstudio/pull/28\
+\- Thảo luận chung: https\://github.com/TLXT/gradstudio/discussions/29
+\
+\- PR/contract của Tân: Chưa có link
+\
+
+\
+Trước khi làm: đọc status/diff và ghi HEAD; ghi mã commit mới nhất của
+\
+PR #28 mà bạn thực sự xem. Không tự commit, push, merge, đổi nhánh hoặc
+\
+gửi bình luận lên GitHub. Không ghi đè thay đổi chưa commit. Không mở được
+\
+PR/discussion/file nào thì báo rõ, không đoán và không nhận đã kiểm.
+\
+
+\
+Nguyên tắc dùng Discussion #29:
+\
+\- Tôi muốn các nội dung dùng chung được discussion đề cập đi theo hướng
+\
+&#x20; đề xuất trong đó. Đọc cả bài và các bình luận, đối chiếu rubric,
+\
+&#x20; contract của tôi và phiên bản thực tế của PR #28.
+\
+\- Phân biệt đề xuất ban đầu, bình luận bổ sung và xác nhận thực sự.
+\
+&#x20; Ưu tiên hướng cụ thể hơn ở bình luận bổ sung nếu phù hợp rubric và
+\
+&#x20; code/contract đã đọc. Không ghi Nguyên/Tân đồng ý khi chưa có xác nhận.
+\
+\- Nếu có mâu thuẫn hoặc chưa đủ dữ liệu để chọn, ghi rõ các phương án,
+\
+&#x20; tác động và người cần xác nhận; không suy đoán hoặc tự chốt thay nhóm.
+\
+
+\
+1\. Đăng nhập và tài khoản
+\
+\- So sánh 5 accounts/4 roles, email/mật khẩu demo và user ID trong các
+\
+&#x20; tài liệu của tôi với contract, seed và code thực tế của Nguyên.
+\
+\- Đối chiếu đề xuất customer-linh, staff-mai, staff-tuan trong discussion
+\
+&#x20; với u-linh, u-mai, u-tuan hiện tại. Chỉ đề xuất hoặc cập nhật phần tôi
+\
+&#x20; khi đã kiểm được IDs thực tế và các tham chiếu liên quan. Không coi
+\
+&#x20; ý kiến trong discussion là đồng thuận của nhóm.
+\
+\- Kiểm tra auth và G11 có dùng chung users store không. Nếu sửa ID,
+\
+&#x20; rà bảng tài khoản, ví dụ và mọi tham chiếu thuộc phần tôi; ghi Changes.
+\
+
+\
+2\. Error, quyền và auth chung
+\
+\- So sánh fields trong bài discussion, fieldErrors trong contract của tôi
+\
+&#x20; và conflicts trong M02. Theo hướng discussion để bảo đảm field errors
+\
+&#x20; hiện cạnh ô nhập và giữ được thông tin xung đột lịch.
+\
+\- Nêu rõ field nào có ở từng file, tác động và nguồn; nếu muốn thống nhất
+\
+&#x20; cần thay phần Nguyên, ghi câu hỏi cho owner, không tự sửa thay.
+\
+\- Kiểm Bearer, role, quyền sở hữu booking, token qua restart; không tự
+\
+&#x20; chọn cách xử lý khi chưa đủ tài liệu được nhóm xác nhận.
+\
+
+\
+3\. Chat/yêu cầu và proposal G3–G6
+\
+\- Đối chiếu payload tin nhắn, loại chụp, ngày/giờ, extras của Customer
+\
+&#x20; với contract và code Admin trong PR #28; kiểm IDs và liên kết hội thoại.
+\
+\- Kiểm proposal gắn customer/conversation/ID/status, chỉ đúng khách
+\
+&#x20; được đồng ý/từ chối qua API. Admin chỉ tạo booking sau khi khách đồng ý;
+\
+&#x20; không dùng cờ local để mở khóa. Phân biệt kiểm tài liệu/code với kiểm
+\
+&#x20; luồng hai phía thực tế; thiếu phần Customer thì ghi chưa kiểm được.
+\
+
+\
+4\. Booking, payments, jobs và gallery
+\
+\- Đối chiếu discussion với PR #28 về một booking/state và helper chuyển
+\
+&#x20; trạng thái do Nguyên phụ trách. Accept và Chờ cọc chưa giữ slot.
+\
+\- Kiểm đề xuất cọc thành công phải recheck tài nguyên, xử lý conflict 409,
+\
+&#x20; jobs/reminders khi xác nhận, đổi/hủy lịch. Dẫn file/dòng đã đọc.
+\
+\- Đối chiếu photoQuota với tên trường catalogue/booking thực tế, giới hạn
+\
+&#x20; ảnh, điều kiện trả 70% và nhận ảnh; nêu khác biệt và người xác nhận.
+\
+&#x20; Chỉ điều chỉnh catalogue của tôi khi đủ thông tin để sửa đúng.
+\
+\- Nếu chưa có contract/PR Tân, ghi các phần cần Tân xác nhận; không
+\
+&#x20; khẳng định code Tân hoạt động hoặc ba gói đã tích hợp.
+\
+
+\
+5\. Endpoint, dữ liệu mẫu và thứ tự ví dụ
+\
+\- Liệt kê endpoint đã kiểm trong contract PR #28: method, đường dẫn,
+\
+&#x20; role và file. Đối chiếu docs/api/README.md; chỉ cập nhật các endpoint
+\
+&#x20; có nguồn kiểm chứng, ghi link PR/commit và trạng thái chờ review.
+\
+\- Checker đọc README trước, rồi các file .md theo tên A–Z, trong file
+\
+&#x20; từ trên xuống, cùng một mock vừa khởi động, không restart giữa file.
+\
+&#x20; Kiểm sự phụ thuộc giữa ví dụ tạo request/proposal/booking/payment;
+\
+&#x20; tách ca từ chối/đồng ý để không trả lời hai lần một proposal đã kết thúc.
+\
+\- Đối chiếu đề xuất để 05-bookings tạo GS-1024 trước 06–09 và các fixture
+\
+&#x20; GS-1026/GS-1027 với file thực tế. Báo trùng ID hoặc sai thứ tự nếu có;
+\
+&#x20; không nói checker PASS chỉ từ việc đọc. Nếu chưa có mock tích hợp,
+\
+&#x20; kiểm thứ tự trên tài liệu và ghi chạy HTTP/checker tích hợp NOT RUN.
+\
+\- Kiểm tên handler/export, cách dùng shared state/users và route exports
+\
+&#x20; Nguyên bàn giao; nêu rõ interface nào còn chờ nhóm xác nhận.
+\
+
+\
+6\. Phạm vi sửa và bàn giao
+\
+\- Được sửa docs/api/README.md, 01-auth.md, 02-catalogue.md, FRONTEND.md
+\
+&#x20; và docs/handoffs/vinh.md thuộc phần tôi khi có đủ căn cứ. Mỗi thay đổi
+\
+&#x20; contract ghi ngày, nội dung, lý do và nguồn vào ## Changes; không chỉnh
+\
+&#x20; contract chỉ để code chạy. Không sửa contract/mock/source/seed của
+\
+&#x20; Nguyên/Tân; ghi rõ file/trường cần owner sửa và commit trước consumer.
+\
+\- Chỉ ghi baseline SHA và interface chung là đã chốt khi nhóm thực sự
+\
+&#x20; xác nhận; nếu chưa, nêu dự thảo, phần cần review và blocker cụ thể.
+\
+\- Ghi findings theo mức ảnh hưởng, mô tả, file/dòng hoặc link/commit,
+\
+&#x20; giá trị khác nhau, người xử lý và đề xuất. Tách kết quả đọc với các
+\
+&#x20; phép thử đã chạy, chưa chạy ghi NOT RUN; không tự ghi nhận xét là review
+\
+&#x20; của đồng đội. Không tự nhận PR #28 hoặc contract ba gói đã được duyệt.
+\
+\- Cập nhật brief.md và AI-LOG.md theo khối quy tắc chung, giữ entries cũ.
+\
+&#x20; Nếu chỉ có PR Nguyên, review phần đó trước; ghi phần Tân và kết luận
+\
+&#x20; baseline cả ba gói CHƯA ĐỦ DỮ LIỆU. Báo việc tôi cần gửi nhóm, rồi dừng.
+\
+```

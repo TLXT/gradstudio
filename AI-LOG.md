@@ -923,3 +923,45 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
   chưa có ứng dụng/server. Kết quả kiểm tĩnh không là PASS chức năng.
 - **Review:** Chưa commit/push/merge hoặc nhận review nhóm; accounts/schema
   và asset mapping cần Nguyên/Tân xác nhận. Dừng P02.
+
+
+<a id="pa3-m01-p03"></a>
+
+### 2026-12-02T04:41:42.174+07:00 — M01/P03 — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex desktop, web đọc GitHub; Python stdlib HTTP/HTMLParser/hashlib,
+  pypdf từ runtime để đọc rubric, PowerShell/Git chỉ đọc và công cụ sửa tài liệu.
+  Dùng executing-plans/humanizer/verification-before-completion và systematic-debugging
+  để kiểm lỗi định dạng diff; không cài thư viện.
+- **Asked:** Review PR #28 + toàn Discussion #29/comments, đối chiếu auth/error/
+  G3–G6/booking/M03/order/interfaces, chỉ sửa docs của Vinh đủ căn cứ. Message thật
+  [ở brief](brief.md#pa3-m01-p03); timestamp `2026-12-02T04:41:42.174+07:00` lấy từ bản ghi hội thoại.
+- **Kept:** PA02/P01/P01-design/P02, toàn entries cũ, source/contract/seed đồng đội
+  không đổi. Giữ credentials P02 là đề xuất, role/store chung và thiết kế PA02.
+- **Changed:** Review snapshot `ad1405a4a3bd8a994aa6198415a6468e9e88a2da` (PR mở, chưa merge); đối chiếu bài +
+  comment 20057601. Draft Vinh đồng bộ ID auth/catalogue theo source, thêm shootTypes/
+  shootTypeId và photoQuota, giữ priceVnd UI với mapping price chuẩn hóa cần review.
+  API index thêm 18 M02 endpoints có nguồn pin SHA nhưng chưa local; ghi serializer
+  fieldErrors/conflicts và blocker code 409/503. FRONTEND ghi remote routes/Not done;
+  handoff có findings/owner/line refs, không tuyên bố baseline đủ ba gói.
+- **Rejected:** Không có review đồng đội mới để ghi là approved. Không đổi code
+  Nguyên/Tân, không coi fields ban đầu là chuẩn khi comment/code cụ thể dùng fieldErrors;
+  không lấy mật khẩu/token fixture làm credentials auth thật. Không khẳng định code
+  Tân hoạt động khi chưa có PR/contract; không gọi kết quả đọc là E2E/HTTP PASS.
+- **Checks:** Git ban đầu sạch, HEAD `22c5e0b8f868bd5509db6cbfea46841956bda6f2`. Đọc metadata PR 48 file/3 commit,
+  0 comments/0 reviews, full Discussion 1 comment/0 replies và source đúng SHA.
+  So checksum checker PR với file đề gốc: giống byte. Sandbox HTTP lỗi DNS,
+  đọc nguồn thành công qua quyền mạng chỉ đọc; bs4 không có nên dùng HTMLParser
+  built-in, không cài package. Python kiểm 37 source blobs khớp Git tree, 18 M02
+  registrations/contract/index và 41 cặp request/response trên tài liệu (11 M01,
+  30 M02), JSON request/IDs/tokens/quota, sequence/examples, source links/line ranges,
+  Changes/7 mục FRONTEND và nguyên văn prompt 8231 ký tự đều đạt kiểm tĩnh.
+  Diff check đầu lỗi do CRLF phần bao quanh và 44 CR nguyên gốc trong prompt;
+  đã giữ prompt byte-for-byte, đổi phần bao quanh về LF đúng HEAD rồi chạy lại
+  git diff --check exit 0. Lịch sử log/handoff còn đủ, đúng 7 file tài liệu thay đổi,
+  HEAD/nhánh/staging giữ nguyên. Kiểm nguồn lại 04:58:42 UTC+7 ngày 02/12/2026:
+  PR head không đổi, vẫn open/chưa merge; Discussion comment inventory không đổi.
+  HTTP/checker tích hợp/4 modes/token-restart/E2E/build/browser/W3C: **NOT RUN**.
+- **Review:** Chưa commit/push/merge/comment GitHub; chưa ghi nhận xác nhận nhóm.
+  Baseline ba gói **CHƯA ĐỦ DỮ LIỆU**, thiếu M03. Dừng P03; xem
+  [handoff](docs/handoffs/vinh.md#pa3-m01-p03) để gửi owner review.

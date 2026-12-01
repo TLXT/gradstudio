@@ -1,4 +1,4 @@
-# Auth — M01 / P02
+# Auth — M01 / P03 (draft sau đối chiếu)
 
 Owner: Vinh — 24120157. Ngày 02/12/2026. **Draft chờ review; chưa baseline.**
 Theo [quy ước chung](README.md); chưa có mock/client. Request/response bên dưới
@@ -10,21 +10,22 @@ kết quả đã gửi thành công. Cả bảng demo và schema đều chưa đ
 ## Năm tài khoản demo đề xuất
 
 Người dùng cho phép đề xuất qua phản hồi làm rõ P02. Role/name-in-examples
-theo rubric; ID/email/password do assistant đề xuất, không phải dữ liệu nhóm đã cung cấp.
-Tên là tên hiển thị, không suy ra họ tên pháp lý của nhân vật. Password chỉ cho
+theo rubric. P03 điều chỉnh IDs theo seed/fixture đọc được ở PR #28; email/password
+giữ đề xuất P02. Chưa có auth/users seed chính thức của Nguyên để xác minh credentials.
+Tên Linh lấy từ conversation seed; tên còn lại là tên hiển thị. Password chỉ cho
 demo local PA03, không dùng tài khoản thật hoặc bí mật thật.
 
 | Name in examples | ID | Name | Role | E-mail | Password |
 | --- | --- | --- | --- | --- | --- |
-| linh | u-linh | Linh | customer | linh@gradstudio.test | linh-demo |
-| thao | u-thao | Thảo | admin | thao@gradstudio.test | thao-demo |
-| mai | u-mai | Mai | staff | mai@gradstudio.test | mai-demo |
-| tuan | u-tuan | Tuấn | staff | tuan@gradstudio.test | tuan-demo |
-| superadmin | u-superadmin | Superadmin | superadmin | superadmin@gradstudio.test | superadmin-demo |
+| linh | customer-linh | Nguyễn Thùy Linh | customer | linh@gradstudio.test | linh-demo |
+| thao | admin-thao | Thảo | admin | thao@gradstudio.test | thao-demo |
+| mai | staff-mai | Mai | staff | mai@gradstudio.test | mai-demo |
+| tuan | staff-tuan | Tuấn | staff | tuan@gradstudio.test | tuan-demo |
+| superadmin | user-superadmin | Superadmin | superadmin | superadmin@gradstudio.test | superadmin-demo |
 
 Reviewer cần xác nhận bảng này cùng [Demo accounts ở FRONTEND](../../FRONTEND.md#demo-accounts).
 Mai/Tuấn là hai account staff riêng. G11 của Nguyên dùng cùng users store,
-không thêm bảng accounts/admins tách khỏi auth. `u-superadmin` không thuộc phạm vi
+không thêm bảng accounts/admins tách khỏi auth. `user-superadmin` không thuộc phạm vi
 viết frontend G11 của Vinh; M01 chỉ cung cấp đăng nhập/nền dùng chung.
 
 ## User và token
@@ -37,7 +38,7 @@ viết frontend G11 của Vinh; M01 chỉ cung cấp đăng nhập/nền dùng c
 | `role` | Một trong `customer`, `admin`, `staff`, `superadmin`. |
 
 Token success là string không rỗng. Đề xuất token mock `token-<user.id>`;
-ví dụ Linh nhận `token-u-linh`. Server chỉ chấp nhận token khớp user hiện có
+ví dụ Linh nhận `token-customer-linh`. Server chỉ chấp nhận token khớp user hiện có
 trong store chung; client không tự phát hành token. Mock không có expiry/refresh.
 Token của năm seed accounts vẫn dùng được sau restart, không cần login lại để
 khởi tạo session RAM. Business state reset về seed; token của account chỉ mới
@@ -117,10 +118,10 @@ HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 {
-  "token": "token-u-linh",
+  "token": "token-customer-linh",
   "user": {
-    "id": "u-linh",
-    "name": "Linh",
+    "id": "customer-linh",
+    "name": "Nguyễn Thùy Linh",
     "email": "linh@gradstudio.test",
     "role": "customer"
   }
@@ -144,9 +145,9 @@ HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 {
-  "token": "token-u-thao",
+  "token": "token-admin-thao",
   "user": {
-    "id": "u-thao",
+    "id": "admin-thao",
     "name": "Thảo",
     "email": "thao@gradstudio.test",
     "role": "admin"
@@ -171,9 +172,9 @@ HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 {
-  "token": "token-u-mai",
+  "token": "token-staff-mai",
   "user": {
-    "id": "u-mai",
+    "id": "staff-mai",
     "name": "Mai",
     "email": "mai@gradstudio.test",
     "role": "staff"
@@ -198,9 +199,9 @@ HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 {
-  "token": "token-u-tuan",
+  "token": "token-staff-tuan",
   "user": {
-    "id": "u-tuan",
+    "id": "staff-tuan",
     "name": "Tuấn",
     "email": "tuan@gradstudio.test",
     "role": "staff"
@@ -225,9 +226,9 @@ HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 {
-  "token": "token-u-superadmin",
+  "token": "token-user-superadmin",
   "user": {
-    "id": "u-superadmin",
+    "id": "user-superadmin",
     "name": "Superadmin",
     "email": "superadmin@gradstudio.test",
     "role": "superadmin"
@@ -313,8 +314,8 @@ Content-Type: application/json; charset=utf-8
 
 {
   "user": {
-    "id": "u-linh",
-    "name": "Linh",
+    "id": "customer-linh",
+    "name": "Nguyễn Thùy Linh",
     "email": "linh@gradstudio.test",
     "role": "customer"
   }
@@ -363,8 +364,41 @@ Credentials/IDs/names, token mock và error shape đang là draft. Nguyên xác 
 users store/G11 và role/ownership resource; Tân xác nhận user IDs liên kết staff
 jobs. Không tự cài auth library, thêm account/role hoặc phát sinh endpoint mới.
 
+## Đối chiếu P03 — ID đã đọc, credentials chưa được nhóm chốt
+
+Nguồn: [PR #28](https://github.com/TLXT/gradstudio/pull/28) snapshot `ad1405a4a3bd8a994aa6198415a6468e9e88a2da`;
+[hướng bổ sung Discussion #29](https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601). PR còn mở/chưa merge, không có review
+GitHub được ghi nhận tại lúc đọc. Các ID mới dưới đây là cập nhật draft của Vinh,
+không tuyên bố người khác đã đồng ý hoặc users.json đã tồn tại.
+
+| Account | P02 | Draft P03 | Nguồn kiểm chứng |
+| --- | --- | --- | --- |
+| linh | u-linh | customer-linh | [mock/data/conversations.json:4](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/data/conversations.json#L4) và [checks/pa3/nguyen/m02-test-fixture.mjs:10](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/checks/pa3/nguyen/m02-test-fixture.mjs#L10) |
+| mai | u-mai | staff-mai | [mock/data/availability.json:4](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/data/availability.json#L4) và [mock/data/bookings.json:11](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/data/bookings.json#L11) |
+| tuan | u-tuan | staff-tuan | [mock/data/availability.json:16](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/data/availability.json#L16) và [mock/data/bookings.json:16](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/data/bookings.json#L16) |
+| thao | u-thao | admin-thao | [checks/pa3/nguyen/m02-test-fixture.mjs:9](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/checks/pa3/nguyen/m02-test-fixture.mjs#L9); chỉ fixture, chờ seed auth chung |
+| superadmin | u-superadmin | user-superadmin | [checks/pa3/nguyen/m02-test-fixture.mjs:12](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/checks/pa3/nguyen/m02-test-fixture.mjs#L12); chỉ fixture, chờ seed auth chung |
+
+M02 fixture có email Linh/Thảo/Superadmin trùng đề xuất Vinh, không có accounts
+Mai/Tuấn trong fixture demo. Fixture HTTP dùng password `m02-fixture-password`
+và token tên account, xem [checks/pa3/nguyen/check-m02.mjs:15](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/checks/pa3/nguyen/check-m02.mjs#L15-L26);
+đó không là credentials/token của app tích hợp. Vì vậy giữ email/password đề xuất
+ở bảng, chưa xác nhận login thật hoặc token qua restart. Không đổi opaque-token
+design để khớp regex token chỉ dùng trong fixture.
+
+G11 [mock/handlers/admins.mjs:8](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/admins.mjs#L8-L35) đọc/ghi cùng state.users, không có store
+admins riêng. Shared core/auth còn chưa có trong PR nên chỉ chứng minh M02 chờ
+store chung, chưa chứng minh auth tích hợp dùng đúng store. Account Admin tạo
+mới có id `user-<uuid>` và password nằm trong user store, response không lộ password;
+auth tương lai phải đọc đúng store này để login trong cùng phiên RAM.
+
+Role gate M02 lấy user từ context; parser Bearer thật và khôi phục token là việc
+của core/auth Vinh sau baseline. 401/500 và quyền ownership đọc trong code chưa
+thay cho checks HTTP/restart/Browser G2: **NOT RUN**.
+
 ## Changes
 
 | Ngày Việt Nam | Người | Nội dung và lý do |
 | --- | --- | --- |
 | 02/12/2026 | Vinh — M01/P02 | Tạo draft login/me, User/token/error/examples và bảng 5 demo accounts theo quyền đề xuất người dùng đã cho. Chưa nhóm chốt; chưa mock/HTTP checks/consumer. |
+| 02/12/2026 | Vinh — M01/P03 | Đổi IDs/tên Linh và mọi auth/token examples theo seed/fixture của ad1405a4a3bd8a994aa6198415a6468e9e88a2da; giữ credentials P02 là đề xuất, phân biệt fixture password/token. Nguồn https://github.com/TLXT/gradstudio/pull/28, https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601. Chưa nhóm chốt/auth runtime. |

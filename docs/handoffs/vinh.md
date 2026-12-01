@@ -215,3 +215,254 @@ cài thư viện, copy checker hoặc ghi Git. Không viết contract chat/payme
 Prompt: [brief P02](../../brief.md#pa3-m01-p02); [AI-LOG P02](../../AI-LOG.md#pa3-m01-p02).
 Commit đề nghị sau khi người dùng đọc diff: `docs(api): define auth catalogue and demo accounts`.
 Đây là commit draft có thể review, không tự ghi baseline toàn nhóm hoặc Done #25.
+
+
+<a id="pa3-m01-p03"></a>
+
+## P03 — review snapshot M02 và điểm nối chung
+
+### Phạm vi, Git và nguồn đã mở
+
+- Lê Thái Vinh — 24120157 — M01/#25. Prompt gửi `2026-12-02T04:41:42.174+07:00` (UTC+7,
+  timestamp thật từ user message, không suy từ mtime).
+- Trước sửa: `Vinh_issue`, HEAD `22c5e0b8f868bd5509db6cbfea46841956bda6f2`, working tree/staging sạch.
+- [PR #28](https://github.com/TLXT/gradstudio/pull/28) head **`ad1405a4a3bd8a994aa6198415a6468e9e88a2da`**, branch feature/Nguyen_Issue,
+  base cc6b027bd7418f1fb702a3c740bbe3371ff75ed7. API trả open, merged=false;
+  đã đọc 48 changed-file entries, 3 commits, 0 issue comments và 0 GitHub reviews.
+  Đã tải/đọc các contract, handler/helper, seeds, route exports/API/UI và fixture
+  cần cho sáu nhóm kiểm của P03 tại SHA này. Source tham chiếu lưu ngoài checkout;
+  không fetch Git, merge hoặc copy source/seed M02 vào repo.
+- [Discussion #29](https://github.com/TLXT/gradstudio/discussions/29): đã đọc toàn bài TLXT và bình luận bổ sung
+  [discussioncomment-20057601](https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601), 1 comment/0 replies hiện trên trang.
+  Cả bài và comment còn yêu cầu xác nhận; chưa có phản hồi Nguyên/Vinh duyệt chúng.
+- Ý hướng P03: theo hướng bổ sung cụ thể khi khớp code/rubric; mỗi điều chỉnh của
+  Vinh vẫn là draft chờ review, không biến ý kiến TLXT thành đồng thuận nhóm.
+- PR/contract Tân: người dùng chưa có link, không tìm thấy 06–09 trong snapshot
+  M02. Chưa đọc code M03; kết luận baseline cả ba: **CHƯA ĐỦ DỮ LIỆU**.
+- Web mở được PR/discussion; API từ sandbox lỗi DNS, đã dùng quyền mạng chỉ đọc
+  để lấy metadata/source công khai. Parser HTML bs4 không có sẵn, chuyển sang
+  HTMLParser built-in và đọc đủ 2 comment-body blocks, không cài thư viện.
+
+### 1. Đăng nhập, accounts và users store
+
+**Đã đọc:** [mock/data/conversations.json:3](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/data/conversations.json#L3-L17),
+[mock/data/availability.json:1](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/data/availability.json#L1-L28),
+[checks/pa3/nguyen/m02-test-fixture.mjs:8](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/checks/pa3/nguyen/m02-test-fixture.mjs#L8-L32),
+[mock/handlers/admins.mjs:8](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/admins.mjs#L8-L35).
+
+- customer-linh, staff-mai, staff-tuan có trong seed liên quan; P02 dùng u-linh,
+  u-mai, u-tuan sẽ không khớp ownership/resource IDs. Draft auth P03 đã đổi.
+- admin-thao/user-superadmin thấy ở fixture, không có auth/users seed thật trong
+  PR. Vinh đồng bộ đề xuất ID theo fixture, ghi rõ mức bằng chứng; tên Linh khớp
+  Nguyễn Thùy Linh trong seed. Email Linh/Thảo/Superadmin khớp P02; Mai/Tuấn và
+  passwords chưa được chứng minh qua auth chung.
+- [checks/pa3/nguyen/check-m02.mjs:15](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/checks/pa3/nguyen/check-m02.mjs#L15-L26) dùng mật khẩu fixture riêng và
+  token tên account, không phải bảng demo/token opaque của Vinh. Không đổi
+  mật khẩu đề xuất để chạy cho khớp fixture. Token-restart/auth thật **NOT RUN**.
+- G11 đọc/ghi state.users; shared auth chưa tồn tại nên chưa kiểm runtime chung
+  store. customer-check chỉ là owner fixture phụ, không tự thêm account thứ sáu
+  hoặc cho Linh thao tác booking của customer-check.
+
+### 2. Error, role, Bearer và ownership
+
+**Đã đọc:** [mock/lib/m02-request.mjs:1](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/lib/m02-request.mjs#L1-L49),
+[mock/handlers/schedule.mjs:109](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/schedule.mjs#L109-L142),
+[client/src/features/m02/state.js:71](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/client/src/features/m02/state.js#L71-L80),
+[client/src/features/m02/ui.jsx:62](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/client/src/features/m02/ui.jsx#L62-L98).
+
+- Bài Discussion ban đầu dùng fields làm ví dụ; comment bổ sung/M02 dùng fieldErrors
+  và conflicts. Vinh giữ fieldErrors, thêm conflicts tùy trường hợp, không hai tên
+  field-error chuẩn song song. M02Error có status/message/fieldErrors/conflicts,
+  không có machine code; API index nêu mapping 409/503 còn cần chốt.
+- Serializer phải giữ key lồng và conflicts(reason/resourceType/resourceId/startsAt/
+  endsAt); client unwrap error envelope cho M02 helpers đọc được. Một wrapper dư
+  error.body.error sẽ làm mất lỗi cạnh trường và lý do clash trên M02 UI.
+- m02Route kiểm user/role; Customer chỉ quyết định proposal của mình. Chi tiết
+  conversation/booking của người khác trả 404, sai role trả 403; không ép đổi 404
+  này sang 403 trong core. Kiểm Bearer cụ thể và token-restart phụ thuộc core Vinh.
+- Fixture HTTP có serializer lỗi phẳng, xem
+  [checks/pa3/nguyen/check-m02.mjs:95](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/checks/pa3/nguyen/check-m02.mjs#L95-L113). Nó chứng minh cách test riêng,
+  không chứng minh envelope chung đã được tích hợp hoặc token thật được parse.
+
+### 3. G3–G6 chat/request/proposal
+
+**Đã đọc:** [docs/api/03-chat.md:20](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md#L20-L50),
+[mock/handlers/chat.mjs:21](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L21-L64), [mock/handlers/chat.mjs:82](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L82-L150),
+[mock/lib/booking-transitions.mjs:19](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/lib/booking-transitions.mjs#L19-L31),
+[client/src/features/admin-scheduling/routes.jsx:10](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/client/src/features/admin-scheduling/routes.jsx#L10-L43).
+
+- G3 mở conversation với message.type text hoặc booking_request; request dùng
+  shootTypeId/preferredDate/preferredTime/extraIds; packageId tùy chọn/null.
+  Ngày YYYY-MM-DD, giờ HH:mm của studio, extras duy nhất và có trong catalogue.
+  Gửi tiếp messages hiện chỉ có text; request tiếp trong hội thoại cũ chưa có contract.
+- Handler đọc customer từ user, lưu vào state.conversations dùng chung, không
+  tin customerId do client tự gửi. Proposal gắn bằng parent conversation + route
+  conversationId/proposalId; proposal-01 chỉ duy nhất trong conversation, không
+  ID toàn hệ thống. Không tự thêm customerId/conversationId vào object Nguyên.
+- Role customer + getConversation ownership chặn người khác. Chỉ active proposal
+  được accept/decline; replay cùng quyết định trả 200, đổi quyết định hoặc đề xuất
+  đã bị thay trả 409. Hai phía đọc activeProposal từ API.
+- Admin button dùng activeProposal.status/bookingId từ response. Biến dirty local
+  chỉ khóa thêm khi form đã đổi, không tạo một local accepted để mở khóa. Backend
+  createBooking lại kiểm proposal hiện hành accepted và chưa có booking.
+- Đây là **đọc contract/code**, không chạy flow hai UI. Local chưa có Customer
+  G3/G6 hay core/auth; chat hai phía, role switching/Back/F5: **NOT RUN**.
+
+### 4. Booking/payment/jobs/gallery
+
+**Đã đọc:** [mock/lib/booking-transitions.mjs:19](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/lib/booking-transitions.mjs#L19-L62),
+[mock/lib/booking-transitions.mjs:65](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/lib/booking-transitions.mjs#L65-L125),
+[mock/lib/booking-transitions.mjs:128](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/lib/booking-transitions.mjs#L128-L155),
+[mock/handlers/schedule.mjs:5](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/schedule.mjs#L5), [mock/handlers/schedule.mjs:93](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/schedule.mjs#L93-L106),
+[mock/handlers/bookings.mjs:8](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/bookings.mjs#L8-L47).
+
+- createBooking ghi pending_deposit, payment pending, không phân công. Busy lookup
+  chỉ tính booked/completed; accept hoặc Chờ cọc không giữ slot.
+- confirmDeposit recheck trước update; clash ném 409 trước ghi booking/jobs/reminders.
+  Helper idempotent với booked/completed đã paid. Payment session chưa nằm trong
+  helper: giữ pending khi recheck conflict là hướng comment, cần Tân thực hiện
+  và chứng minh, không khẳng định code payment đã làm.
+- updateBooking yêu cầu callback đồng bộ cho previous/next booked; clone state,
+  previous/next trước gọi; kiểm đủ jobs/reminders arrays rồi mới ghi. Thiếu callback
+  trả 503. Callback phải giữ record booking khác; clone chỉ bảo vệ state đầu vào,
+  chưa chứng minh callback M03 đúng.
+- reminderAtForBooking dùng makeup nếu có, không thì shoot, trừ settings hiện tại.
+  Rebook/change đi cùng callback và hủy truyền next cancelled/reminderAt null;
+  trạng thái job/reminder khi hủy, cách giữ tiến độ, job edit, channels/emailStatus
+  chưa nằm ở production callback. Fixture planner chỉ dành kiểm thử, không thay M03.
+- M02 package snapshot có id/name, giá lấy package.price; P02 API có priceVnd và
+  nested packages. Vinh thêm mapping một catalogue chuẩn hóa, chỉ dùng giá chốt
+  booking, không biến giá theo người/giá “Từ” thành tổng tiền.
+- photoQuota là tên đề xuất trong comment; P02 là editedPhotoLimit. Draft Vinh đổi
+  thành photoQuota 30 ở Premium, cùng graduation-premium để lookup booking.package.id.
+  M02 chưa đọc quota. Nguyên/Tân phải xác nhận live lookup hay snapshot và điều kiện
+  selection; không tự thêm field vào booking của Nguyên.
+- readyForDelivery kiểm booked/photosReady/deposit paid/balance paid; saveFinalFile
+  chỉ lưu link, receiveFinalFiles còn kiểm owner và chuyển completed (replay không
+  đổi lần nữa). Helper chưa kiểm “đã chụp/selection/edit-complete” riêng; M03 phải
+  bảo đảm khi cập nhật photosReady/balanceStatus và lập contract pay/receive phù hợp.
+  Payment.status succeeded/failed trong đề xuất session không đồng nghĩa booking
+  payment.depositStatus/balanceStatus đang dùng paid/pending.
+- Bài Discussion đề xuất upload multipart field file, JPEG/PNG tối đa 5 MiB;
+  chưa có contract/parser/handler M03 để xác nhận. Tân đặc tả limits/errors trước,
+  Vinh xác nhận parser multipart của core; không coi đây là upload đã chạy.
+
+### 5. Endpoints, examples và interfaces
+
+18 endpoint M02 đã đối chiếu contract và registration, đủ method/path/role/file
+ở [API index](../api/README.md). Các link source đều pin SHA đã đọc; file resource
+M02 chưa có trong checkout, không tạo bản sao để giả merge. Tổng index draft
+21 endpoint; local chỉ có 11 examples cho 3 endpoint M01. Source M02 có 30 cặp
+cho 18 endpoint, một số ca error chỉ expected status nên không chứng minh shape lỗi.
+
+| File theo A–Z | Điều kiện vào → state sau khi đọc chuỗi examples |
+| --- | --- |
+| README/01/02 | README không request; 01 login 5 account + auth errors, 02 catalogue đọc. IDs/credentials cần review. |
+| 03-chat | conv-linh-01 seed → proposal-01 declined → proposal-02 accepted; ca accept proposal cũ expected 409. Hai hội thoại G3 tạo sau, không thay active proposal story. |
+| 04-schedule | Check 09:00 có Mai bận; check khung 14:00. GS-1024 chưa được tạo. |
+| 05-bookings | Chặn conv-check-pending; tạo GS-1024 từ proposal-02; reject create lặp; GS-1026 thử clash/đổi rồi hủy; GS-1027 lưu final link. |
+| 06–09 | Chưa có docs/code Tân. Dự kiến dùng GS-1024 cho deposit/jobs/gallery; fixture riêng cho balance/receive phải chốt ID, owner và state đầu, không xung đột 1026/1027. |
+| 10-admins | Email admin-g11@gradstudio.test chưa có → create → duplicate 409 → thử role Admin 403. |
+| 11-settings | Đổi offset thành 48 sau 06–09; reminder đã lập không tự đổi, đổi booking sau đó dùng offset hiện tại. |
+
+Đọc seed [mock/data/bookings.json:1](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/data/bookings.json#L1-L62): chỉ GS-1026 (25/10) và GS-1027
+(23/10), không trùng GS-1024; nextBookingId bắt đầu 1024 và bỏ ID đã tồn tại.
+GS-1026 hủy trước 06 nên không còn giữ slot 24/10 đã đổi trong 05; sequence M02
+đọc tĩnh nhất quán trong giả định core/callback được nối, không là checker PASS.
+Tân chưa giao fixture riêng; không dùng customer-check fixtures cho Linh nếu không
+đổi ownership theo contract trước. Không restart giữa các resource examples.
+
+**Interface thực tế đã đọc, chưa xác nhận chung:**
+
+- [mock/lib/m02-routes.mjs:1](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/lib/m02-routes.mjs#L1-L7) export m02Routes (18 route);
+  route có method/path/roles/handle. Core gọi handle với state/user/params/
+  query(URLSearchParams)/body/planBookingWork; trả status/body hoặc ném M02Error.
+- state.settings/availability/conversations/bookings từ bốn seed; state.users là
+  một mảng chung; state.catalogue.packages/shootTypes/extras. Chưa có server/core
+  trong PR hoặc local để kiểm registration/parser/4 modes/token-restart.
+- [client/src/features/m02/routes.jsx:1](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/client/src/features/m02/routes.jsx#L1-L15) export
+  createM02Routes({ request, loadPackages }) → { admin, superadmin }. request
+  nhận relative /api, method/body/signal, trả JSON trực tiếp, ném error đã unpack.
+  loadPackages(_key, {signal}) → mảng id/name. API client/router/auth guard thật
+  do Vinh viết sau contract; callback identity cần ổn định để không refetch lặp.
+- confirmDeposit(state,id,planBookingWork), changeBookingSchedule(state,id,schedule,
+  planBookingWork), cancelBooking(state,id,planBookingWork),
+  receiveFinalFiles(state,id,customerId): đúng exports Nguyên; không tự đổi tên.
+  Multipart upload/parser và schemas/jobs/reminders/selection M03 chưa có để chốt.
+
+Checker trong PR và đề gốc giống byte, SHA-256
+`d232d042c293bb1c006d005d2bdac6ff32d30c48895128c4ddf6b3e65bb37658`.
+Các reports 6/6, 31/31 hoặc UI do Nguyên ghi là kết quả fixture của Nguyên; P03
+Vinh **không chạy** test file đó, không chạy HTTP/checker/server/build/browser.
+
+### 6. Findings theo mức ảnh hưởng và việc owner cần xác nhận
+
+Mức P1 là chặn tích hợp/baseline; P2 là điểm cần quyết định/hoàn thiện trước
+consumer/QA. Đây là findings của assistant cho Vinh, không phải review Nguyên/Tân.
+
+| ID / mức | Giá trị khác nhau và tác động | Bằng chứng file/dòng | Owner / xử lý |
+| --- | --- | --- | --- |
+| P03-01 / P1 | u-linh/u-mai/u-tuan không khớp customer-linh/staff-mai/staff-tuan; Linh mất quyền trên story, lịch không nối đúng người. | Seed conversations:4, availability:4/16; fixture:9–12 theo links ở mục 1. | Vinh đã sửa draft IDs/examples; Nguyên/Tân review user seed/refs; credentials và auth thật chưa xác minh. |
+| P03-02 / P1 | P02 nested packages/priceVnd/nhãn shootType/extra-makeup khác M02 flat packages.price/shootTypes.id/makeup. | [mock/handlers/chat.mjs:37](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L37-L55), [mock/lib/booking-transitions.mjs:29](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/lib/booking-transitions.mjs#L29-L42). | Vinh đề xuất projection một nguồn catalogue; đã sửa IDs/shootTypes draft. Nguyên xác nhận price và ID các loại khác; không sửa mock owner. |
+| P03-03 / P1 | fields (bài gốc), fieldErrors (M01/M02), conflicts chưa có trong M01; bọc dư hoặc bỏ field làm mất lỗi và lý do lịch. | [mock/lib/m02-request.mjs:1](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/lib/m02-request.mjs#L1-L17), [client/src/features/m02/state.js:71](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/client/src/features/m02/state.js#L71-L80). | Vinh draft canonical fieldErrors + optional conflicts; Nguyên xác nhận serializer và code 409/503, không vá owner. |
+| P03-04 / P1 | Fixture password/token khác proposal demo và chỉ parse token fixture; chưa có core/auth/users seed để chứng minh Bearer/restart. | [checks/pa3/nguyen/check-m02.mjs:15](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/checks/pa3/nguyen/check-m02.mjs#L15-L26), [checks/pa3/nguyen/check-m02.mjs:95](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/checks/pa3/nguyen/check-m02.mjs#L95-L113). | Vinh/Nguyên chốt users/auth contract, token; giữ credentials đề xuất, mọi runtime checks NOT RUN. |
+| P03-05 / P1 | callback thiếu trả 503; chưa có callback M03 thật hoặc payment session contract để giữ pending khi clash/idempotence. | [mock/lib/booking-transitions.mjs:70](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/lib/booking-transitions.mjs#L70-L107). | Tân giao callback/session logic; Nguyên xác nhận transition; Vinh truyền qua core. Chưa có link M03. |
+| P03-06 / P1 | Catalogue photoQuota (draft mới) không có trên booking snapshot; selection/shoot/edit state không được readyForDelivery tự chứng minh. | [mock/lib/booking-transitions.mjs:128](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/lib/booking-transitions.mjs#L128-L155), booking package:42. | Tân/Nguyên xác nhận quota lookup/snapshot, selection rỗng, đủ điều kiện 70%/photosReady/receive; không bịa M03 đã enforce. |
+| P03-07 / P1 | Index có 21 endpoint nhưng local chỉ có 3 resource endpoints; chưa merge docs/code M02, thiếu 06–09. | PR file tree + bảng index pin SHA, handoff Nguyên:83–93. | Người dùng/nhóm review PR theo quy trình; Tân giao contracts. Không baseline chung, không checker tích hợp PASS. |
+| P03-08 / P2 | Callback clone/đủ arrays là có; job edit, giữ tiến độ, cancel reminders/emailStatus chỉ có hướng discussion/fixture giản lược. | [mock/lib/booking-transitions.mjs:65](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/lib/booking-transitions.mjs#L65-L125), [checks/pa3/nguyen/m02-test-fixture.mjs:47](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/checks/pa3/nguyen/m02-test-fixture.mjs#L47-L57). | Nguyên/Tân chốt callback schema và business rules rồi commit contract trước consumer. |
+| P03-09 / P2 | M01 code points, M02 text/name/password dùng JS .length (UTF-16); giới hạn không đồng nhất với emoji. | [mock/handlers/chat.mjs:31](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L31-L34), [mock/handlers/admins.mjs:15](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/admins.mjs#L15-L19). | Vinh/Nguyên thống nhất đơn vị, owner sửa docs/code nếu cần; chưa tự đổi validation M02. |
+| P03-10 / P2 | G3 mở form request được, gửi tiếp trong conversation cũ chỉ text; ID các shootType khác chưa có. | [docs/api/03-chat.md:24](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md#L24-L34), [mock/handlers/chat.mjs:101](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L101-L105). | Vinh/Nguyên chốt UX và payload; không mở rộng API messages ngầm. |
+| P03-11 / P2 | Giá theo người/giá “Từ” không thể dùng thẳng package.price làm total booking; Premium hiện đủ 1.800.000đ. | [mock/lib/booking-transitions.mjs:29](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/lib/booking-transitions.mjs#L29-L50) và catalogue draft. | Vinh đề xuất price nội bộ null khi chưa quote; Nguyên xác nhận quy tắc chốt giá/extra, chặn double-count makeup. |
+| P03-12 / P2 | 05 giữ GS-1024 cho 06–09; chưa có fixture balance/receive của Tân và payload các file sau để kiểm chuỗi đầy đủ. | [docs/api/05-bookings.md:46](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/05-bookings.md#L46-L85), [mock/data/bookings.json:1](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/data/bookings.json#L1-L62). | Tân giao 06–09/fixtures không đụng 1026/1027; cả ba kiểm normal fresh mock sau review. |
+
+### File P03 thực sự sửa và phạm vi giữ nguyên
+
+| File | Thay đổi |
+| --- | --- |
+| docs/api/README.md | Nguồn snapshot/status, 18 endpoint M02 có link ngoài pin SHA, fieldErrors/conflicts/serializer, 503/machine-code blocker, example order và Changes. |
+| docs/api/01-auth.md | ID/name/token examples draft đã đối chiếu, nguồn seed/fixture/credential limits, Changes. |
+| docs/api/02-catalogue.md | IDs có nguồn, shootTypes/Service.shootTypeId, photoQuota, mapping normalized state/price, Changes; không sửa booking schema. |
+| FRONTEND.md | Bảng credentials vẫn chưa nhóm chốt, nguồn ID; inventory 7 routes remote chưa tích hợp; Not done theo dữ liệu thật. |
+| docs/handoffs/vinh.md | Nối report P03 này, nguồn/case/findings/interfaces/checks/blockers. |
+| brief.md | Nối đúng một entry với nguyên văn toàn message P03, kể cả CR/escape/entity đã gửi. |
+| AI-LOG.md | Nối một entry P03 dưới PA#3, Changed/Rejected/Checks thật. |
+
+Không sửa contract/mock/source/seed Nguyên/Tân, AGENTS/DESIGN/README root,
+không tạo app/mock hoặc cài package. Không commit/push/merge/đổi nhánh/sửa cấu hình
+Git, không gửi GitHub comment/review. Không đồng bộ PR về checkout bằng thao tác Git.
+
+### Checks và điểm dừng P03
+
+- Đã đọc/đối chiếu các nguồn pin SHA, full Discussion gồm comment bổ sung;
+  API metadata PR và checksum checker đã kiểm thật. 18 registrations khớp method/path
+  trong 5 resource docs M02; xem bảng index để tái kiểm qua source links.
+- Kiểm tĩnh Python đã chạy đạt: 37 file nguồn khớp Git blob SHA của snapshot;
+  18 registrations M02 khớp contract/index; 11 cặp M01 và 30 cặp M02 có request
+  JSON hợp lệ, đủ coverage 21 endpoint khi xét cả snapshot remote. Không có đủ
+  examples local cho 18 M02, nên kết quả này không là checker HTTP PASS.
+- Đã kiểm thứ tự decline/accept, nguồn tạo GS-1024 và fixtures 1026/1027 trên
+  tài liệu; auth IDs/tokens, catalogue IDs/quota, links/line ranges pin SHA,
+  Changes và đủ 7 mục FRONTEND nhất quán. HTTP/state thực vẫn NOT RUN.
+- Prompt P03 nguyên văn 8231 ký tự, gồm 44 CR, khớp bản ghi và timestamp; mỗi
+  root log đúng một entry P03, mọi entry cũ còn nguyên. Lượt diff check đầu báo
+  whitespace do Git ngừng chuẩn hóa CRLF khi gặp CR gốc trong prompt mới; đã
+  đưa phần bao quanh về LF như HEAD, giữ nguyên từng byte prompt. Diff check
+  sau sửa exit 0, không thay cấu hình Git hoặc nội dung lịch sử.
+- HEAD/nhánh/staging giữ nguyên; đúng 7 tài liệu thuộc phạm vi thay đổi, không
+  sửa runtime/seed/source owner. Kiểm lại lúc 04:58:42 ngày 02/12/2026 (UTC+7):
+  PR vẫn ở SHA ad1405a4a3bd8a994aa6198415a6468e9e88a2da, open/chưa merge;
+  Discussion vẫn chỉ comment 20057601. Không có snapshot mới để nhận đã review.
+- **NOT RUN:** HTTP/checker tích hợp/mock 4 modes/token-restart/Customer–Admin
+  E2E/payment/jobs/gallery/build/browser/rendered HTML. Chưa có mock/app chung;
+  không chạy fixture test của Nguyên để tránh nhận kết quả riêng thành nghiệm thu chung.
+- **Chưa được nhóm chốt:** credentials/IDs chuẩn, code lỗi 409/503, mapping seed
+  catalogue, upload multipart, branch tích hợp/Router/route registration, callbacks,
+  quota snapshot/selection/payment conditions. Interface “đã đọc” khác “đã được duyệt”.
+- Gửi Nguyên mục 1–3 và findings 01–04/09–11; gửi Tân/Nguyên mục 4–5 và
+  findings 05–08/12, kèm PR/source SHA này. Yêu cầu owner cập nhật phần họ và commit
+  contract trước mock/consumer nếu đổi. Người dùng tự gửi, assistant chưa gửi.
+- PR #28/contract chung: chưa approved; baseline cả ba **CHƯA ĐỦ DỮ LIỆU**.
+  Dừng P03, chưa sang mock/frontend. Commit đề nghị cho phần Vinh:
+  `docs(api): review M02 contracts and align M01 integration draft`.
+
+[Prompt P03](../../brief.md#pa3-m01-p03) · [AI-LOG P03](../../AI-LOG.md#pa3-m01-p03).
