@@ -1,0 +1,245 @@
+.staff-jobs-page {
+  --staff-paper: var(--color-background, #f5f0e6);
+  --staff-surface: var(--color-surface, #fffcf5);
+  --staff-ink: var(--color-text, #262b28);
+  --staff-muted: var(--color-text-muted, #62655b);
+  --staff-brand: var(--color-brand, #284c3f);
+  --staff-brand-hover: var(--color-brand-hover, #1b392f);
+  --staff-border: var(--color-border, #d3c9b9);
+  --staff-control: var(--color-control-border, #8a8171);
+  --staff-focus: var(--color-focus, #175e92);
+  --staff-danger: var(--color-danger, #7a3734);
+
+  box-sizing: border-box;
+  inline-size: min(100%, 70rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: var(--staff-paper);
+  color: var(--staff-ink);
+  font: 1rem / 1.6 var(--font-body, "GS Be Vietnam", "Segoe UI", sans-serif);
+  overflow-wrap: anywhere;
+}
+
+.staff-jobs-page *,
+.staff-jobs-page *::before,
+.staff-jobs-page *::after {
+  box-sizing: inherit;
+}
+
+.staff-jobs-page :where(h1, h2, p, dl, dd, figure) {
+  margin: 0;
+}
+
+.staff-jobs-page :is(h1, h2) {
+  font-family: var(--font-heading, "GS Merriweather", Cambria, "Times New Roman", serif);
+  line-height: 1.23;
+  font-weight: 500;
+}
+
+.staff-jobs-page h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+.staff-jobs-page h2 { font-size: clamp(1.5rem, 3vw, 1.85rem); }
+
+.staff-jobs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.staff-jobs-nav a,
+.staff-jobs-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  padding: .5rem .875rem;
+  border-radius: .5rem;
+  font: inherit;
+  font-weight: 600;
+  white-space: normal;
+  text-underline-offset: .2em;
+}
+
+.staff-jobs-nav a { color: var(--staff-brand); }
+
+.staff-jobs-header {
+  display: grid;
+  gap: .75rem;
+  margin-block: .5rem 1.5rem;
+  padding-block-end: .75rem;
+  border-block-end: 1px solid var(--staff-border);
+}
+
+.staff-jobs-list,
+.staff-jobs-photo-list,
+.staff-jobs-detail {
+  display: grid;
+  gap: 1rem;
+}
+
+.staff-jobs-list,
+.staff-jobs-photo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.staff-jobs-panel {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  justify-items: start;
+  min-inline-size: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--staff-border);
+  border-radius: .75rem;
+  background: var(--staff-surface);
+}
+
+.staff-jobs-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  inline-size: 100%;
+}
+
+.staff-jobs-card-heading h2 { min-inline-size: 0; }
+
+.staff-jobs-status {
+  padding: .2rem .55rem;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+  color: var(--staff-brand);
+  font-weight: 600;
+}
+
+.staff-jobs-status:is([data-status="pending"], [data-status="cancelled"]) { color: var(--staff-danger); }
+
+.staff-jobs-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  inline-size: 100%;
+}
+
+.staff-jobs-facts dt { color: var(--staff-muted); }
+.staff-jobs-facts dd { font-weight: 600; }
+.staff-jobs-day { display: block; }
+
+.staff-jobs-form {
+  display: grid;
+  justify-items: start;
+  gap: .5rem;
+  inline-size: 100%;
+}
+
+.staff-jobs-form label { font-weight: 600; }
+
+.staff-jobs-form :is(select, input) {
+  inline-size: min(100%, 30rem);
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: .5rem;
+  border: 1px solid var(--staff-control);
+  border-radius: .5rem;
+  background: var(--staff-surface);
+  color: var(--staff-ink);
+  font: inherit;
+}
+
+.staff-jobs-form input[type="file"] { padding: .25rem; }
+
+.staff-jobs-form input::file-selector-button {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  margin-inline-end: .5rem;
+  padding-inline: .5rem;
+  border: 1px solid var(--staff-control);
+  border-radius: .25rem;
+  background: var(--staff-paper);
+  color: var(--staff-ink);
+  font: inherit;
+}
+
+.staff-jobs-form [aria-invalid="true"] { border-color: var(--staff-danger); }
+
+.staff-jobs-button {
+  border: 1px solid var(--staff-brand);
+  background: var(--staff-brand);
+  color: var(--staff-surface);
+}
+
+.staff-jobs-button--secondary {
+  background: var(--staff-surface);
+  color: var(--staff-brand);
+}
+
+.staff-jobs-button:hover:not(:disabled) {
+  border-color: var(--staff-brand-hover);
+  background: var(--staff-brand-hover);
+  color: var(--staff-surface);
+}
+
+.staff-jobs-button:disabled {
+  border-color: var(--staff-control);
+  background: var(--staff-border);
+  color: var(--staff-ink);
+}
+
+.staff-jobs-page :focus-visible {
+  outline: 3px solid var(--staff-focus);
+  outline-offset: 2px;
+}
+
+.staff-jobs-notice {
+  padding: .75rem 1rem;
+  border: 1px solid var(--staff-border);
+  border-radius: .5rem;
+  background: var(--staff-surface);
+}
+
+.staff-jobs-notice .staff-jobs-button { margin-block-start: .5rem; }
+.staff-jobs-error { color: var(--staff-danger); }
+.staff-jobs-feedback { color: var(--staff-brand); }
+.staff-jobs-feedback:empty { position: absolute; }
+
+.staff-jobs-photo-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  inline-size: 100%;
+}
+
+.staff-jobs-photo-frame {
+  display: grid;
+  place-items: center;
+  min-block-size: 8rem;
+  background: var(--staff-paper);
+}
+
+.staff-jobs-photo-frame img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.staff-jobs-photo figcaption { margin-block-start: .35rem; }
+
+.staff-jobs-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .staff-jobs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .staff-jobs-detail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .staff-jobs-detail > :first-child,
+  .staff-jobs-selected { grid-column: 1 / -1; }
+  .staff-jobs-detail > :first-child .staff-jobs-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

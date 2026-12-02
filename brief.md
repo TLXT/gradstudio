@@ -1512,4 +1512,315 @@ Nguyên tắc dùng Discussion #29:
 \
 &#x20; baseline cả ba gói CHƯA ĐỦ DỮ LIỆU. Báo việc tôi cần gửi nhóm, rồi dừng.
 \
+
+### 2026-12-01 · M03 · Brief chung gửi ở lượt soạn contract
+
+```text
+Tôi là Trần Lê Xuân Tân — 24120136 — M03 issue #27, TLXT/gradstudio. Làm PA#3 GradStudio theo rubric và final project brief đã cung cấp. Tôi phụ trách G7: lịch khách/cọc/nhắc lịch; G8: jobs/upload preview của Staff; G9: gallery/chọn ảnh/trả 70%/nhận ảnh. Vinh phụ trách nền chung và Nguyên phụ trách booking aggregate/transitions. Đây là PA3 viết mới, không bắt buộc giữ code/style PA2.\
+Đọc quy tắc PA3 hiện hành và source thực tế trước khi sửa. Nêu mâu thuẫn với file PA2 cũ. Không sửa ngoài phạm vi bước được giao; không thêm dependency, sửa config/lockfile/router/core dùng chung khi chưa phối hợp. Không tự commit, push, merge, đổi nhánh hoặc sửa cấu hình Git.\
+Thứ tự bắt buộc: contract được commit trước mock, mock được commit trước frontend consumer. Với bước FRONTEND: docs/api/ và mock/ chỉ đọc; chỉ gọi endpoint có contract, thiếu thì báo method/path/fields cần thêm, dừng riêng phần phụ thuộc đó. Đề xuất thay contract phải thành bước riêng có Changes và commit trước consumer, không âm thầm đổi contract/mock cho khớp UI.\
+Frontend chỉ gọi đường dẫn tương đối /api qua API client dùng chung; token/user lấy qua auth context/hook chung, mọi request sau đăng nhập gửi Bearer. Không tạo auth/store/server riêng. Dữ liệu nghiệp vụ hiển thị, quota, giá, giờ, ảnh và trạng thái phải từ API; label giao diện thông thường có thể viết trong component.\
+Dùng React Router theo nền chung; route trực tiếp, F5, Back, bảo vệ role và quay lại sau đăng nhập phải hoạt động. Data screens và nested lists có loading/error+Retry/empty; không polling vô hạn. Form có label, validation theo contract, field errors 400, giữ input và chặn submit đôi; upload kiểm type/size trước request.\
+Tuân thủ story Linh/Thảo/Mai/Tuấn/Phòng B/GS-1024, makeup13–14, chụp14–16, giá1.800.000, cọc540.000, còn1.260.000. Các giá trị này ở API/seed, không hardcode trong JSX. Khách không xác nhận giờ lần hai. Chỉ giữ slot sau cọc thành công và recheck tài nguyên qua helper chung. Không suy diễn hoàn thành/quá hạn theo ngày thật của máy.\
+360/768/1280 không tràn ngang; landmark, một h1 mỗi màn, heading đúng cấp, link điều hướng/button hành động; mục bấm đứng riêng cao ít nhất44px ở360. Assets local/bundled, không CDN/font/ảnh ngoài; dùng minh họa hoặc nguồn ảnh có quyền rõ. Cổng thử có nhãn thanh toán thử rõ ràng; không thêm nút đổi vai trò/demo vào sản phẩm.\
+Sau bước: liệt kê file thay đổi, route→role→G→endpoint, interfaces cần tích hợp, checks đã chạy và kết quả thật; chưa chạy ghi NOT RUN. Cập nhật handoff, lưu prompt thực tế và AI-LOG đúng lượt, không bịa lỗi/Rejected/PASS. Không sửa checker của thầy. Để tôi xem diff, kiểm tra và commit bằng GitHub Desktop trước bước tiếp.
+```
+
+### 2026-12-01 · M03 · Yêu cầu riêng cho bước contract
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.
+
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc PA2, ghi rõ mâu thuẫn và dùng quy trình PA3 đã xác nhận. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.
+
+Nguồn dùng cho lượt này:
+- Issue #27: https://github.com/TLXT/gradstudio/issues/27
+- PR #28 của Nguyên: https://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)
+- Discussion #29: https://github.com/TLXT/gradstudio/discussions/29
+- Đề xuất cập nhật của Tân: https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601
+
+## Mục tiêu và phạm vi
+
+Soạn contract M03 trước mock và React theo tiêu chí 5 và 9. Chỉ sửa docs/api/06-payments.md, 07-reminders.md, 08-jobs.md, 09-gallery.md, docs/handoffs/tan.md và entry của tôi trong brief.md/AI-LOG.md theo quy ước repo. Dùng tên file tương đương đã có. Gửi bảng endpoint cho Vinh ghép docs/api/README.md qua handoff.
+
+Đọc docs/api/05-bookings.md, mock/handlers/bookings.mjs, mock/lib/booking-transitions.mjs, mock/lib/m02-routes.mjs và docs/handoffs/nguyen.md trong PR #28 hoặc ref sẵn có. Đọc phản hồi mới trong Discussion #29 nếu truy cập được. Ưu tiên quyết định đã xác nhận và code thực tế. Phần chưa xác nhận dùng phương án dưới đây cho bản nháp và ghi rõ ai cần xác nhận. Tiếp tục soạn phần độc lập nếu thiếu core hoặc chưa đọc được phản hồi mới.
+
+## Quy ước API và booking chung
+
+Dùng relative /api, Bearer token, số nguyên VND do API quyết định và thời gian ISO 8601 có múi giờ. Customer chỉ thao tác booking của mình. Staff chỉ xem/cập nhật job được giao. API trả dữ liệu sau thao tác. G7 dùng GET /api/bookings và GET /api/bookings/{bookingId} của M02, với package, schedule, resourceLabels, payment và status. Booking ngoài quyền sở hữu trả 404 theo M02. Một booking chung từ G6 tới G10.
+Dùng error envelope của Vinh, giữ fieldErrors và conflicts từ M02 qua serializer. Nếu chưa chốt envelope, bản nháp dùng error.code, error.message và error.fields. Xác nhận ID auth khớp customer-linh, staff-mai, staff-tuan; đối chiếu bảng demo accounts trong FRONTEND.md. Handoff ghi route shape M02 { method, path, roles, handle } và các điểm Vinh cần xác nhận về auth, multipart, router và đăng ký handler.
+
+## Payments
+
+Dùng POST /api/bookings/{bookingId}/payments, POST /api/payments/{paymentId}/test-result và GET /api/payments/{paymentId}. Khởi tạo kind=deposit hoặc balance. Mô tả session gồm id, bookingId, kind, amount, currency và status pending/succeeded/failed. Response có targetUrl và returnUrl theo router thực tế. API quyết định số tiền. Trang result xác minh qua API, không suy ra paid từ query.
+Cọc chỉ mở cho pending_deposit chưa trả cọc. Thành công gọi confirmDeposit(state, bookingId, planBookingWork), chỉ đặt lịch, giữ slot và tạo jobs/reminders sau recheck. Đề xuất clash trả 409 RESOURCE_CONFLICT, session vẫn pending, booking/jobs/reminders giữ nguyên. Thiếu callback cần thiết thì mô tả 503 theo M02.
+Trả 70% kiểm đã cọc, chụp xong và có selection đã lưu hợp lệ, sau đó ghi booking.payment.balanceStatus. Fail giữ tài chính cũ. Gửi lại cùng kết quả trả trạng thái đã ghi, không cộng tiền hoặc tạo job lần nữa. Đổi kết quả đã chốt trả 409 PAYMENT_ALREADY_FINALIZED. Thử lại sau failed tạo session mới.
+
+## Reminders
+
+GET /api/me/reminders trả id, bookingId, scheduledAt, milestoneAt, channels, emailStatus và message của Customer hiện tại. Mốc nhắc là mốc sớm nhất, tính cả makeup, trừ settings.reminderOffsetHours (mặc định 24 giờ). Email mô phỏng với pending/sent/failed/cancelled. Tạo khi booking được xác nhận, đổi lịch thành công tính lại theo settings hiện hành, hủy thì đánh dấu cancelled. Trạng thái email không tự đổi theo đồng hồ máy.
+Mô tả callback đồng bộ planBookingWork({ state, previous, next, reminderAt }) trả đầy đủ { jobs, reminders } và giữ bản ghi booking khác. Phương án trong #29 là Tân viết và truyền callback vào confirmDeposit, Vinh đăng ký qua core cho route đổi/hủy của M02.
+
+## Jobs
+
+Dùng GET /api/me/jobs, GET/PATCH /api/jobs/{jobId} và POST /api/jobs/{jobId}/previews. Mô tả id, bookingId, assigneeId, taskType, startsAt, endsAt, location, status. Các loại makeup/shoot/edit và tiến độ pending → in_progress → completed. Chỉ Staff được giao xem/sửa. Staff phụ trách chụp/chỉnh của booking được upload theo contract. Mặc định bản nháp multipart/form-data, field file, một file/request, JPEG/PNG tối đa 5 MiB. Đánh dấu giới hạn là đề xuất nhóm. Lỗi file có thông báo tại field file. Preview hợp lệ vào cùng gallery.
+Đề xuất giao edit cho photographer, chỉ hoàn tất sau khi có selection và trả đủ, rồi cập nhật photosReady trên booking chung. Ghi rõ Nguyên cần xác nhận người phụ trách edit và tiến độ nào được giữ khi đổi lịch.
+
+## Gallery
+
+Dùng GET /api/bookings/{bookingId}/gallery, PUT /api/bookings/{bookingId}/gallery/selection và POST /api/bookings/{bookingId}/receive. Quota đọc từ catalogue theo booking.package.id, field đề xuất photoQuota, gói mẫu 30. PUT thay toàn bộ photoIds, mỗi ID phải thuộc booking, không trùng và trong quota. Cho lưu [] để bỏ chọn hết. Trả 70% cần chụp xong và selection đã lưu có ít nhất một ảnh hợp lệ. GET trả lại selection sau F5. Đề xuất trả canPayBalance, canReceive và blockingReasons.
+Khi đã trả đủ, photosReady và có finalFileUrl từ Admin G10, gọi receiveFinalFiles(state, bookingId, customerId) hiện có để chuyển completed. Gọi lại trả trạng thái hiện có. Mô tả quyền truy cập link giao ảnh theo contract.
+
+## Ví dụ checker và đầu ra
+
+Mỗi endpoint có method/path/role, quyền sở hữu, kiểu, giới hạn, request/response, điều kiện và lỗi áp dụng (400, 401, 403, 404, 409, 503 tùy endpoint). Thêm ít nhất một cặp request/response fenced http cho mỗi endpoint, dùng curl sh cho upload, demo-token placeholders theo FRONTEND.md và không có dấu ... trong request body. Thêm ## Changes từng file.
+Checker chạy README trước, các file theo tên và ví dụ từ trên xuống trên cùng mock normal mới. Để 05-bookings tạo GS-1024 rồi dùng cho cọc/jobs/gallery. 06-payments đứng trước 08–09 nên ví dụ trả 70% dùng fixture đã chụp và có selection. Nhận ảnh dùng fixture đủ điều kiện. Giữ GS-1026/GS-1027 cho M02, mô tả fixture clash riêng và fixture có ít nhất 31 preview. Ghi rõ fixture nào cần có trước và ví dụ nào biến đổi state.
+Bao phủ cọc fail/success/replay/clash, upload → gallery, selection và quota, trả 70% và receive. Ghi endpoint index, seed/preconditions và các giả định cần review trong handoff. Rà tĩnh request JSON, thứ tự ví dụ và coverage endpoint. Runtime checker ghi NOT RUN nếu chưa chạy trên mock tích hợp. Dừng ở diff tài liệu để tôi review và commit contract trước mock.
+
+Cuối lượt, báo file đã thay đổi, phần còn thiếu hoặc phụ thuộc Vinh/Nguyên, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```
+
+### 2026-12-01 · M03 · Áp dụng quyết định đã chốt cho contract
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.
+
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc file:// hoặc công nghệ PA2, áp dụng yêu cầu PA3 của tôi cho phần này: React/Vite trong client/, API-first và contract trước mock/React. Ghi mâu thuẫn để cập nhật mục PA3 trong quy tắc repo, rồi tiếp tục công việc. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.
+
+Nguồn dùng cho lượt này:
+- Issue #27: https://github.com/TLXT/gradstudio/issues/27
+- PR #28 của Nguyên: https://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)
+- Discussion #29: https://github.com/TLXT/gradstudio/discussions/29
+- Bối cảnh quyết định M03 của Tân: https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601
+
+## Mục tiêu và phạm vi
+
+Soạn contract M03 trước mock và React theo tiêu chí 5 và 9. Chỉ sửa docs/api/06-payments.md, 07-reminders.md, 08-jobs.md, 09-gallery.md, docs/handoffs/tan.md và entry của tôi trong brief.md/AI-LOG.md theo quy ước repo. Dùng tên file tương đương đã có. Gửi bảng endpoint cho Vinh ghép docs/api/README.md qua handoff.
+
+Đọc docs/api/05-bookings.md, mock/handlers/bookings.mjs, mock/lib/booking-transitions.mjs, mock/lib/m02-routes.mjs và docs/handoffs/nguyen.md trong PR #28 hoặc ref sẵn có. Discussion #29 dùng để tra cứu. TÔI ĐÃ CHỐT các quyết định dưới đây cho M03. Áp dụng ngay kể cả khi không mở được GitHub hoặc chưa có phản hồi. Nếu repo đã có interface chung tương đương, giữ tương thích và ghi mapping. Thiếu core chỉ ảnh hưởng việc chạy tích hợp, vẫn hoàn thành đủ bốn contract. Cuối lượt ghi mục “Điểm nối tích hợp” với file, interface và mapping cụ thể, bỏ mục “Cần nhóm xác nhận” cho các quyết định này.
+
+## Quy ước API và booking chung
+
+Dùng relative /api, Bearer token, số nguyên VND do API quyết định và thời gian ISO 8601 có múi giờ. Customer chỉ thao tác booking của mình. Staff chỉ xem/cập nhật job được giao. API trả dữ liệu sau thao tác. G7 dùng GET /api/bookings và GET /api/bookings/{bookingId} của M02, với package, schedule, resourceLabels, payment và status. Booking ngoài quyền sở hữu trả 404 theo M02. Một booking chung từ G6 tới G10.
+Auth dùng Authorization: Bearer <token>, dùng core chung và token demo còn dùng được sau restart. Map linh → customer-linh, mai → staff-mai, tuan → staff-tuan. Dùng ID Thảo/Superadmin có sẵn trong seed. Phân quyền theo role và quyền sở hữu/giao việc.
+Nếu core đã có envelope, giữ schema đó. Nếu chưa, contract M03 dùng { "error": { "code": "...", "message": "...", "fields": {}, "conflicts": [] } }, trong đó fields/conflicts là tùy chọn, chỉ trả khi áp dụng. Map M02Error.fieldErrors vào error.fields và giữ M02Error.conflicts trong error.conflicts. Ghi các mã lỗi và ví dụ tương ứng.
+Dùng router chung hiện có. Nếu chưa có, chốt BrowserRouter với /payments/test/:paymentId và /payments/result/:paymentId. Export m03Routes cùng shape { method, path, roles, handle } của M02 để core ghép với m02Routes. Chốt multipart/form-data với field file, một JPEG/PNG mỗi request, tối đa 5 MiB. Ghi các điểm nối này trong handoff.
+
+## Payments
+
+Dùng POST /api/bookings/{bookingId}/payments, POST /api/payments/{paymentId}/test-result và GET /api/payments/{paymentId}. Khởi tạo kind=deposit hoặc balance. Mô tả session gồm id, bookingId, kind, amount, currency và status pending/succeeded/failed. Response có targetUrl và returnUrl theo router thực tế. API quyết định số tiền. Trang result xác minh qua API, không suy ra paid từ query.
+Cọc chỉ mở cho pending_deposit chưa trả cọc. Thành công gọi confirmDeposit(state, bookingId, planBookingWork), chỉ đặt lịch, giữ slot và tạo jobs/reminders sau recheck. Khi clash, trả 409 RESOURCE_CONFLICT, session vẫn pending, booking/jobs/reminders giữ nguyên. Thiếu callback cần thiết thì mô tả 503 theo M02.
+Trả 70% kiểm đã cọc, chụp xong và có selection đã lưu hợp lệ, sau đó ghi booking.payment.balanceStatus. Fail giữ tài chính cũ. Gửi lại cùng kết quả trả trạng thái đã ghi, không cộng tiền hoặc tạo job lần nữa. Đổi kết quả đã chốt trả 409 PAYMENT_ALREADY_FINALIZED. Thử lại sau failed tạo session mới.
+
+## Reminders
+
+GET /api/me/reminders trả id, bookingId, scheduledAt, milestoneAt, channels, emailStatus và message của Customer hiện tại. Mốc nhắc là mốc sớm nhất, tính cả makeup, trừ settings.reminderOffsetHours (mặc định 24 giờ). Email mô phỏng với pending/sent/failed/cancelled. Tạo khi booking được xác nhận, đổi lịch thành công tính lại theo settings hiện hành, hủy thì đánh dấu cancelled. Trạng thái email không tự đổi theo đồng hồ máy.
+Mô tả callback đồng bộ planBookingWork({ state, previous, next, reminderAt }) trả đầy đủ { jobs, reminders } và giữ bản ghi booking khác. Tân viết và truyền callback vào confirmDeposit, Vinh đăng ký qua core cho route đổi/hủy của M02.
+
+## Jobs
+
+Dùng GET /api/me/jobs, GET/PATCH /api/jobs/{jobId} và POST /api/jobs/{jobId}/previews. Mô tả id, bookingId, assigneeId, taskType, startsAt, endsAt, location, status. Các loại makeup/shoot/edit và tiến độ pending → in_progress → completed. Chỉ Staff được giao xem/sửa. Staff phụ trách chụp/chỉnh của booking được upload theo contract. Dùng multipart/form-data, field file, một file/request, JPEG/PNG tối đa 5 MiB. Đây là giới hạn kỹ thuật M03. Lỗi file có thông báo tại field file. Preview hợp lệ vào cùng gallery.
+Giao edit cho photographer của booking. Chỉ hoàn tất sau khi có selection và trả đủ, rồi cập nhật photosReady trên booking chung. Khi đổi lịch thành công, giữ tiến độ job nếu taskType, assigneeId, startsAt, endsAt và location đều giữ nguyên. Nếu một trong các trường thay đổi, đưa job đó về pending. Khi đổi lịch thất bại, giữ nguyên toàn bộ jobs/reminders. Khi hủy, job không còn cập nhật được và reminder thành cancelled.
+
+## Gallery
+
+Dùng GET /api/bookings/{bookingId}/gallery, PUT /api/bookings/{bookingId}/gallery/selection và POST /api/bookings/{bookingId}/receive. Quota đọc từ catalogue theo booking.package.id, field photoQuota trên package, gói mẫu lưu 30 trong catalogue. PUT thay toàn bộ photoIds, mỗi ID phải thuộc booking, không trùng và trong quota. Cho lưu [] để bỏ chọn hết. Trả 70% cần chụp xong và selection đã lưu có ít nhất một ảnh hợp lệ. GET trả lại selection sau F5. Trả canPayBalance, canReceive và blockingReasons.
+Khi đã trả đủ, photosReady và có finalFileUrl từ Admin G10, gọi receiveFinalFiles(state, bookingId, customerId) hiện có để chuyển completed. Gọi lại trả trạng thái hiện có. Mô tả quyền truy cập link giao ảnh theo contract.
+
+## Ví dụ checker và đầu ra
+
+Mỗi endpoint có method/path/role, quyền sở hữu, kiểu, giới hạn, request/response, điều kiện và lỗi áp dụng (400, 401, 403, 404, 409, 503 tùy endpoint). Thêm ít nhất một cặp request/response fenced http cho mỗi endpoint, dùng curl sh cho upload, demo-token placeholders theo FRONTEND.md và không có dấu ... trong request body. Thêm ## Changes từng file.
+Checker chạy README trước, các file theo tên và ví dụ từ trên xuống trên cùng mock normal mới. Để 05-bookings tạo GS-1024 rồi dùng cho cọc/jobs/gallery. 06-payments đứng trước 08–09 nên ví dụ trả 70% dùng fixture đã chụp và có selection. Nhận ảnh dùng fixture đủ điều kiện. Giữ GS-1026/GS-1027 cho M02, mô tả fixture clash riêng và fixture có ít nhất 31 preview. Ghi rõ fixture nào cần có trước và ví dụ nào biến đổi state.
+Bao phủ cọc fail/success/replay/clash, upload → gallery, selection và quota, trả 70% và receive. Ghi endpoint index, seed/preconditions và các quyết định thực tế và mapping tích hợp trong handoff. Rà tĩnh request JSON, thứ tự ví dụ và coverage endpoint. Runtime checker ghi NOT RUN nếu chưa chạy trên mock tích hợp. Dừng ở diff tài liệu để tôi review và commit contract trước mock.
+
+Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```
+
+### 2026-12-02 · M03 · Review và commit React G7
+
+```text
+Tôi cho phép bạn tạo commit cục bộ cho Bước 3 trên nhánh feature/pa3-m03-tan. Giữ các thay đổi ngoài phạm vi đang có. Không push hay merge.\
+\
+1\. Rà và commit Bước 3 — React G7.\
+\- Kiểm tra nhánh, git status và diff. Xác nhận commit contract 003c0d1 và mock bb00afe có trong lịch sử nhánh.\
+\- Xác minh diff G7 có màn Lịch chụp của tôi, nhắc lịch và luồng cọc 30%. Nếu hiện chỉ có nền React/Vite, hoàn tất phần G7 còn thiếu trước khi gọi bước này là xong.\
+\- Chạy npm.cmd ci và npm.cmd run build trong client/. Nếu mock chung chưa chạy, vẫn kiểm build và ghi luồng G7 qua HTTP/browser là NOT RUN. Ghi kết quả thực tế vào handoff và AI log.\
+\- Stage theo từng file thuộc G7 và nền client cần thiết cho G7, cùng handoff/log liên quan. Chạy git diff --cached --check và xem git diff --cached --stat. Commit với message:\
+&#x20; M03: add customer bookings, reminders and deposit flow\
+\- Báo SHA commit G7. Nếu commit G7 đã có, dùng SHA hiện tại của commit đó.
+```
+
+### 2026-12-01 · M03 · Yêu cầu triển khai mock
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.\
+\
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc file:// hoặc công nghệ PA2, áp dụng yêu cầu PA3 của tôi cho phần này: React/Vite trong client/, API-first và contract trước mock/React. Ghi mâu thuẫn để cập nhật mục PA3 trong quy tắc repo, rồi tiếp tục công việc. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.\
+\
+Nguồn dùng cho lượt này:\
+\- Issue #27: https\://github.com/TLXT/gradstudio/issues/27\
+\- PR #28 của Nguyên: https\://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)\
+\- Discussion #29: https\://github.com/TLXT/gradstudio/discussions/29\
+\- Bối cảnh quyết định M03 của Tân: https\://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601\
+\
+Thực hiện riêng MOCK M03 theo contract đã commit. Được sửa mock/handlers/{payments,reminders,jobs,gallery}.mjs, seed tương ứng trong mock/data/, handoff và log của tôi; dùng tên thực tế đã thống nhất. Chưa viết frontend. docs/api chỉ đọc; nếu cần sửa schema, báo riêng trước.\
+Chỉ dùng Node built-ins. Đọc core/state/auth/error/mode wrappers của Vinh và booking-transitions của Nguyên, dùng đúng interface thực tế. Không tạo server, user store hoặc booking store riêng; gửi handler exports/registration cho Vinh. Nếu cần core/helper mới, chỉ rõ yêu cầu và phần phụ thuộc, không tự sửa file chung ngoài phạm vi.\
+Init payment lấy số tiền/điều kiện từ booking/package; trả target/return theo contract. Test success/failure và result phải cập nhật RAM một lần theo session; deposit success đi qua resource recheck/booking transition chung, không giữ slot trước đó; fail không đổi booking thành Đã đặt lịch. Remaining70 có preconditions đúng. Nhận ảnh kiểm đủ điều kiện contract rồi cập nhật booking chung Hoàn thành.\
+Jobs lọc đúng staff, update progress/upload preview vào cùng gallery khách; selection chặn vượt quota, lưu server state, nhắc lịch phản ánh settings chung và status từ API. Restart reset RAM theo thiết kế, token ổn định dùng core; đừng ghi giao dịch xuống seed file. Seed ID khớp chung và có>=31preview cho biên30/31, không tạo trước GS-1024 nếu flowG6 cần tạo nó.\
+Handlers tương thích normal/slow/error/empty của core, kể cả nested arrays[] và object detail còn tồn tại. Không bypass role, không tạo polling. Response fields/status phải đúng contract.\
+Chuẩn bị kiểm thử hành vi có ý nghĩa cho transitions/payment fail-success-replay/quota/permissions/receive; không ghi test chỉ lặp lại implementation. Chỉ chạy khi prerequisites có, ghi kết quả thật. Handoff ghi exact export/signature, registration, seed IDs và bước tái hiện; báo mọi điểm BLOCKED/NOT RUN.\
+\
+Điểm nối đã đối chiếu: confirmDeposit(state, bookingId, planBookingWork) và receiveFinalFiles(state, bookingId, customerId) thuộc M02. Dùng callback đồng bộ planBookingWork({ state, previous, next, reminderAt }) trả cả { jobs, reminders } và giữ dữ liệu booking khác. Tân cung cấp callback, bàn giao để Vinh nối vào core dùng chung cho đổi/hủy. Áp dụng chính xác cách xử lý clash, email status, đổi/hủy và quyền staff trong contract đã commit. Trả 70% cập nhật balanceStatus, hoàn tất edit cập nhật photosReady, finalFileUrl do M02/G10 lưu.\
+Checker: dùng bản gốc đã đối chiếu (PR #28 có bản .mjs), Node 18+ cho checker. Chạy toàn bộ examples trên mock normal vừa khởi động, xem FAIL, notes và coverage; giữ GS-1024 do G6 tạo, fixture riêng cho 70%, nhận ảnh, clash và 31 preview. Nếu core hoặc checker toàn repo chưa sẵn sàng, chạy các kiểm được trong phạm vi và ghi blocker chính xác.\
+\
+Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```
+
+### 2026-12-02 · M03 · Commit contract và triển khai mock
+
+```text
+Tôi cho phép bạn tạo một commit cục bộ chỉ chứa bốn contract M03 đã soạn. Tiếp tục ngay sang mock sau khi commit.\
+\
+1\. Kiểm tra đang ở feature/pa3-m03-tan. Đọc lại bốn file contract Payments, Reminders, Jobs và Gallery để bảo đảm chúng dùng các quyết định M03 tôi đã chốt. Stage đúng bốn file bằng tên thực tế trong checkout. Chạy git diff --cached --check và kiểm danh sách staged. Sau đó commit với message:\
+&#x20;  M03: define payments reminders jobs gallery contracts\
+\
+2\. Ghi SHA của commit contract. Tiếp tục viết handler, callback planBookingWork, seed và export m03Routes theo contract vừa commit. Đọc helper booking và registry M02 từ ref ad1405a mà không đổi nhánh. Dùng interface hiện có của PR #28. Nếu checkout chưa có core M01, viết và kiểm phần M03 chạy độc lập bằng Node built-ins. Test có thể truyền state và helper qua interface để kiểm logic. Không dựng thêm server, auth hay booking store riêng.\
+\
+3\. Chạy các kiểm thử hành vi có thể chạy thật. Ghi riêng NOT RUN cho checker HTTP toàn repo và kiểm thử bốn mode nếu checkout vẫn thiếu server nối chung. Handoff ghi tên export, chữ ký callback và nơi cần đăng ký để tích hợp. Trả SHA commit contract, danh sách file mock đã viết và kết quả kiểm thực tế. Giữ phần mock ở working tree để tôi review. Không push hay merge.
+```
+
+### 2026-12-02 · M03 · Điều tra lần chạy checker HTTP
+
+```text
+Tiếp tục M03 từ lỗi checker mới nhất. Checker đã đọc 40 ví dụ nhưng chưa có Demo accounts, ví dụ sign-in và API index. Request không cần token bị ECONNREFUSED ở localhost:3001.\
+\
+Kiểm tra checkout, refs và địa chỉ mock thực tế. Nếu nền chung đã có, dùng đúng auth và thông tin tài khoản demo từ seed. Hoàn thiện mục Demo accounts trong FRONTEND.md, cặp ví dụ HTTP đăng nhập và bảng method/path trong docs/api/README.md, giữ nội dung có sẵn. Kiểm tra route login thật, danh tính linh/mai/tuan/thao và các endpoint M02 mà ví dụ M03 gọi. Giữ nguyên checker và token placeholders.\
+\
+Nếu checkout còn thiếu core, tiếp tục viết và chạy kiểm thử handler/callback/seed M03 theo contract đã commit. Ghi chính xác file hoặc interface chung còn thiếu. Nếu đã có server tích hợp, khởi động mock normal mới, xác nhận port đang lắng nghe rồi chạy:\
+node docs/pa3/requirements/contract-check.mjs --base http\://localhost:3001\
+\
+Báo lần chạy nào thực sự gửi request và nhận status/body, lỗi nào thuộc setup, lỗi nào là API lệch contract. Không lặp lại kết luận BLOCKED cho cả phần mock nếu chỉ thiếu runtime tích hợp.
+```
+
+### 2026-12-02 · M03 · Review và commit mock
+
+```text
+Tiếp tục từ kết quả M03: 40/40 ví dụ replay trực tiếp và 51 test pass.\
+\
+1\. Review diff mock M03, kiểm tra commit contract đã có trước đó và chạy lại bộ test. Tôi cho phép tạo một commit cục bộ cho mock M03, gồm handler, callback, seed, test và các phần handoff/log của lượt này. Stage theo từng file, chạy git diff --cached --check và báo SHA sau khi commit. Không push hay merge.\
+\
+2\. Fetch và kiểm các ref tích hợp hiện có. Nếu đã có mock/server.mjs và core auth, đăng ký route M03 và planBookingWork theo interface thực tế. Đồng bộ bảng Demo accounts, ví dụ đăng nhập và API index với tài khoản và route thật. Giữ nguyên checker và token placeholders.\
+\
+3\. Nếu core vẫn chưa có trong các ref, hoàn thành phần chuẩn bị tích hợp có thể làm ngay: lập bảng method/path, export handler, vị trí nối callback và ID seed dùng thật. Ghi chính xác file còn thiếu. Giữ kết quả handler là PASS và phần HTTP tích hợp là NOT RUN. Không lặp lại kết luận toàn bộ M03 bị chặn.\
+\
+4\. Khi server tích hợp chạy được, khởi động mock normal mới, xác nhận port đang lắng nghe rồi chạy checker gốc. Báo số ví dụ thực sự nhận status/body và lỗi nào còn lại. Tách lượt chạy checker khỏi lượt kiểm browser vì checker làm thay đổi state.
+```
+
+### 2026-12-02 · PA3 · Khôi phục nền frontend
+
+```text
+Sửa lỗi không chạy được frontend PA3 trên nhánh feature/pa3-m03-tan. Tại root repo, Test-Path client/package.json và Test-Path client/package-lock.json đều trả False. Contract M03 đã commit ở 003c0d1, mock M03 ở bb00afe.\
+\
+1\. Kiểm tra git status, nhánh và các ref PA3 hiện có. Nếu có nền React/Vite dùng được, ưu tiên tái sử dụng package.json, lockfile, cấu hình Vite và app entry từ cùng một ref. Giữ các file client/src hiện có và thay đổi đang làm. Báo ref đã lấy.\
+\
+2\. Nếu các ref chưa có nền frontend, tôi cho phép bạn tạo nền React/Vite tối thiểu trong client/ để cả nhóm dùng chung. Giữ cấu trúc client/src/features hiện có. Tạo package.json, app entry và script dev/build/preview. Dùng React Router và một cấu hình Vite proxy /api đến port 3001 cho cả dev lẫn preview. Tạo package-lock.json bằng npm.cmd install trong client/. Chưa cần triển khai trọn G7 trong lượt sửa nền này.\
+\
+3\. Trên Windows, dùng npm.cmd. Chạy npm.cmd ci, npm.cmd run build, rồi khởi động dev và kiểm URL Local thực sự trả trang. Nếu mock chung chưa chạy, vẫn kiểm frontend khởi động được và ghi riêng phần gọi API G7 là NOT RUN. Giữ nguyên contract, mock và checker. Không push hay merge.\
+\
+Cuối lượt, báo file đã tạo hoặc lấy lại, nguồn của nền frontend, kết quả ci/build/dev và URL Local đã kiểm.
+```
+
+### 2026-12-02 · M03 · Frontend G7
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.\
+\
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc file:// hoặc công nghệ PA2, áp dụng yêu cầu PA3 của tôi cho phần này: React/Vite trong client/, API-first và contract trước mock/React. Ghi mâu thuẫn để cập nhật mục PA3 trong quy tắc repo, rồi tiếp tục công việc. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.\
+\
+Nguồn dùng cho lượt này:\
+\- Issue #27: https\://github.com/TLXT/gradstudio/issues/27\
+\- PR #28 của Nguyên: https\://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)\
+\- Discussion #29: https\://github.com/TLXT/gradstudio/discussions/29\
+\- Bối cảnh quyết định M03 của Tân: https\://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601\
+\
+Điều kiện và phạm vi: dùng contract rồi mock đã commit theo thứ tự. Chỉ sửa feature M03 được giao và handoff/log của tôi. Giữ docs/api và mock ở chế độ chỉ đọc. Dùng React Router, auth hook và API client chung, chỉ gọi relative /api đã có contract và gửi Bearer qua client. Nếu thiếu endpoint hoặc interface, nêu chính xác và tiếp tục phần độc lập. Không thêm dependency, sửa lockfile, router hoặc core chung.\
+Nghiệm thu chung: dữ liệu nghiệp vụ từ API, route trực tiếp/F5/Back và role guard, loading/error có Retry/empty kể cả danh sách lồng, label và lỗi 400 theo field, giữ input và chống gửi đôi. Kiểm 360/768/1280 px, không tràn ngang, một h1, heading đúng cấp, link/button semantic, mục bấm đứng riêng ≥44 px ở 360 px và asset cục bộ. Ghi kết quả chạy thật.\
+\
+Thực hiện FRONTEND G7 của M03 trên nền hiện có: customer-bookings/, customer-reminders/, payments/ trong client/src/features/, handoff/log của tôi. docs/api và mock chỉ đọc; không sửa router/config/auth/API client chung. Đọc đúng contract đã commit và exports dùng chung, báo thiếu endpoint thay vì tự thêm.\
+Lịch khách có list/detail và navigation thật, dữ liệu/current status từ API; hiển thị package/makeup13–14/shoot14–16/phòng/giá/cọc/còn lại theo response, không hỏi xác nhận giờ lần2. Nhắc lịch có when/channels/email status API, kể cả nested empty/loading/error+Retry.\
+Payment initiation lấy session và target/return từ API, mở trang test trong app có nhãn rõ và hai kết quả success/failure. Dùng cùng cấu trúc cho30% và70% sau này; result luôn kiểm qua API, không tin query success=true hoặc tự set Đã đặt lịch. Session không có/hết điều kiện hiển thị thông báo và lối quay về. Xử lý pending, errors, retry, chống gửi đôi; failure vẫn Chờ cọc30%, success chỉ phản ánh booking trả về sau recheck. Update từ API không cần reload toàn trang.\
+Xuất routes/props/signatures để Vinh đăng ký; handoff ghi paths thật, role, G, endpoints, seed route và route chỉ tồn tại sau initiation. Không thêm nút đổi role hoặc nút reset demo.\
+Kiểm normal/fail-success, direct route/F5/back/auth, loading/error/empty và build nếu có thể; nêu rõ checks không chạy được. Cuối lượt báo diff ngoài phạm vi nếu phát hiện; không commit/push.\
+\
+Dùng GET /api/bookings và GET /api/bookings/{bookingId} của PR #28 khi đã được tích hợp. Dùng đúng payment result, session/target/return và reminder fields trong contract M03 đã commit. Giữ đúng câu chuyện GS-1024, Phòng B, makeup 13–14h, chụp 14–16h, giá 1.800.000đ, cọc 540.000đ, còn 1.260.000đ bằng response từ API.\
+\
+Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```
+
+### 2026-12-02 · M03 · Frontend G8
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.\
+\
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc file:// hoặc công nghệ PA2, áp dụng yêu cầu PA3 của tôi cho phần này: React/Vite trong client/, API-first và contract trước mock/React. Ghi mâu thuẫn để cập nhật mục PA3 trong quy tắc repo, rồi tiếp tục công việc. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.\
+\
+Nguồn dùng cho lượt này:\
+\- Issue #27: https\://github.com/TLXT/gradstudio/issues/27\
+\- PR #28 của Nguyên: https\://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)\
+\- Discussion #29: https\://github.com/TLXT/gradstudio/discussions/29\
+\- Bối cảnh quyết định M03 của Tân: https\://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601\
+\
+Điều kiện và phạm vi: dùng contract rồi mock đã commit theo thứ tự. Chỉ sửa feature M03 được giao và handoff/log của tôi. Giữ docs/api và mock ở chế độ chỉ đọc. Dùng React Router, auth hook và API client chung, chỉ gọi relative /api đã có contract và gửi Bearer qua client. Nếu thiếu endpoint hoặc interface, nêu chính xác và tiếp tục phần độc lập. Không thêm dependency, sửa lockfile, router hoặc core chung.\
+Nghiệm thu chung: dữ liệu nghiệp vụ từ API, route trực tiếp/F5/Back và role guard, loading/error có Retry/empty kể cả danh sách lồng, label và lỗi 400 theo field, giữ input và chống gửi đôi. Kiểm 360/768/1280 px, không tràn ngang, một h1, heading đúng cấp, link/button semantic, mục bấm đứng riêng ≥44 px ở 360 px và asset cục bộ. Ghi kết quả chạy thật.\
+\
+Thực hiện riêng frontend G8 trong client/src/features/staff-jobs/ cùng assets/styles thực sự cần, handoff và log của tôi. Dùng contract jobs/gallery hiện có; docs/api và mock chỉ đọc; không sửa config/router/auth chung, gửi route exports cho Vinh.\
+Staff xem list/detail công việc của chính tài khoản: when/where/task/booking/progress từ API, trạng thái chuyển hợp lệ theo contract. Mai không xem/sửa việc Tuấn và ngược lại theo quyền API. Có link quay lại/home thật, direct/F5/Back hoạt động sau đăng ký router.\
+Update job và upload preview bằng form có label hiện rõ, validation trước gửi theo contract. File sai MIME/size bị chặn trước request và có lỗi cạnh field; server400 ánh xạ field/aria-describedby, giữ input có thể giữ được, chặn submit đôi. Với file input không được giả lập browser cho phép gán lại file; lỗi phải giữ lựa chọn nếu browser còn giữ và hướng dẫn chọn lại khi cần.\
+Upload hợp lệ cập nhật gallery booking chung theo API, không tạo gallery cục bộ riêng; ảnh dùng asset local/bundled hoặc đường dẫn API nội bộ theo contract. Mỗi data area có loading/error+Retry/empty, không fallback sang array hardcode.\
+Kiểm normal/invalid file/400/slow double-click/role/direct routes/build khi có thể; ghi setup và kết quả thật, không tự đánh PASS cho kiểm bằng tay chưa chạy. Báo route/endpoint/export và phần cần tích hợp.\
+\
+Dùng staff IDs và job/preview endpoint đã commit. Kiểm ma trận phân quyền Mai/Tuấn, xác nhận preview do Staff upload hiện trong gallery của Linh sau đổi tài khoản, trên cùng mock chưa restart. Kiểm mime/size theo contract hiện hành, áp dụng JPEG/PNG 5 MiB nếu bản đã duyệt dùng đúng mức này.\
+\
+Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```
+
+### 2026-12-02 · M03 · Frontend G9
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.\
+\
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc file:// hoặc công nghệ PA2, áp dụng yêu cầu PA3 của tôi cho phần này: React/Vite trong client/, API-first và contract trước mock/React. Ghi mâu thuẫn để cập nhật mục PA3 trong quy tắc repo, rồi tiếp tục công việc. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.\
+\
+Nguồn dùng cho lượt này:\
+\- Issue #27: https\://github.com/TLXT/gradstudio/issues/27\
+\- PR #28 của Nguyên: https\://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)\
+\- Discussion #29: https\://github.com/TLXT/gradstudio/discussions/29\
+\- Bối cảnh quyết định M03 của Tân: https\://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601\
+\
+Điều kiện và phạm vi: dùng contract rồi mock đã commit theo thứ tự. Chỉ sửa feature M03 được giao và handoff/log của tôi. Giữ docs/api và mock ở chế độ chỉ đọc. Dùng React Router, auth hook và API client chung, chỉ gọi relative /api đã có contract và gửi Bearer qua client. Nếu thiếu endpoint hoặc interface, nêu chính xác và tiếp tục phần độc lập. Không thêm dependency, sửa lockfile, router hoặc core chung.\
+Nghiệm thu chung: dữ liệu nghiệp vụ từ API, route trực tiếp/F5/Back và role guard, loading/error có Retry/empty kể cả danh sách lồng, label và lỗi 400 theo field, giữ input và chống gửi đôi. Kiểm 360/768/1280 px, không tràn ngang, một h1, heading đúng cấp, link/button semantic, mục bấm đứng riêng ≥44 px ở 360 px và asset cục bộ. Ghi kết quả chạy thật.\
+\
+Thực hiện riêng FRONTEND G9 trong client/src/features/customer-gallery/ và bổ sung payments/ đã có nếu cần dùng cho70%; handoff/log của tôi. Contract/mock chỉ đọc. Không tạo gateway riêng, không sửa file chung; gửi routes/exports cần Vinh tích hợp.\
+Gallery theo booking lấy previews/quota/selection từ API. Cho chọn/bỏ chọn/lưu/chọn lại theo contract, dùng checkbox hoặc control semantic với nhãn/focus rõ. Quota mặc định của gói30 là dữ liệu API, không hardcode giới hạn trong component. Chặn ảnh thứ31 khi đã chọn30, giải thích rõ và không tăng count; sau lưu/F5 lựa chọn đọc lại từ API.\
+Các giới hạn và lỗi400 của selection map vào form; giữ draft khi lỗi, chặn gửi đôi. Phân biệt draft chưa lưu và selection server nếu UI có cả hai. Nested gallery empty phải có thông báo và lối phù hợp.\
+Sau chụp và chọn ảnh theo preconditions contract, thanh toán phần còn lại70% qua cùng initiation/test/result. Không tự tính hoặc tự set paid từ query; failure giữ trạng thái tài chính trước đó, success đọc result API.\
+Chưa đủ thanh toán/chưa final link/chưa hoàn tất ảnh hoặc điều kiện contract khác: không cho Nhận ảnh, giải thích điều kiện thiếu. Sau Admin thêm link và mọi điều kiện đủ, Nhận ảnh gọi API rồi cập nhật Hoàn thành từ response. Link file phải mở được theo nguồn nội bộ/local nhóm đã thống nhất, không dẫn tới # hay mạng ngoài bắt buộc.\
+Kiểm quota30/31 với>=31preview thật, F5, remainder fail-success, receive trước/sau đủ điều kiện, direct route/role/modes và build nếu được. Báo đúng phần BLOCKED bởi API/Admin, không tự chỉnh contract hay giả trạng thái để demo.\
+\
+Đối chiếu booking.payment.balanceStatus, photosReady và finalFileUrl với M02. Nếu contract đã duyệt cho lưu [], kiểm cả bỏ chọn hết và điều kiện 70% bị chặn. Kiểm phải dùng cùng booking với G8 và G10. Receive đọc trạng thái từ API ứng với receiveFinalFiles, kể cả thử bấm lại. Kiểm link giao ảnh thực sự mở được khi chặn mạng ngoài.\
+\
+Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```
+
+### 2026-12-02 · M03 · Rà soát trước commit Bước 5
+
+```text
+Tôi cho phép tạo một commit cục bộ cho Bước 5 — React G9 trên nhánh feature/pa3-m03-tan.\
+\
+Kiểm tra nhánh, git status và diff. Rà G9 gồm gallery, lưu lựa chọn ảnh, thanh toán 70% qua luồng payment dùng chung và thao tác Nhận ảnh. Chạy npm.cmd run build trong client/. Nếu mock tích hợp chưa chạy, ghi kiểm thử HTTP/browser là NOT RUN.\
+\
+Stage đúng phần G9, route và handoff/log liên quan. Nếu file dùng chung chứa thay đổi khác, chỉ stage các hunk G9. Chạy git diff --cached --check, xem git diff --cached --stat rồi commit:\
+M03: complete gallery selection balance payment and receipt\
+\
+Báo SHA, file đã commit và kết quả build. Nếu G9 đã có commit, báo SHA hiện tại. Giữ nguyên các thay đổi ngoài G9. Không push hay merge.
 ```

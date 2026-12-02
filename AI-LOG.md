@@ -1067,3 +1067,102 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Review:** Chưa commit/push/merge/comment GitHub; chưa ghi nhận xác nhận nhóm.
   Baseline ba gói **CHƯA ĐỦ DỮ LIỆU**, thiếu M03. Dừng P03; xem
   [handoff](docs/handoffs/vinh.md#pa3-m01-p03) để gửi owner review.
+
+### 2026-12-01 · M03 · Contract G7–G9
+
+- **Tool** Codex, Git chỉ đọc, PowerShell, Python và pypdf.
+- **Asked for** Thực hiện M03 theo rubric, final brief và thứ tự contract → mock → frontend. Prompt thật nằm trong mục PA#3 của `brief.md`.
+- **Changed** Soạn bốn contract payments, reminders, jobs và gallery, kèm `Changes` mỗi tệp. Handoff ghi route đề xuất, 11 endpoint M03, điểm nối thực tế từ ref M02 và các quyết định chờ nhóm xác nhận. Đặt ca trả 70% và nhận ảnh trong ví dụ gallery sau khi có preview và lựa chọn để checker có thể chạy xuyên suốt GS-1024.
+- **Rejected** Chưa có phản hồi review hay thay đổi bị từ chối trong lượt này.
+- **Checks** Nhánh `feature/pa3-m03-tan` ở `cc6b027`, vẫn là PA2. Đã đọc rubric và final brief trong ref M02 `ad1405a`, đối chiếu booking/transitions/settings và cú pháp checker. Kiểm tra tĩnh 24 cặp ví dụ, phủ 11 method/path mới và 2 method/path M02 được gọi lại. JSON request và cú pháp ví dụ upload hợp lệ ở mức tĩnh. Blob WebP dùng trong ví dụ có ở ref M02, đúng định dạng và trong giới hạn. `git diff --check` không báo lỗi. **NOT RUN** checker HTTP, mock, các mode, build, route/trình duyệt và W3C. Bản nháp chờ review và commit trước mock.
+
+### 2026-12-01 · M03 · Rà và cập nhật contract theo yêu cầu chi tiết
+
+- **Tool** Codex, Git chỉ đọc, PowerShell, Python, pypdf và công cụ web.
+- **Asked for** Rà bốn resource contract G7–G9 với source M02, đổi tên và trường theo yêu cầu chi tiết, mô tả các fixture dành riêng cùng bảng endpoint cho Vinh. Yêu cầu thực tế từ tệp đính kèm có trong `brief.md`.
+- **Changed** Dùng `targetUrl` trong payment, thêm kết quả replay/clash, chuyển nhắc lịch và danh sách job sang `/api/me/...`, chuyển Nhận ảnh về `/api/bookings/{bookingId}/receive`, giới hạn JPEG/PNG và thêm `blockingReasons`. Handoff có envelope lỗi dự thảo giữ thông tin từ M02, 11 hàng cho index và preconditions cho bốn fixture GS-1030–GS-1033.
+- **Rejected** Bản nháp trước đặt ví dụ trả 70% và nhận ảnh sau lựa chọn trên GS-1024. Lượt này thay bằng fixture riêng theo yêu cầu chi tiết để 06 có dữ liệu 70% trước khi checker tới 08–09, và 09 tự thử được thao tác nhận ảnh.
+- **Checks** Đã đọc lại các phần liên quan trong rubric và brief, đối chiếu `05-bookings.md`, handler, transitions, registry và handoff trong `ad1405a`. Công cụ web không tải được Issue #27, PR #28 và Discussion #29, nên điều kiện chưa xác nhận dùng phương án từ yêu cầu đính kèm. Kiểm tra tĩnh 38 cặp, đủ 11 endpoint M03 và 2 endpoint M02, gồm JSON, cú pháp upload, tên token, thứ tự ví dụ phụ thuộc và biên 30/31 ID duy nhất. Đã đối chiếu prompt lưu với tệp đính kèm, `git diff --check` không báo lỗi. **NOT RUN** HTTP checker, fixture trên mock tích hợp, bốn mode, build, trình duyệt và W3C.
+
+### 2026-12-01 · M03 · Áp dụng quyết định đã chốt cho contract
+
+- **Tool** Codex, Git chỉ đọc, PowerShell, Python, pypdf và công cụ web.
+- **Asked for** Áp dụng các quyết định Tân đã chốt cho payments, reminders, jobs và gallery, bàn giao mapping triển khai và dừng trước mock. Prompt nguyên văn từ tệp đính kèm nằm trong `brief.md`.
+- **Changed** Tách `/payments/test/:paymentId` và `/payments/result/:paymentId`, chuẩn hóa mapping lỗi của M02 và ghi điểm nối `m03Routes`, auth, multipart và callback. Chốt cập nhật job theo năm trường khi đổi lịch, xử lý hủy, người chỉnh ảnh, hạn upload và lookup `photoQuota`. Gallery đọc tiến độ job chỉnh hiện tại để tránh cho nhận ảnh khi M02 còn cờ `photosReady` cũ sau đổi lịch.
+- **Review** Yêu cầu mới thay các mục chờ xác nhận ở bản trước bằng quyết định M03 đã chốt. Handoff ghi riêng các thành phần tích hợp chưa hiện diện trong checkout.
+- **Checks** Đã đọc AGENTS.md, rubric/brief PA3 và code, registry, fixture, handoff M02 tại `ad1405a`. Discussion #29 không tải được trong lần tra cứu. Python xác minh 40 cặp, 11 endpoint M03, 2 endpoint M02, JSON/curl, URL thanh toán, lịch nhắc 24 giờ, thứ tự seed/mutation, biên 30/31, mapping ID demo M02 và bản prompt lưu nguyên văn. `git diff --check` trả mã 0. **NOT RUN** HTTP checker, runtime fixture, bốn mock mode, build, trình duyệt và W3C.
+
+### 2026-12-01 · M03 · Kiểm điều kiện bắt đầu mock
+
+- **Tool** Codex, Git chỉ đọc, PowerShell, Node v24.22.3, Python/pypdf và công cụ web.
+- **Asked for** Triển khai riêng mock M03 từ contract đã commit, dùng core chung và chuyển trạng thái M02. Prompt đã gửi nằm trong mục PA#3 của `brief.md`.
+- **Changed** Handoff ghi blocker và ca kiểm thử dự kiến cho cọc/replay/clash, đổi/hủy, quyền, upload, quota, 70%, nhận ảnh và các mode. Lưu prompt. Giữ nguyên contract, checker và source. Checkout chưa có handler/seed M03.
+- **Checks** `git status` cho thấy cả bốn contract M03 untracked tại `cc6b027`, `git log --all` theo bốn path không có commit. Đã đọc quy tắc, rubric, final brief và interface M02 tại `ad1405a`. Kiểm cú pháp bản checker trong ref bằng `node --input-type=module --check` qua stdin, exit 0. **BLOCKED** bước mock vì thiếu commit contract và checkout chưa có core M01. **NOT RUN** checker HTTP, test hành vi, bốn mode và kiểm coverage HTTP.
+
+### 2026-12-02 · M03 · Commit contract và triển khai mock
+
+- **Tool** Codex, Git, PowerShell, Node v24.22.3 và `node:test`.
+- **Asked for** Commit cục bộ đúng bốn contract, sau đó triển khai riêng handler M03 với helper M02, kiểm hành vi và để mock ở working tree. Prompt lưu trong `brief.md`.
+- **Changed** Commit `003c0d1d4d575c16b28ec2060f94d61d0e462ee1` chỉ chứa bốn contract. Sau commit, thêm bốn handler, registry, callback, lớp lỗi, seed GS-1030–GS-1033, bộ test và bàn giao cách Vinh nối core.
+- **Checks** Đã chạy `git diff --cached --check` và rà đúng bốn path staged trước commit. Lần chạy test đầu có 9 pass và 1 fail vì kỳ vọng UTC cho lời nhắc sau đổi lịch lệch 7 giờ. Đã sửa kỳ vọng từ 01:00Z ngày 24/10 sang 18:00Z ngày 23/10 và chạy lại `node --test checks/pa3/tan/m03-mock.test.mjs`, đạt 10 pass. Test sử dụng helper thực tế từ ref `ad1405a`; `node --check`, `git diff --check` và đối chiếu contract với HEAD trả 0. **NOT RUN** checker HTTP toàn repo, bốn mock mode, HTTP auth và parser multipart vì checkout chưa có core/server dùng chung.
+
+### 2026-12-02 · M03 · Điều tra lần chạy checker HTTP
+
+- **Tool** Codex, PowerShell, Git chỉ đọc, GitHub API công khai và Node v24.22.3.
+- **Asked for** Xác minh core, login và endpoint index để tách lỗi thiết lập khỏi lệch contract. Khi thiếu core, mở rộng test trực tiếp handler. Prompt lưu trong `brief.md`.
+- **Changed** Thêm ca replay 40 ví dụ từ contract đã commit vào `m03-mock.test.mjs`. Giữ checker nguyên bản, hợp đồng và token placeholders. Handoff ghi các interface còn thiếu và kết quả riêng cho từng cách chạy.
+- **Checks** Checkout và refs công khai chưa có server/core M01. Checker ngoài sandbox thử kết nối đúng một ca, nhận `ECONNREFUSED`; cổng 3001 có 0 listener. 39 ca có placeholder bị bỏ qua vì thiếu demo accounts/sign-in. Thiếu index, checker exit 1, 0 status/body HTTP. Sandbox báo `EACCES` cho kết nối đó. Test trực tiếp đạt 40/40 ví dụ, tổng 51 pass, 0 fail với nhóm replay và 10 ca hành vi. **NOT RUN** checker trên server normal đã ghép, login thật và bốn mock mode.
+
+### 2026-12-02 · M03 · Review và commit mock
+
+- **Tool** Codex, Git, PowerShell và Node v24.22.3.
+- **Asked for** Review, kiểm lại và commit cục bộ mock M03 rồi fetch ref tích hợp. Prompt lưu trong `brief.md`.
+- **Changed** Đối chiếu bảng method/path với các export handler, thêm ba route phụ thuộc M02, ghi interface nối callback và thứ tự chạy checker/browser trong handoff.
+- **Checks** HEAD trước lượt mock là `003c0d1`, chỉ chứa bốn contract. Chạy lại `node --test checks/pa3/tan/m03-mock.test.mjs` đạt 51 pass, 0 fail, gồm 40 ví dụ chạy trực tiếp. Checker trùng blob `ad1405a`. Trước commit, checkout chưa có core M01. Kết quả này xác nhận handler. Checker qua HTTP tích hợp vẫn **NOT RUN** tại mốc review.
+
+### 2026-12-02 · PA3 · Khôi phục nền frontend
+
+- **Tool** Codex, Git chỉ đọc, PowerShell, Node v26.10.0, npm.cmd 11.19.1, Edge headless và Playwright.
+- **Asked for** Tìm nền frontend để tái sử dụng hoặc tạo nền tối thiểu, rồi kiểm tra cài đặt, build và URL Local trên Windows. Prompt lưu trong `brief.md`.
+- **Changed** Tạo nền React/Vite trên `feature/pa3-m03-tan` tại HEAD `bb00afe`. Ref `origin/feature/Nguyen_Issue` (`ad1405a`) có module M02 và ảnh demo. Các ref đã kiểm thiếu bộ khởi động dùng chung. Entry dùng React Router với trang chủ và trang báo đường dẫn lạ. Proxy `/api` chuyển tiếp nguyên đường dẫn đến `http://localhost:3001` ở dev và preview. Lockfile được tạo bằng `npm.cmd install`. Bundle `client/dist/` có sẵn sau build và được Git bỏ qua.
+- **Checks** `npm.cmd ci` và `npm.cmd run build` thành công. Edge xác nhận hai URL `http://localhost:5173/` và `http://localhost:4173/` trả HTTP 200, render React, mở trực tiếp đường dẫn lạ và quay về trang chủ. Phép thử proxy tạm ở cổng 3001 xác nhận dev và preview giữ nguyên path và query. **NOT RUN** API G7 vì checkout thiếu `mock/server.mjs` và phần giao diện G7 thuộc lượt triển khai sau.
+
+### 2026-12-02 · M03 · Frontend G7
+
+- **Tool** Codex, Git và GitHub API chỉ đọc, PowerShell, Python/pypdf, Node, npm.cmd, Vite, Edge headless và Playwright.
+- **Asked for** Làm list/chi tiết lịch khách, nhắc lịch, mở phiên cọc và hai màn thanh toán thử. Bàn giao route cho Vinh, giữ contract, mock, checker và core ở chế độ chỉ đọc. Prompt lưu trong `brief.md`.
+- **Changed** Thêm ba feature `customer-bookings`, `customer-reminders` và `payments` với năm route có guard nhận hook auth chung và nhận `request` qua factory. Giao diện đọc API booking M02 cùng các contract 06/07 của `003c0d1`, dùng lại flow cho khoản còn lại và đọc gallery để đối chiếu kết quả 70%. Handoff ghi exports, endpoint, seed/tiền điều kiện và điểm cần cập nhật trong quy tắc PA3. Branch ở `bb00afe`. Router, config, dependency, lockfile, contract, mock và checker khớp bản trước lượt sửa.
+- **Checks** Build shell và build tạm import cả năm route đều pass. Edge với fixture Bearer gọi handler thật M02 (`ad1405a`) và M03 (`bb00afe`) kiểm GS-1024, fail/success và nhắc lịch, clash GS-1030, tái dùng flow 70% và recheck gallery GS-1031, Back/F5/direct, guard và khác chủ, lỗi 400/Retry, loading, empty lồng, chống gửi đôi và 360/768/1280 px. `node.exe --test checks/pa3/tan/m03-mock.test.mjs` đạt 51/51. **NOT RUN** core chung normal/các mode, đăng nhập/token thật, G1–G6 qua UI và checker HTTP tích hợp. Handoff ghi thiết lập các ca fixture.
+- **HTML** Kiểm DOM cục bộ với lxml đạt cấu trúc ngữ nghĩa của cả năm màn. **NOT RUN** W3C Nu trực tuyến. Auto-review chặn upload DOM fixture có dữ liệu booking/khách sang bên thứ ba.
+
+### 2026-12-02 · M03 · Review và commit React G7
+
+- **Tool** Codex, Git, PowerShell và npm.cmd.
+- **Asked for** Rà và commit cục bộ bước React G7, gồm feature, nền client cần thiết và hồ sơ liên quan. Prompt lưu trong `brief.md`.
+- **Changed** Rà list/chi tiết lịch, nhắc lịch và cọc 30%. Lịch sử nhánh xác nhận contract `003c0d1` → mock `bb00afe` trước G7. Handoff ghi kết quả kiểm lại và điểm nối còn chờ core.
+- **Checks** `npm.cmd ci` thành công sau khi tạm dừng hai server giữ file native esbuild/Rollup trên Windows. `npm.cmd run build` và build bản xem thử có đủ route G7 thành công. Cả hai server được mở lại và trả HTTP 200. **NOT RUN** luồng G7 qua HTTP/trình duyệt trên mock chung trong lượt commit vì checkout thiếu `mock/server.mjs` và phần tích hợp frontend chung.
+
+### 2026-12-02 · M03 · Frontend G8
+
+- **Tool** Codex, Git, PowerShell, PDF.js, Node, npm.cmd/Vite, Edge headless và Playwright.
+- **Asked for** Làm riêng list/detail Staff, tiến độ và upload preview G8 theo contract rồi mock đã commit. Kiểm quyền Mai/Tuấn và ảnh xuất hiện cho Linh sau đổi tài khoản trên cùng mock. Prompt nguyên văn ở mục Frontend G8 của `brief.md`.
+- **Changed** Thêm `staff-jobs/` và dùng lại blob WebP M02 tại URL do mock cấp. Handoff ghi `createStaffJobRoutes`, chữ ký auth/API client chung, endpoint, seed/mốc cọc và việc cần đăng ký. Ghi mâu thuẫn của quy tắc PA2 về `file://`, JS tắt và công nghệ để Vinh bổ sung mục PA3.
+- **Kept** Nhánh `feature/pa3-m03-tan` và HEAD `105150d`. Hai mục untracked có sẵn, các entry của người khác, contract `003c0d1`, mock `bb00afe`, dependency, lockfile, cấu hình và core/router chung được giữ. GitHub web và API không đọc được các URL nguồn trong lượt này. Rubric, final brief và source PR #28 được đọc từ ref cục bộ `ad1405a`, các quyết định chưa đối chiếu lại từ Discussion dùng chỉ dẫn trực tiếp của Tân.
+- **Checks** `node.exe --test checks/pa3/tan/m03-mock.test.mjs` đạt 51/51. Build shell và build tạm gắn cả hai route G8 thành công. Harness HTTP/Edge kiểm 8 nhóm, gồm quyền hai chiều, 400 giữ giá trị, MIME/kích thước biên 5 MiB, gửi đôi, preview qua gallery fixture của Linh cùng mock chưa restart, route/Retry/empty, DOM và 360/768/1280. Lần thử loopback trong sandbox bị `EACCES`. Một lần chạy lại dừng vì selector “Phòng B” khớp cả list trước khi chuyển route. Đã sửa harness đợi URL và giới hạn selector vào detail, rồi chạy lại đủ 8 nhóm, exit 0. Thiết lập và lệnh chi tiết trong [handoff của Tân](docs/handoffs/tan.md#kiểm-tra-g8--02122026).
+- **NOT RUN** server và auth thật của core, mode của server chung, UI G9 thật, checker HTTP tích hợp, W3C Nu và luồng thao tác bằng tay. Bản hiện tại chưa đăng ký hai route G8 ở app entry.
+
+### 2026-12-02 · M03 · Frontend G9
+
+- **Asked for** Gallery theo booking, chọn trong quota từ API, trả 70% và nhận ảnh trên cùng GS-1024 với G8/G10. Prompt thực tế nằm ở mục Frontend G9 của [brief.md](brief.md).
+- **Tools** Git, rubric và brief PDF ở `ad1405a`, GitHub #27/#28/#29, UI/UX Pro Max, Vite, Node test, Playwright và Edge headless.
+- **Changed** Bổ sung factory gallery, form checkbox và bộ đếm API, phân biệt bản nháp/lựa chọn đã lưu, hiển thị lỗi `photoIds`, trạng thái rỗng và điều kiện thanh toán/bàn giao. Dùng lại luồng test/result, thêm lối về gallery cho 70% và chuyển qua đăng nhập khi mở trực tiếp route payment mà thiếu phiên. Chỉ lấy trạng thái và link nhận từ API. Handoff ghi các export, quyền, preconditions và mâu thuẫn quy tắc PA2–PA3 để Vinh tích hợp.
+- **Kept** Contract `003c0d1` trước mock `bb00afe`; giữ docs/api, mock, shell, cấu hình, dependency, lockfile và hai mục untracked có sẵn. Giữ nguồn ảnh cục bộ của M02 và luồng cọc G7. Thiết lập HTTP/Bearer thử chỉ dùng trong harness tạm.
+- **Checks** Node 51/51, build shell và bundle harness exit 0. Edge kiểm 31 preview từ handler trên cùng GS-1024, quota/400/F5/`[]`, fail → pending và success → paid, nhận có điều kiện, click đôi/replay, G10 lưu link và mở WebP trong chế độ chặn mạng ngoài. Gallery và payment thử qua 360/768/1280 px, vùng bấm nhỏ nhất 44 px. Đã thử slow/error–Retry/empty qua wrapper harness. Đã chỉnh phép thử focus để dùng Tab thật. Chi tiết và lệnh trong [handoff của Tân](docs/handoffs/tan.md#kiểm-tra-g9--02122026).
+- **BLOCKED / NOT RUN** App chung còn thiếu đăng ký route, auth/API client, core HTTP và M02 trên checkout. Chưa chạy sign-in/token thật, mode trên server chung, checker tích hợp, luồng G1–G11 toàn UI và W3C Nu.
+
+### 2026-12-02 · M03 · Rà soát trước commit Bước 5
+
+- **Asked for** Rà và tạo một commit cục bộ cho React G9 trên `feature/pa3-m03-tan`. Prompt nguyên văn ở [brief.md](brief.md).
+- **Checked** HEAD `6f79443`, index ban đầu rỗng và chưa có commit frontend gallery. Đối chiếu gallery, PUT lưu lựa chọn, khoản 70% qua luồng payment chung và POST Nhận ảnh với contract đã commit. Diff trong các tệp dùng chung chỉ gồm phần liên quan G9.
+- **Build** `npm.cmd run build` tại `client/` exit 0 với Vite 7.3.8. Build này chạy entry hiện tại của app.
+- **NOT RUN** Kiểm thử HTTP/browser trên app tích hợp vì checkout chưa có `mock/server.mjs` và chưa đăng ký route G9 trong app chính. Lượt này chưa chạy lại harness, kết quả harness ở mục Frontend G9 thuộc lượt triển khai trước.

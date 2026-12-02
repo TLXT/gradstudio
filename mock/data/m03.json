@@ -1,0 +1,419 @@
+{
+  "packagePhotoQuotas": {
+    "graduation-premium": 30
+  },
+  "bookings": [
+    {
+      "id": "GS-1030",
+      "conversationId": "conv-m03-gs-1030",
+      "proposalId": "proposal-m03-gs-1030",
+      "customer": {
+        "id": "customer-linh",
+        "name": "Nguyễn Thùy Linh"
+      },
+      "package": {
+        "id": "graduation-premium",
+        "name": "Tốt nghiệp Premium"
+      },
+      "status": "pending_deposit",
+      "schedule": {
+        "makeup": {
+          "staffId": "staff-mai",
+          "startsAt": "2026-10-24T08:00:00+07:00",
+          "endsAt": "2026-10-24T09:00:00+07:00"
+        },
+        "shoot": {
+          "staffId": "staff-tuan",
+          "roomId": "room-b",
+          "startsAt": "2026-10-24T09:00:00+07:00",
+          "endsAt": "2026-10-24T11:00:00+07:00"
+        }
+      },
+      "resourceLabels": {
+        "makeupStaff": "Mai",
+        "photographer": "Tuấn",
+        "room": "Phòng B"
+      },
+      "payment": {
+        "currency": "VND",
+        "totalAmount": 1800000,
+        "depositAmount": 540000,
+        "balanceAmount": 1260000,
+        "depositStatus": "pending",
+        "balanceStatus": "pending"
+      },
+      "finalFileUrl": null,
+      "photosReady": false,
+      "createdAt": "2026-10-23T15:00:00+07:00",
+      "updatedAt": "2026-10-23T15:00:00+07:00"
+    },
+    {
+      "id": "GS-1031",
+      "conversationId": "conv-m03-gs-1031",
+      "proposalId": "proposal-m03-gs-1031",
+      "customer": {
+        "id": "customer-linh",
+        "name": "Nguyễn Thùy Linh"
+      },
+      "package": {
+        "id": "graduation-premium",
+        "name": "Tốt nghiệp Premium"
+      },
+      "status": "booked",
+      "schedule": {
+        "makeup": null,
+        "shoot": {
+          "staffId": "staff-tuan",
+          "roomId": "room-b",
+          "startsAt": "2026-10-27T14:00:00+07:00",
+          "endsAt": "2026-10-27T16:00:00+07:00"
+        }
+      },
+      "resourceLabels": {
+        "makeupStaff": null,
+        "photographer": "Tuấn",
+        "room": "Phòng B"
+      },
+      "payment": {
+        "currency": "VND",
+        "totalAmount": 1800000,
+        "depositAmount": 540000,
+        "balanceAmount": 1260000,
+        "depositStatus": "paid",
+        "balanceStatus": "pending"
+      },
+      "finalFileUrl": null,
+      "photosReady": false,
+      "createdAt": "2026-10-23T15:00:00+07:00",
+      "updatedAt": "2026-10-23T15:00:00+07:00"
+    },
+    {
+      "id": "GS-1032",
+      "conversationId": "conv-m03-gs-1032",
+      "proposalId": "proposal-m03-gs-1032",
+      "customer": {
+        "id": "customer-linh",
+        "name": "Nguyễn Thùy Linh"
+      },
+      "package": {
+        "id": "graduation-premium",
+        "name": "Tốt nghiệp Premium"
+      },
+      "status": "booked",
+      "schedule": {
+        "makeup": null,
+        "shoot": {
+          "staffId": "staff-tuan",
+          "roomId": "room-b",
+          "startsAt": "2026-10-28T14:00:00+07:00",
+          "endsAt": "2026-10-28T16:00:00+07:00"
+        }
+      },
+      "resourceLabels": {
+        "makeupStaff": null,
+        "photographer": "Tuấn",
+        "room": "Phòng B"
+      },
+      "payment": {
+        "currency": "VND",
+        "totalAmount": 1800000,
+        "depositAmount": 540000,
+        "balanceAmount": 1260000,
+        "depositStatus": "paid",
+        "balanceStatus": "paid"
+      },
+      "finalFileUrl": "/demo/gs-1027-final.webp",
+      "photosReady": true,
+      "createdAt": "2026-10-23T15:00:00+07:00",
+      "updatedAt": "2026-10-23T15:00:00+07:00"
+    },
+    {
+      "id": "GS-1033",
+      "conversationId": "conv-m03-gs-1033",
+      "proposalId": "proposal-m03-gs-1033",
+      "customer": {
+        "id": "customer-linh",
+        "name": "Nguyễn Thùy Linh"
+      },
+      "package": {
+        "id": "graduation-premium",
+        "name": "Tốt nghiệp Premium"
+      },
+      "status": "booked",
+      "schedule": {
+        "makeup": null,
+        "shoot": {
+          "staffId": "staff-tuan",
+          "roomId": "room-b",
+          "startsAt": "2026-10-29T14:00:00+07:00",
+          "endsAt": "2026-10-29T16:00:00+07:00"
+        }
+      },
+      "resourceLabels": {
+        "makeupStaff": null,
+        "photographer": "Tuấn",
+        "room": "Phòng B"
+      },
+      "payment": {
+        "currency": "VND",
+        "totalAmount": 1800000,
+        "depositAmount": 540000,
+        "balanceAmount": 1260000,
+        "depositStatus": "paid",
+        "balanceStatus": "pending"
+      },
+      "finalFileUrl": null,
+      "photosReady": false,
+      "createdAt": "2026-10-23T15:00:00+07:00",
+      "updatedAt": "2026-10-23T15:00:00+07:00"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job-GS-1031-shoot",
+      "bookingId": "GS-1031",
+      "assigneeId": "staff-tuan",
+      "title": "Chụp ảnh",
+      "taskType": "shoot",
+      "status": "completed",
+      "startsAt": "2026-10-27T14:00:00+07:00",
+      "endsAt": "2026-10-27T16:00:00+07:00",
+      "location": "Phòng B"
+    },
+    {
+      "id": "job-GS-1031-edit",
+      "bookingId": "GS-1031",
+      "assigneeId": "staff-tuan",
+      "title": "Chỉnh ảnh",
+      "taskType": "edit",
+      "status": "pending",
+      "startsAt": null,
+      "endsAt": null,
+      "location": "Studio"
+    },
+    {
+      "id": "job-GS-1032-shoot",
+      "bookingId": "GS-1032",
+      "assigneeId": "staff-tuan",
+      "title": "Chụp ảnh",
+      "taskType": "shoot",
+      "status": "completed",
+      "startsAt": "2026-10-28T14:00:00+07:00",
+      "endsAt": "2026-10-28T16:00:00+07:00",
+      "location": "Phòng B"
+    },
+    {
+      "id": "job-GS-1032-edit",
+      "bookingId": "GS-1032",
+      "assigneeId": "staff-tuan",
+      "title": "Chỉnh ảnh",
+      "taskType": "edit",
+      "status": "completed",
+      "startsAt": null,
+      "endsAt": null,
+      "location": "Studio"
+    },
+    {
+      "id": "job-GS-1033-shoot",
+      "bookingId": "GS-1033",
+      "assigneeId": "staff-tuan",
+      "title": "Chụp ảnh",
+      "taskType": "shoot",
+      "status": "completed",
+      "startsAt": "2026-10-29T14:00:00+07:00",
+      "endsAt": "2026-10-29T16:00:00+07:00",
+      "location": "Phòng B"
+    }
+  ],
+  "galleries": [
+    {
+      "bookingId": "GS-1031",
+      "photos": [
+        {
+          "id": "preview-GS-1031-1",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 1 của booking GS-1031"
+        }
+      ],
+      "selectedPhotoIds": [
+        "preview-GS-1031-1"
+      ]
+    },
+    {
+      "bookingId": "GS-1032",
+      "photos": [
+        {
+          "id": "preview-GS-1032-1",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 1 của booking GS-1032"
+        }
+      ],
+      "selectedPhotoIds": [
+        "preview-GS-1032-1"
+      ]
+    },
+    {
+      "bookingId": "GS-1033",
+      "photos": [
+        {
+          "id": "preview-GS-1033-1",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 1 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-2",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 2 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-3",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 3 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-4",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 4 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-5",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 5 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-6",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 6 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-7",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 7 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-8",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 8 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-9",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 9 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-10",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 10 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-11",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 11 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-12",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 12 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-13",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 13 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-14",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 14 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-15",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 15 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-16",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 16 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-17",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 17 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-18",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 18 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-19",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 19 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-20",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 20 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-21",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 21 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-22",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 22 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-23",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 23 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-24",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 24 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-25",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 25 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-26",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 26 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-27",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 27 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-28",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 28 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-29",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 29 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-30",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 30 của booking GS-1033"
+        },
+        {
+          "id": "preview-GS-1033-31",
+          "url": "/demo/gs-1027-final.webp",
+          "alt": "Ảnh minh họa xem trước 31 của booking GS-1033"
+        }
+      ],
+      "selectedPhotoIds": []
+    }
+  ],
+  "payments": [],
+  "reminders": []
+}

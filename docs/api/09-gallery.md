@@ -1,0 +1,258 @@
+# API gallery và nhận ảnh · M03 G9
+
+Contract M03. Các endpoint yêu cầu Bearer của Khách sở hữu booking. `bookingId` theo M02. Không có query API. ID ảnh do API cấp, chuỗi không rỗng, tối đa 128 ký tự, phân biệt hoa thường. Dùng [envelope lỗi chung M03](../handoffs/tan.md#envelope-lỗi).
+
+| Method và path | Body | Thành công |
+| --- | --- | --- |
+| `GET /api/bookings/{bookingId}/gallery` | Không có. | `200` gallery, kể cả khi chưa có ảnh. |
+| `PUT /api/bookings/{bookingId}/gallery/selection` | Object có `photoIds` bắt buộc, mảng ID ảnh thuộc booking, duy nhất, tối đa `selectionLimit`. Mảng rỗng bỏ toàn bộ lựa chọn. | `200` gallery sau khi thay toàn bộ lựa chọn. |
+| `POST /api/bookings/{bookingId}/receive` | Không có. | `200` gallery với booking `completed`, kèm link cuối. |
+
+| Trường gallery | Kiểu và ý nghĩa |
+| --- | --- |
+| `bookingId`, `bookingStatus` | String và enum booking chung. |
+| `selectionLimit` | Integer dương, đọc từ `state.catalogue.packages[].photoQuota` theo `booking.package.id`. Catalogue của gói `graduation-premium` lưu 30. |
+| `photos` | Mảng preview theo thứ tự upload, mỗi mục gồm `id`, `url`, `alt` là string. URL cục bộ theo cùng origin, có ảnh tương ứng trên bản build. |
+| `selectedPhotoIds` | Mảng string ID đã lưu, theo thứ tự của request thành công gần nhất. GET đọc lại từ API cả sau F5. |
+| `payment` | Dữ liệu giá, tiền và trạng thái khoản thanh toán cùng booking, theo object của M02. |
+| `photosReady` | Boolean từ `booking.photosReady` và tiến độ job chỉnh hiện tại. Nếu đổi lịch đặt lại job chỉnh về `pending`, gallery báo `false` cho đến khi job đó hoàn tất lại. |
+| `canSelect`, `canPayBalance`, `canReceive` | Boolean do API xác định theo vòng đời. |
+| `blockingReasons` | Object có `select`, `payBalance`, `receive`, mỗi trường là mảng `{ code: string, message: string }` theo thứ tự kiểm tra. Mảng rỗng khi hành động khả dụng. Mode empty có thể trả các mảng rỗng dù cờ còn false. |
+| `finalFileUrl` | String hoặc null. Khách nhận được link sau Nhận ảnh, gồm các lần GET tiếp theo. |
+
+- Chỉ được chọn ảnh khi booking `booked`, đã cọc, chụp xong, có preview và khoản còn lại đang chờ. Lưu lựa chọn thay mảng cũ. Tạo job chỉnh `pending` ở lần đầu lưu lựa chọn có ảnh, hoặc cập nhật danh sách ảnh của job hiện có trong cùng lượt ghi. Xóa toàn bộ lựa chọn giữ tiến độ job, xóa danh sách ảnh của job và chặn thanh toán hoặc hoàn tất chỉnh ảnh. Khi không có preview, `photos` và `selectedPhotoIds` rỗng.
+- Có lựa chọn hợp lệ đã lưu mới được tạo phiên [trả 70%](06-payments.md). Khi trả thành công, khóa lựa chọn. Staff chỉ hoàn tất chỉnh sau khi đã trả đủ. Kết quả thanh toán được đọc từ API sau khi quay lại, booking vẫn `booked`.
+- Admin lưu link qua API M02 khi booking có `photosReady=true` và hai khoản đã trả. Gallery cho `canReceive=true` khi booking `booked`, hai khoản đã trả, ảnh vẫn sẵn sàng theo job hiện tại và có link. POST nhận ảnh kiểm cùng điều kiện rồi gọi `receiveFinalFiles(state, bookingId, customerId)`, trả gallery đã cập nhật. Gửi lặp sau hoàn thành trả lại gallery hiện tại. Sau khi nhận, chủ booking đọc lại được link từ GET gallery. API chỉ trả link cho chủ booking đã nhận. Quyền tải file tại đích link do cơ chế cung cấp file quản lý.
+- Mã `blockingReasons` gồm `BOOKING_NOT_BOOKED`, `DEPOSIT_UNPAID`, `SHOOT_NOT_COMPLETED`, `NO_PREVIEWS`, `SELECTION_REQUIRED`, `BALANCE_UNPAID`, `BALANCE_PAID`, `PHOTOS_NOT_READY`, `FINAL_LINK_MISSING` và `ALREADY_RECEIVED`. Chỉ trả mã áp dụng cho hành động tương ứng, kèm nội dung tiếng Việt để khách biết bước còn thiếu.
+
+| HTTP | Áp dụng |
+| --- | --- |
+| `400` | PUT sai body hoặc thiếu `photoIds`, mảng có ID trùng, sai kiểu, vượt quota hoặc có ID ngoài gallery. Lỗi cạnh trường `photoIds`; trường thừa trả lỗi theo tên. |
+| `401`, `403` | Thiếu/sai token, role khác Khách. |
+| `404` | Booking không tồn tại hoặc thuộc khách khác. |
+| `409` | `SELECTION_NOT_ALLOWED` khi PUT bị khóa theo vòng đời, `DELIVERY_NOT_READY` khi POST chưa đủ điều kiện nhận. |
+| `500` | Mode lỗi chung. |
+
+## Ví dụ cho checker
+
+Đọc GS-1024 sau [ví dụ upload Staff](08-jobs.md) và lưu lựa chọn. GS-1031 đã trả 70% qua ví dụ ở `06-payments.md`, dùng để kiểm việc chỉnh ảnh và thêm link G10. GS-1032 đủ điều kiện Nhận ảnh ngay từ seed. GS-1033 có 31 preview và quota 30. Tất cả fixture thuộc Linh. Xem [bảng seed và thao tác](../handoffs/tan.md#thứ-tự-ví-dụ-và-fixture).
+
+```http
+GET /api/bookings/GS-1024/gallery
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"bookingId":"GS-1024","bookingStatus":"booked","selectionLimit":30,"photos":[{"id":"preview-GS-1024-1","url":"…","alt":"…"},…],"selectedPhotoIds":[],"payment":{"currency":"VND","totalAmount":1800000,"depositAmount":540000,"balanceAmount":1260000,"depositStatus":"paid","balanceStatus":"pending"},"photosReady":false,"canSelect":true,"canPayBalance":false,"canReceive":false,"blockingReasons":{"select":[],"payBalance":[{"code":"SELECTION_REQUIRED","message":"…"}],"receive":[…]},"finalFileUrl":null}
+```
+
+```http
+POST /api/bookings/GS-1024/receive
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{"error":{"code":"DELIVERY_NOT_READY","message":"…"}}
+```
+
+```http
+PUT /api/bookings/GS-1024/gallery/selection
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{"photoIds":["preview-GS-1024-1","preview-GS-1024-1"]}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error":{"code":"VALIDATION_ERROR","message":"…","fields":{"photoIds":"…"}}}
+```
+
+```http
+PUT /api/bookings/GS-1024/gallery/selection
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{"photoIds":["preview-GS-1024-1"]}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"bookingId":"GS-1024","selectedPhotoIds":["preview-GS-1024-1"],"canPayBalance":true,…}
+```
+
+```http
+GET /api/bookings/GS-1024/gallery
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"bookingId":"GS-1024","selectedPhotoIds":["preview-GS-1024-1"],"canPayBalance":true,…}
+```
+
+```http
+PATCH /api/jobs/job-GS-1031-edit
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{"status":"in_progress"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"id":"job-GS-1031-edit","status":"in_progress",…}
+```
+
+```http
+PATCH /api/jobs/job-GS-1031-edit
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{"status":"completed"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"id":"job-GS-1031-edit","status":"completed",…}
+```
+
+```http
+PATCH /api/bookings/GS-1031/final-link
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{"finalFileUrl":"/demo/gs-1027-final.webp"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"id":"GS-1031","status":"booked","finalFileUrl":"/demo/gs-1027-final.webp",…}
+```
+
+### Nhận ảnh từ GS-1032 và đọc lại sau khi hoàn thành
+
+```http
+GET /api/bookings/GS-1032/gallery
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"bookingId":"GS-1032","bookingStatus":"booked","canReceive":true,"finalFileUrl":null,…}
+```
+
+```http
+POST /api/bookings/GS-1032/receive
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"bookingId":"GS-1032","bookingStatus":"completed","finalFileUrl":"/demo/gs-1027-final.webp","canReceive":false,…}
+```
+
+```http
+POST /api/bookings/GS-1032/receive
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"bookingId":"GS-1032","bookingStatus":"completed","finalFileUrl":"/demo/gs-1027-final.webp","canReceive":false,…}
+```
+
+```http
+GET /api/bookings/GS-1032/gallery
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"bookingId":"GS-1032","bookingStatus":"completed","finalFileUrl":"/demo/gs-1027-final.webp",…}
+```
+
+### Biên quota 30/31 và xóa lựa chọn trên GS-1033
+
+Cả 31 ID dưới đây đều thuộc gallery. Lần đầu phải bị từ chối vì vượt quota. Lần hai lưu đúng 30 ảnh. Lần cuối bỏ chọn hết.
+
+```http
+PUT /api/bookings/GS-1033/gallery/selection
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{"photoIds":["preview-GS-1033-1","preview-GS-1033-2","preview-GS-1033-3","preview-GS-1033-4","preview-GS-1033-5","preview-GS-1033-6","preview-GS-1033-7","preview-GS-1033-8","preview-GS-1033-9","preview-GS-1033-10","preview-GS-1033-11","preview-GS-1033-12","preview-GS-1033-13","preview-GS-1033-14","preview-GS-1033-15","preview-GS-1033-16","preview-GS-1033-17","preview-GS-1033-18","preview-GS-1033-19","preview-GS-1033-20","preview-GS-1033-21","preview-GS-1033-22","preview-GS-1033-23","preview-GS-1033-24","preview-GS-1033-25","preview-GS-1033-26","preview-GS-1033-27","preview-GS-1033-28","preview-GS-1033-29","preview-GS-1033-30","preview-GS-1033-31"]}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error":{"code":"VALIDATION_ERROR","message":"…","fields":{"photoIds":"…"}}}
+```
+
+
+```http
+PUT /api/bookings/GS-1033/gallery/selection
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{"photoIds":["preview-GS-1033-1","preview-GS-1033-2","preview-GS-1033-3","preview-GS-1033-4","preview-GS-1033-5","preview-GS-1033-6","preview-GS-1033-7","preview-GS-1033-8","preview-GS-1033-9","preview-GS-1033-10","preview-GS-1033-11","preview-GS-1033-12","preview-GS-1033-13","preview-GS-1033-14","preview-GS-1033-15","preview-GS-1033-16","preview-GS-1033-17","preview-GS-1033-18","preview-GS-1033-19","preview-GS-1033-20","preview-GS-1033-21","preview-GS-1033-22","preview-GS-1033-23","preview-GS-1033-24","preview-GS-1033-25","preview-GS-1033-26","preview-GS-1033-27","preview-GS-1033-28","preview-GS-1033-29","preview-GS-1033-30"]}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"bookingId":"GS-1033","selectionLimit":30,"selectedPhotoIds":["preview-GS-1033-1","preview-GS-1033-2","preview-GS-1033-3","preview-GS-1033-4","preview-GS-1033-5","preview-GS-1033-6","preview-GS-1033-7","preview-GS-1033-8","preview-GS-1033-9","preview-GS-1033-10","preview-GS-1033-11","preview-GS-1033-12","preview-GS-1033-13","preview-GS-1033-14","preview-GS-1033-15","preview-GS-1033-16","preview-GS-1033-17","preview-GS-1033-18","preview-GS-1033-19","preview-GS-1033-20","preview-GS-1033-21","preview-GS-1033-22","preview-GS-1033-23","preview-GS-1033-24","preview-GS-1033-25","preview-GS-1033-26","preview-GS-1033-27","preview-GS-1033-28","preview-GS-1033-29","preview-GS-1033-30"],"canPayBalance":true,…}
+```
+
+
+```http
+PUT /api/bookings/GS-1033/gallery/selection
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{"photoIds":[]}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"bookingId":"GS-1033","selectedPhotoIds":[],"canPayBalance":false,…}
+```
+
+## Changes
+
+| Ngày | Thay đổi |
+| --- | --- |
+| 01/12/2026 | Soạn contract gallery, quota, lưu lựa chọn, thanh toán phần còn lại và nhận ảnh qua transition chung. |
+| 01/12/2026 | Chuyển receive về booking. Thêm lý do khóa thao tác, fixture nhận ảnh và ví dụ biên quota. |
+| 01/12/2026 | Chốt quota từ catalogue theo booking.package.id, xử lý trạng thái job chỉnh bị đặt lại và mã lỗi cho lựa chọn/nhận ảnh. |
