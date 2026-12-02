@@ -18,7 +18,7 @@ export default function AlbumShelf({ albums, photos, onOpen }) {
   async function pick(event, album) {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); const current = ++generation.current; motion.current?.cancel(); pending.current = album.id;
-    if (!reduced) {
+    if (!reduced && event.currentTarget.animate) {
       const animation = event.currentTarget.animate([{ transform: 'translateY(0) rotate(0deg) scale(1)' }, { transform: 'translateY(-12px) rotate(-2deg) scale(1.025)', offset: .7 }, { transform: 'translateY(-7px) rotate(-1deg) scale(1.012)' }], { duration: 180, easing: 'ease-out' });
       motion.current = animation; try { await animation.finished; } catch { return; }
     }

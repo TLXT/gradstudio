@@ -1,0 +1,6 @@
+PASS Auth keyboard, lỗi 400, returnTo và sai quyền
+PASS G3 hai form giữ input sau HTTP 400
+PASS G7 hai route thanh toán thật tại 360/768/1280
+PASS G8 lỗi 400 cho tiến độ và multipart đúng trường
+PASS G5 check lịch và G10 link HTTPS hợp lệ
+PASS G9 lưu chọn lỗi 400 vẫn giữ checkbox

@@ -1,0 +1,68 @@
+:root {
+  --motion-enter: cubic-bezier(.22, 1, .36, 1);
+  --motion-paper: cubic-bezier(.45, .03, .18, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .account-menu-list:not([hidden]) { animation: menu-entry 180ms var(--motion-enter) both; }
+  .customer-chat-hero-photo { animation: photo-entry 520ms var(--motion-enter) both; }
+  .customer-chat-message { animation: message-entry 250ms var(--motion-enter) var(--chat-delay) both; }
+  .payment-receipt-stub {
+    --stub-offset: 0 10px;
+    --stub-rest: 0 5px;
+    animation: ticket-tear 570ms var(--motion-paper) both;
+  }
+  .appointments-page--react .appointments-notebook[data-ap-page][data-ap-turning="true"] .appointments-notebook-page:not([inert]) {
+    animation: notebook-turn 480ms var(--motion-paper) both;
+  }
+  .appointments-page--react .appointments-notebook[data-ap-page][data-ap-turning="true"] .appointments-notebook-page:not([inert])::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(95deg, var(--ap-ink), transparent 58%);
+    opacity: 0;
+    pointer-events: none;
+    animation: paper-shadow 480ms var(--motion-paper) both;
+    content: '';
+  }
+  .appointments-page--react .appointments-film-track::before { transition-timing-function: var(--motion-enter); }
+  .gallery-preview-open img { transition: scale 280ms var(--motion-enter); }
+  .gallery-preview-open:hover img { scale: 1.035; }
+  .photo-viewer[open] { animation: viewer-entry 250ms var(--motion-enter) both; }
+
+  @media (min-width: 40rem) {
+    .payment-receipt-stub { --stub-offset: 11px 0; --stub-rest: 6px 0; }
+  }
+}
+
+@keyframes menu-entry {
+  from { opacity: .55; translate: 0 -5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes photo-entry {
+  from { opacity: .68; translate: 0 10px; rotate: -2deg; }
+  to { opacity: 1; translate: 0 0; rotate: 3deg; }
+}
+@keyframes viewer-entry {
+  from { opacity: .55; translate: 0 8px; scale: .985; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes message-entry {
+  from { opacity: .65; translate: 0 5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes notebook-turn {
+  from { transform: perspective(850px) rotateY(var(--ap-page-fold)); }
+  58% { transform: perspective(850px) rotateY(2deg); }
+  to { transform: perspective(850px) rotateY(0); }
+}
+@keyframes paper-shadow {
+  from { opacity: .28; }
+  to { opacity: 0; }
+}
+@keyframes ticket-tear {
+  from { translate: 0 0; rotate: 0deg; }
+  21% { translate: 0 0; rotate: -.65deg; }
+  58% { translate: var(--stub-offset); rotate: -1.75deg; }
+  to { translate: var(--stub-rest); rotate: -.35deg; }
+}

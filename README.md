@@ -37,9 +37,10 @@ Tài khoản/route thực và giới hạn: [FRONTEND](FRONTEND.md). Check G2:
 `npm --prefix client test`; [báo cáo P05](checks/pa3/vinh/p05-report.md) ghi commands,
 runtime, 4 modes, browser/widths, W3C rendered HTML và phần NOT RUN.
 G1 checks/evidence: [báo cáo P06](checks/pa3/vinh/p06-report.md),
-[handoff P06](docs/handoffs/vinh.md#pa3-m01-p06). CTA tư vấn hiện mở /?packageId=…#chat,
-giữ gói qua đăng nhập rồi quay lại; /customer/chat vẫn có để mở trực tiếp. [P07 report](checks/pa3/vinh/p07-report.md)
-tách UI fixture checks và HTTP thật; cần Nguyên bàn giao handler/seed trước chạy G3.
+[handoff P06](docs/handoffs/vinh.md#pa3-m01-p06). Mốc M01 dùng `/#chat` cho tư vấn.
+Bản tích hợp mở trang riêng `/customer/chat` và giữ gói qua đăng nhập.
+[P07 report](checks/pa3/vinh/p07-report.md)
+tách UI fixture checks và HTTP thật ở mốc M01 trước khi ghép handler/seed G3.
 [P08 report](checks/pa3/vinh/p08-report.md): proposal decision UI có accept/decline,
 không tự tạo booking/giữ lịch. HTTP G6/Admin NOT RUN, W3C bị429; cần retest sau tích hợp.
 Dependencies Vinh đã cho phép được khóa trong client/package.json/package-lock.json;

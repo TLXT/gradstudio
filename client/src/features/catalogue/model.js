@@ -5,6 +5,12 @@ export const formatPrice = item => item.priceVnd === null ? 'Liên hệ báo gi�
   : `${item.isStartingPrice ? 'Từ ' : ''}${money.format(item.priceVnd)}${item.priceUnit === 'person' ? '/người' : '/gói'}`;
 export const photosForService = (photos, serviceId) => photos.filter(photo => photo.serviceId === serviceId);
 export const includedExtras = (item, extras) => item.includedExtraIds.map(id => extras.find(extra => extra.id === id)).filter(Boolean);
+export function stylePhotos(catalogue) {
+  return (catalogue.presentation.styleFrames ?? []).flatMap(({ photoId, title }) => {
+    const photo = catalogue.photos.find(item => item.id === photoId);
+    return photo ? [{ ...photo, title }] : [];
+  });
+}
 export function localPhotoPath(value) {
   if (typeof value !== 'string' || !value.startsWith('/shared/') || /[\\\s?#]/u.test(value) || /%(?:2f|5c)/i.test(value)) return false;
   try { return !decodeURIComponent(value).split('/').some(part => part === '..' || part === '.'); }
@@ -59,6 +65,9 @@ export function validateCatalogue(data) {
   for (const slide of array(presentation.slides)) {
     object(slide); for (const key of ['id', 'title', 'serviceId', 'packageId', 'albumId', 'mainPhotoId', 'companionPhotoId']) string(slide[key]);
     object(slide.note); string(slide.note.title); string(slide.note.body);
+  }
+  for (const frame of array(presentation.styleFrames ?? [])) {
+    object(frame); string(frame.photoId); string(frame.title);
   }
   for (const album of array(presentation.albums)) {
     object(album); for (const key of ['id', 'title', 'serviceId', 'packageId', 'coverPhotoId']) string(album[key]);

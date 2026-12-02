@@ -1,3 +1,5 @@
+import { observeApi } from './availability.js';
+
 export class ApiError extends Error {
   constructor(message, { status = 0, code = 'NETWORK_ERROR', fieldErrors = {}, conflicts, cause } = {}) {
     super(message, { cause });
@@ -19,8 +21,9 @@ function apiPath(path) {
   return path;
 }
 
-export function createApiClient({ fetchImpl = (...args) => globalThis.fetch(...args) } = {}) {
+export function createApiClient({ fetchImpl = (...args) => globalThis.fetch(...args), timeoutMs, observe } = {}) {
   let handlers = { getToken: () => null, onUnauthorized: () => {} };
+  let sequence = 0;
   return {
     setAuthHandlers(next) {
       handlers = next;
@@ -29,36 +32,49 @@ export function createApiClient({ fetchImpl = (...args) => globalThis.fetch(...a
     async request(path, { method = 'GET', body, signal, auth = true } = {}) {
       apiPath(path);
       const usedToken = auth ? handlers.getToken() : null;
+      const request = ++sequence;
       const revision = handlers.getRevision?.();
       const headers = new Headers({ Accept: 'application/json' });
       if (usedToken) headers.set('Authorization', `Bearer ${usedToken}`);
       const multipart = body instanceof FormData;
       if (body !== undefined && !multipart) headers.set('Content-Type', 'application/json');
+      const timeout = timeoutMs ? AbortSignal.timeout(timeoutMs) : null;
+      const requestSignal = timeout && signal ? AbortSignal.any([signal, timeout]) : (timeout ?? signal);
+      function connectionError(cause) {
+        if (signal?.aborted || cause.name === 'AbortError') throw cause;
+        if (timeout?.aborted) {
+          observe?.(request, 'timeout');
+          throw new ApiError('Máy chủ phản hồi quá lâu. Vui lòng thử lại.', { code: 'REQUEST_TIMEOUT', cause });
+        }
+        observe?.(request, 'network');
+        throw new ApiError('Không kết nối được với studio. Kiểm tra kết nối rồi thử lại.', { cause });
+      }
       let response;
       try {
         response = await fetchImpl(path, {
-          method, headers, signal, cache: 'no-store',
+          method, headers, signal: requestSignal, cache: 'no-store',
           ...(body !== undefined ? { body: multipart ? body : JSON.stringify(body) } : {}),
         });
       } catch (cause) {
-        if (cause.name === 'AbortError' || signal?.aborted) throw cause;
-        throw new ApiError('Không kết nối được với studio. Kiểm tra kết nối rồi thử lại.', { cause });
+        connectionError(cause);
       }
       let payload;
       try { payload = await response.json(); }
       catch (cause) {
-        if (cause.name === 'AbortError' || signal?.aborted) throw cause;
+        if (requestSignal?.aborted || cause.name === 'AbortError') connectionError(cause);
         if (response.status === 401 && auth) handlers.onUnauthorized(usedToken, revision);
-        throw new ApiError('Phản hồi máy chủ không hợp lệ. Vui lòng thử lại.', {
-          status: response.status, code: 'INVALID_RESPONSE', cause,
+        observe?.(request, response.status >= 500 ? 'server' : 'response');
+        throw new ApiError(response.status >= 500 ? 'Máy chủ studio tạm thời không khả dụng. Vui lòng thử lại.' : 'Phản hồi máy chủ không hợp lệ. Vui lòng thử lại.', {
+          status: response.status, code: response.status >= 500 ? 'SERVICE_UNAVAILABLE' : 'INVALID_RESPONSE', cause,
         });
       }
+      observe?.(request, response.status >= 500 ? 'server' : null);
       if (!response.ok) {
         if (response.status === 401 && auth) handlers.onUnauthorized(usedToken, revision);
         const error = payload?.error ?? {};
         throw new ApiError(error.message || 'Không xử lý được yêu cầu. Vui lòng thử lại.', {
           status: response.status, code: error.code || 'HTTP_ERROR',
-          fieldErrors: error.fieldErrors ?? error.fields ?? {}, conflicts: error.conflicts,
+          fieldErrors: error.fieldErrors ?? {}, conflicts: error.conflicts,
         });
       }
       return payload;
@@ -66,4 +82,4 @@ export function createApiClient({ fetchImpl = (...args) => globalThis.fetch(...a
   };
 }
 
-export const api = createApiClient();
+export const api = createApiClient({ timeoutMs: 15_000, observe: observeApi });

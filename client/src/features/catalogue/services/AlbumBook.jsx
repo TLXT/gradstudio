@@ -1,3 +1,4 @@
+import { packageChatPath } from '../../customer-chat/paths.js';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../../../components/DataState.jsx';
@@ -26,8 +27,8 @@ export default function AlbumBook({ album, photos, onOpen, onClose, reduced, foc
           back={renderPage(opening ? active.pages[0] : coming.pages[turn.direction > 0 ? 0 : 1], true)}
           revealed={opening ? null : renderPage(coming.pages[turn.direction > 0 ? 1 : 0], true)} onFinished={() => complete(turn ? turn.target : index)} />}
       </div>)}</div>
-      <div className="services-actions services-gallery-controls" aria-label="Lật trang album"><button ref={previous} className="button button--secondary" type="button" disabled={!!turn || opening || index === 0} onClick={() => move(-1)}>← Trang trước</button><p role="status">Trang {index * 2 + 1}–{index * 2 + 2} / {album.spreads.length * 2}</p><button ref={next} className="button button--secondary" type="button" disabled={!!turn || opening || index === album.spreads.length - 1} onClick={() => move(1)}>Trang sau →</button></div>
+      <div className="services-actions services-gallery-controls" aria-label="Lật trang album"><button ref={previous} className="button button--secondary" type="button" disabled={index === 0} aria-disabled={!!turn || opening || undefined} onClick={() => move(-1)}>← Trang trước</button><p role="status">Trang {index * 2 + 1}–{index * 2 + 2} / {album.spreads.length * 2}</p><button ref={next} className="button button--secondary" type="button" disabled={index === album.spreads.length - 1} aria-disabled={!!turn || opening || undefined} onClick={() => move(1)}>Trang sau →</button></div>
     </>}
-    <Link className="services-text-link" to={`/?packageId=${encodeURIComponent(album.packageId)}#chat`}>Tư vấn gói này</Link>
+    <Link className="services-text-link" to={packageChatPath(album.packageId)}>Tư vấn gói này</Link>
   </section>;
 }

@@ -1,0 +1,6 @@
+
+> gradstudio-pa03@0.1.0 preview
+> vite preview --host 127.0.0.1 --config remediation-preview.config.mjs --port 4281 --strictPort
+
+  ➜  Local:   http://127.0.0.1:4281/
+  ➜  press h + enter to show help

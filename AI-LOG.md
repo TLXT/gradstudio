@@ -1480,3 +1480,129 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Native capabilities:** Hai profile headed Chrome thử tab switch đều document.hidden=false, events rỗng; cấu hình zoom2x vẫn innerWidth1264/DPR1/visualViewport.scale1 nên chưa xác minh native200%. Thử mở chrome://settings/appearance bị đóng target, ghi lỗi thật. Native tab/zoom200% NOT RUN, không dùng visibility event fixture để thay. Manual steps ở report.
 - **Customer G6:** Checkout chỉ có auth/catalogue contract/handler. Đọc interface Customer từ nguồn Git có sẵn origin/feature/Nguyen_Issue@ad1405a4a3bd8a994aa6198415a6468e9e88a2da, docs/api/03-chat.md:46 schedule chỉ staffId/roomId, handlerchat trả schedule đó. Không có fields tên đã chốt hoặc handler/seed local; endpointdetail404. Owner Nguyên cần bàn giao contract tên + handler/seed và commit trước consumer. Tên/G6 HTTP ownership/accept/decline thật NOT RUN; UI fixtures không thay backend.
 - **Giới hạn/kết thúc:** Không nhận peer approval/Done/PO/điểm. Không review chéo hoặc làm việc Nguyên/Tân. [Report/lệnh/checklist](checks/pa3/vinh/personal-qa/report.md), [handoff](docs/handoffs/vinh.md#pa3-m01-personal-qa). Vinh tự kiểm W3C/tab/zoom và commit Desktop; dừng sau phần khả thi.
+
+### PA03 · Điều hướng theo prototype và hiệu ứng nút · 02/12/2026 (giờ Việt Nam)
+
+- **Tool:** Codex, UI/UX Pro Max, PowerShell, Vite, Playwright và Edge.
+- **Asked:** [Prompt thực tế](brief.md#pa3-prototype-navigation) yêu cầu khớp cách chuyển trang với prototype, nối Lịch chụp của tôi và chỉnh nút có hiệu ứng bấm.
+- **Kept:** Mốc source `1b6f907a1e6f2ba22933231417fbfd6a67b9b7ea`, màu/font PA02, API, mock và phiên mock hiện tại.
+- **Changed:** Nối menu, khối tư vấn, chân trang và hội thoại với lịch chụp. Điều hướng theo role và sửa lỗi đăng xuất mang theo đường dẫn của vai trước. Thẻ lịch theo dạng vé giấy. Nút có độ nổi, phản hồi khi nhấn và giữ focus bàn phím. Build lại preview trong worktree riêng.
+- **Rejected:** Dùng đăng xuất/đăng nhập khi đổi vai theo rubric PA03. Với reduced motion, dùng bóng nhấn tĩnh.
+- **Checks:** Build PASS, `npm.cmd test` 10/10. Edge trên preview kiểm returnTo, đổi tài khoản, đường dẫn từ chân trang, mở chi tiết và Back, focus và Enter, hiệu ứng nhấn thường/reduced motion, không tràn ngang ở 360/768/1280 px trên Dịch vụ và Lịch chụp. Link từ hội thoại được thử bằng response fixture và mở chi tiết từ mock thật. Luồng tạo booking/cọc và W3C: NOT RUN.
+
+
+### 2026-12-02 · PA03 · Căn chỉnh giao diện theo PA02
+
+- **Yêu cầu** Chỉnh React theo bố cục và ảnh của PA02, nối điều hướng và lưu ảnh 360/1280. Prompt ở [brief.md](brief.md).
+- **Công cụ** Git, PowerShell, Vite, Node.js, UI/UX Pro Max và trình duyệt tích hợp.
+- **Thực hiện** Dùng poster và ảnh PA02 cho dịch vụ, đọc gói từ catalogue. Tách hộp thư, tin nhắn, tài nguyên và booking cho Admin. Nối hội thoại khách với các API chat và quyết định có sẵn. Làm vé lịch chụp, timeline, khối chi phí, nhãn thanh toán thử và đường quay lại. Giữ nguyên mock, contract và proxy.
+- **Kiểm** Build thành công trên Vite 7.3.8. Luồng Linh đồng ý và Thảo tạo GS-1024 chạy qua UI trên mock cách ly, cọc thử thất bại rồi thành công. Kiểm link Staff và gallery trên preview 4173. Lưu 18 JPEG đúng kích thước và xác minh mock 3001 vẫn giữ state Bước 6.
+- **NOT RUN** Catalogue thành công do API trả 404. Chưa chạy thanh toán 70%, Nhận ảnh, upload mới, checker toàn repo, zoom 200%, bản chỉnh ở 768 và W3C Nu. Xem [biên bản và ảnh](checks/pa3/integration/ui-pa02.md).
+
+### 2026-12-02 · PA03 · Góc studio và album tương tác
+
+- **Yêu cầu** Đưa máy ảnh, khay và thao tác treo ảnh theo proposal vào trải nghiệm PA03. Prompt ở [brief.md](brief.md).
+- **Thực hiện** Thêm Góc studio vào Lịch chụp với máy ảnh SVG, ba kẹp, kéo/thả hai chiều, chọn ảnh và treo bằng nút hoặc phím 1–3. Thêm màu phim, giới hạn và sắp lại ảnh. Dùng ba ảnh local của PA02 cho album Dịch vụ. Tái sử dụng hộp phóng ảnh trong Gallery, giữ thao tác chọn ảnh độc lập.
+- **Kiểm** Vite build thành công. Trình duyệt xác nhận luồng từ Dịch vụ qua đăng nhập vào Góc studio, in ảnh, chuyển màu, kéo thả, phím Enter/Space/1, tắt chuyển động, sắp lại khay, đóng hộp ảnh và phục hồi focus. Ảnh lưu ở 360 và 1280 px. [Biên bản](checks/pa3/integration/studio-photos.md).
+- **NOT RUN** Thiết bị cảm ứng thật, bật reduced motion ở hệ điều hành, W3C Nu và chạy lại các luồng nghiệp vụ đầy đủ.
+
+### 2026-12-02 · PA03 · Cầm và lắc Polaroid
+
+- **Yêu cầu** Cầm trực tiếp vào ảnh để lắc qua lại như prototype. Prompt ở [brief.md](brief.md).
+- **Thực hiện** Ảnh trên kẹp và trong khay nhận thao tác kéo trực tiếp, nghiêng theo hướng kéo quanh điểm cầm. Chạm nhẹ vẫn mở ảnh lớn. Giữ nút và bàn phím làm phương án thay thế.
+- **Kiểm** Vite build thành công. Edge qua Playwright xác nhận chuột và bàn phím ở 360 và 1280 px, cảm ứng mô phỏng ở 360 px và giảm chuyển động mô phỏng. **NOT RUN** trên điện thoại thật. [Biên bản và ảnh](checks/pa3/integration/studio-photos.md#cầm-trực-tiếp-vào-polaroid).
+
+### PA03 · Ghép UI vào nhánh full · 02/12/2026 (giờ Việt Nam)
+
+- **Tool:** Codex, Git/Git worktree, PowerShell, Vite, Playwright và Edge.
+- **Asked:** [Prompt thực tế](brief.md#pa3-integrate-ui-full) yêu cầu đưa các chỉnh sửa giao diện của `test/pa3-integration` vào `test/pa3-full`.
+- **Kept:** `test/pa3-full` (`1b6f907`) đã chứa commit nguồn `cb3cf2c`. Giữ mock, API, router và đăng nhập đang dùng, catalogue và form yêu cầu của M01, worktree nguồn và phiên mock ở cổng 3001.
+- **Changed:** Chuyển các thay đổi chưa commit của màn tư vấn Admin, vé hẹn và timeline, thanh toán thử, Staff, Gallery, album Dịch vụ và Góc studio. Đổi các lối vào theo URL hiện hành và chuyển hướng từ URL cũ. Link từ kết quả thanh toán đợi dữ liệu phiên để đi đúng booking. Ghi lại lịch sử và đưa minh chứng gốc vào worktree đích.
+- **Rejected:** Dùng một router và một bộ màn Dịch vụ/chat, giữ form yêu cầu và dữ liệu API của nhánh full.
+- **Checks:** Build PASS; `npm.cmd test` 10/10. Edge kiểm catalogue, đường dẫn cũ qua đăng nhập, chọn sẵn gói, in/treo ảnh bằng phím, kéo Polaroid vào khay và mở/đóng ảnh Gallery. Kiểm các màn liên quan ở 360/768/1280 px. Mock cách ly kiểm trùng lịch, đề xuất, khách đồng ý, tạo GS-1024, cọc fail/success, quay đúng booking và mở công việc Tuấn. Preview 4173 phục vụ bundle mới và proxy catalogue HTTP 200. **NOT RUN:** checker đầy đủ, W3C, upload và thanh toán 70% đến nhận ảnh.
+
+### PA03 · Khôi phục màn Lịch chụp PA2 · 02/12/2026 (giờ Việt Nam)
+
+- **Tool:** Codex, Superpowers, UI/UX Pro Max, Vite, Playwright và Edge.
+- **Asked:** [Hai thông điệp thực tế](brief.md#pa3-appointments-pa2-parity) yêu cầu dùng lại bố cục và tương tác trang Lịch chụp PA2, gồm cuộn phim ngày, sổ và bảng ghim ảnh.
+- **Kept:** Mốc `test/pa3-full` tại `1b6f907` cùng các thay đổi local, phân quyền và API booking/thanh toán PA3, ảnh tham khảo local và phiên mock đang chạy.
+- **Changed:** Dùng CSS Lịch chụp gốc, chuyển cơ chế máy ảnh và tương tác vật lý Polaroid vào React, dựng lại cuộn phim kéo chọn ngày, vé hẹn, phiếu in, nhật ký, sổ checklist lật trang và bảng ghim có hiệu ứng hiện ảnh. Mở preview ở cổng 4180.
+- **Rejected:** Không đưa lại booking viết cứng hay nút cọc bị khóa của PA2. Vé và lịch phản ánh dữ liệu API, còn checklist/ảnh lưu niệm có state của trang.
+- **Checks:** Build PASS với cảnh báo chunk trên 500 kB. Test 10/10. Edge đối chiếu kích thước và state ban đầu của Góc studio với PA2, kiểm kéo ngày và phím mũi tên, lọc, lật sổ và tiến độ, ghim/thoát hộp ảnh, in ảnh, kéo/hủy kéo, lật, treo/tháo và sắp lại. Kiểm CSS in phiếu, giảm chuyển động, lối vào phiên thanh toán thử và không tràn ngang ở 360/768/1280 px. Dùng booking seed `GS-1030` đã có. **NOT RUN:** In máy thật, chạm trên thiết bị thật, gửi kết quả thanh toán và W3C.
+
+### PA03 · Menu tài khoản và trang chat riêng · 02/12/2026 (giờ Việt Nam)
+
+- **Tool:** Codex, UI/UX Pro Max, Vite, Playwright và Edge.
+- **Asked:** [Ba thông điệp thực tế](brief.md#pa3-account-and-chat-page) yêu cầu avatar và tên mở menu tài khoản, tách chat thành một trang và giữ thiết kế prototype.
+- **Kept:** Dữ liệu, quyền, API chat và đăng nhập PA3, kiểu khung tư vấn PA2 và mock đang mở cho người dùng.
+- **Changed:** Menu avatar có Đăng nhập cho khách, Hồ sơ cá nhân, lối tắt theo vai trò và Đăng xuất sau khi đăng nhập. Dịch vụ và CTA của các gói mở `/customer/chat`; URL `/#chat` cũ chuyển hướng. Trang hội thoại dùng khung GradStudio, dải gói, bong bóng, composer và đề xuất lịch.
+- **Rejected:** Không dùng nút đổi vai và dữ liệu chat tĩnh của PA2.
+- **Checks:** Build PASS với cảnh báo chunk trên 500 kB, test 10/10. Edge kiểm menu bằng Enter/Tab/Escape, đóng khi nhấn bên ngoài, vào hồ sơ, đăng xuất/đổi vai, không tràn ngang tại 360/768/1280 px, quay lại đúng gói qua đăng nhập, URL cũ, F5. Mock riêng trả 201 khi mở hội thoại và gửi tin nhắn. [Ảnh 1280 px](checks/pa3/integration/account-chat-1280.png). **NOT RUN:** W3C và toàn bộ luồng booking.
+
+### PA03 · Thiết kế chat, chuyển động và lỗi kết nối · 02/12/2026 (giờ Việt Nam)
+
+- **Tool:** Codex, UI/UX Pro Max, Vite, Node, Playwright và Edge.
+- **Asked:** [Hai thông điệp thực tế](brief.md#pa3-chat-motion-recovery) yêu cầu nâng cấp trang chat, hiệu ứng toàn web và các trạng thái lỗi.
+- **Kept:** Ảnh local và hệ màu GradStudio, route và form chat, contract và mock hiện có.
+- **Changed:** Thêm phần mở đầu với ảnh Polaroid và lối tới hai form. Tách hộp thư, luồng tin và đề xuất thành các vùng rõ. Thêm chuyển cảnh route, hiệu ứng lật có bóng giấy, chuyển động ảnh và xé cuống sau cọc thành công. Có thanh báo offline/API, timeout 15 giây, trang khôi phục cho lỗi bất ngờ và thông báo hết phiên. Chat giữ tin đã tải và bản nháp khi kết nối gián đoạn.
+- **Rejected:** Giữ thao tác gửi/đặt/cọc do người dùng chủ động, không phát lại yêu cầu ghi khi kết nối trở lại. Không chạy hiệu ứng xé vé khi cọc bị từ chối hoặc trùng lịch.
+- **Checks:** Build PASS, cảnh báo chunk trên 500 kB, test 10/10. Edge kiểm chat ở 360/768/1280 px, focus và gói chọn sẵn, chuyển trang, offline, 502, phản hồi HTML sai, Retry, 401/403/404 và màn lỗi ngoài dự kiến. Node kiểm timeout khác trường hợp hủy điều hướng. Mock riêng kiểm lật album theo hai trục, lật sổ, cọc lỗi, trùng lịch, cọc thành công và giảm chuyển động. [Ảnh chat 1280 px](checks/pa3/integration/chat-motion-1280.png). **NOT RUN:** W3C, trình duyệt ngoài Edge và toàn bộ luồng G1–G11.
+
+### PA03 · Ảnh và liên kết trong hội thoại, cảnh báo cọc · 02/12/2026 (giờ Việt Nam)
+
+- **Tool** Codex, UI/UX Pro Max, PowerShell, Vite, Node, Playwright và Edge.
+- **Asked** [Thông điệp thực tế](brief.md#pa3-chat-media-deposit-help) yêu cầu gửi ảnh/link qua hội thoại và xử lý thông báo khi cọc 30%.
+- **Kept** Hợp đồng tin nhắn chỉ nhận trường `text`, giới hạn 3.000 ký tự và quy tắc kiểm trùng tài nguyên khi cọc. Dùng worktree `test/pa3-full` tại `1b6f907`, giữ dữ liệu phiên mock đang mở cho người dùng.
+- **Changed** Thêm bộ soạn link và ảnh từ URL cho Customer và Admin. Ảnh ngoài chỉ tải khi người đọc bấm xem. Cảnh báo cọc bỏ dòng nguyên nhân lặp, giải thích booking còn Chờ cọc 30% và mở bản nháp nhắn studio có mã booking.
+- **Rejected** Tải tệp từ thiết bị cần hợp đồng API có upload. `GS-1030` tiếp tục là fixture trùng lịch dùng để kiểm HTTP 409.
+- **Checks** Build PASS với cảnh báo chunk trên 500 kB, test client 10/10, test M03 mock 51/51. Edge trên mock riêng xác nhận gửi và nhận link/ảnh hai chiều, từ chối URL sai, chỉ tải ảnh khi bấm xem, giao diện chat ở 360 px, cọc trả 409 với một dòng nguyên nhân, bản nháp xin đổi lịch và cọc lại thành công trong cùng phiên thanh toán sau khi đổi lịch qua API Admin. [Ảnh hội thoại](checks/pa3/integration/chat-media-360.png) và [ảnh cảnh báo cọc](checks/pa3/integration/deposit-conflict-360.png). **NOT RUN** W3C và toàn bộ G1–G11.
+
+### PA03 · Bỏ chữ thừa trên dải ngày · 02/12/2026 (giờ Việt Nam)
+
+- **Tool** Codex, UI/UX Pro Max, Git, Vite, Playwright và Edge.
+- **Asked** [Hai thông điệp thực tế](brief.md#pa3-date-film-copy) yêu cầu bỏ dòng hướng dẫn trong ảnh và bộ đếm khung.
+- **Kept** Ngày đang chọn và các thao tác chọn bằng kéo, nút mũi tên, bàn phím. Nhánh `test/pa3-full` tại `1b6f907`.
+- **Changed** Bỏ bộ đếm Khung và dòng hướng dẫn kéo dưới dải ngày của Lịch chụp của tôi.
+- **Checks** Build PASS với cảnh báo chunk trên 500 kB, test client 10/10. Edge trên mock riêng ở 360/768/1280 px xác nhận hai dòng đã bỏ, ngày vẫn đổi bằng nút mũi tên, bàn phím và kéo, trang không tràn ngang. Preview 4180 trả 200 và phục vụ bundle mới. **NOT RUN** W3C.
+
+### PA03 · Không gian làm việc studio và màn đăng nhập · 02/12/2026 (giờ Việt Nam)
+
+- **Tool** Codex, UI/UX Pro Max, Vite, Node, Playwright và Edge. Đối chiếu rubric, final project brief, đặc tả Admin PA02 và API đang chạy.
+- **Asked** [Hai thông điệp thực tế](brief.md#pa3-studio-workspaces-login) yêu cầu làm rõ nội dung Admin, đơn giản hóa giao diện Admin, Staff, Superadmin và làm lại trang đăng nhập theo phong cách chụp ảnh.
+- **Kept** Hệ màu GradStudio, phân quyền, các thao tác nghiệp vụ, route cũ, contract và mock. Mốc nhánh `test/pa3-full` là `1b6f907`.
+- **Changed** Tổng quan Admin dùng dữ liệu thật và liên kết vào danh sách đã lọc. Thêm tìm tên khách, mã booking và gói. Staff vào thẳng công việc với hai nhóm Cần xử lý và Đã kết thúc. Superadmin có tổng quan số tài khoản, giờ hoạt động và thời gian nhắc. Hồ sơ chuyển sang `/account/profile`. Trang đăng nhập dùng ảnh tốt nghiệp có sẵn và nút hiện/ẩn mật khẩu.
+- **Checks** Build PASS với cảnh báo chunk trên 500 kB, client 10/10, mock M03 51/51. Edge trên mock riêng ở 360/768/1280 px kiểm đăng nhập, hiện/ẩn mật khẩu, lọc và tìm kiếm, F5 tại danh sách đã lọc, hồ sơ và chặn sai quyền, nhóm/chi tiết công việc, danh sách Admin và cài đặt. Kiểm một lỗi đọc có Retry cùng tab và danh sách Staff trống. Đã lưu tiến độ Staff, lưu link ảnh Admin, tạo tài khoản Admin và lưu cài đặt Superadmin trên mock riêng. Preview 4180 và proxy catalogue trả HTTP 200. **NOT RUN** W3C và toàn bộ G1–G11.
+- **Ảnh kiểm tra** [Đăng nhập](checks/pa3/integration/workspace-login-1280.png), [Admin](checks/pa3/integration/workspace-admin-1280.png), [Nhân viên](checks/pa3/integration/workspace-staff-1280.png) và [Superadmin](checks/pa3/integration/workspace-superadmin-1280.png).
+
+### PA03 · Sửa hợp đồng và kiểm lại checker · 02/12/2026
+
+- **Tool** Codex, Git chỉ đọc, Node.js, checker gốc.
+- **Asked** Sửa điểm trừ của lượt audit PA3 và xác minh từng phần. Yêu cầu chính được lưu trong brief cùng ngày.
+- **Changed** Định nghĩa lại response lỗi chung trong API index và ví dụ trước khi nối mock và React. Cùng serializer cho M01/M02/M03 và multipart. Thêm tên tài nguyên, updatedAt cho tóm tắt booking, styleFrames cho catalogue và các dòng Changes.
+- **Rejected** Bản nháp Codex thêm chữ “này” trong ví dụ 403 GET /api/admins. Checker gốc với strict-values phát hiện trường message lệch, dù status và cấu trúc đúng. Chỉ dẫn sửa trong lượt này là đối chiếu đúng thông báo của handler, cập nhật ví dụ theo response và chạy lại trên seed mới. [Lượt fail 80/81](checks/pa3/integration/fixes-1b6f907-checker-first.txt) · [Lượt kiểm lại](checks/pa3/integration/fixes-1b6f907-checker.txt)
+
+### PA03 · Sửa DOM Góc studio và trạng thái nhận ảnh · 02/12/2026
+
+- **Tool** Codex, Vite, Edge qua Playwright, Nu HTML Checker 26.11.28.
+- **Asked** Xử lý lại các lỗi đã phát hiện tại mục responsive/HTML và walkthrough GS-1024 của lượt audit.
+- **Rejected** Lượt AI dựng Góc studio dùng chín img rỗng để JS điền lúc chụp. Nu khi kiểm DOM /bookings ở trạng thái ban đầu báo chín img thiếu src/srcset. Cách sửa là sinh img sau khi có ảnh, giữ cơ chế chụp và dọn ảnh khi reset. Ảnh gallery trước sửa cũng cho thấy caption đè ảnh và thông báo chưa Đã đặt lịch cạnh Hoàn thành.
+- **Changed** Tạo ảnh lúc chụp, giới hạn ảnh trong khung đúng kích thước và hiển thị trạng thái chỉ đọc sau nhận. UI của Linh đọc tên từ contract và chọn lịch gần nhất theo updatedAt. Bộ album dùng catalogue, xử lý empty. Staff chỉ mở form khi có loại ảnh hỗ trợ.
+- **Checks** Chụp và reset bằng trình duyệt, đo hình/caption trên gallery GS-1024 ở 360/768/1280, đi lại G1–G11, kiểm ma trận direct/F5 và Nu. [Nu trước](checks/pa3/integration/audit-1b6f907-w3c.txt) · [Nu sau](checks/pa3/integration/fixes-1b6f907-w3c.txt) · [Ảnh trước](checks/pa3/integration/screens/audit-1b6f907-g9-gs-1024-received-flow4.png) · [Ảnh sau](checks/pa3/integration/screens/fixes-1b6f907-g9-gs-1024-nhan-anh-1280.png)
+
+### PA03 · Kiểm form theo field và hồ sơ bàn giao · 02/12/2026
+
+- **Tool** Codex, Playwright, Edge, Vite preview, Git chỉ đọc.
+- **Asked** Tự làm các phần kiểm được. Ghi rõ phần cần nhóm xử lý.
+- **Changed** Kiểm 400 trên mock thật, gửi đôi, giữ input, quyền và direct payment. Cập nhật tài liệu chạy, self-assessment và minh chứng.
+- **Rejected** Lượt thử multipart chỉ thay header làm browser gặp ERR_CONNECTION_RESET trong khi mock đã ghi 400. Bộ kiểm đổi sang gửi multipart có boundary và part sai tên rõ ràng, lấy response trực tiếp từ mock rồi chuyển lại cho UI để kiểm việc giữ tệp và fieldErrors.file. [Lượt đầu](checks/pa3/integration/fixes-1b6f907-forms-first.txt) · [Kiểm lại](checks/pa3/integration/fixes-1b6f907-forms.txt)
+- **Giới hạn** Lịch sử 1b6f907 và ad1405a giữ nguyên. Nhóm chốt owner review, commit và điểm nộp trên Git thật.
+
+
+### 2026-12-02 · PA03 · Chốt điều hướng và kiểm preview
+
+- **Asked:** [Prompt chốt bản cuối](brief.md#pa3-chot-ban-cuoi).
+- **Tool:** PowerShell, Git, npm, Vite, Edge Playwright và checker nguyên gốc.
+- **Kept:** Routes và contract đã kiểm, mốc Git `1b6f907` và worktree tích hợp. Giữ nội dung prompt ba thành viên theo bản nguồn.
+- **Changed:** Dùng một link Xem gói chụp ở mọi chiều rộng, thêm nhãn Chi tiết lịch chụp và Xem thư viện ảnh, gom hai nút làm mới gallery thành một và làm rõ link quay về chi tiết và danh sách hội thoại.
+- **Rejected:** Lượt Playwright đầu tìm Mật khẩu theo tên gần đúng nên khớp cả nút Hiện mật khẩu. Chuyển sang tên chính xác của trường rồi chạy lại. Lỗi ở bộ kiểm.
+- **Checks:** Build thành công. Edge kiểm tương tác ở 360 và 1280 px, đọc response `/api`, không có pageerror. Checker normal riêng đạt 81/81 và 32/32. [Minh chứng](checks/pa3/integration/release/README.md)

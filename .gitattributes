@@ -1,0 +1,6 @@
+# Preserve exact prompts, including final spaces from the source messages.
+brief.md whitespace=-blank-at-eol
+
+# Match Vite's generated HTML line endings on Windows and other platforms.
+client/index.html text eol=lf
+client/dist/index.html text eol=lf

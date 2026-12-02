@@ -1,5 +1,5 @@
 /* Map the appointment components to the shared design tokens. */
-body.appointments-page {
+:is(body.appointments-page, .appointments-page--react) {
   --ap-paper: var(--color-background);
   --ap-card: var(--color-surface);
   --ap-ink: var(--color-text);

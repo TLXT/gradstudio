@@ -13,7 +13,7 @@ function GalleryBooking({ bookingId, request }) {
     <G7Page title="Thư viện ảnh">
       <div className="g7-stack">
         <div className="g7-actions">
-          <Link className="g7-button g7-button--secondary" to={bookingRoute(bookingId)}>Về lịch chụp</Link>
+          <Link className="g7-button g7-button--secondary" to={bookingRoute(bookingId)}>Về chi tiết lịch chụp</Link>
         </div>
         <ReadState resource={resource} label="thư viện ảnh" empty="Chưa có dữ liệu thư viện của lịch chụp này.">
           {gallery => <Gallery initialGallery={gallery} request={request} />}

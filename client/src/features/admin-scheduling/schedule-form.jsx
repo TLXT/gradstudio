@@ -80,15 +80,24 @@ function RosterSummary({ resource, date }) {
       const roster = [...data.makeupStaff, ...data.photographers, ...data.rooms];
       if (!roster.length) return <p className="m02-muted">Chưa có tài nguyên trong ngày đã chọn.</p>;
       return (
-        <details>
-          <summary>Lịch bận của tài nguyên</summary>
-          <ul className="m02-reasons">
-            {roster.map(item => <li key={item.id}>
-              {item.name} · {item.busy.length ? item.busy.map(slot =>
-                `${formatDateTime(slot.startsAt)}–${clock(slot.endsAt)}`).join(', ') : 'Chưa có lịch bận'}
-            </li>)}
-          </ul>
-        </details>
+        <div className="m02-roster">
+          <table>
+            <caption>Lịch tài nguyên</caption>
+            <thead><tr><th scope="col">Tài nguyên</th><th scope="col">Khung giờ bận</th></tr></thead>
+            <tbody>
+              {roster.map(item => (
+                <tr key={item.id}>
+                  <th scope="row">{item.name}</th>
+                  <td>{item.busy.length ? item.busy.map(slot => (
+                    <span key={slot.startsAt}>
+                      <time dateTime={slot.startsAt}>{formatDateTime(slot.startsAt)}</time>–<time dateTime={slot.endsAt}>{clock(slot.endsAt)}</time>
+                    </span>
+                  )) : 'Chưa có lịch bận'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       );
     }}</ReadState>
   );

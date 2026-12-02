@@ -1,0 +1,5 @@
+GradStudio mock listening PORT=3312 MODE=normal
+GET /api/catalogue 200
+POST /api/auth/login 200
+GET /api/catalogue 200
+GET /api/bookings 200

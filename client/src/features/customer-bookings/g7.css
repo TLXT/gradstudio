@@ -130,7 +130,7 @@
 
 .g7-page .g7-card-list {
   padding: 0;
-  list-style: none;
+  list-style-type: "";
 }
 
 .g7-card {
@@ -245,4 +245,54 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
   }
+}
+
+.g7-page { inline-size: min(100%, var(--container-max)); padding-inline: var(--space-4); }
+.g7-nav a[aria-current="page"] {
+  color: var(--g7-brand);
+  background: transparent;
+  border-radius: 0;
+  border-block-end: 2px solid var(--g7-brand);
+}
+.g7-button, .g7-choice { border-radius: var(--radius-control); }
+.g7-card { border-radius: var(--radius-card); box-shadow: var(--shadow-paper); }
+.g7-test-banner {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--g7-line);
+  border-inline-start: .25rem solid var(--g7-wine);
+  border-radius: var(--radius-control);
+  background: var(--g7-surface);
+  color: var(--g7-wine);
+}
+.g7-card.payment-receipt {
+  display: grid;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 0;
+  border-color: var(--color-brand);
+}
+.payment-receipt h2 { padding: var(--space-4); color: var(--color-brand); }
+.payment-receipt .payment-receipt-stub {
+  margin: 0;
+  padding: var(--space-4);
+  border-block-start: 1px dashed var(--color-control-border);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  background: var(--color-surface-soft);
+}
+.payment-receipt-stub dd { font-weight: 600; }
+.payment-conflict { display: grid; justify-items: start; gap: var(--space-2); border-inline-start: 3px solid var(--color-wine); }
+.payment-conflict h3 { color: var(--color-wine); }
+@media (min-width: 40rem) {
+  .g7-card.payment-receipt { grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 1fr); }
+  .payment-receipt .payment-receipt-stub {
+    border-block-start: 0;
+    border-inline-start: 1px dashed var(--color-control-border);
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  }
+}
+@media (max-width: 57rem) {
+  .g7-page .g7-card-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 48rem) {
+  .g7-page { padding-inline: var(--space-5); }
 }

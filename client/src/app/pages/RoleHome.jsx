@@ -13,12 +13,12 @@ const copy = {
     ['/superadmin/admins', 'Tài khoản Admin'], ['/superadmin/settings', 'Cài đặt studio'],
   ] },
 };
-export default function RoleHome() {
+export default function RoleHome({ profile = false }) {
   const { user } = useAuth();
   const content = copy[user.role];
   return <section className="page role-page">
     <p className="eyebrow">GRADSTUDIO / KHÔNG GIAN CỦA BẠN</p>
-    <h1>{content.title}</h1>
+    <h1>{profile ? 'Hồ sơ cá nhân' : content.title}</h1>
     <p className="lead">Chào {user.name}.</p>
     <div className="paper account-card"><h2>Thông tin tài khoản</h2><dl className="account-details"><div><dt>Họ tên</dt><dd>{user.name}</dd></div><div><dt>Email</dt><dd>{user.email}</dd></div></dl></div>
     <nav aria-label="Chức năng tài khoản">

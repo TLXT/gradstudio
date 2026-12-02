@@ -54,7 +54,7 @@
   min-inline-size: 44px;
   max-inline-size: 100%;
   padding: .5rem .875rem;
-  border-radius: .5rem;
+  border-radius: var(--radius-control);
   font: inherit;
   font-weight: 600;
   white-space: normal;
@@ -67,9 +67,19 @@
   display: grid;
   gap: .75rem;
   margin-block: .5rem 1.5rem;
-  padding-block-end: .75rem;
-  border-block-end: 1px solid var(--staff-border);
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: var(--radius-card);
+  background: var(--staff-brand);
+  color: var(--color-on-brand);
 }
+.staff-jobs-header a { color: inherit; }
+.staff-jobs-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-end: var(--space-4);
+}
+.staff-jobs-filter [aria-pressed="true"] { background: var(--staff-brand); color: var(--staff-surface); }
 
 .staff-jobs-list,
 .staff-jobs-photo-list,
@@ -82,7 +92,7 @@
 .staff-jobs-photo-list {
   margin: 0;
   padding: 0;
-  list-style: none;
+  list-style-type: "";
 }
 
 .staff-jobs-panel {
@@ -93,8 +103,9 @@
   min-inline-size: 0;
   padding: clamp(1rem, 3vw, 1.5rem);
   border: 1px solid var(--staff-border);
-  border-radius: .75rem;
+  border-radius: var(--radius-card);
   background: var(--staff-surface);
+  box-shadow: var(--shadow-paper);
 }
 
 .staff-jobs-card-heading {
@@ -144,7 +155,7 @@
   min-block-size: 44px;
   padding: .5rem;
   border: 1px solid var(--staff-control);
-  border-radius: .5rem;
+  border-radius: var(--radius-control);
   background: var(--staff-surface);
   color: var(--staff-ink);
   font: inherit;
@@ -197,7 +208,7 @@
 .staff-jobs-notice {
   padding: .75rem 1rem;
   border: 1px solid var(--staff-border);
-  border-radius: .5rem;
+  border-radius: var(--radius-control);
   background: var(--staff-surface);
 }
 

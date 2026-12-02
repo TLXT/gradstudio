@@ -18,12 +18,12 @@ function JobsPage({ homePath, title, detail = false, children }) {
 
   return (
     <section className="staff-jobs-page" aria-labelledby={id}>
+      {detail && <nav className="staff-jobs-nav" aria-label="Điều hướng công việc">
+        <Link to={staffJobsPath}>← Tất cả công việc</Link>
+      </nav>}
       <header className="staff-jobs-header">
         <h1 id={id} ref={heading} tabIndex={-1}>{title}</h1>
-        <nav className="staff-jobs-nav" aria-label="Điều hướng công việc">
-          <Link to={homePath}>Về trang chủ</Link>
-          {detail && <Link to={staffJobsPath}>Tất cả công việc</Link>}
-        </nav>
+        {homePath === '/' && <Link to={homePath}>Về trang chủ</Link>}
       </header>
       {children}
     </section>
@@ -110,26 +110,41 @@ function JobStatus({ status }) {
 
 function JobList({ request, homePath }) {
   const resource = useResource(request, jobsApiPath);
+  const [view, setView] = useState('active');
 
   return (
     <JobsPage homePath={homePath} title="Công việc của tôi">
       <ReadState resource={resource} name="công việc" empty="Bạn chưa có công việc được giao.">
-        {jobs => (
-          <ul className="staff-jobs-list" role="list">
-            {jobs.map(job => (
-              <li className="staff-jobs-panel" key={job.id}>
-                <div className="staff-jobs-card-heading">
-                  <h2>{job.title}</h2>
-                  <JobStatus status={job.status} />
-                </div>
-                <JobFacts job={job} />
-                <Link className="staff-jobs-button staff-jobs-button--secondary" to={staffJobPath(job.id)}>
-                  Xem chi tiết <span className="staff-jobs-visually-hidden">{job.title} ({job.bookingId})</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
+        {jobs => {
+          const active = jobs.filter(job => ['pending', 'in_progress'].includes(job.status));
+          const archived = jobs.filter(job => ['completed', 'cancelled'].includes(job.status));
+          const visible = view === 'active' ? active : archived;
+          return <>
+            <div className="staff-jobs-filter" role="group" aria-label="Lọc công việc">
+              <button type="button" className="staff-jobs-button staff-jobs-button--secondary" aria-pressed={view === 'active'}
+                onClick={() => setView('active')}>Cần xử lý · {active.length}</button>
+              <button type="button" className="staff-jobs-button staff-jobs-button--secondary" aria-pressed={view === 'archive'}
+                onClick={() => setView('archive')}>Đã kết thúc · {archived.length}</button>
+            </div>
+            <p className="visually-hidden" role="status">Có {visible.length} công việc trong nhóm này.</p>
+            {visible.length ? (
+              <ul className="staff-jobs-list">
+                {visible.map(job => (
+                  <li className="staff-jobs-panel" key={job.id}>
+                    <div className="staff-jobs-card-heading">
+                      <h2>{job.title}</h2>
+                      <JobStatus status={job.status} />
+                    </div>
+                    <JobFacts job={job} />
+                    <Link className="staff-jobs-button staff-jobs-button--secondary" to={staffJobPath(job.id)}>
+                      Xem chi tiết <span className="staff-jobs-visually-hidden">{job.title} ({job.bookingId})</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="staff-jobs-notice">{view === 'active' ? 'Bạn đã xử lý hết công việc được giao.' : 'Chưa có công việc đã kết thúc.'}</p>}
+          </>;
+        }}
       </ReadState>
     </JobsPage>
   );
@@ -184,7 +199,7 @@ function SelectedPhotos({ photos }) {
     <section className="staff-jobs-panel staff-jobs-selected" aria-labelledby={id}>
       <h2 id={id}>Ảnh khách đã chọn để chỉnh</h2>
       {photos.length ? (
-        <ul className="staff-jobs-photo-list" role="list">
+        <ul className="staff-jobs-photo-list">
           {photos.map(photo => <SelectedPhoto key={JSON.stringify([photo.id, photo.url])} photo={photo} />)}
         </ul>
       ) : <p role="status">Chưa có ảnh được chọn.</p>}
@@ -231,11 +246,10 @@ function JobDetailRoute(props) {
 export function createStaffJobRoutes({ request, useAuth, signInPath, homePath = '/' }) {
   const guard = { useAuth, signInPath, homePath };
 
+  const list = <StaffRoute {...guard}><JobList request={request} homePath={homePath} /></StaffRoute>;
   return [
-    {
-      path: staffJobsPath,
-      element: <StaffRoute {...guard}><JobList request={request} homePath={homePath} /></StaffRoute>,
-    },
+    ...(homePath === '/' ? [] : [{ path: homePath, element: list }]),
+    { path: staffJobsPath, element: list },
     {
       path: `${staffJobsPath}/:jobId`,
       element: <StaffRoute {...guard}><JobDetailRoute request={request} homePath={homePath} /></StaffRoute>,

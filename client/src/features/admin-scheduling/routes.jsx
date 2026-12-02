@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import { bookingRoute } from '../admin-bookings/api.js';
 import { conversationPath, conversationRoute } from '../admin-conversations/api.js';
 import { proposalStates } from '../m02/format.js';
 import { useAction, useResource } from '../m02/state.js';
@@ -22,14 +23,15 @@ function ConversationSchedule({ conversation, api, reload, reloading, loadPackag
   const [dirty, setDirty] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState('');
   const action = useAction();
-  const navigate = useNavigate();
+  const [createdBookingId, setCreatedBookingId] = useState(null);
+  const bookingId = conversation.bookingId ?? createdBookingId;
   const needsPackage = !conversation.packageId;
   const packages = useResource(loadPackages, needsPackage && loadPackages ? 'packages' : null);
   const proposal = conversation.activeProposal;
   const preferences = conversation.messages.find(message => message.type === 'booking_request')?.request;
   const reason = reasonForBooking(conversation, dirty, reloading);
   const hasAnyPackage = !needsPackage || (packages.status === 'ready' && packages.data.some(item => item.id === selectedPackage));
-  const blocked = conversation.bookingId ? 'Booking này đã được tạo. Dùng chức năng đổi lịch nếu cần.'
+  const blocked = bookingId ? 'Booking này đã được tạo. Mở booking để đổi lịch nếu cần.'
     : !hasAnyPackage ? 'Chọn gói dịch vụ trước khi gửi.' : '';
 
   async function propose(schedule) {
@@ -39,15 +41,16 @@ function ConversationSchedule({ conversation, api, reload, reloading, loadPackag
   }
 
   function create() {
-    if (reason || !proposal) return;
+    if (bookingId || reason || !proposal) return;
     action.run(async () => {
       const booking = await api.createBooking(conversation.id, proposal.id);
-      navigate(`/admin/bookings/${encodeURIComponent(booking.id)}`);
-    });
+      setCreatedBookingId(booking.id);
+      reload();
+    }, 'Đã tạo booking.');
   }
 
   return (
-    <div className="m02-grid">
+    <div className="m02-grid m02-schedule-layout">
       <Panel title="Kiểm tra và gửi đề xuất">
         <ScheduleForm api={api} initialSchedule={proposal?.schedule} preferred={preferences} checkFirst
           submitLabel="Gửi đề xuất vào chat" canSave={!blocked} onDraftChange={() => setDirty(true)}
@@ -64,16 +67,16 @@ function ConversationSchedule({ conversation, api, reload, reloading, loadPackag
           ) : <p className="m02-muted">Danh mục gói chưa có trong phiên này.</p>)}
           onSave={propose} afterSaveMessage="Đã gửi đề xuất vào hội thoại." />
       </Panel>
-      <Panel title={conversation.bookingId ? 'Booking đã tạo' : 'Booking mới'}>
+      <Panel title={bookingId ? 'Booking đã tạo' : 'Booking mới'} className="m02-booking-summary">
         {proposal && <>
           <p><Status values={proposalStates} value={proposal.status} /></p>
-          <ScheduleSummary schedule={proposal.schedule} />
+          <ScheduleSummary schedule={proposal.schedule} labels={proposal.resourceLabels} />
         </>}
         <FormNotice action={action} />
-        {reason && <p role="status" className="m02-muted">{reason}</p>}
+        {bookingId ? <p><strong>{bookingId}</strong></p> : reason && <p role="status" className="m02-muted">{reason}</p>}
         <div className="m02-actions">
-          {conversation.bookingId ? (
-            <Link className="m02-button" to={`/admin/bookings/${encodeURIComponent(conversation.bookingId)}`}>Xem booking</Link>
+          {bookingId ? (
+            <Link className="m02-button" to={bookingRoute(bookingId)}>Xem booking</Link>
           ) : <button className="m02-button" type="button" disabled={Boolean(reason) || action.pending} onClick={create}>Tạo booking</button>}
           <button className="m02-button m02-button--quiet" type="button" onClick={reload} disabled={reloading}>Cập nhật phản hồi</button>
         </div>

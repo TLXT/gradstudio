@@ -29,7 +29,18 @@ function errorDetails(error) {
 }
 
 export const errorCode = error => errorDetails(error).code;
-export const errorFields = error => errorDetails(error).fields ?? errorDetails(error).fieldErrors ?? {};
+export const errorFields = error => errorDetails(error).fieldErrors ?? {};
+
+export function deliveryFileHref(value) {
+  if (typeof value !== 'string' || !value || value.length > 2048 || /[\\\s]/u.test(value)) return null;
+  if (value.startsWith('/')) return value.startsWith('//') ? null : value;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+  } catch {
+    return null;
+  }
+}
 export const errorConflicts = error => errorDetails(error).conflicts ?? [];
 
 export function errorMessage(error) {

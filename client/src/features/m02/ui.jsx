@@ -5,24 +5,33 @@ import { conflictsOf, errorMessage, fieldsOf } from './state.js';
 import './m02.css';
 
 const adminLinks = [
+  ['/admin', 'Tổng quan'],
   ['/admin/conversations', 'Hội thoại'],
-  ['/admin/bookings', 'Booking'],
+  ['/admin/bookings', 'Lịch và booking'],
 ];
 const superadminLinks = [
+  ['/superadmin', 'Tổng quan'],
   ['/superadmin/admins', 'Tài khoản Admin'],
   ['/superadmin/settings', 'Cài đặt studio'],
 ];
+const navigation = {
+  admin: { links: adminLinks, label: 'Công việc studio' },
+  superadmin: { links: superadminLinks, label: 'Quản trị hệ thống' },
+};
 
-export function Page({ title, role = 'admin', tools, children }) {
+export function Page({ title, role = 'admin', summary, tools, children }) {
   const id = useId();
-  const links = role === 'superadmin' ? superadminLinks : adminLinks;
+  const { links, label } = navigation[role];
   return (
     <section className="m02-page" aria-labelledby={id}>
-      <nav className="m02-nav" aria-label={role === 'superadmin' ? 'Quản trị hệ thống' : 'Công việc studio'}>
-        {links.map(([path, label]) => <NavLink key={path} to={path}>{label}</NavLink>)}
+      <nav className="m02-nav" aria-label={label}>
+        {links.map(([path, text], index) => <NavLink key={path} to={path} end={index === 0}>{text}</NavLink>)}
       </nav>
       <header className="m02-header">
-        <h1 id={id}>{title}</h1>
+        <div>
+          <h1 id={id}>{title}</h1>
+          {summary && <p className="workspace-summary">{summary}</p>}
+        </div>
         {tools && <div className="m02-actions">{tools}</div>}
       </header>
       {children}

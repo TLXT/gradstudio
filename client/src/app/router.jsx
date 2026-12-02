@@ -3,10 +3,10 @@ import AppLayout from './layouts/AppLayout.jsx';
 import LoginPage from '../auth/LoginPage.jsx';
 import { RequireAuth } from '../auth/RequireAuth.jsx';
 import RoleHome from './pages/RoleHome.jsx';
-import { ForbiddenPage, NotFoundPage } from './pages/StatusPages.jsx';
+import { ForbiddenPage, NotFoundPage, UnexpectedPage } from './pages/StatusPages.jsx';
 import { catalogueRoutes } from '../features/catalogue/routes.jsx';
 import { roleHomes } from './navigation.js';
-import { customerChatRoutes } from '../features/customer-chat/routes.jsx';
+import { customerChatRoutes, previousChatRoutes } from '../features/customer-chat/routes.jsx';
 
 import { api } from '../api/client.js';
 import { useAuth } from '../auth/AuthContext.jsx';
@@ -41,13 +41,22 @@ const featureRoutes = {
 
 export const router = createBrowserRouter([{
   element: <AppLayout />,
+  errorElement: <UnexpectedPage />,
   children: [
     ...catalogueRoutes,
+    ...previousChatRoutes,
     { path: '/sign-in', element: <LoginPage /> },
     ...Object.entries(roleHomes).map(([role, path]) => ({
       element: <RequireAuth roles={[role]} />,
-      children: [{ path, element: <RoleHome /> }, ...featureRoutes[role]],
+      children: [
+        ...(role === 'customer' ? [{ path, element: <RoleHome /> }] : []),
+        ...featureRoutes[role],
+      ],
     })),
+    {
+      element: <RequireAuth roles={Object.keys(roleHomes)} />,
+      children: [{ path: '/account/profile', element: <RoleHome profile /> }],
+    },
     { path: '/forbidden', element: <ForbiddenPage /> },
     { path: '*', element: <NotFoundPage /> },
   ],

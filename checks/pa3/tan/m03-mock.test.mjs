@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { after, test } from 'node:test';
 import { m03Routes, planBookingWork } from '../../../mock/lib/m03-routes.mjs';
+import { serializeError } from '../../../mock/lib/http.mjs';
 
 const repo = fileURLToPath(new URL('../../../', import.meta.url));
 const m02Ref = 'ad1405a';
@@ -410,21 +411,17 @@ function handleExample(state, { user, method, path, body }) {
     return call(state, user, method, path, body);
   } catch (error) {
     if (!Number.isInteger(error.status)) throw error;
-    const { code, message, fieldErrors, conflicts } = error;
-    return {
-      status: error.status,
-      body: { error: { code, message, ...(fieldErrors && { fields: fieldErrors }), ...(conflicts && { conflicts }) } },
-    };
+    return serializeError(error);
   }
 }
 
-test('all 40 committed M03 examples match handler status and documented body in order', async context => {
+test('all 40 M03 contract examples match handler status and documented body in order', async context => {
   const resources = ['06-payments.md', '07-reminders.md', '08-jobs.md', '09-gallery.md'];
   const state = freshState();
   storyBooking(state);
   let total = 0;
   for (const resource of resources) {
-    const doc = execFileSync('git', ['show', 'HEAD:docs/api/' + resource], { cwd: repo, encoding: 'utf8' });
+    const doc = (await readFile(join(repo, 'docs/api', resource), 'utf8')).replace(/\r\n/g, '\n');
     const blocks = [...doc.matchAll(/^\x60{3}(http|sh)\n([\s\S]*?)^\x60{3}$/gm)];
     assert.equal(blocks.length % 2, 0, resource + ' request/response pairs');
     for (let index = 0; index < blocks.length; index += 2) {

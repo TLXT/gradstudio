@@ -1,11 +1,12 @@
 import { useId, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
-  bookingApiPath, bookingRoute, bookingsRoute, errorCode, errorFields, formatMoney,
+  bookingApiPath, bookingRoute, bookingsRoute, errorCode, errorConflicts, errorFields, errorMessage, formatMoney,
 } from '../customer-bookings/g7-data.js';
 import { useMutation, useResource } from '../customer-bookings/g7-state.js';
 import { BookingStatus, CustomerRoute, G7Page, MutationError, ReadState } from '../customer-bookings/g7-ui.jsx';
 import { customerGalleryPath, galleryApiPath } from '../customer-gallery/api.js';
+import { bookingHelpPath } from '../customer-chat/paths.js';
 import {
   paymentApiPath, paymentDestination, paymentKindLabel, paymentResultRoute, paymentTestRoute, submitPaymentResult,
 } from './api.js';
@@ -17,11 +18,12 @@ const sessionStatuses = new Map([
   ['failed', 'Thanh toán thử thất bại'],
 ]);
 
-function SessionSummary({ session }) {
+function SessionSummary({ session, result = false }) {
+  const hasReceipt = result && session.kind === 'deposit' && session.status === 'succeeded';
   return (
-    <section className="g7-card">
+    <section className={hasReceipt ? 'g7-card payment-receipt' : 'g7-card'}>
       <h2>{sessionStatuses.get(session.status) ?? 'Chưa rõ kết quả thanh toán'}</h2>
-      <dl className="g7-facts">
+      <dl className={hasReceipt ? 'g7-facts payment-receipt-stub' : 'g7-facts'}>
         <div><dt>Mã booking</dt><dd>{session.bookingId}</dd></div>
         <div><dt>{paymentKindLabel(session.kind)}</dt><dd>{formatMoney(session.amount)}</dd></div>
       </dl>
@@ -38,8 +40,10 @@ function TestResultForm({ request, session }) {
   const [missingOutcome, setMissingOutcome] = useState(false);
   const { error, pending, run } = useMutation();
   const finalized = errorCode(error) === 'PAYMENT_ALREADY_FINALIZED';
+  const conflict = errorCode(error) === 'RESOURCE_CONFLICT';
   const returnUrl = paymentDestination(session, 'returnUrl');
   const fieldError = missingOutcome ? 'Chọn một kết quả thử.' : errorFields(error).outcome;
+  const conflictReasons = conflict ? [...new Set(errorConflicts(error).map(item => item.reason).filter(Boolean))] : [];
 
   function submit(event) {
     event.preventDefault();
@@ -63,9 +67,16 @@ function TestResultForm({ request, session }) {
   return (
     <section className="g7-card">
       <h2>Kết quả mô phỏng</h2>
-      <p>Thao tác này dùng phiên thử và không thu tiền.</p>
       <form className="g7-stack g7-form" onSubmit={submit} noValidate>
-        <MutationError error={error} inlineField="outcome" />
+        {conflict ? (
+          <div className="g7-notice payment-conflict" role="alert">
+            <h3>Chưa thể cọc vì trùng lịch</h3>
+            {conflictReasons.length > 1 ? <ul>{conflictReasons.map(reason => <li key={reason}>{reason}</li>)}</ul>
+              : <p>{conflictReasons[0] ?? errorMessage(error)}</p>}
+            <p>Booking {session.bookingId} vẫn ở trạng thái <strong>Chờ cọc 30%</strong>. Hãy nhờ studio đổi giờ rồi quay lại thử cọc.</p>
+            <Link className="g7-button g7-button--secondary" to={bookingHelpPath(session.bookingId)}>Nhắn studio đổi lịch</Link>
+          </div>
+        ) : <MutationError error={error} inlineField="outcome" />}
         <fieldset disabled={pending || finalized}>
           <legend>Chọn kết quả thử</legend>
           {outcomeOptions.map(([value, label], index) => (
@@ -88,7 +99,7 @@ function TestResultForm({ request, session }) {
         </fieldset>
         <div className="g7-actions">
           <button className="g7-button" type="submit" disabled={pending || finalized}>
-            {error ? 'Thử lại' : 'Gửi kết quả thử'}
+            {conflict ? 'Kiểm tra lại sau khi đổi lịch' : error ? 'Thử lại' : 'Gửi kết quả thử'}
           </button>
           {finalized && returnUrl && (
             <Link className="g7-button g7-button--secondary" to={returnUrl}>Xem kết quả hiện tại</Link>
@@ -108,6 +119,7 @@ function BackToBooking({ session }) {
   return (
     <div className="g7-actions">
       <Link className="g7-button g7-button--secondary" to={path}>{label}</Link>
+      {balance && <Link className="g7-button g7-button--secondary" to={bookingRoute(session.bookingId)}>Về lịch chụp</Link>}
     </div>
   );
 }
@@ -121,6 +133,8 @@ function PaymentTest({ request }) {
   return (
     <G7Page title="Thanh toán thử">
       <div className="g7-stack">
+        <p className="g7-test-banner"><strong>Môi trường thử nghiệm</strong> · Không thu tiền.</p>
+        {(session || resource.status !== 'loading') && <BackToBooking session={session} />}
         <ReadState resource={resource} label="phiên thanh toán" empty="Chưa có phiên thanh toán này.">
           {data => (
             <>
@@ -137,7 +151,6 @@ function PaymentTest({ request }) {
             </>
           )}
         </ReadState>
-        <BackToBooking session={session} />
       </div>
     </G7Page>
   );
@@ -176,10 +189,12 @@ function PaymentResult({ request }) {
   return (
     <G7Page title="Kết quả thanh toán thử">
       <div className="g7-stack">
+        <p className="g7-test-banner"><strong>Môi trường thử nghiệm</strong> · Không thu tiền.</p>
+        {(session || resource.status !== 'loading') && <BackToBooking session={session} />}
         <ReadState resource={resource} label="kết quả thanh toán" empty="Chưa có phiên thanh toán này.">
           {data => (
             <>
-              <SessionSummary session={data} />
+              <SessionSummary session={data} result />
               <BookingRecheck request={request} session={data} />
               {data.status === 'pending' && (
                 <div className="g7-actions">
@@ -190,7 +205,6 @@ function PaymentResult({ request }) {
             </>
           )}
         </ReadState>
-        <BackToBooking session={session} />
       </div>
     </G7Page>
   );

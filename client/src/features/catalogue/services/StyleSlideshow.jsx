@@ -1,3 +1,4 @@
+import { packageChatPath } from '../../customer-chat/paths.js';
 import { useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { EmptyState } from '../../../components/DataState.jsx';
@@ -15,7 +16,7 @@ export default function StyleSlideshow({ slides, photos, onOpen }) {
       <div className="services-polaroid-small" data-flipped={flipped ? '' : undefined} onKeyDown={event => { if (event.key === 'Escape' && flipped) { event.preventDefault(); unflip(); } }}>
         <div hidden={flipped}><Photo key={slide.companionPhotoId} photo={photo(slide.companionPhotoId)} onOpen={onOpen} className="services-polaroid" eager />
           <button ref={flip} className="services-flip-trigger" type="button" aria-label="Lật ảnh để xem ghi chú phong cách" aria-controls="album-photo-note" onClick={() => { setFlipped(true); requestAnimationFrame(() => back.current?.focus({ preventScroll: true })); }}><span aria-hidden="true">↻</span></button></div>
-        <div className="services-polaroid services-photo-note" id="album-photo-note" hidden={!flipped}><div className="services-photo-note-header"><button ref={back} className="services-flip-return" type="button" aria-label="Về mặt ảnh" onClick={unflip}><span aria-hidden="true">↶</span></button><p className="services-photo-note-label">Ghi chú phong cách</p></div><h3>{slide.note.title}</h3><p>{slide.note.body}</p><Link className="services-photo-consult" to={`/?packageId=${encodeURIComponent(slide.packageId)}#chat`}>Tư vấn phong cách này</Link></div>
+        <div className="services-polaroid services-photo-note" id="album-photo-note" hidden={!flipped}><div className="services-photo-note-header"><button ref={back} className="services-flip-return" type="button" aria-label="Về mặt ảnh" onClick={unflip}><span aria-hidden="true">↶</span></button><p className="services-photo-note-label">Ghi chú phong cách</p></div><h3>{slide.note.title}</h3><p>{slide.note.body}</p><Link className="services-photo-consult" to={packageChatPath(slide.packageId)}>Tư vấn phong cách này</Link></div>
       </div>
       <span className="services-stamp" aria-hidden="true">GRADSTUDIO<span>Giữ lại<br />thanh xuân</span>PHOTO JOURNAL</span><p className="services-album-note">Ảnh tham khảo phong cách</p>
     </div>

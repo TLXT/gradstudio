@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { formatMoney } from '../customer-bookings/g7-data.js';
+import { deliveryFileHref, formatMoney } from '../customer-bookings/g7-data.js';
 import { useMutation } from '../customer-bookings/g7-state.js';
 import { BookingStatus, MutationError } from '../customer-bookings/g7-ui.jsx';
 import { PaymentStart } from '../payments/payment-start.jsx';
-import { galleryApiPath, localFilePath, receiveGalleryFiles, saveGallerySelection } from './api.js';
+import { galleryApiPath, receiveGalleryFiles, saveGallerySelection } from './api.js';
 import { BlockingReasons, SelectionForm } from './selection-form.jsx';
 
 function BalancePanel({ gallery, hasDraft, pending, request, onRecheck }) {
@@ -31,7 +31,7 @@ function BalancePanel({ gallery, hasDraft, pending, request, onRecheck }) {
 function DeliveryPanel({ gallery, pending, error, focusOnReceive, onReceive }) {
   const heading = useRef(null);
   const received = gallery.bookingStatus === 'completed';
-  const filePath = received ? localFilePath(gallery.finalFileUrl) : null;
+  const filePath = received ? deliveryFileHref(gallery.finalFileUrl) : null;
 
   useEffect(() => {
     if (focusOnReceive && received) heading.current.focus();
@@ -47,7 +47,7 @@ function DeliveryPanel({ gallery, pending, error, focusOnReceive, onReceive }) {
           <p>Đã nhận ảnh · Hoàn thành</p>
           {filePath ? (
             <a className="g7-button" href={filePath} target="_blank" rel="noopener">Mở file ảnh (tab mới)</a>
-          ) : <p className="g7-notice">Chưa có đường dẫn file ảnh cục bộ. Liên hệ studio để kiểm tra.</p>}
+          ) : <p className="g7-notice">Chưa mở được đường dẫn file ảnh. Liên hệ studio để kiểm tra.</p>}
         </>
       ) : gallery.canReceive ? (
         <button className="g7-button" type="button" disabled={pending} onClick={onReceive}>
@@ -100,7 +100,7 @@ export function Gallery({ initialGallery, request }) {
         <BookingStatus status={gallery.bookingStatus} />
         <div className="g7-actions">
           <button className="g7-button g7-button--secondary" type="button" disabled={pending} onClick={onRecheck}>
-            {reloadError ? 'Thử lại' : 'Kiểm tra lại thư viện'}
+            {reloadError ? 'Thử lại' : 'Làm mới thư viện ảnh'}
           </button>
         </div>
       </div>
@@ -115,7 +115,6 @@ export function Gallery({ initialGallery, request }) {
           error={action === 'save' ? error : null}
           feedback={action === 'save' ? feedback : null}
           onSave={photoIds => update('save', signal => saveGallerySelection(request, bookingId, photoIds, signal))}
-          onRecheck={onRecheck}
         />
         <div className="g7-stack gallery-next">
           <BalancePanel gallery={gallery} hasDraft={draft !== null} pending={pending} request={request} onRecheck={onRecheck} />

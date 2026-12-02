@@ -5,14 +5,11 @@
 .services-pa03 .services-hero-copy { grid-row: 1; }
 .services-pa03 .services-video-controls { grid-row: 2; z-index: 1; max-inline-size: calc(100% - 2rem); }
 .services-pa03 .services-video-controls p { margin-block-start: .4rem; }
-.services-unavailable { display: inline-flex; flex-direction: column; justify-content: center; min-block-size: 44px; color: var(--color-text-muted); }
-.services-unavailable small { font-size: .7rem; }
-.services-initial { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; flex: none; border-radius: 50%; color: var(--color-on-brand); background: var(--color-wine); font-family: var(--font-heading); }
-.services-account > div { display: flex; flex-direction: column; }
-.services-pa03 .services-account { min-block-size: 88px; }
+.services-pa03 .services-consultation-actions { margin-block-start: var(--space-5); }
+.services-pa03 .services-account { min-block-size: 44px; }
+.services-pa03 .services-header { position: relative; z-index: 3; }
+.services-pa03 .services-nav a[href="/customer/chat"] { font-weight: 600; color: var(--color-brand); }
 .services-pa03 .services-gallery-turn-leaf .services-gallery-opening-cover { justify-items: center; text-align: center; background: var(--services-board-color); border-color: var(--services-board-color); color: var(--color-on-brand); }
-.services-account a { min-block-size: 44px; display: inline-flex; align-items: center; }
-.services-pa03 .services-account .text-button { min-block-size: 44px; text-align: start; padding: 0; }
 .services-polaroid a { display: block; }
 .services-polaroid-main-wrap { position: absolute; inset-block-start: 45px; inset-inline-end: 13px; inline-size: 62%; transform: rotate(2deg); }
 .services-polaroid-main-wrap .services-polaroid-main { position: relative; inset: auto; inline-size: 100%; transform: none; }
@@ -35,6 +32,7 @@
 .services-image-error button { max-inline-size: 100%; }
 .services-gallery-turn-leaf > .services-gallery-leaf-front,
 .services-gallery-turn-leaf > .services-gallery-leaf-back { position: absolute; inset: 0; backface-visibility: hidden; }
+.services-gallery-leaf-light { position: absolute; inset: 0; border-radius: var(--radius-image); background: linear-gradient(var(--leaf-shade-angle), var(--color-text), transparent 62%, var(--color-surface)); opacity: 0; }
 .services-gallery-leaf-front > .services-gallery-page,
 .services-gallery-leaf-back > .services-gallery-page { position: absolute; inset: 0; min-block-size: 0; inline-size: 100%; block-size: 100%; }
 .services-gallery-turn-reveal > .services-gallery-page { min-block-size: 0; block-size: 100%; }
@@ -46,12 +44,6 @@
 .services-dialog-photo > a { display: block; }
 .services-gallery-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .services-pa03 .services-footer { padding-block-end: 0; }
-.services-pa03 .services-chat { max-inline-size: 52rem; }
-.services-chat-content { padding: clamp(12px, 3vw, 24px); }
-.services-chat-content .page { padding-block: var(--space-4); }
-.services-chat-content .paper { padding: var(--space-4); }
-.services-chat-content h2, .services-chat-content h3 { margin-block-end: var(--space-3); }
-.services-chat-content p + p { margin-block-start: var(--space-2); }
 .services-pa03 .catalogue-extra-grid p, .services-pa03 .catalogue-review-grid p { margin-block-end: var(--space-2); }
 .services-pa03 .services-steps h3 { font-size: 1.125rem; margin-block-end: .35rem; }
 .services-pa03 .services-steps p { color: var(--color-text-muted); }

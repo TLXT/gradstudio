@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useId, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { chatPath } from '../customer-chat/paths.js';
 import {
   bookingStatusLabel, bookingsRoute, errorConflicts, errorFields, errorMessage,
   formatDay, formatTime, remindersRoute,
@@ -15,17 +16,22 @@ export function G7Page({ title, children, showNavigation = true }) {
     heading.current.focus({ preventScroll: true });
   }, [pathname]);
 
+  const header = (
+    <header className="g7-header">
+      <h1 id={id} ref={heading} tabIndex={-1}>{title}</h1>
+    </header>
+  );
+
   return (
     <section className="g7-page" aria-labelledby={id}>
       {showNavigation && (
         <nav className="g7-nav" aria-label="Tài khoản khách">
-          <NavLink to={bookingsRoute} end>Lịch chụp của tôi</NavLink>
+          <NavLink to={bookingsRoute}>Lịch chụp của tôi</NavLink>
           <NavLink to={remindersRoute} end>Nhắc lịch</NavLink>
+          <NavLink to={chatPath}>Chat với studio</NavLink>
         </nav>
       )}
-      <header className="g7-header">
-        <h1 id={id} ref={heading} tabIndex={-1}>{title}</h1>
-      </header>
+      {header}
       {children}
     </section>
   );

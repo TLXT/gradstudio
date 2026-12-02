@@ -1,0 +1,6678 @@
+{
+  "browser": "158.0.4370.45",
+  "steps": [
+    {
+      "name": "G1 catalogue dữ liệu và ảnh",
+      "status": "PASS",
+      "route": "/"
+    },
+    {
+      "name": "G2–G4 đăng nhập và chat hai phía",
+      "status": "PASS",
+      "route": "/admin/conversations/conv-linh-01"
+    },
+    {
+      "name": "G5–G6 kiểm trùng, đề xuất có tên và tạo GS-1024",
+      "status": "PASS",
+      "route": "/admin/conversations/conv-linh-01/schedule"
+    },
+    {
+      "name": "G7 lịch nổi bật, cọc và nhắc lịch",
+      "status": "PASS",
+      "route": "/account/reminders"
+    },
+    {
+      "name": "G8 tiến độ và upload GS-1024",
+      "status": "PASS",
+      "route": "/staff/jobs/job-GS-1024-shoot"
+    },
+    {
+      "name": "G9/G10 giao ảnh GS-1024 và gallery responsive",
+      "status": "PASS",
+      "route": "/bookings/GS-1024/gallery"
+    },
+    {
+      "name": "G9 quota và G7 clash với booking phụ",
+      "status": "PASS",
+      "route": "/payments/test/pay-GS-1030-deposit-1"
+    },
+    {
+      "name": "G10 đổi/hủy và G11 tạo Admin/cài đặt",
+      "status": "PASS",
+      "route": "/superadmin/settings"
+    },
+    {
+      "name": "HTML Góc studio trước khi chụp, đã chụp và đặt lại",
+      "status": "PASS",
+      "route": "/bookings"
+    },
+    {
+      "name": "Slow báo tải và gửi đúng một GET nhắc lịch",
+      "status": "PASS",
+      "route": "/account/reminders"
+    },
+    {
+      "name": "Retry đổi error sang normal trong cùng document",
+      "status": "PASS",
+      "route": "/bookings"
+    },
+    {
+      "name": "Empty catalogue, Inspiration và upload",
+      "status": "PASS",
+      "route": "/staff/jobs/job-GS-1031-edit"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "fixes-1b6f907-g1-360.png",
+      "detail": "Catalogue và khung ảnh do API cấp.",
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "width": 360
+    },
+    {
+      "file": "fixes-1b6f907-g1-768.png",
+      "detail": "Catalogue và khung ảnh do API cấp.",
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "width": 768
+    },
+    {
+      "file": "fixes-1b6f907-g1-1280.png",
+      "detail": "Catalogue và khung ảnh do API cấp.",
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "width": 1280
+    },
+    {
+      "file": "fixes-1b6f907-g5-clash.png",
+      "detail": "Thảo kiểm 09:00, Mai bận và có giờ thay thế.",
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "width": 1280
+    },
+    {
+      "file": "fixes-1b6f907-g6-linh-ten-tai-nguyen.png",
+      "detail": "Linh thấy Mai, Tuấn và Phòng B từ API.",
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "width": 1280
+    },
+    {
+      "file": "fixes-1b6f907-g7-gs-1024-uu-tien.png",
+      "detail": "Booking mới cập nhật GS-1024 hiện trước GS-1030 ở hero và vé.",
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "width": 1280
+    },
+    {
+      "file": "fixes-1b6f907-g7-gs-1024-coc-fail.png",
+      "detail": "Cọc fail và booking Chờ cọc 30%.",
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1024-deposit-1",
+      "mode": "normal",
+      "width": 1280
+    },
+    {
+      "file": "fixes-1b6f907-g7-gs-1024-coc-success.png",
+      "detail": "Cọc success và booking Đã đặt lịch.",
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1024-deposit-2",
+      "mode": "normal",
+      "width": 1280
+    },
+    {
+      "file": "fixes-1b6f907-g9-gs-1024-preview.png",
+      "detail": "Ảnh mới hiển thị trong đúng gallery GS-1024.",
+      "actor": "linh",
+      "route": "/bookings/GS-1024/gallery",
+      "mode": "normal",
+      "width": 1280
+    },
+    {
+      "file": "fixes-1b6f907-g9-gs-1024-nhan-anh-360.png",
+      "detail": "Đã nhận ảnh, chú thích nằm dưới ảnh và booking Hoàn thành.",
+      "actor": "linh",
+      "route": "/bookings/GS-1024/gallery",
+      "mode": "normal",
+      "width": 360
+    },
+    {
+      "file": "fixes-1b6f907-g9-gs-1024-nhan-anh-768.png",
+      "detail": "Đã nhận ảnh, chú thích nằm dưới ảnh và booking Hoàn thành.",
+      "actor": "linh",
+      "route": "/bookings/GS-1024/gallery",
+      "mode": "normal",
+      "width": 768
+    },
+    {
+      "file": "fixes-1b6f907-g9-gs-1024-nhan-anh-1280.png",
+      "detail": "Đã nhận ảnh, chú thích nằm dưới ảnh và booking Hoàn thành.",
+      "actor": "linh",
+      "route": "/bookings/GS-1024/gallery",
+      "mode": "normal",
+      "width": 1280
+    },
+    {
+      "file": "fixes-1b6f907-studio-reset-360.png",
+      "detail": "Đặt lại studio, không còn img trống trong DOM.",
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "width": 360
+    },
+    {
+      "file": "fixes-1b6f907-slow-nhac-lich.png",
+      "detail": "Loading của Nhắc lịch trong lúc chờ mock slow.",
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "slow",
+      "width": 360
+    },
+    {
+      "file": "fixes-1b6f907-error-before-retry.png",
+      "detail": "Khách thấy lỗi 500 ở danh sách booking.",
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "error",
+      "width": 360
+    },
+    {
+      "file": "fixes-1b6f907-error-after-retry.png",
+      "detail": "Cùng tab tải lại booking sau khi mock về normal.",
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "width": 360
+    },
+    {
+      "file": "fixes-1b6f907-empty-catalogue.png",
+      "detail": "Bộ ảnh tham khảo có empty state, không còn ảnh tĩnh.",
+      "actor": "linh",
+      "route": "/",
+      "mode": "empty",
+      "width": 360
+    },
+    {
+      "file": "fixes-1b6f907-empty-staff-upload.png",
+      "detail": "Staff edit thiếu MIME, hiện thông báo và ẩn form upload.",
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "empty",
+      "width": 360
+    }
+  ],
+  "routes": [
+    {
+      "actor": "visitor",
+      "url": "/",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/customer",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "superadmin",
+      "url": "/superadmin",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "mai",
+      "url": "/staff",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "tuan",
+      "url": "/staff/jobs/job-GS-1031-edit",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/customer",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "superadmin",
+      "url": "/superadmin",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "mai",
+      "url": "/staff",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "tuan",
+      "url": "/staff/jobs/job-GS-1031-edit",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/customer",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "mai",
+      "url": "/staff",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "superadmin",
+      "url": "/superadmin",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "tuan",
+      "url": "/staff/jobs/job-GS-1031-edit",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/sign-in",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/customer/chat",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/sign-in",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "mai",
+      "url": "/staff/jobs",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "superadmin",
+      "url": "/superadmin/admins",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/conversations",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/customer/chat",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/sign-in",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "superadmin",
+      "url": "/superadmin/admins",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/conversations",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "mai",
+      "url": "/staff/jobs",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/customer/chat",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/forbidden",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/forbidden",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "superadmin",
+      "url": "/superadmin/admins",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/conversations",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "mai",
+      "url": "/staff/jobs",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/customer/chat/conv-linh-01",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/forbidden",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "superadmin",
+      "url": "/superadmin/settings",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "mai",
+      "url": "/staff/jobs/job-GS-1026-makeup",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/customer/chat/conv-linh-01",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/conversations/conv-linh-01",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/missing",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "superadmin",
+      "url": "/superadmin/settings",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "mai",
+      "url": "/staff/jobs/job-GS-1026-makeup",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/missing",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/customer/chat/conv-linh-01",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/conversations/conv-linh-01",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/missing",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "superadmin",
+      "url": "/superadmin/settings",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "mai",
+      "url": "/staff/jobs/job-GS-1026-makeup",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/?packageId=graduation-premium&conversationId=conv-linh-01#chat",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/conversations/conv-linh-01",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/dich-vu",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "superadmin",
+      "url": "/account/profile",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "mai",
+      "url": "/account/profile",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/?packageId=graduation-premium&conversationId=conv-linh-01#chat",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/conversations/conv-linh-01/schedule",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "superadmin",
+      "url": "/account/profile",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/dich-vu",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "mai",
+      "url": "/account/profile",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/?packageId=graduation-premium&conversationId=conv-linh-01#chat",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/conversations/conv-linh-01/schedule",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "superadmin",
+      "url": "/account/profile",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "mai",
+      "url": "/account/profile",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "visitor",
+      "url": "/dich-vu",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/customer/chat/unknown-after-G3",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/conversations/conv-linh-01/schedule",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/customer/chat/unknown-after-G3",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/bookings",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/customer/chat/unknown-after-G3",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/bookings",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/conversations",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/bookings",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/conversations",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/bookings/GS-1026",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/conversations",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/bookings/GS-1026",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/conversations/conv-linh-01",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/admin/bookings/GS-1026",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/conversations/conv-linh-01",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/account/profile",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/conversations/conv-linh-01",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/account/profile",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/account/profile",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "thao",
+      "url": "/account/profile",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/account/profile",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/account/profile",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/bookings",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/bookings",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/bookings",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/bookings/GS-1030",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/bookings/GS-1030",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/bookings/GS-1030",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/account/reminders",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/account/reminders",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/account/reminders",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/bookings/GS-1031/gallery",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/bookings/GS-1031/gallery",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/bookings/GS-1031/gallery",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/payments/test/audit-not-created",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/payments/test/audit-not-created",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/payments/test/audit-not-created",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/payments/result/audit-not-created",
+      "width": 360,
+      "metrics": {
+        "width": 360,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/payments/result/audit-not-created",
+      "width": 768,
+      "metrics": {
+        "width": 768,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    },
+    {
+      "actor": "linh",
+      "url": "/payments/result/audit-not-created",
+      "width": 1280,
+      "metrics": {
+        "width": 1280,
+        "main": 1,
+        "h1": 1,
+        "invalidImages": 0,
+        "shortControls": []
+      }
+    }
+  ],
+  "api": [
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01/messages",
+      "method": "POST",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "POST",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01/messages",
+      "method": "POST",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-24",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/schedule/check",
+      "method": "POST",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/schedule/check",
+      "method": "POST",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01/proposals",
+      "method": "POST",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01/proposals/proposal-01/decision",
+      "method": "POST",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-24",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/schedule/check",
+      "method": "POST",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01/proposals",
+      "method": "POST",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01/proposals/proposal-02/decision",
+      "method": "POST",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-24",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "POST",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1024/payments",
+      "method": "POST",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1024-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1024-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1024-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1024-deposit-1/test-result",
+      "method": "POST",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1024-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1024-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1024-deposit-1",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1024",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1024/payments",
+      "method": "POST",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1024-deposit-2",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1024-deposit-2",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1024-deposit-2",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1024-deposit-2/test-result",
+      "method": "POST",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1024-deposit-2",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1024-deposit-2",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1024-deposit-2",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1024",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "normal",
+      "path": "/api/me/reminders",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs/job-GS-1024-makeup",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1024-makeup",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1024-shoot",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1024-shoot",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1024-shoot",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1024-shoot",
+      "method": "PATCH",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1024-shoot",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1024-shoot",
+      "method": "PATCH",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1024-shoot",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1024-shoot/previews",
+      "method": "POST",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1024/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1024/gallery",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1024/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1024/gallery/selection",
+      "method": "PUT",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1024/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1024/payments",
+      "method": "POST",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1024-balance-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1024-balance-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1024-balance-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1024-balance-1/test-result",
+      "method": "POST",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1024-balance-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1024-balance-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1024-edit",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1024-edit",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1024-edit",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1024-edit",
+      "method": "PATCH",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1024-edit",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1024-edit",
+      "method": "PATCH",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1024",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1024",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1024",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-24",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1024",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1024/final-link",
+      "method": "PATCH",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1024/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1024/gallery",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1024/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1024/receive",
+      "method": "POST",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1033/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1033/gallery",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1033/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1033/gallery/selection",
+      "method": "PUT",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030/payments",
+      "method": "POST",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1/test-result",
+      "method": "POST",
+      "status": 409,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1026",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-24",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1026/schedule",
+      "method": "PATCH",
+      "status": 409,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-30",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1026/schedule",
+      "method": "PATCH",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1026",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1026/cancel",
+      "method": "POST",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "POST",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "PUT",
+      "status": 400,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "PUT",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "mai",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1031-edit",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "linh",
+      "route": "/customer",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1031-edit",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1031-edit",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1031-edit",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1031-edit",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1031-edit",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/admins",
+      "mode": "normal",
+      "path": "/api/admins",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs/job-GS-1026-makeup",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs/job-GS-1026-makeup",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1026-makeup",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs/job-GS-1026-makeup",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs/job-GS-1026-makeup",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1026-makeup",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs/job-GS-1026-makeup",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs/job-GS-1026-makeup",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1026-makeup",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs/job-GS-1026-makeup",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs/job-GS-1026-makeup",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1026-makeup",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs/job-GS-1026-makeup",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs/job-GS-1026-makeup",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1026-makeup",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs/job-GS-1026-makeup",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/superadmin/settings",
+      "mode": "normal",
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/staff/jobs/job-GS-1026-makeup",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1026-makeup",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "superadmin",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "superadmin",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "mai",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01?packageId=graduation-premium",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "superadmin",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "mai",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/conversations/unknown-after-G3",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/conversations/unknown-after-G3",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/conversations/unknown-after-G3",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/conversations/unknown-after-G3",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/conversations/unknown-after-G3",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/unknown-after-G3",
+      "mode": "normal",
+      "path": "/api/conversations/unknown-after-G3",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1026",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-25",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1026",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-25",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1026",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-25",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1026",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-25",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1026",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-25",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1026",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1026",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-25",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/profile",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1030",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1030",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1030",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1030",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1030",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1030",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1030",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1030",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1030",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1030",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1030",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1030",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "normal",
+      "path": "/api/me/reminders",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "normal",
+      "path": "/api/me/reminders",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "normal",
+      "path": "/api/me/reminders",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "normal",
+      "path": "/api/me/reminders",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "normal",
+      "path": "/api/me/reminders",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "normal",
+      "path": "/api/me/reminders",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1031/gallery",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1031/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1031/gallery",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1031/gallery",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1031/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1031/gallery",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1031/gallery",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1031/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1031/gallery",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1031/gallery",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1031/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1031/gallery",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1031/gallery",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1031/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1031/gallery",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1031/gallery",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1031/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1031/gallery",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/audit-not-created",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/audit-not-created",
+      "mode": "normal",
+      "path": "/api/payments/audit-not-created",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/audit-not-created",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/audit-not-created",
+      "mode": "normal",
+      "path": "/api/payments/audit-not-created",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/audit-not-created",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/audit-not-created",
+      "mode": "normal",
+      "path": "/api/payments/audit-not-created",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/audit-not-created",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/audit-not-created",
+      "mode": "normal",
+      "path": "/api/payments/audit-not-created",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/audit-not-created",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/audit-not-created",
+      "mode": "normal",
+      "path": "/api/payments/audit-not-created",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/audit-not-created",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/audit-not-created",
+      "mode": "normal",
+      "path": "/api/payments/audit-not-created",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/audit-not-created",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/audit-not-created",
+      "mode": "normal",
+      "path": "/api/payments/audit-not-created",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/audit-not-created",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/audit-not-created",
+      "mode": "normal",
+      "path": "/api/payments/audit-not-created",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/audit-not-created",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/audit-not-created",
+      "mode": "normal",
+      "path": "/api/payments/audit-not-created",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/audit-not-created",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/audit-not-created",
+      "mode": "normal",
+      "path": "/api/payments/audit-not-created",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/audit-not-created",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/audit-not-created",
+      "mode": "normal",
+      "path": "/api/payments/audit-not-created",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/audit-not-created",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/audit-not-created",
+      "mode": "normal",
+      "path": "/api/payments/audit-not-created",
+      "method": "GET",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/account/reminders",
+      "mode": "slow",
+      "path": "/api/me/reminders",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "error",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 500,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "error",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 500,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/",
+      "mode": "empty",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/",
+      "mode": "empty",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "empty",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "empty",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "empty",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "empty",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "empty",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "empty",
+      "path": "/api/jobs/job-GS-1031-edit",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    }
+  ],
+  "console": [
+    {
+      "type": "error",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "message": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "type": "error",
+      "route": "/admin/bookings/GS-1026",
+      "message": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "type": "error",
+      "route": "/superadmin/settings",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "type": "error",
+      "route": "/customer/chat/unknown-after-G3",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/customer/chat/unknown-after-G3",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/customer/chat/unknown-after-G3",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/customer/chat/unknown-after-G3",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/customer/chat/unknown-after-G3",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/customer/chat/unknown-after-G3",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/payments/test/audit-not-created",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/payments/test/audit-not-created",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/payments/test/audit-not-created",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/payments/test/audit-not-created",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/payments/test/audit-not-created",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/payments/test/audit-not-created",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/payments/result/audit-not-created",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/payments/result/audit-not-created",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/payments/result/audit-not-created",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/payments/result/audit-not-created",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/payments/result/audit-not-created",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/payments/result/audit-not-created",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "route": "/bookings",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "type": "error",
+      "route": "/bookings",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    }
+  ],
+  "mock": [
+    {
+      "mode": "normal",
+      "label": "flow",
+      "pid": 38120
+    },
+    {
+      "mode": "normal",
+      "label": "responsive",
+      "pid": 40020
+    },
+    {
+      "mode": "normal",
+      "label": "studio",
+      "pid": 28984
+    },
+    {
+      "mode": "slow",
+      "label": "slow",
+      "pid": 14080
+    },
+    {
+      "mode": "error",
+      "label": "error",
+      "pid": 43532
+    },
+    {
+      "mode": "normal",
+      "label": "normal-retry",
+      "pid": 40072
+    },
+    {
+      "mode": "empty",
+      "label": "empty",
+      "pid": 19672
+    }
+  ]
+}

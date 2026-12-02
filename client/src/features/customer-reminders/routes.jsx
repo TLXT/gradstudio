@@ -46,7 +46,7 @@ function Reminders({ request }) {
     <G7Page title="Nhắc lịch">
       <ReadState resource={resource} label="nhắc lịch" empty="Bạn chưa có lời nhắc lịch.">
         {entries => (
-          <ul className="g7-card-list" role="list">
+          <ul className="g7-card-list">
             {entries.map(entry => <Reminder key={entry.id} entry={entry} />)}
           </ul>
         )}

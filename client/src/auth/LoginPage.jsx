@@ -4,6 +4,8 @@ import { ErrorState, FieldError, LoadingState } from '../components/DataState.js
 import { roleHome, safeReturnTo } from '../app/navigation.js';
 import { useAuth } from './AuthContext.jsx';
 import { validateLogin } from './validation.js';
+import graduationPhoto from '../../../assets/images/pexels-16479971.webp';
+import './login.css';
 
 export default function LoginPage() {
   const auth = useAuth();
@@ -11,6 +13,7 @@ export default function LoginPage() {
   const [draft, setDraft] = useState({ email: '', password: '' });
   const [fieldErrors, setFieldErrors] = useState({});
   const [message, setMessage] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [pending, setPending] = useState(false);
   const attempted = useRef(false);
   const inFlight = useRef(false);
@@ -52,16 +55,9 @@ export default function LoginPage() {
     } finally { inFlight.current = false; setPending(false); }
   }
   return <div className="login-layout page">
-    <section className="login-intro">
-      <p className="eyebrow">NHẬT KÝ GRADSTUDIO / TÀI KHOẢN</p>
-      <h1>Đăng nhập</h1>
-      <p className="lead">Tiếp tục câu chuyện của bạn.</p>
-      <p>Dùng tài khoản demo đã được cung cấp. Vai trò được xác định từ tài khoản đăng nhập.</p>
-      <Link className="text-link" to="/">← Về danh mục dịch vụ</Link>
-      <div className="journal-mark" aria-hidden="true">GS<span>PHOTO JOURNAL</span></div>
-    </section>
     <section className="paper login-card" aria-labelledby="login-form-title">
-      <h2 id="login-form-title">Chào bạn trở lại</h2>
+      <h1 id="login-form-title">Đăng nhập</h1>
+      <p className="login-description">Dùng email đã được cấp để đăng nhập.</p>
       {auth.status === 'checking' ? <LoadingState>Đang khôi phục phiên…</LoadingState>
         : auth.status === 'error' ? <>
           <ErrorState error={auth.error} onRetry={auth.retry} />
@@ -77,8 +73,15 @@ export default function LoginPage() {
             </div>
             <div className="form-field">
               <label htmlFor="login-password">Mật khẩu</label>
-              <input id="login-password" name="password" type="password" autoComplete="current-password" required value={draft.password} onChange={change}
-                aria-invalid={!!fieldErrors.password} aria-describedby={fieldErrors.password ? 'login-password-error' : undefined} />
+              <div className="login-password">
+                <input id="login-password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password"
+                  autoCapitalize="none" spellCheck={false} required value={draft.password} onChange={change}
+                  aria-invalid={!!fieldErrors.password} aria-describedby={fieldErrors.password ? 'login-password-error' : undefined} />
+                <button className="login-password-toggle" type="button" aria-controls="login-password"
+                  aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} onClick={() => setShowPassword(previous => !previous)}>
+                  {showPassword ? 'Ẩn' : 'Hiện'}
+                </button>
+              </div>
               <FieldError id="login-password-error">{fieldErrors.password}</FieldError>
             </div>
           </fieldset>
@@ -86,7 +89,11 @@ export default function LoginPage() {
           <button type="submit" className="button login-submit" disabled={pending}>{pending ? 'Đang đăng nhập…' : 'Đăng nhập'}</button>
           {pending && <LoadingState>Đang gửi thông tin đăng nhập…</LoadingState>}
         </form>}
-      <p className="fine-print">Không có tài khoản? Liên hệ người phụ trách demo để nhận thông tin đăng nhập.</p>
+      <Link className="text-link login-back" to="/">← Về danh mục dịch vụ</Link>
     </section>
+    <figure className="login-photo">
+      <img src={graduationPhoto} alt="Tân cử nhân đội mũ tốt nghiệp, cầm bó hoa" />
+      <figcaption>Ảnh tốt nghiệp</figcaption>
+    </figure>
   </div>;
 }

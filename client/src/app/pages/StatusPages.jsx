@@ -13,3 +13,12 @@ export function ForbiddenPage() {
 export function NotFoundPage() {
   return <section className="page narrow"><p className="eyebrow">GRADSTUDIO / 404</p><h1>Không tìm thấy trang</h1><p>Địa chỉ này chưa có trong ứng dụng.</p><Link className="button" to="/">Về danh mục dịch vụ</Link></section>;
 }
+
+export function UnexpectedPage() {
+  return <main className="container page narrow">
+    <h1>Trang này gặp lỗi</h1>
+    <p>Bạn có thể tải lại trang hoặc quay về danh mục dịch vụ. Nếu vừa gửi yêu cầu, hãy kiểm tra trạng thái trước khi gửi lại.</p>
+    <button className="button" type="button" onClick={() => window.location.reload()}>Tải lại trang</button>
+    <Link className="text-link" to="/">Về danh mục dịch vụ</Link>
+  </main>;
+}

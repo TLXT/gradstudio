@@ -1,0 +1,36 @@
+Input DOM files: 21. Source: Playwright page.content() from production preview with JavaScript.
+account-reminders.html SHA-256=8FA25F6F1B608ED9A9A276F96358512C2F742EC5C05BE11FB373209EB65B3A8A
+admin-bookings-GS-1026.html SHA-256=034F3736742F007645785F64CADE56BB103F6D945EB40C8D6D50BF2EEF61F250
+admin-bookings.html SHA-256=169513402CE629A8FED3B3DD74AFAF4B84B028291E1AD6821DA9DC268E3B2408
+admin-conversations-conv-linh-01-schedule.html SHA-256=86E4448DAE278210B422D90183D906DB1513E13D818FD21896A6F71A46FC6461
+admin-conversations-conv-linh-01.html SHA-256=E655924D036447CE57AF4234D482A5ADC8EDC0E11040FE5558141FD07529C1F0
+admin-conversations.html SHA-256=1DF6BBCF309113885196437A6A5F91F1826C80DC3ECBB3C6FF66A2D31FFC3F2B
+admin.html SHA-256=76749ECAE9CE3A86B8E452955EAAA6EAB1CFE2B9A653B8B7A6D82044D2B71D7F
+bookings-GS-1030.html SHA-256=73203EEDA7CB696AFCBAA280B57DE8669B8BD7A480D2CE4E7E27624DA40A218F
+bookings-GS-1031-gallery.html SHA-256=A1C4AC882BE107AF65B351E9CBC1ABB3C3A797E301D097E46CBB7C014BE291A1
+bookings.html SHA-256=A7225EABA8FB3F049001099D9C6B2C87169146F30505E58CAAAEDFCF7A3E7848
+customer-chat-conv-linh-01.html SHA-256=CFA8CE79C7A1101DA3BD2A3FAD1F4D43D3ADDD06273E56A096724B218EEB74A6
+customer-chat.html SHA-256=5094C1D7FF4DC5C992F24773F2FB45266D4F079C9D1D6E15CEAFEBF95C205864
+gallery-completed-GS-1024.html SHA-256=6345320D5ECAE97DA5BA565E79C121846F855D19992B2CD42B9608720D093E5C
+home.html SHA-256=59F71E2B681F4493305E229C335E1A7536145F618BE73E5A33E7373B5818EE80
+payments-result-GS-1024.html SHA-256=393226471375BAE90F689E3B61892B2E3272A91F7E70BDF34C9639C86D8F9BD2
+payments-test-GS-1024.html SHA-256=34B1CB7DE6D93FD15907177B325FD38C4D164CACDBD024B871C47C944C845E65
+sign-in.html SHA-256=47E98DCD692EFEF6996A06701F01AFCF8A6556E025D8230620DCFF1B294B9AF8
+staff-jobs-job-GS-1031-edit.html SHA-256=7B3C80ABB63FE4A818863E9644AFFA7604BDB2C4544C23B465EFAFE8CA6E732B
+staff-jobs.html SHA-256=2886C2E7B83656F6482F41F0BCB6544F29F511024A1892CCA0FC1B36A79E9521
+superadmin-admins.html SHA-256=99B946108D540FFCA7A81C03B5284FC018AC01AACBC08D2B87717368D642AEEC
+superadmin-settings.html SHA-256=78BD09C8400176F5F00917DD2DB9B1B7C9F53C964119A3E3F25057F8137B2DB5
+"file:/D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-audit-1b6f907/rendered/bookings-GS-1031-gallery.html":10.3008-10.3046: info warning: The “list” role is unnecessary for element “ul”.
+"file:/D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-audit-1b6f907/rendered/bookings.html":10.7077-10.7128: error: Element “img” is missing one or more of the following attributes: “src”, “srcset”.
+"file:/D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-audit-1b6f907/rendered/bookings.html":10.7995-10.8046: error: Element “img” is missing one or more of the following attributes: “src”, “srcset”.
+"file:/D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-audit-1b6f907/rendered/bookings.html":10.8913-10.8964: error: Element “img” is missing one or more of the following attributes: “src”, “srcset”.
+"file:/D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-audit-1b6f907/rendered/bookings.html":10.9831-10.9882: error: Element “img” is missing one or more of the following attributes: “src”, “srcset”.
+"file:/D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-audit-1b6f907/rendered/bookings.html":10.10749-10.10800: error: Element “img” is missing one or more of the following attributes: “src”, “srcset”.
+"file:/D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-audit-1b6f907/rendered/bookings.html":10.11667-10.11718: error: Element “img” is missing one or more of the following attributes: “src”, “srcset”.
+"file:/D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-audit-1b6f907/rendered/bookings.html":10.12585-10.12636: error: Element “img” is missing one or more of the following attributes: “src”, “srcset”.
+"file:/D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-audit-1b6f907/rendered/bookings.html":10.13503-10.13554: error: Element “img” is missing one or more of the following attributes: “src”, “srcset”.
+"file:/D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-audit-1b6f907/rendered/bookings.html":10.14421-10.14472: error: Element “img” is missing one or more of the following attributes: “src”, “srcset”.
+"file:/D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-audit-1b6f907/rendered/gallery-completed-GS-1024.html":10.3133-10.3171: info warning: The “list” role is unnecessary for element “ul”.
+"file:/D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-audit-1b6f907/rendered/staff-jobs-job-GS-1031-edit.html":10.3431-10.3476: info warning: The “list” role is unnecessary for element “ul”.
+"file:/D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-audit-1b6f907/rendered/staff-jobs.html":10.2081-10.2120: info warning: The “list” role is unnecessary for element “ul”.
+exit=1

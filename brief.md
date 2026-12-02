@@ -1023,7 +1023,8 @@ Hoàn thiện các task còn lại
 ### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 01/12/2026 00:34 ICT (UTC+7)
 
 ```text
-Commit push tạo PR cho tôi
+Commit push tạo PR cho tôi 
+```
 
 <a id="pa3-m01-p01"></a>
 
@@ -1512,8 +1513,9 @@ Nguyên tắc dùng Discussion #29:
 \
 &#x20; baseline cả ba gói CHƯA ĐỦ DỮ LIỆU. Báo việc tôi cần gửi nhóm, rồi dừng.
 \
+```
 
-### 2026-12-01 · M03 · Brief chung gửi ở lượt soạn contract
+### 2026-12-01 · M03 · Brief chunggửi ở lượt soạn contract
 
 ```text
 Tôi là Trần Lê Xuân Tân — 24120136 — M03 issue #27, TLXT/gradstudio. Làm PA#3 GradStudio theo rubric và final project brief đã cung cấp. Tôi phụ trách G7: lịch khách/cọc/nhắc lịch; G8: jobs/upload preview của Staff; G9: gallery/chọn ảnh/trả 70%/nhận ảnh. Vinh phụ trách nền chung và Nguyên phụ trách booking aggregate/transitions. Đây là PA3 viết mới, không bắt buộc giữ code/style PA2.\
@@ -2857,3 +2859,177 @@ Báo ngắn gọn:\
 Dừng sau khi hoàn thành phần có thể thực hiện; không tự thao tác Git.
 
 ```
+
+<a id="pa3-prototype-navigation"></a>
+
+### PA03 · Điều hướng theo prototype và hiệu ứng nút · 02/12/2026 (giờ Việt Nam)
+
+Thông điệp hiển thị không kèm thời điểm gửi chính xác hoặc mã bước.
+
+```text
+Coi lại prototypr tích hợp tất cả lại y như prototype cách chuyển trang giống vậy hiện giờ còn đang thiếu Lịch chụp của tôi nữa dùng [$ui-ux-pro-max](C:\Users\tranl\\.codex\skills\ui-ux-pro-max\SKILL.md) thiết kế các nút trên trang lại cho đẹp khi bấm có hiệu ứng
+```
+
+
+### 2026-12-02 · PA03 · Căn chỉnh giao diện theo PA02
+
+```text
+Chỉnh giao diện GradStudio PA3 trên test/pa3-integration để giữ chất lượng hình ảnh và bố cục của prototype PA2, đồng thời nối các lối điều hướng còn thiếu. Làm trên bản vừa kiểm thử.
+
+Đọc DESIGN.md, PROTOTYPE.md, ba trang PA2 và ảnh tương ứng trong screenshots/ ở 360/768/1280 px. Đối chiếu với từng màn React trước khi sửa.
+
+Ưu tiên:
+1\. Dịch vụ: khôi phục bố cục, ảnh local và cách trình bày gói như prototype ở phần đã có API.
+2\. Admin tư vấn: tổ chức hội thoại, lịch tài nguyên và form thành các khu vực rõ ràng. Kiểm đi được bằng nút từ Hội thoại → Kiểm tra lịch → Tạo booking → Xem booking.
+3\. Lịch chụp: đưa ngày, giờ và trạng thái lên trước, dùng timeline makeup/chụp và khối chi phí như prototype. Kiểm đi được từ danh sách → chi tiết → thanh toán hoặc gallery → quay lại booking.
+4\. Staff, Gallery và Thanh toán: dùng cùng font, bảng màu, nút, input và kiểu trạng thái của PA2. Thêm đường quay lại ở nơi người dùng đang phải dán URL. Giữ giao diện thanh toán thử dễ nhận biết.
+
+Tái sử dụng thiết kế và asset local đã có. Giữ nguyên contract, mock, quyền, dữ liệu API và luồng thanh toán đã test. Không đưa dữ liệu tĩnh, nút đổi vai hay nút demo PA2 trở lại. Giữ loading, Retry, empty và lỗi cạnh trường.
+
+Build lại, mở preview, kiểm thực tế các lối điều hướng bằng nút/link, rồi chụp ảnh sau khi chỉnh ở 360 và 1280 px. Báo file sửa, link ảnh và ca còn NOT RUN. Giữ diff để tôi review, chưa merge vào main.
+```
+
+### 2026-12-02 · PA03 · Góc studio và album tương tác
+
+```text
+vẫn chưa giống còn quá đơn sơ thiếu tương tac màn hình như bản proposal bảng proposal có cả cái máy ảnh để tương tác tác tác với các ảnh trong một cái hộp có thể treo ảnh,... nói chung làm trang web thêm thú vị hơn nữa
+```
+
+### 2026-12-02 · PA03 · Cầm và lắc Polaroid
+
+```text
+Cho cầm vào ảnh lắc qua lavws lại như prototype đc không
+```
+
+<a id="pa3-integrate-ui-full"></a>
+
+### PA03 · Ghép UI vào nhánh full · 02/12/2026 (giờ Việt Nam)
+
+Thông điệp hiển thị không kèm thời điểm gửi chính xác hoặc mã bước.
+
+```text
+kết hợp test/PA3-integration vào test/PA-full hiện tại do bên đó tôi có chỉnh UI lại đa số rồi 
+```
+
+<a id="pa3-appointments-pa2-parity"></a>
+
+### PA03 · Khôi phục màn Lịch chụp PA2 · 02/12/2026 (giờ Việt Nam)
+
+Hai thông điệp theo thứ tự gửi. Không có mốc giờ chính xác trong thông điệp.
+
+```text
+Cái này không giống trong prototype của PA2 coi lại vào làm tương tác i vậy nguyên cái trang khác hoàn toàn prototype của PA2 luôn
+```
+
+```text
+Ở gưới lịch còn có khung ngày để kéo đi dưới nữa con cuốn sổ, bảng tranh,....
+```
+
+<a id="pa3-account-and-chat-page"></a>
+
+### PA03 · Menu tài khoản và trang chat riêng · 02/12/2026 (giờ Việt Nam)
+
+Ba thông điệp theo thứ tự gửi. Không có mốc giờ chính xác trong thông điệp.
+
+```text
+Làm phần này là cái avatar và tên khi bấm vào hiện ra list đăng nhập đăng xuất hồ sơ cá nhân đồ
+```
+
+```text
+Với Chat với Studio phải là 1 trang riêng theo prototype mà đúng không sao nó đang nằm chung 1 trang đầu vậy
+```
+
+```text
+Thiết kế lại như prototype luôn nha
+```
+
+<a id="pa3-chat-motion-recovery"></a>
+
+### PA03 · Thiết kế chat, chuyển động và lỗi kết nối · 02/12/2026 (giờ Việt Nam)
+
+Hai thông điệp theo thứ tự gửi. Không có mốc giờ chính xác trong thông điệp.
+
+```text
+Phần Chat với Studio còn quá đơn giản đầu tiên làm phần đó thu hút người dùng hơn tiếp theo chỉnh lại toàn bộ animation cho toàn bộ web như lật sách, xé vé, chuyển trang, làm nhiều animation chuyên nghiệp hơn
+```
+
+```text
+Đồng thời chú ý thêm các màn hình xử lí lỗi như mất mạng, mất kết nối API,... nói chung phải xử lí toàn bộ trường hợp người dùng có thể gặp
+```
+
+<a id="pa3-chat-media-deposit-help"></a>
+
+### PA03 · Ảnh và liên kết trong hội thoại, cảnh báo cọc · 02/12/2026 (giờ Việt Nam)
+
+Thông điệp kèm ảnh `codex-clipboard-26847528-ad9d-4850-a42a-0fa4991a6752.png`. Không có mốc giờ chính xác trong thông điệp.
+
+```text
+Làm cái phần hội thoại lại có thể gửi ảnh link,... sao nó đơn qianr quá vậy với cái thanh toán 30% còn bị cái này
+```
+
+<a id="pa3-date-film-copy"></a>
+
+### PA03 · Bỏ chữ thừa trên dải ngày · 02/12/2026 (giờ Việt Nam)
+
+Hai thông điệp theo thứ tự gửi. Thông điệp đầu kèm ảnh `codex-clipboard-04297600-46aa-4f77-8eec-bc6e6f2edcb2.png`. Không có mốc giờ chính xác trong thông điệp.
+
+```text
+Bỏ mấy cái như bảng beta này ra khỏi web
+```
+
+```text
+như khung xx/xx đồ nè
+```
+
+<a id="pa3-studio-workspaces-login"></a>
+
+### PA03 · Không gian làm việc studio và màn đăng nhập · 02/12/2026 (giờ Việt Nam)
+
+Hai thông điệp theo thứ tự gửi. Không có mốc giờ chính xác trong thông điệp.
+
+```text
+Trang quản trị hiện tại đang quá đơn giản chưa thể hiện rõ toàn bộ nội dung cần thiết
+```
+
+```text
+Sửa lại toàn bộ trang của các admin, nhân viên, superadmin đơn giản hóa dễ quản lý hơn, trang đăng nhập làm đẹp lên thu hút hơn chuyên nghiệp về phần chụp ảnh hơn
+```
+
+### PA03 · Sửa các điểm trừ sau audit · 02/12/2026
+
+Mốc trước lượt sửa là test/pa3-full tại 1b6f907 cùng diff worktree. [Đối chiếu trước và sau](checks/pa3/integration/fixes-1b6f907.md#trước-và-sau)
+
+```text
+Tự fix lại tất cả để được 100/100 các đầu công việc ưu tiên AI làm tự làm nếu không làm được cần làm tay thì ghi rõ ra
+```
+
+Các tiêu chí nghiệm thu lấy từ rubric và audit trước, gồm giữ đúng GS-1024, kiểm bốn mode và 400 theo field, đối chiếu checker, ba chiều rộng và Nu trên DOM. Workflow contract → mock → frontend áp dụng cho thay đổi mới. Kết quả và các việc cần nhóm xác nhận ghi trong [minh chứng sau sửa](checks/pa3/integration/fixes-1b6f907.md).
+
+
+<a id="pa3-chot-ban-cuoi"></a>
+
+### 2026-12-02 · PA03 · Chốt bản cuối
+
+~~~~text
+Chốt bản cuối GradStudio PA3 trong repo D:\2026-2027\PT WEB\PA3\gradstudio. Tôi cho phép commit, push nhánh test và merge PR tích hợp vào main. Giữ tất cả nhánh nguồn. Không force-push, reset hoặc nộp Classroom.\
+
+1\. Rà và commit bản cuối trên test/pa3-full\
+\- Kiểm git status, nhánh, SHA và diff. Fetch origin mới nhất. Xác nhận nhánh test chứa đủ M01, M02 và M03, cùng phần tích hợp đã test.\
+\- Kiểm phần dọn điều hướng đã có chưa: một nút Xem gói chụp, lối Lịch chụp hoạt động, một nút Làm mới thư viện ảnh và một lối Về danh sách hội thoại. Nếu chưa có và patch gradstudio-navigation-cleanup.patch có trong Downloads, chạy git apply --check trước khi áp dụng. Nếu patch xung đột, đọc diff hiện tại và giữ thay đổi hợp lệ.\
+\- Chạy npm.cmd run build trong client/. Mở preview và kiểm các lối vừa sửa bằng nút/link thực tế, nhất là Lịch chụp → Chi tiết → Xem thư viện ảnh → Về chi tiết lịch chụp.\
+\- Stage theo từng file thuộc phạm vi. Chạy git diff --cached --check, xem staged diff rồi commit phần hoàn thiện. Ghi SHA và kết quả kiểm thật. Nếu ảnh hoặc log thuộc một SHA khác, ghi đúng nguồn bằng chứng.\
+
+2\. Merge qua một PR vào main\
+\- Kiểm origin/main mới nhất và diff của PR. Dùng PR từ test/pa3-full vào main, hoặc mở PR đó nếu chưa có. Không merge lại từng PR nguồn đã nằm trong nhánh tích hợp.\
+\- Push nhánh test. Nếu PR sạch xung đột, build và smoke test đạt, và các kiểm tra bắt buộc trên GitHub cho phép, dùng Create a merge commit để giữ lịch sử contract → mock → frontend. Giữ nhánh test và các nhánh nguồn sau merge.\
+\- Nếu có lỗi chặn, conflict hoặc GitHub chưa cho merge, báo chính xác vướng ở đâu và giữ PR để xử lý. Không bypass branch protection.\
+
+3\. Build và kiểm lại từ main sau merge\
+\- Fetch origin. Dùng checkout sạch ở đúng SHA origin/main sau merge.\
+\- Trong client/, chạy npm.cmd ci rồi npm.cmd run build. Khởi động mock normal với seed mới và npm.cmd run preview. Kiểm trang chủ, đăng nhập Linh, mở Lịch chụp, chi tiết booking và gallery bằng điều hướng thật. Xác nhận các màn đó nhận dữ liệu qua /api.\
+\- Chạy contract-check.mjs nguyên gốc trên một phiên mock normal mới riêng. Báo số ví dụ PASS và độ phủ endpoint. Sau đó giữ mock và preview chạy với seed sạch để tôi mở kiểm lần cuối.\
+\- Giữ client/dist/ vừa build để đóng ZIP. Nếu dist được Git theo dõi, báo diff phát sinh và SHA nguồn dùng để build.\
+
+Cuối lượt trả: SHA commit dọn UI, link PR, SHA main sau merge, kết quả build,
+checker, các màn đã mở kiểm và URL preview tôi có thể mở ngay.
+~~~~

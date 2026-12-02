@@ -5,6 +5,7 @@ export const conversationStates = {
 export const bookingStates = {
   pending_deposit: 'Chờ cọc 30%', booked: 'Đã đặt lịch', completed: 'Hoàn thành', cancelled: 'Đã hủy',
 };
+export const isFullyPaid = ({ depositStatus, balanceStatus }) => depositStatus === 'paid' && balanceStatus === 'paid';
 
 export const proposalStates = { pending: 'Chờ khách phản hồi', accepted: 'Khách đã đồng ý', declined: 'Khách đã từ chối' };
 

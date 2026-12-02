@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { errorFields } from '../customer-bookings/g7-data.js';
 import { MutationError } from '../customer-bookings/g7-ui.jsx';
 import { localFilePath } from './api.js';
+import { PhotoViewer } from '../studio-photos/PhotoViewer.jsx';
 
 export function BlockingReasons({ reasons, fallback }) {
   if (!reasons.length) return <p className="g7-muted">{fallback}</p>;
@@ -12,27 +13,35 @@ export function BlockingReasons({ reasons, fallback }) {
   );
 }
 
-function PreviewImage({ photo }) {
+function PreviewImage({ photo, number, onOpen }) {
   const [failed, setFailed] = useState(false);
   const source = localFilePath(photo.url);
 
   return (
     <div className="gallery-preview">
       {source && !failed ? (
-        <img src={source} alt={photo.alt} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+        <button className="gallery-preview-open" type="button" aria-label={`Xem lớn ảnh ${number}`} onClick={() => onOpen(photo.id)}>
+          <img src={source} alt={photo.alt} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+        </button>
       ) : <p>Chưa mở được ảnh xem trước.</p>}
     </div>
   );
 }
 
-export function SelectionForm({ gallery, draft, setDraft, pending, error, feedback, onSave, onRecheck }) {
+export function SelectionForm({ gallery, draft, setDraft, pending, error, feedback, onSave }) {
   const id = useId();
   const [quotaPhoto, setQuotaPhoto] = useState(null);
   const [validation, setValidation] = useState(null);
+  const [viewId, setViewId] = useState(null);
   const { photos, selectedPhotoIds, selectionLimit, blockingReasons } = gallery;
+  const viewerPhotos = photos.flatMap((photo, index) => {
+    const src = localFilePath(photo.url);
+    return src ? [{ id: photo.id, src, alt: photo.alt, title: `Ảnh ${String(index + 1).padStart(2, '0')}` }] : [];
+  });
   const canSelect = gallery.canSelect && photos.length > 0;
-  const photoIds = draft ?? selectedPhotoIds;
-  const chosen = new Set(canSelect ? photoIds : selectedPhotoIds);
+  const received = gallery.bookingStatus === 'completed';
+  const photoIds = canSelect ? draft ?? selectedPhotoIds : selectedPhotoIds;
+  const chosen = new Set(photoIds);
   const fieldError = validation ?? errorFields(error).photoIds;
   const quotaMessage = `Đã đạt giới hạn ${selectionLimit} ảnh. Bỏ chọn một ảnh để chọn ảnh khác.`;
 
@@ -73,9 +82,11 @@ export function SelectionForm({ gallery, draft, setDraft, pending, error, feedba
       <form className="g7-stack" onSubmit={submit}>
         <div className="gallery-count" role="status">
           <p><strong>{photoIds.length}/{selectionLimit}</strong> ảnh đã chọn</p>
-          <p>{draft !== null && 'Bản nháp chưa lưu · '}Đã lưu {selectedPhotoIds.length} ảnh</p>
+          <p>{canSelect && draft !== null && 'Bản nháp chưa lưu · '}Đã lưu {selectedPhotoIds.length} ảnh</p>
         </div>
-        {!canSelect && (
+        {received ? (
+          <p className="g7-muted">Lựa chọn đã lưu cho lịch chụp đã hoàn thành.</p>
+        ) : !canSelect && (
           <BlockingReasons reasons={blockingReasons.select} fallback="Hiện chưa thể thay đổi lựa chọn ảnh." />
         )}
         <MutationError error={error} inlineField="photoIds" />
@@ -85,7 +96,7 @@ export function SelectionForm({ gallery, draft, setDraft, pending, error, feedba
           <fieldset className="gallery-choices" disabled={pending}>
             <legend>{canSelect ? 'Chọn ảnh để studio chỉnh sửa' : 'Danh sách ảnh'}</legend>
             {fieldError && <p id={`${id}-error`} className="g7-error" role="alert">{fieldError}</p>}
-            <ul className="gallery-photos" role="list">
+            <ul className="gallery-photos">
               {photos.map((photo, index) => {
                 const checked = chosen.has(photo.id);
                 const number = String(index + 1).padStart(2, '0');
@@ -93,7 +104,7 @@ export function SelectionForm({ gallery, draft, setDraft, pending, error, feedba
                 const description = [fieldError && `${id}-error`, atQuota && `${id}-quota`].filter(Boolean).join(' ');
                 return (
                   <li className="gallery-photo" data-selected={checked} key={photo.id}>
-                    <PreviewImage key={photo.url} photo={photo} />
+                    <PreviewImage key={photo.url} photo={photo} number={number} onOpen={setViewId} />
                     {canSelect ? (
                       <label className="gallery-choice">
                         <input
@@ -117,7 +128,7 @@ export function SelectionForm({ gallery, draft, setDraft, pending, error, feedba
           </fieldset>
         )}
         {photos.length === 0 && fieldError && <p className="g7-error" role="alert">{fieldError}</p>}
-        {canSelect || draft !== null || photos.length === 0 ? (
+        {canSelect || draft !== null ? (
           <div className="g7-actions gallery-form-actions">
             {canSelect && (
               <>
@@ -136,15 +147,13 @@ export function SelectionForm({ gallery, draft, setDraft, pending, error, feedba
                 Khôi phục lựa chọn đã lưu
               </button>
             )}
-            {photos.length === 0 && (
-              <button className="g7-button g7-button--secondary" type="button" disabled={pending} onClick={onRecheck}>
-                Kiểm tra ảnh mới
-              </button>
-            )}
+
           </div>
         ) : null}
         <p className="gallery-feedback" role="status">{feedback}</p>
       </form>
+      <PhotoViewer photos={viewerPhotos} index={viewerPhotos.findIndex(photo => photo.id === viewId)}
+        onChange={index => setViewId(viewerPhotos[index].id)} onClose={() => setViewId(null)} />
     </section>
   );
 }

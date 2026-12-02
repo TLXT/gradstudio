@@ -1,9 +1,25 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { motion } from './motion.js';
 
 // Data/auth transitions update the document title, never the user's focus.
 export default function useRouteFocus() {
   const location = useLocation(), previous = useRef(null);
+  const previousPath = useRef(location.pathname);
+  useEffect(() => {
+    const changed = previousPath.current !== location.pathname;
+    previousPath.current = location.pathname;
+    const page = document.querySelector('main');
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!changed || preference.matches || !page?.animate) return;
+    const entry = page.animate([
+      { opacity: .62, translate: '0 8px' },
+      { opacity: 1, translate: '0 0' },
+    ], { duration: motion.page, easing: motion.enter, id: 'gradstudio-page-enter' });
+    const reduce = event => { if (event.matches) entry.cancel(); };
+    preference.addEventListener('change', reduce);
+    return () => { preference.removeEventListener('change', reduce); entry.cancel(); };
+  }, [location.pathname]);
   useEffect(() => {
     const updateTitle = () => { const h1 = document.querySelector('h1'); if (h1) document.title = `${h1.textContent} — GradStudio`; };
     updateTitle(); const observer = new MutationObserver(updateTitle);

@@ -1,0 +1,18 @@
+PASS G1 catalogue dữ liệu và ảnh
+PASS G2–G4 đăng nhập và chat hai phía
+PASS G5–G6 kiểm trùng, đề xuất có tên và tạo GS-1024
+PASS G7 lịch nổi bật, cọc và nhắc lịch
+PASS G8 tiến độ và upload GS-1024
+PASS G9/G10 giao ảnh GS-1024 và gallery responsive
+PASS G9 quota và G7 clash với booking phụ
+PASS G10 đổi/hủy và G11 tạo Admin/cài đặt
+PASS direct/F5 tuan 3
+PASS direct/F5 superadmin 12
+PASS direct/F5 mai 12
+PASS direct/F5 visitor 15
+PASS direct/F5 thao 21
+PASS direct/F5 linh 42
+PASS HTML Góc studio trước khi chụp, đã chụp và đặt lại
+PASS Slow báo tải và gửi đúng một GET nhắc lịch
+PASS Retry đổi error sang normal trong cùng document
+PASS Empty catalogue, Inspiration và upload

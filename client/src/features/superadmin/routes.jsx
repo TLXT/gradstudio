@@ -1,9 +1,32 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAction, useResource } from '../m02/state.js';
 import { Field, FormNotice, Page, Panel, ReadState } from '../m02/ui.jsx';
 import { createSuperadminApi } from './api.js';
 
 const emptyAdmin = { name: '', email: '', password: '' };
+
+function SuperadminOverview({ api }) {
+  const admins = useResource(api.read, '/api/admins');
+  const settings = useResource(api.read, '/api/settings');
+  return <Page role="superadmin" title="Quản trị hệ thống" summary="Quản lý tài khoản Admin và cấu hình chung của studio.">
+    <div className="m02-grid">
+      <Panel title="Tài khoản Admin">
+        <ReadState resource={admins} label="tài khoản Admin">{items => items.length ? (
+          <p><strong>{items.length}</strong> tài khoản Admin trong hệ thống</p>
+        ) : <p className="m02-muted">Chưa có tài khoản Admin.</p>}</ReadState>
+        <div><Link className="m02-button" to="/superadmin/admins">Quản lý tài khoản Admin</Link></div>
+      </Panel>
+      <Panel title="Cài đặt studio">
+        <ReadState resource={settings} label="cài đặt">{data => <dl className="m02-summary">
+          <div><dt>Giờ hoạt động</dt><dd>{data.openingHours.opensAt}–{data.openingHours.closesAt}</dd></div>
+          <div><dt>Nhắc lịch</dt><dd>{data.reminderOffsetHours} giờ trước buổi hẹn</dd></div>
+        </dl>}</ReadState>
+        <div><Link className="m02-button m02-button--quiet" to="/superadmin/settings">Chỉnh cài đặt studio</Link></div>
+      </Panel>
+    </div>
+  </Page>;
+}
 
 function AdminForm({ api, reload }) {
   const [value, setValue] = useState(emptyAdmin);
@@ -47,13 +70,17 @@ function AdminForm({ api, reload }) {
 function AdminsPage({ api }) {
   const resource = useResource(api.read, '/api/admins');
   return (
-    <Page role="superadmin" title="Tài khoản Admin">
+    <Page role="superadmin" title="Tài khoản Admin" summary="Xem ai có quyền quản lý hội thoại và booking, hoặc tạo tài khoản cho người mới.">
       <div className="m02-grid">
         <Panel title="Danh sách Admin">
           <ReadState resource={resource} label="tài khoản Admin">{items => items.length ? (
-            <ul className="m02-list">{items.map(user => <li key={user.id} className="m02-list-item">
-              <strong>{user.name}</strong><span className="m02-muted">{user.email}</span>
-            </li>)}</ul>
+            <>
+              <p className="m02-muted">{items.length} tài khoản</p>
+              <ul className="m02-list">{items.map(user => <li key={user.id} className="m02-list-item m02-admin-account">
+                <span className="m02-initial" aria-hidden="true">{user.name.trim().charAt(0)}</span>
+                <div><strong>{user.name}</strong><br /><span className="m02-muted">{user.email}</span></div>
+              </li>)}</ul>
+            </>
           ) : <p className="m02-muted">Chưa có tài khoản Admin.</p>}</ReadState>
         </Panel>
         <Panel title="Tạo tài khoản Admin"><AdminForm api={api} reload={resource.reload} /></Panel>
@@ -130,6 +157,7 @@ function SettingsPage({ api }) {
 export function createSuperadminRoutes(request) {
   const api = createSuperadminApi(request);
   return [
+    { path: '/superadmin', element: <SuperadminOverview api={api} /> },
     { path: '/superadmin/admins', element: <AdminsPage api={api} /> },
     { path: '/superadmin/settings', element: <SettingsPage api={api} /> },
   ];

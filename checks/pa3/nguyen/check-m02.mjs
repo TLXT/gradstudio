@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { confirmDeposit, receiveFinalFiles } from '../../../mock/lib/booking-transitions.mjs';
+import { serializeError } from '../../../mock/lib/http.mjs';
 import { createState, demo, dispatch, planBookingWork, routes } from './m02-test-fixture.mjs';
 
 const checkerPath = new URL('../../../docs/pa3/requirements/contract-check.mjs', import.meta.url);
@@ -105,12 +106,9 @@ async function serveTestRequests(state, run) {
       response.writeHead(result.status, { 'Content-Type': 'application/json' });
       response.end(JSON.stringify(result.body));
     } catch (error) {
-      response.writeHead(error.status ?? 500, { 'Content-Type': 'application/json' });
-      response.end(JSON.stringify({
-        message: error.message,
-        ...(error.fieldErrors ? { fieldErrors: error.fieldErrors } : {}),
-        ...(error.conflicts ? { conflicts: error.conflicts } : {}),
-      }));
+      const { status, body } = serializeError(error);
+      response.writeHead(status, { 'Content-Type': 'application/json' });
+      response.end(JSON.stringify(body));
     }
   });
   try {
@@ -150,7 +148,7 @@ test('supplied checker runs 30 M02 HTTP examples and resolves demo-account token
   assert.equal(report.covered.length, routes.length + 1);
   assert(report.covered.includes(`POST ${authRoute}`));
   assert(report.examples.every(item => item.ok && item.expected === item.status));
-  for (const item of report.examples.filter(item => item.status < 400)) {
+  for (const item of report.examples) {
     assert.deepEqual(item.notes, [], item.where + ': fields and values must match.');
   }
   context.diagnostic(stdout.split(/\r?\n/).find(line => line.includes('examples answered as written')));

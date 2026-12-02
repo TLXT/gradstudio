@@ -131,6 +131,7 @@ export function PreviewUploadForm({ job, request }) {
   const [saved, setSaved] = useState(false);
   const form = useFormRequest();
   const { allowedMimeTypes, enabled, maxBytes } = job.previewUpload;
+  const canUpload = enabled && allowedMimeTypes.length > 0;
   const formats = allowedMimeTypes.map(type => mimeLabels[type] ?? type).join(' hoặc ');
   const maxSize = maxBytes % (1024 * 1024) === 0
     ? `${number.format(maxBytes / (1024 * 1024))} MiB`
@@ -159,10 +160,11 @@ export function PreviewUploadForm({ job, request }) {
   return (
     <section className="staff-jobs-panel" aria-labelledby={`${id}-heading`}>
       <h2 id={`${id}-heading`}>Thêm ảnh xem trước</h2>
-      <p id={`${id}-help`}>Mỗi lần chọn một ảnh {formats}, tối đa {maxSize}. Ảnh được thêm vào thư viện của booking {job.bookingId}.</p>
       {!enabled && <p className="staff-jobs-notice">Booking hiện chưa cho phép tải ảnh xem trước.</p>}
-      {enabled && (
+      {enabled && !canUpload && <p className="staff-jobs-notice">Chưa có định dạng ảnh được hỗ trợ.</p>}
+      {canUpload && (
         <form className="staff-jobs-form" onSubmit={handleSubmit} noValidate>
+          <p id={`${id}-help`}>Mỗi lần chọn một ảnh {formats}, tối đa {maxSize}. Ảnh được thêm vào thư viện của booking {job.bookingId}.</p>
           <label htmlFor={id}>Tệp ảnh xem trước</label>
           <input
             id={id}

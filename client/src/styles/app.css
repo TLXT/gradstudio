@@ -1,5 +1,9 @@
 /* PA03 layout. Foundation tokens/fonts remain those inherited from DESIGN.md / PA02. */
 #root { min-block-size: 100vh; display: flex; flex-direction: column; }
+.connection-notice { border-block-end: 1px solid var(--color-control-border); background: var(--color-surface); }
+.connection-notice-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-5); padding-block: var(--space-3); }
+.connection-notice strong { color: var(--color-wine); }
+.connection-notice p { margin: var(--space-1) 0 0; }
 .skip-link { position: absolute; z-index: 10; inset-inline-start: 1rem; inset-block-start: 0; display: inline-flex; align-items: center; min-block-size: 44px; padding: var(--space-3); background: var(--color-surface); transform: translateY(-120%); }
 .skip-link:focus { transform: none; }
 .visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -8,23 +12,87 @@
 .brand { display: inline-flex; align-items: center; flex-shrink: 0; white-space: nowrap; min-block-size: 44px; font-family: var(--font-heading); font-size: 1.65rem; text-decoration: none; color: var(--color-text); }
 .brand > span:last-child { color: var(--color-brand); }
 .brand-camera { color: var(--color-brand); padding-inline-end: var(--space-2); }
+.brand-camera svg { display: block; inline-size: 2.4rem; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .main-nav { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .main-nav a, .text-link, .text-button, .site-footer a { display: inline-flex; align-items: center; min-block-size: 44px; padding-block: var(--space-2); }
-.main-nav a[aria-current="page"] { font-weight: 600; text-decoration-thickness: 2px; }
+.main-nav a { border-radius: var(--radius-control); padding-inline: var(--space-3); }
+.main-nav a[aria-current="page"] { background: var(--color-surface-soft); font-weight: 600; text-decoration-thickness: 2px; }
 .account-nav { margin-inline-start: auto; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); min-inline-size: 0; }
-.account-name { max-inline-size: 15rem; }
+.account-menu { position: relative; min-inline-size: 0; max-inline-size: 100%; }
+.account-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-brand);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.account-menu-trigger:hover, .account-menu-trigger[aria-expanded="true"] {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+.account-menu-avatar {
+  display: grid;
+  flex: 0 0 2.25rem;
+  place-items: center;
+  block-size: 2.25rem;
+  border-radius: 50%;
+  color: var(--color-on-brand);
+  background: var(--color-wine);
+  font-family: var(--font-heading);
+}
+.account-menu-avatar svg { inline-size: 1.25rem; }
+.account-menu-name { min-inline-size: 0; overflow-wrap: anywhere; text-align: start; }
+.account-menu-chevron { flex: 0 0 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.account-menu-trigger[aria-expanded="true"] .account-menu-chevron { rotate: 180deg; }
+.account-menu-list {
+  position: absolute;
+  z-index: 12;
+  inset-block-start: calc(100% + var(--space-2));
+  inset-inline-end: 0;
+  inline-size: min(14rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+  list-style: none;
+}
+.account-menu-list :is(a, button) {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-brand);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.account-menu-list :is(a, button):is(:hover, :focus-visible) { background: var(--color-surface-soft); }
+.account-menu-signout { margin-block-start: var(--space-1); border-block-start: 1px solid var(--color-border); }
+.account-menu-signout button { color: var(--color-wine); }
+@media (prefers-reduced-motion: no-preference) {
+  .account-menu-chevron { transition: rotate 140ms ease; }
+}
 .main-content { flex: 1; }
 .page { padding-block: var(--space-7); }
 .narrow { max-inline-size: 44rem; margin-inline: auto; }
 .eyebrow { color: var(--color-wine); font-size: .75rem; font-weight: 600; letter-spacing: .13em; }
 .lead { font-size: 1.15rem; max-inline-size: 44rem; }
 .paper { border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-paper); padding: var(--space-5); }
-.login-layout { display: grid; gap: var(--space-6); align-items: start; }
-.login-card { position: relative; }
-.login-card::before { content: ''; display: block; position: absolute; inset-block-start: -.6rem; inset-inline-start: 40%; inline-size: 4rem; block-size: 1.2rem; background: var(--color-border); transform: rotate(-5deg); opacity: .8; }
-.login-card h2 { font-size: 1.6rem; }
-.journal-mark { color: var(--color-brand); border: 2px solid currentColor; inline-size: 7.5rem; padding: var(--space-3); margin-block-start: var(--space-6); text-align: center; transform: rotate(-5deg); font: 2.2rem var(--font-heading); }
-.journal-mark span { display: block; font: .6rem var(--font-body); letter-spacing: .08em; }
 fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 .form-field { margin-block-end: var(--space-5); }
 .form-field label { display: block; font-weight: 600; margin-block-end: var(--space-2); }
@@ -64,7 +132,6 @@ fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 .footer-inner p { margin: 0; }
 .footer-brand { font-family: var(--font-heading); font-size: 1.2rem; color: var(--color-brand); }
 @media (min-width: 48rem) {
-  .login-layout { grid-template-columns: 1fr 1fr; gap: var(--space-7); padding-block: var(--space-8); }
   .catalogue-hero { grid-template-columns: 1.3fr 1fr; }
   .service-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
 }
@@ -73,10 +140,35 @@ fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
   .brand { flex: 0 0 auto; }
   .main-nav { order: 3; inline-size: 100%; }
   .account-nav { max-inline-size: 100%; }
-  .account-name { max-inline-size: 10rem; font-size: .85rem; }
-  .journal-mark { display: none; }
+  .account-menu-trigger { max-inline-size: 9.5rem; font-size: .875rem; }
   .page { padding-block: var(--space-6); }
   .polaroid { margin-inline: var(--space-3); }
   .footer-inner { flex-direction: column; align-items: start; gap: var(--space-2); }
 }
 @media (prefers-reduced-motion: reduce) { .loading-dot { animation: none; } }
+
+/* Shared press feedback for the public, customer and studio controls. */
+:is(.button, .g7-button, .m02-button, .staff-jobs-button):not(:disabled, [aria-disabled="true"]) {
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--color-text) 24%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.services-page .button, .button, .g7-button, .m02-button, .staff-jobs-button, .text-button,
+    .services-flip-trigger, .services-flip-return, .services-album-arrow, .services-album-thumbnail,
+    .services-text-link, .services-nav a, .main-nav a) {
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease,
+      box-shadow 140ms ease, translate 100ms ease;
+  }
+
+  :is(.button, .g7-button, .m02-button, .staff-jobs-button, .text-button,
+    .services-flip-trigger, .services-flip-return, .services-album-arrow, .services-album-thumbnail,
+    .services-text-link, .services-nav a, .main-nav a):not(:disabled, [aria-disabled="true"]):active {
+    translate: 0 2px;
+  }
+}
+
+:is(.button, .g7-button, .m02-button, .staff-jobs-button, .text-button,
+  .services-flip-trigger, .services-flip-return, .services-album-arrow, .services-album-thumbnail,
+  .services-text-link, .services-nav a, .main-nav a):not(:disabled, [aria-disabled="true"]):active {
+  box-shadow: inset 0 2px 5px color-mix(in srgb, var(--color-text) 27%, transparent);
+}

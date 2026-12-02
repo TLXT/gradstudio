@@ -21,14 +21,17 @@ export function createSession(api, storage) {
     catch { notice = 'Trình duyệt không cho lưu phiên; tải lại sẽ cần đăng nhập.'; }
   };
   const cancel = () => { generation++; controller?.abort(); };
-  const logout = () => {
+  const endSession = (message = '') => {
+    notice = message;
     cancel(); token = null; persist();
     publish({ status: 'anonymous', user: null, error: null });
   };
+  const expire = () => endSession('Phiên đăng nhập đã hết hạn. Đăng nhập lại để tiếp tục.');
+  const logout = () => endSession();
   const detach = api.setAuthHandlers({
     getToken: () => token,
     getRevision: () => generation,
-    onUnauthorized: (usedToken, revision) => { if (token && token === usedToken && revision === generation) logout(); },
+    onUnauthorized: (usedToken, revision) => { if (token && token === usedToken && revision === generation) expire(); },
   });
   const userFrom = payload => {
     const user = payload?.user;
@@ -47,7 +50,7 @@ export function createSession(api, storage) {
       if (current === generation) publish({ status: 'authenticated', user: userFrom(payload), error: null });
     } catch (error) {
       if (current !== generation || error.name === 'AbortError') return;
-      if (error.status === 401) logout();
+      if (error.status === 401) expire();
       else publish({ status: 'error', user: null, error });
     }
   };
@@ -63,7 +66,7 @@ export function createSession(api, storage) {
       if (current !== generation || signal?.aborted) throw new DOMException('Yêu cầu đã hủy.', 'AbortError');
       const user = userFrom(payload);
       if (typeof payload.token !== 'string' || !payload.token) throw new ApiError('Máy chủ chưa cấp token hợp lệ.', { status: 502, code: 'INVALID_RESPONSE' });
-      token = payload.token; persist();
+      token = payload.token; notice = ''; persist();
       publish({ status: 'authenticated', user, error: null });
       return user;
     },
