@@ -1211,3 +1211,44 @@ Dùng staff IDs và job/preview endpoint đã commit. Kiểm ma trận phân quy
 \
 Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
 ```
+
+### 2026-12-02 · M03 · Frontend G9
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.\
+\
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc file:// hoặc công nghệ PA2, áp dụng yêu cầu PA3 của tôi cho phần này: React/Vite trong client/, API-first và contract trước mock/React. Ghi mâu thuẫn để cập nhật mục PA3 trong quy tắc repo, rồi tiếp tục công việc. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.\
+\
+Nguồn dùng cho lượt này:\
+\- Issue #27: https\://github.com/TLXT/gradstudio/issues/27\
+\- PR #28 của Nguyên: https\://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)\
+\- Discussion #29: https\://github.com/TLXT/gradstudio/discussions/29\
+\- Bối cảnh quyết định M03 của Tân: https\://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601\
+\
+Điều kiện và phạm vi: dùng contract rồi mock đã commit theo thứ tự. Chỉ sửa feature M03 được giao và handoff/log của tôi. Giữ docs/api và mock ở chế độ chỉ đọc. Dùng React Router, auth hook và API client chung, chỉ gọi relative /api đã có contract và gửi Bearer qua client. Nếu thiếu endpoint hoặc interface, nêu chính xác và tiếp tục phần độc lập. Không thêm dependency, sửa lockfile, router hoặc core chung.\
+Nghiệm thu chung: dữ liệu nghiệp vụ từ API, route trực tiếp/F5/Back và role guard, loading/error có Retry/empty kể cả danh sách lồng, label và lỗi 400 theo field, giữ input và chống gửi đôi. Kiểm 360/768/1280 px, không tràn ngang, một h1, heading đúng cấp, link/button semantic, mục bấm đứng riêng ≥44 px ở 360 px và asset cục bộ. Ghi kết quả chạy thật.\
+\
+Thực hiện riêng FRONTEND G9 trong client/src/features/customer-gallery/ và bổ sung payments/ đã có nếu cần dùng cho70%; handoff/log của tôi. Contract/mock chỉ đọc. Không tạo gateway riêng, không sửa file chung; gửi routes/exports cần Vinh tích hợp.\
+Gallery theo booking lấy previews/quota/selection từ API. Cho chọn/bỏ chọn/lưu/chọn lại theo contract, dùng checkbox hoặc control semantic với nhãn/focus rõ. Quota mặc định của gói30 là dữ liệu API, không hardcode giới hạn trong component. Chặn ảnh thứ31 khi đã chọn30, giải thích rõ và không tăng count; sau lưu/F5 lựa chọn đọc lại từ API.\
+Các giới hạn và lỗi400 của selection map vào form; giữ draft khi lỗi, chặn gửi đôi. Phân biệt draft chưa lưu và selection server nếu UI có cả hai. Nested gallery empty phải có thông báo và lối phù hợp.\
+Sau chụp và chọn ảnh theo preconditions contract, thanh toán phần còn lại70% qua cùng initiation/test/result. Không tự tính hoặc tự set paid từ query; failure giữ trạng thái tài chính trước đó, success đọc result API.\
+Chưa đủ thanh toán/chưa final link/chưa hoàn tất ảnh hoặc điều kiện contract khác: không cho Nhận ảnh, giải thích điều kiện thiếu. Sau Admin thêm link và mọi điều kiện đủ, Nhận ảnh gọi API rồi cập nhật Hoàn thành từ response. Link file phải mở được theo nguồn nội bộ/local nhóm đã thống nhất, không dẫn tới # hay mạng ngoài bắt buộc.\
+Kiểm quota30/31 với>=31preview thật, F5, remainder fail-success, receive trước/sau đủ điều kiện, direct route/role/modes và build nếu được. Báo đúng phần BLOCKED bởi API/Admin, không tự chỉnh contract hay giả trạng thái để demo.\
+\
+Đối chiếu booking.payment.balanceStatus, photosReady và finalFileUrl với M02. Nếu contract đã duyệt cho lưu [], kiểm cả bỏ chọn hết và điều kiện 70% bị chặn. Kiểm phải dùng cùng booking với G8 và G10. Receive đọc trạng thái từ API ứng với receiveFinalFiles, kể cả thử bấm lại. Kiểm link giao ảnh thực sự mở được khi chặn mạng ngoài.\
+\
+Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```
+
+### 2026-12-02 · M03 · Rà soát trước commit Bước 5
+
+```text
+Tôi cho phép tạo một commit cục bộ cho Bước 5 — React G9 trên nhánh feature/pa3-m03-tan.\
+\
+Kiểm tra nhánh, git status và diff. Rà G9 gồm gallery, lưu lựa chọn ảnh, thanh toán 70% qua luồng payment dùng chung và thao tác Nhận ảnh. Chạy npm.cmd run build trong client/. Nếu mock tích hợp chưa chạy, ghi kiểm thử HTTP/browser là NOT RUN.\
+\
+Stage đúng phần G9, route và handoff/log liên quan. Nếu file dùng chung chứa thay đổi khác, chỉ stage các hunk G9. Chạy git diff --cached --check, xem git diff --cached --stat rồi commit:\
+M03: complete gallery selection balance payment and receipt\
+\
+Báo SHA, file đã commit và kết quả build. Nếu G9 đã có commit, báo SHA hiện tại. Giữ nguyên các thay đổi ngoài G9. Không push hay merge.
+```

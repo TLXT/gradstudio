@@ -73,6 +73,42 @@ G8 cập nhật giao diện từ chi tiết trả về sau PATCH. Job detail kh�
 
 **NOT RUN** app tích hợp với `mock/server.mjs`, đăng nhập và token thật của core, chế độ server chung, UI gallery G9 thật, checker HTTP toàn repo, W3C Nu và luồng thao tác bằng tay. Các mode, 400 theo field trên UI và màn gallery ở trên được kiểm bằng harness. Hai route G8 chỉ xuất hiện trong app chính sau khi Vinh đăng ký factory.
 
+## Frontend G9 · bàn giao cho Vinh
+
+Import `createCustomerGalleryRoutes({ request, useAuth, signInPath })` và `customerGalleryPath(bookingId)` từ [customer-gallery/routes.jsx](../../client/src/features/customer-gallery/routes.jsx). Đăng ký route phía khách với cùng tham số của `createPaymentRoutes`. Từ chi tiết G7, nối `<Link to={customerGalleryPath(booking.id)}>Thư viện ảnh</Link>`. BrowserRouter cần SPA fallback khi mở trực tiếp/F5. Hai route thanh toán đã có, đăng ký factory của payments một lần cho cả cọc và 70%.
+
+| Route | Role, bước và điều kiện | Endpoint |
+| --- | --- | --- |
+| `/bookings/:bookingId/gallery` | Khách sở hữu booking · G9. URL từ seed `/bookings/GS-1033/gallery` có 31 preview, `/bookings/GS-1032/gallery` đã đủ điều kiện nhận. `/bookings/GS-1024/gallery` chỉ có sau G6 và có preview sau G8. | `GET /api/bookings/{bookingId}/gallery`, `PUT /api/bookings/{bookingId}/gallery/selection`, `POST /api/bookings/{bookingId}/receive`, `POST /api/bookings/{bookingId}/payments` body `{ "kind": "balance" }`. |
+| `/payments/test/:paymentId` | Khách sở hữu phiên · G7/G9. URL lấy từ `targetUrl` sau initiation. | `GET /api/payments/{paymentId}`, `POST /api/payments/{paymentId}/test-result`. |
+| `/payments/result/:paymentId` | Khách sở hữu phiên · G7/G9. URL lấy từ `returnUrl` sau initiation. | `GET /api/payments/{paymentId}`, sau đó GET gallery cho 70% hoặc GET booking cho cọc. |
+
+- `request(path, { method?, body?, signal? })` từ API client chung nhận đường dẫn tương đối `/api`, dùng Bearer theo phiên, serialize body object, trả JSON đã parse và giữ status/envelope khi lỗi. Giữ callback ổn định theo phiên. Hook `useAuth()` trả `{ status, user }` với `status="loading"` khi khôi phục, `user=null` khi đăng xuất hoặc user có `id` và `role`. Truyền `signInPath` thực và để màn đăng nhập đọc `location.state.from` khi quay lại. Gallery và payment rời route bảo vệ trước khi gọi API nếu chưa đăng nhập, và chặn role ngoài `customer`. API tiếp tục kiểm chủ booking/phiên.
+- [api.js](../../client/src/features/customer-gallery/api.js) giữ paths và request G9. [gallery-page.jsx](../../client/src/features/customer-gallery/gallery-page.jsx) hiển thị snapshot API, khoản còn lại và điều kiện nhận. [selection-form.jsx](../../client/src/features/customer-gallery/selection-form.jsx) quản lý điều khiển chọn ảnh, quota, lỗi `photoIds` và trạng thái rỗng. [gallery.css](../../client/src/features/customer-gallery/gallery.css) dùng token của G7. [payment-start.jsx](../../client/src/features/payments/payment-start.jsx) và [payments/routes.jsx](../../client/src/features/payments/routes.jsx) dùng chung phiên thử. Thanh toán 70% có lối về gallery, cọc vẫn về lịch chụp.
+- Quota và số tiền lấy từ API. Lưu ảnh thay toàn bộ danh sách, gồm `[]`; GET sau F5 lấy lựa chọn đã lưu. Khi có bản nháp, yêu cầu lưu hoặc khôi phục trước khi mở thanh toán. Kết quả phiên lấy từ GET, trạng thái khoản còn lại lấy từ GET gallery. PA3 dùng cùng cổng thử cho hai khoản.
+- Đối chiếu M02 `ad1405a`: payment thành công ghi `booking.payment.balanceStatus`; G8 hoàn thành việc chỉnh đặt `booking.photosReady`. Gallery còn kiểm tiến độ job chỉnh hiện tại. G10 ghi `booking.finalFileUrl` sau khi đã trả đủ và chuẩn bị ảnh. Gallery dựa vào `canReceive` và `blockingReasons.receive`. Helper `receiveFinalFiles(state, bookingId, customerId)` trả aggregate đã chuyển `completed`, có thể gọi lại. `finalFileUrl` vẫn rỗng trong response khách trước khi nhận, kể cả ngay sau khi Admin lưu link. Sau POST nhận, UI dùng `bookingStatus` và link từ response. Dùng `/demo/gs-1027-final.webp` tại [client/public/demo](../../client/public/demo/gs-1027-final.webp) khi kiểm G10. G9 chỉ mở URL HTTP(S) cùng origin và hiển thị thông báo nếu không có đích cục bộ. Nguồn và giấy phép ở [PROTOTYPE.md](../../PROTOTYPE.md).
+
+### Checkout và việc tích hợp còn thiếu · 02/12/2026
+
+- Lúc bắt đầu, nhánh `feature/pa3-m03-tan` tại `6f79443`, ahead 1 commit so với remote tracking. Có sẵn hai mục untracked `PA3_M03_Tan_Ke_hoach_tu_chot.md` và `docs/pa3/requirements/contract-check.mjs`. Contract `003c0d1` là tổ tiên của mock `bb00afe`, cả hai có trước lượt frontend. Đã đọc rubric và final project brief từ hai PDF trong `ad1405a:docs/pa3/requirements/`, [issue #27](https://github.com/TLXT/gradstudio/issues/27), [PR #28](https://github.com/TLXT/gradstudio/pull/28), [Discussion #29](https://github.com/TLXT/gradstudio/discussions/29) và [bình luận của Tân](https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601).
+- `AGENTS.md` vẫn yêu cầu HTML/CSS tĩnh, cấm React/build/fetch và nghiệm thu `file://` khi tắt JS cho PA2. Nội dung chuyển Vinh để bổ sung mục PA3 gồm React/Vite với JS bật qua localhost, React Router và auth/API client chung, request tương đối có Bearer và thứ tự commit contract → mock → React. Lượt G9 theo chỉ dẫn PA3 hiện hành.
+- Tất cả endpoint G9 có handler M03 đã commit. App chính hiện chỉ đăng ký trang chủ và Not Found. Thiếu auth hook, API client chung, đăng nhập demo, `mock/server.mjs`, registry M02/M03, mapping state/catalogue, auth/Bearer, error serializer và wrapper mode của core. `05-bookings.md`, `m02Routes`, helper `receiveFinalFiles` và frontend Admin G10 hiện ở `ad1405a`. `docs/api/README.md` và `FRONTEND.md` còn chờ core. File demo đã có ở checkout.
+
+### Kiểm tra G9 · 02/12/2026
+
+- `npm.cmd run build` tại `client/` exit 0 cho shell. `node.exe --test checks/pa3/tan/m03-mock.test.mjs` tại gốc repo exit 0, **51/51** (40 ví dụ contract, 10 ca hành vi và nhóm replay). `git diff --check` và diff giới hạn tới contract/mock/lockfile/core exit 0.
+- `node.exe tmp/g9-check/check.mjs` tại gốc repo dùng Node v26.10.0, Vite v7.3.8, Playwright có sẵn và Edge headless. Harness tạm build entry gắn G7/G8/G9, payment và màn G10 nguyên bản từ `ad1405a`. HTTP loopback gọi handlers M03 đã commit và M02 từ `ad1405a`, dùng Bearer fixture, parser multipart thử và một state RAM cho cả ba vai trò. Harness đặt proposal ở accepted, gọi handler G6 tạo GS-1024 rồi xác nhận cọc qua API trước lúc mở G8. Lượt cuối exit 0. Các lần trước sửa phần khai báo import M02 của harness, selector/request match của G8 và đổi phép kiểm focus từ gọi `focus()` sau click sang nhấn Tab. Edge trong sandbox dừng ở khởi động Crashpad, lượt cuối chạy ngoài sandbox. Harness và ảnh thử được dọn sau kiểm tra.
+
+| Kiểm tra | Kết quả thực tế trên harness |
+| --- | --- |
+| G8, quota và selection | Tuấn hoàn tất job chụp và upload PNG đầu bằng UI G8. 30 POST multipart tiếp theo qua handler G8 trả 201. GET gallery GS-1024 trả 31 ID duy nhất và quota 30. Mock cấp cùng WebP minh họa cho các ID. Linh dùng Tab/Space, chặn ảnh 31 và giữ 30. API thật trả 400 với `error.fields.photoIds` khi gửi 31 ID. Ca 400 tiêm riêng vào form giữ 30 dấu chọn, hiện lỗi gắn ARIA. Hai submit chỉ gửi một PUT. F5 đọc lại 30; thử bỏ/chọn lại và khôi phục, lưu `[]` thành công, UI ẩn nút trả 70% và API initiation trả 409. |
+| Thanh toán 70% | Trên GS-1024, phiên thất bại giữ M02 `balanceStatus=pending` dù URL có `?success=true`. Mở phiên mới, chọn thành công và đọc GET session + gallery, M02 trả `paid` và gallery khóa chọn. Kiểm URL phiên thiếu, mở trực tiếp, F5 ở test/result, Back về gallery và đăng nhập fixture quay về route kết quả. |
+| Nhận ảnh, G8 và G10 | Trước khi trả đủ, trước khi ảnh xong và sau khi chỉnh xong nhưng chưa có link, UI chặn và POST nhận trả 409. Tuấn hoàn thành chỉnh trên G8. Thảo lưu link cục bộ trên UI G10 của cùng GS-1024, PATCH trả 200. Linh kiểm tra lại thư viện, Nhận ảnh đổi booking sang `completed` từ response. Click đôi chỉ gửi một POST, nút nhận biến mất, replay HTTP trả cùng gallery và giữ `updatedAt`. M02 cũng đọc `completed`. F5 vẫn có link. Mở link tab mới khi Playwright chặn request ngoài origin, ảnh giải mã được, HTTP 200 `image/webp` và bytes trùng file M02. |
+| Điều hướng, quyền và mode | Mở thẳng gallery, đăng nhập fixture quay lại URL trực tiếp, Staff bị chặn trước GET, khách khác nhận 404. Thiếu Bearer nhận 401, Admin gọi gallery nhận 403. Wrapper slow hiển thị loading và chỉ một GET, error có Retry khôi phục, empty rỗng mảng lồng và có nút kiểm tra ảnh mới. |
+| Responsive và DOM | Gallery GS-1033 đang chọn, GS-1024 đã nhận, payment test/result đều qua 360/768/1280 px. Không tràn ngang, một `h1`, heading đúng cấp, một `main`, nút/link và label hợp lệ ở phép kiểm DOM. Vùng bấm nhỏ nhất đo 44 px. Kiểm Tab/Space và focus, cỡ chữ gốc 200% tại 360 px, reduced motion, không lỗi JS bất ngờ hoặc request ngoài origin. Bốn cặp tương phản tính từ màu thực của nhãn mã, count, nhãn ảnh và nút phụ lần lượt 5,80:1, 8,42:1, 14,05:1, 9,33:1. |
+
+**BLOCKED / NOT RUN** app chính sau tích hợp router/auth/API client/core và UI Admin trên nhánh hiện tại, demo sign-in/token thật, checker HTTP toàn repo, các mode trên server chung, luồng G1–G11 từ đầu qua UI và W3C Nu. Ca G8/G9/G10 ở trên dùng cùng booking trong harness, với UI Admin và helper nguyên bản M02.
+
 ## Phạm vi contract và mock đã bàn giao
 
 | File | Thay đổi |
@@ -89,7 +125,7 @@ G8 cập nhật giao diện từ chi tiết trả về sau PATCH. Job detail kh�
 
 ## Routes trình duyệt và hàng endpoint cho index
 
-Các path dưới đây dùng BrowserRouter. Năm path G7 và hai path G8 đã có export React. Gallery chờ frontend G9. Mock đã xuất registry M03.
+Các path dưới đây dùng BrowserRouter. Năm path G7, hai path G8 và một path gallery G9 đã có export React. Mock đã xuất registry M03.
 
 | Browser path | Role | Bước | Method và endpoint |
 | --- | --- | --- | --- |

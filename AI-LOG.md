@@ -907,3 +907,19 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Kept** Nhánh `feature/pa3-m03-tan` và HEAD `105150d`. Hai mục untracked có sẵn, các entry của người khác, contract `003c0d1`, mock `bb00afe`, dependency, lockfile, cấu hình và core/router chung được giữ. GitHub web và API không đọc được các URL nguồn trong lượt này. Rubric, final brief và source PR #28 được đọc từ ref cục bộ `ad1405a`, các quyết định chưa đối chiếu lại từ Discussion dùng chỉ dẫn trực tiếp của Tân.
 - **Checks** `node.exe --test checks/pa3/tan/m03-mock.test.mjs` đạt 51/51. Build shell và build tạm gắn cả hai route G8 thành công. Harness HTTP/Edge kiểm 8 nhóm, gồm quyền hai chiều, 400 giữ giá trị, MIME/kích thước biên 5 MiB, gửi đôi, preview qua gallery fixture của Linh cùng mock chưa restart, route/Retry/empty, DOM và 360/768/1280. Lần thử loopback trong sandbox bị `EACCES`. Một lần chạy lại dừng vì selector “Phòng B” khớp cả list trước khi chuyển route. Đã sửa harness đợi URL và giới hạn selector vào detail, rồi chạy lại đủ 8 nhóm, exit 0. Thiết lập và lệnh chi tiết trong [handoff của Tân](docs/handoffs/tan.md#kiểm-tra-g8--02122026).
 - **NOT RUN** server và auth thật của core, mode của server chung, UI G9 thật, checker HTTP tích hợp, W3C Nu và luồng thao tác bằng tay. Bản hiện tại chưa đăng ký hai route G8 ở app entry.
+
+### 2026-12-02 · M03 · Frontend G9
+
+- **Asked for** Gallery theo booking, chọn trong quota từ API, trả 70% và nhận ảnh trên cùng GS-1024 với G8/G10. Prompt thực tế nằm ở mục Frontend G9 của [brief.md](brief.md).
+- **Tools** Git, rubric và brief PDF ở `ad1405a`, GitHub #27/#28/#29, UI/UX Pro Max, Vite, Node test, Playwright và Edge headless.
+- **Changed** Bổ sung factory gallery, form checkbox và bộ đếm API, phân biệt bản nháp/lựa chọn đã lưu, hiển thị lỗi `photoIds`, trạng thái rỗng và điều kiện thanh toán/bàn giao. Dùng lại luồng test/result, thêm lối về gallery cho 70% và chuyển qua đăng nhập khi mở trực tiếp route payment mà thiếu phiên. Chỉ lấy trạng thái và link nhận từ API. Handoff ghi các export, quyền, preconditions và mâu thuẫn quy tắc PA2–PA3 để Vinh tích hợp.
+- **Kept** Contract `003c0d1` trước mock `bb00afe`; giữ docs/api, mock, shell, cấu hình, dependency, lockfile và hai mục untracked có sẵn. Giữ nguồn ảnh cục bộ của M02 và luồng cọc G7. Thiết lập HTTP/Bearer thử chỉ dùng trong harness tạm.
+- **Checks** Node 51/51, build shell và bundle harness exit 0. Edge kiểm 31 preview từ handler trên cùng GS-1024, quota/400/F5/`[]`, fail → pending và success → paid, nhận có điều kiện, click đôi/replay, G10 lưu link và mở WebP trong chế độ chặn mạng ngoài. Gallery và payment thử qua 360/768/1280 px, vùng bấm nhỏ nhất 44 px. Đã thử slow/error–Retry/empty qua wrapper harness. Đã chỉnh phép thử focus để dùng Tab thật. Chi tiết và lệnh trong [handoff của Tân](docs/handoffs/tan.md#kiểm-tra-g9--02122026).
+- **BLOCKED / NOT RUN** App chung còn thiếu đăng ký route, auth/API client, core HTTP và M02 trên checkout. Chưa chạy sign-in/token thật, mode trên server chung, checker tích hợp, luồng G1–G11 toàn UI và W3C Nu.
+
+### 2026-12-02 · M03 · Rà soát trước commit Bước 5
+
+- **Asked for** Rà và tạo một commit cục bộ cho React G9 trên `feature/pa3-m03-tan`. Prompt nguyên văn ở [brief.md](brief.md).
+- **Checked** HEAD `6f79443`, index ban đầu rỗng và chưa có commit frontend gallery. Đối chiếu gallery, PUT lưu lựa chọn, khoản 70% qua luồng payment chung và POST Nhận ảnh với contract đã commit. Diff trong các tệp dùng chung chỉ gồm phần liên quan G9.
+- **Build** `npm.cmd run build` tại `client/` exit 0 với Vite 7.3.8. Build này chạy entry hiện tại của app.
+- **NOT RUN** Kiểm thử HTTP/browser trên app tích hợp vì checkout chưa có `mock/server.mjs` và chưa đăng ký route G9 trong app chính. Lượt này chưa chạy lại harness, kết quả harness ở mục Frontend G9 thuộc lượt triển khai trước.

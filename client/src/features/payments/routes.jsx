@@ -1,10 +1,11 @@
 import { useId, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
   bookingApiPath, bookingRoute, bookingsRoute, errorCode, errorFields, formatMoney,
 } from '../customer-bookings/g7-data.js';
 import { useMutation, useResource } from '../customer-bookings/g7-state.js';
 import { BookingStatus, CustomerRoute, G7Page, MutationError, ReadState } from '../customer-bookings/g7-ui.jsx';
+import { customerGalleryPath, galleryApiPath } from '../customer-gallery/api.js';
 import {
   paymentApiPath, paymentDestination, paymentKindLabel, paymentResultRoute, paymentTestRoute, submitPaymentResult,
 } from './api.js';
@@ -99,6 +100,18 @@ function TestResultForm({ request, session }) {
   );
 }
 
+function BackToBooking({ session }) {
+  const balance = session?.kind === 'balance';
+  const path = session ? (balance ? customerGalleryPath(session.bookingId) : bookingRoute(session.bookingId)) : bookingsRoute;
+  const label = session ? (balance ? 'Về thư viện ảnh' : 'Về lịch chụp') : 'Về danh sách lịch chụp';
+
+  return (
+    <div className="g7-actions">
+      <Link className="g7-button g7-button--secondary" to={path}>{label}</Link>
+    </div>
+  );
+}
+
 function PaymentTest({ request }) {
   const { paymentId } = useParams();
   const resource = useResource(request, paymentApiPath(paymentId));
@@ -124,11 +137,7 @@ function PaymentTest({ request }) {
             </>
           )}
         </ReadState>
-        <div className="g7-actions">
-          <Link className="g7-button g7-button--secondary" to={session ? bookingRoute(session.bookingId) : bookingsRoute}>
-            {session ? 'Về lịch chụp' : 'Về danh sách lịch chụp'}
-          </Link>
-        </div>
+        <BackToBooking session={session} />
       </div>
     </G7Page>
   );
@@ -136,7 +145,7 @@ function PaymentTest({ request }) {
 
 function BookingRecheck({ request, session }) {
   const balance = session.kind === 'balance';
-  const path = bookingApiPath(session.bookingId) + (balance ? '/gallery' : '');
+  const path = balance ? galleryApiPath(session.bookingId) : bookingApiPath(session.bookingId);
   const resource = useResource(request, path);
 
   return (
@@ -181,14 +190,20 @@ function PaymentResult({ request }) {
             </>
           )}
         </ReadState>
-        <div className="g7-actions">
-          <Link className="g7-button g7-button--secondary" to={session ? bookingRoute(session.bookingId) : bookingsRoute}>
-            {session ? 'Về lịch chụp' : 'Về danh sách lịch chụp'}
-          </Link>
-        </div>
+        <BackToBooking session={session} />
       </div>
     </G7Page>
   );
+}
+
+function PaymentCustomerRoute({ useAuth, signInPath, children }) {
+  const auth = useAuth();
+  const location = useLocation();
+
+  if (auth.status !== 'loading' && !auth.user && signInPath) {
+    return <Navigate to={signInPath} state={{ from: location }} replace />;
+  }
+  return <CustomerRoute useAuth={() => auth} signInPath={signInPath}>{children}</CustomerRoute>;
 }
 
 export function createPaymentRoutes({ request, useAuth, signInPath }) {
@@ -196,17 +211,17 @@ export function createPaymentRoutes({ request, useAuth, signInPath }) {
     {
       path: paymentTestRoute + '/:paymentId',
       element: (
-        <CustomerRoute useAuth={useAuth} signInPath={signInPath}>
+        <PaymentCustomerRoute useAuth={useAuth} signInPath={signInPath}>
           <PaymentTest request={request} />
-        </CustomerRoute>
+        </PaymentCustomerRoute>
       ),
     },
     {
       path: paymentResultRoute + '/:paymentId',
       element: (
-        <CustomerRoute useAuth={useAuth} signInPath={signInPath}>
+        <PaymentCustomerRoute useAuth={useAuth} signInPath={signInPath}>
           <PaymentResult request={request} />
-        </CustomerRoute>
+        </PaymentCustomerRoute>
       ),
     },
   ];
