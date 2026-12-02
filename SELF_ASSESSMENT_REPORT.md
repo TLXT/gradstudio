@@ -6,7 +6,7 @@
 | 24120157 | Lê Thái Vinh |
 | 24120394 | Nguyễn Đặng Khôi Nguyên |
 
-**Điểm tự chấm: 1000/100.**
+**Điểm tự chấm: 100/100.**
 
 | Tiêu chí | Tối đa | Điểm đề xuất | Mức rubric | Bằng chứng |
 | --- | ---: | ---: | --- | --- |
