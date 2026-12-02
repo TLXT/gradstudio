@@ -1,0 +1,51 @@
+{
+  "recordedAtUtc": "2026-12-02T03:45:11.676Z",
+  "scope": "Only M01 auth/catalogue, one fresh normal mock per resource. --only deliberately skips full-index coverage.",
+  "summary": [
+    {
+      "resource": "01-auth.md",
+      "base": "http://127.0.0.1:3001",
+      "command": [
+        "C:\\Users\\Lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+        "tools/contract-check.mjs",
+        "--repo",
+        ".",
+        "--base",
+        "http://127.0.0.1:3001",
+        "--only",
+        "01-auth.md",
+        "--strict-values",
+        "--json",
+        "checks/pa3/vinh/contract-auth.json"
+      ],
+      "exitCode": 0,
+      "examples": 9,
+      "failedLines": 0,
+      "report": "checks/pa3/vinh/contract-auth.json",
+      "freshNormalProcess": true
+    },
+    {
+      "resource": "02-catalogue.md",
+      "base": "http://127.0.0.1:62916",
+      "command": [
+        "C:\\Users\\Lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+        "tools/contract-check.mjs",
+        "--repo",
+        ".",
+        "--base",
+        "http://127.0.0.1:62916",
+        "--only",
+        "02-catalogue.md",
+        "--strict-values",
+        "--json",
+        "checks/pa3/vinh/contract-catalogue.json"
+      ],
+      "exitCode": 0,
+      "examples": 2,
+      "failedLines": 0,
+      "report": "checks/pa3/vinh/contract-catalogue.json",
+      "freshNormalProcess": true
+    }
+  ],
+  "fullApi": "NOT RUN: M02/M03 handler/contract files are absent in checkout."
+}

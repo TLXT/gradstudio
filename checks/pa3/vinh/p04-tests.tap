@@ -1,0 +1,89 @@
+TAP version 13
+# Subtest: P04 core/auth/catalogue theo contract commit trước mock
+    # Subtest: config PORT mặc định 3001, override và mode không hợp lệ
+    ok 1 - config PORT mặc định 3001, override và mode không hợp lệ
+      ---
+      duration_ms: 1.7178
+      type: 'test'
+      ...
+    # Subtest: 5 tài khoản / 4 roles, Bearer và response không lộ password
+    ok 2 - 5 tài khoản / 4 roles, Bearer và response không lộ password
+      ---
+      duration_ms: 1602.7219
+      type: 'test'
+      ...
+    # Subtest: validation login: field errors, password nguyên vẹn, Unicode limits
+    ok 3 - validation login: field errors, password nguyên vẹn, Unicode limits
+      ---
+      duration_ms: 1896.642
+      type: 'test'
+      ...
+    # Subtest: catalogue khớp example; shared normalized state không rò internal price
+    ok 4 - catalogue khớp example; shared normalized state không rò internal price
+      ---
+      duration_ms: 154.7928
+      type: 'test'
+      ...
+    # Subtest: 401/404/405, query/body errors và thiếu handler không giả tích hợp
+    ok 5 - 401/404/405, query/body errors và thiếu handler không giả tích hợp
+      ---
+      duration_ms: 943.5538
+      type: 'test'
+      ...
+    # Subtest: users là cùng store: account thêm vào RAM login được, state mới reset
+    ok 6 - users là cùng store: account thêm vào RAM login được, state mới reset
+      ---
+      duration_ms: 159.822
+      type: 'test'
+      ...
+    # Subtest: normal khoảng 150ms; slow 2s
+    ok 7 - normal khoảng 150ms; slow 2s
+      ---
+      duration_ms: 2175.3815
+      type: 'test'
+      ...
+    # Subtest: error mode: login còn hoạt động, mọi API khác trả 500 chung
+    ok 8 - error mode: login còn hoạt động, mọi API khác trả 500 chung
+      ---
+      duration_ms: 632.2095
+      type: 'test'
+      ...
+    # Subtest: empty: mọi array rỗng, object/auth giữ shape, không sửa state seed
+    ok 9 - empty: mọi array rỗng, object/auth giữ shape, không sửa state seed
+      ---
+      duration_ms: 474.7052
+      type: 'test'
+      ...
+    # Subtest: serializer giữ fieldErrors/conflicts; guard từ role thật, không lộ exception nội bộ
+    ok 10 - serializer giữ fieldErrors/conflicts; guard từ role thật, không lộ exception nội bộ
+      ---
+      duration_ms: 0.4594
+      type: 'test'
+      ...
+    # Subtest: CLI Node process restart: token vẫn hợp lệ và PORT override có tác dụng
+    ok 11 - CLI Node process restart: token vẫn hợp lệ và PORT override có tác dụng
+      ---
+      duration_ms: 478.51
+      type: 'test'
+      ...
+    # Subtest: một log method/path/status mỗi request; không log body/password/token
+    ok 12 - một log method/path/status mỗi request; không log body/password/token
+      ---
+      duration_ms: 0.3438
+      type: 'test'
+      ...
+    1..12
+ok 1 - P04 core/auth/catalogue theo contract commit trước mock
+  ---
+  duration_ms: 8536.69
+  type: 'test'
+  ...
+1..1
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8656.1109

@@ -1,0 +1,169 @@
+{
+  "studio": {
+    "id": "gradstudio",
+    "name": "GradStudio",
+    "headline": "Giữ một thời, nhớ một đời.",
+    "description": "Dịch vụ chụp tốt nghiệp, kỷ yếu lớp và chân dung/CV.",
+    "heroPhotoId": "photo-graduation",
+    "processSteps": [
+      {
+        "id": "ask",
+        "title": "Gửi yêu cầu",
+        "description": "Chọn dịch vụ và trao đổi với studio qua chat."
+      },
+      {
+        "id": "agree",
+        "title": "Thống nhất lịch",
+        "description": "Studio kiểm tra tài nguyên và đề xuất lịch để bạn đồng ý hoặc từ chối."
+      },
+      {
+        "id": "deposit",
+        "title": "Cọc để đặt lịch",
+        "description": "Chỉ giữ lịch sau khi cọc thành công và tài nguyên được kiểm tra lại."
+      }
+    ]
+  },
+  "services": [
+    {
+      "id": "service-graduation",
+      "name": "Tốt nghiệp",
+      "description": "Chụp tốt nghiệp cá nhân.",
+      "shootType": "Tốt nghiệp cá nhân",
+      "coverPhotoId": "photo-graduation",
+      "shootTypeId": "graduation-individual"
+    },
+    {
+      "id": "service-yearbook",
+      "name": "Kỷ yếu lớp",
+      "description": "Chụp kỷ yếu theo lớp.",
+      "shootType": "Kỷ yếu lớp",
+      "coverPhotoId": "photo-yearbook",
+      "shootTypeId": null
+    },
+    {
+      "id": "service-portrait",
+      "name": "Chân dung/CV",
+      "description": "Chụp chân dung hoặc ảnh dùng cho CV.",
+      "shootType": "Chân dung/CV",
+      "coverPhotoId": "photo-portrait",
+      "shootTypeId": null
+    }
+  ],
+  "extras": [
+    {
+      "id": "makeup",
+      "name": "Makeup",
+      "description": "Thống nhất thời gian makeup cùng studio.",
+      "priceVnd": null,
+      "pricingNote": "Báo giá khi tư vấn; đã bao gồm trong Gói Tốt nghiệp Premium."
+    },
+    {
+      "id": "extra-costume",
+      "name": "Thuê trang phục",
+      "description": "Trao đổi loại trang phục cần dùng khi gửi yêu cầu.",
+      "priceVnd": null,
+      "pricingNote": "Chưa có giá mẫu, cần studio báo giá."
+    }
+  ],
+  "photos": [
+    {
+      "id": "photo-graduation",
+      "serviceId": "service-graduation",
+      "src": "/shared/catalogue/pexels-12794087.webp",
+      "alt": "Mũ tốt nghiệp và bằng cuộn đặt trên nền bê tông.",
+      "caption": "Mũ và bằng tốt nghiệp — ảnh tham khảo.",
+      "width": 600,
+      "height": 600,
+      "author": "Feyza Tuğba",
+      "sourceUrl": "https://www.pexels.com/photo/close-up-shot-of-square-academic-cap-and-diploma-on-concrete-surface-12794087/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-yearbook",
+      "serviceId": "service-yearbook",
+      "src": "/shared/catalogue/pexels-5905436.webp",
+      "alt": "Sách vở trên bàn học và ba lô treo trên ghế.",
+      "caption": "Bàn học và ba lô — ảnh tham khảo.",
+      "width": 900,
+      "height": 1200,
+      "author": "Katerina Holmes",
+      "sourceUrl": "https://www.pexels.com/photo/school-desk-with-stationery-and-backpacks-on-chairs-5905436/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-portrait",
+      "serviceId": "service-portrait",
+      "src": "/shared/catalogue/pexels-16495457.webp",
+      "alt": "Studio trống với các chân đèn và ánh sáng vàng.",
+      "caption": "Ánh vàng trong studio — ảnh tham khảo.",
+      "width": 854,
+      "height": 1280,
+      "author": "Margarita",
+      "sourceUrl": "https://www.pexels.com/photo/an-empty-photography-studio-16495457/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-demo-01",
+      "packageId": "graduation-premium",
+      "authorName": "Khách mẫu 01",
+      "rating": 5,
+      "text": "Đây là nội dung đánh giá mẫu dùng để kiểm thử giao diện.",
+      "isDemo": true
+    }
+  ],
+  "shootTypes": [
+    {
+      "id": "graduation-individual",
+      "name": "Tốt nghiệp cá nhân"
+    }
+  ],
+  "packages": [
+    {
+      "id": "graduation-premium",
+      "serviceId": "service-graduation",
+      "name": "Tốt nghiệp Premium",
+      "priceVnd": 1800000,
+      "priceUnit": "booking",
+      "isStartingPrice": false,
+      "durationMinutes": 120,
+      "photoQuota": 30,
+      "includedExtraIds": [
+        "makeup"
+      ],
+      "features": [
+        "2 giờ chụp",
+        "30 ảnh chỉnh",
+        "Bao gồm makeup"
+      ]
+    },
+    {
+      "id": "package-yearbook",
+      "serviceId": "service-yearbook",
+      "name": "Kỷ yếu lớp",
+      "priceVnd": 350000,
+      "priceUnit": "person",
+      "isStartingPrice": true,
+      "durationMinutes": null,
+      "photoQuota": null,
+      "includedExtraIds": [],
+      "features": []
+    },
+    {
+      "id": "package-portrait",
+      "serviceId": "service-portrait",
+      "name": "Chân dung/CV",
+      "priceVnd": 690000,
+      "priceUnit": "booking",
+      "isStartingPrice": true,
+      "durationMinutes": null,
+      "photoQuota": null,
+      "includedExtraIds": [],
+      "features": []
+    }
+  ]
+}

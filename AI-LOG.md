@@ -965,3 +965,41 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Review:** Chưa commit/push/merge/comment GitHub; chưa ghi nhận xác nhận nhóm.
   Baseline ba gói **CHƯA ĐỦ DỮ LIỆU**, thiếu M03. Dừng P03; xem
   [handoff](docs/handoffs/vinh.md#pa3-m01-p03) để gửi owner review.
+
+
+<a id="pa3-m01-p04"></a>
+
+### 2026-12-02T10:33:55.342+07:00 — M01/P04 — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex desktop; PowerShell/Git chỉ đọc, Node built-ins, Python stdlib
+  để đối chiếu contract/ghi hồ sơ. Skills executing-plans/test-driven-development/
+  systematic-debugging/requesting-code-review/receiving-code-review/verification-before-completion;
+  agent nội bộ read-only review. Không cài dependency.
+- **Asked:** Viết mock core/auth/catalogue theo contract đã commit, modes/state/
+  token/log/seed/checker/evidence. [Message P04 nguyên văn](brief.md#pa3-m01-p04)
+  có timestamp thật `2026-12-02T10:33:55.342+07:00` và quyền Vinh tự quyết trước/review sau.
+- **Kept:** API schema/endpoints/examples của commit `091f4a131e5c0ecb0a31db51659adb8c327fd0d6`,
+  mọi entries PA02/P01–P03, code PA02 và nguồn/handler của đồng đội không sửa.
+  Không lấy cache PR để giả checkout đã tích hợp; M02/M03 ghi NOT RUN.
+- **Changed:** Tạo mock core/HTTP/auth/modes/state, handlers auth/catalogue,
+  seed users và catalogue từ contract (không từ UI), checker gốc byte-identical,
+  test/evidence và hướng dẫn chạy. Chỉ nối Changes API; cập nhật README/FRONTEND
+  trạng thái thật, handoff và entry root. Quyết định tạm và tác động ghi handoff.
+  Review nội bộ tìm biến ownRoute thừa, đã xác minh/xóa và chạy lại suite đạt.
+- **Rejected:** Không sửa tool hoặc contract để ép PASS; không nhận 2/2 response
+  catalogue là lượt checker đạt khi process exit 3221226505. Không kết luận pipe
+  gây lỗi vì đổi sang file stdio vẫn lỗi. Không nhận review nội bộ thành Nguyên/Tân
+  duyệt hoặc cho full API PASS khi thiếu M02/M03.
+- **Checks:** RED trước code exit 1 do chưa có entry server. Sandbox HTTP EACCES
+  được lưu; quyền loopback cho phép kiểm cùng code. Core 12 ca đạt (TAP13 gồm parent),
+  39 request + 2 request CLI restart, normal154ms/slow2017ms. Error/empty/auth/store/
+  token restart và serializer/role unit có evidence. Checker auth9/9, catalogue2/2,
+  strict values/exit0 bằng Node v24.22.1 có sẵn; 12 request logs. Node v24.14.1
+  lỗi native libuv khi checker catalogue thoát được giữ riêng; không cài/đổi PATH.
+  Kiểm tĩnh cuối đạt 11 nhóm: Git/scope, contract body giữ nguyên, lịch sử/prompt,
+  checker hash, seeds/3 ảnh, node --check/imports, evidence/logs, links/7 mục,
+  git diff --check exit0; hash 12 file trong checks/pa3/vinh/p04-manifest.json.
+  Full API/M02/M03/G11/React/browser/W3C: **NOT RUN**.
+- **Review:** Chỉ review agent nội bộ, không Critical/Important trong M01; đã sửa
+  minor và retest. Chưa ghi nhận Nguyên/Tân duyệt, chưa commit/push/merge/đổi nhánh.
+  Dừng P04; [handoff](docs/handoffs/vinh.md#pa3-m01-p04).

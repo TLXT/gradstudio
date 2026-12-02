@@ -1393,3 +1393,96 @@ Nguyên tắc dùng Discussion #29:
 &#x20; baseline cả ba gói CHƯA ĐỦ DỮ LIỆU. Báo việc tôi cần gửi nhóm, rồi dừng.
 \
 ```
+
+
+<a id="pa3-m01-p04"></a>
+
+### 2026-12-02T10:33:55.342+07:00 — M01/P04 — mock core và auth/catalogue
+
+- Người: Lê Thái Vinh — 24120157 — M01/#25. Tool: Codex desktop.
+- Git trước lượt: Vinh_issue, `091f4a131e5c0ecb0a31db51659adb8c327fd0d6`, status/diff/staging sạch.
+- Thời gian gửi từ timestamp user message, đổi sang UTC+7.
+- Toàn message giữ nguyên; gồm khối chung, ủy quyền tự quyết và yêu cầu P04.
+- SHA-256 prompt UTF-8: `99f2e1c498c5824dafbc2a939baef0b8a7168af2f2d30c597e8611582d51b353`.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.\
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.\
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.\
+Mọi data screen và nested list có loading, error + Retry và empty.\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.\
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.\
+\
+Nhóm cho phép Vinh tự quyết trước các interface/quy ước chưa được review\
+trong phạm vi mình điều phối, rồi gửi Nguyên/Tân review sau; không cần chờ\
+review từng bước. Ghi quyết định tạm thời, lý do, tác động và phần cần review\
+trong handoff/log; không nói đồng đội đã duyệt khi chưa có xác nhận thật.\
+Dùng contract đã commit làm mốc tạm thời; nếu endpoint/schema cần đổi,\
+ghi Changes và để tôi commit contract trước mock/consumer. Không tự sửa\
+contract/mock để ép frontend chạy, không sửa resource của Nguyên/Tân.\
+Nếu thiếu source/contract/handler của đồng đội, không giả có hoặc tự làm thay;\
+ghi NOT RUN và tiếp tục phần độc lập. Review, sửa lỗi và retest vẫn cần\
+hoàn tất trước nghiệm thu/merge/Done. Không tự commit/push/merge/đổi nhánh.\
+\
+Yêu cầu cụ thể của bước P04:\
+\
+Thực hiện Bước 04: viết server giả dùng chung và phần đăng nhập/danh mục\
+của Vinh, theo contract đang có trong commit và các quyết định tạm thời được ghi lại.\
+Không sửa docs/api/ để khớp code. Nếu tài liệu có lỗi thì báo riêng để\
+người phụ trách sửa tài liệu trước trong một lượt được giao rõ.\
+\
+1\. Tạo nền server giả\
+Lệnh node mock/server.mjs phải chạy được mà không cần npm install.\
+Chỉ dùng chức năng sẵn có của Node; đọc PORT, mặc định cổng 3001.\
+Đọc dữ liệu mẫu từ mock/data/. Mọi người dùng chung một bộ dữ liệu trong\
+bộ nhớ RAM; khởi động lại thì trở về mẫu ban đầu. Danh sách users dùng\
+chung với phần quản lý tài khoản Superadmin G11 của Nguyên.\
+Chỉ gắn phần xử lý API của đồng đội khi source và interface thật đã có trong checkout;\
+không viết phần họ thay họ. Phần chưa có ghi NOT RUN/chờ tích hợp. Mỗi lần gọi API in một dòng: phương thức/đường dẫn/mã kết quả.\
+\
+2\. Xử lý đăng nhập và bốn chế độ\
+Đọc token để biết đúng user từ dữ liệu chung; không tin vai trò do giao diện\
+tự gửi. Token hợp lệ vẫn dùng được khi server giả khởi động lại.\
+Biến MOCK_MODE chọn:\
+\- normal: trả lời sau khoảng 150ms.\
+\- slow: trả lời sau 2 giây để thấy trạng thái đang tải.\
+\- error: trả 500 theo cấu trúc lỗi chung cho mọi yêu cầu trừ đăng nhập.\
+\- empty: mọi danh sách trong câu trả lời là [], kể cả danh sách bên trong\
+&#x20; một đối tượng; API trả một đối tượng vẫn trả đối tượng đó.\
+Không xóa dữ liệu gốc để tạo chế độ empty; ghi rõ tác động tới câu trả lời đăng nhập.\
+\
+3\. Tạo dữ liệu và chạy kiểm tra\
+Dữ liệu auth/catalogue phải đúng tài khoản, câu chuyện mẫu và thông tin ảnh;\
+không lấy danh sách viết sẵn trong mã giao diện làm nguồn dữ liệu.\
+Copy nguyên bản contract-check.mjs của đề vào tools/contract-check.mjs.\
+Kiểm nền server, đăng nhập và danh mục; chỉ kiểm toàn API khi đủ phần xử lý\
+của cả ba gói. Lưu kết quả và log gọi API thật vào checks/pa3/vinh/.\
+Cập nhật Changes của tài liệu liên quan, bàn giao và nhật ký rồi dừng.\
+```

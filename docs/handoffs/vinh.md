@@ -466,3 +466,120 @@ Git, không gửi GitHub comment/review. Không đồng bộ PR về checkout b�
   `docs(api): review M02 contracts and align M01 integration draft`.
 
 [Prompt P03](../../brief.md#pa3-m01-p03) · [AI-LOG P03](../../AI-LOG.md#pa3-m01-p03).
+
+
+<a id="pa3-m01-p04"></a>
+
+## P04 — mock core/auth/catalogue độc lập
+
+- Vinh — 24120157 — M01/#25. Prompt gửi `2026-12-02T10:33:55.342+07:00` (UTC+7), từ bản ghi thật.
+- Git trước sửa: Vinh_issue, HEAD `091f4a131e5c0ecb0a31db51659adb8c327fd0d6`, working tree/staging sạch.
+- Nhóm cho Vinh tự quyết interface chung thuộc phạm vi mình và review sau; P04
+  dùng contract đã commit làm mốc tạm. Không coi đó là Nguyên/Tân đã duyệt các
+  giá trị cụ thể hoặc baseline ba gói đã hoàn tất.
+- Checkout không có M02/M03 source/handler/seed. Không dùng cache PR ngoài repo,
+  không tự viết thay; đã làm tiếp core/auth/catalogue và ghi phần thiếu NOT RUN.
+
+### File mới thực sự có trong P04
+
+| File | Trách nhiệm |
+| --- | --- |
+| `mock/server.mjs` | CLI/config/route registration có điều kiện, HTTP lifecycle/log |
+| `mock/lib/http.mjs` | MockError/serializer/role guard/body/JSON |
+| `mock/lib/auth.mjs` | Bearer/token/public user từ shared users |
+| `mock/lib/modes.mjs` | Delay và response empty projection |
+| `mock/lib/state.mjs` | Load seed JSON thành một state, normalized catalogue price |
+| `mock/handlers/auth.mjs` | authRoutes cho login/me, validation theo contract |
+| `mock/handlers/catalogue.mjs` | catalogueRoutes, project response không lộ internal price |
+| `mock/data/users.json` | 5 accounts từ bảng auth đã commit |
+| `mock/data/catalogue.json` | Một nguồn catalogue chuẩn hóa từ example đã commit |
+| `mock/README.md` | Cách chạy/config/exports/state/integration/Changes |
+| `tools/contract-check.mjs` | Bản gốc nguyên byte từ đề |
+| `checks/pa3/vinh/p04-core.test.mjs` | Bộ kiểm 12 ca HTTP/core và evidence recorder |
+| `checks/pa3/vinh/p04-contract-check.mjs` | Runner --only hai resource trên fresh mock |
+| `checks/pa3/vinh/p04-report.md` | Kết quả thật, commands, scope và giới hạn |
+| `checks/pa3/vinh/p04-review.md` | Review nội bộ, không phải review Nguyên/Tân |
+
+Evidence do chương trình ghi thật gồm: `checks/pa3/vinh/contract-auth.json`, `checks/pa3/vinh/contract-auth.txt`, `checks/pa3/vinh/contract-catalogue-first-attempt.txt`, `checks/pa3/vinh/contract-catalogue.json`, `checks/pa3/vinh/contract-catalogue.txt`, `checks/pa3/vinh/p04-checker-file-stdio.txt`, `checks/pa3/vinh/p04-checker-first-attempt.json`, `checks/pa3/vinh/p04-checker-results.json`, `checks/pa3/vinh/p04-cli-requests.log`, `checks/pa3/vinh/p04-contract-requests.log`, `checks/pa3/vinh/p04-red.tap`, `checks/pa3/vinh/p04-requests.log`, `checks/pa3/vinh/p04-results.json`, `checks/pa3/vinh/p04-sandbox-denied.tap`, `checks/pa3/vinh/p04-sandbox-results.json`, `checks/pa3/vinh/p04-tests.tap`.
+Các file này là output kiểm thử, không phải fixture ghi tay báo PASS.
+`p04-manifest.json` ghi hash 12 file source/seed/tool/test để nhận diện code chưa commit.
+
+File sẵn có cập nhật: README.md (cách chạy mock hiện tại), FRONTEND.md (trạng thái
+mock/checks, vẫn đủ 7 mục), docs/api/README.md/01-auth.md/02-catalogue.md (**chỉ nối
+Changes, không đổi nội dung endpoint/schema/examples**), handoff này, brief.md,
+AI-LOG.md (nối entry thật). Không sửa AGENTS/DESIGN, source PA02 hoặc file owner.
+
+### Exports/interfaces đang dùng
+
+- createMockServer({state,mode,log,planBookingWork}) async → http.Server chưa listen;
+  readConfig(env) → {port,mode}. Mỗi instance chỉ có một shared state.
+- createState(dataDirectory?) đọc JSON thực có, tạo users/catalogue hiện tại;
+  authRoutes/catalogueRoutes có method/path/roles/handle. Public dùng roles=null,
+  protected dùng roles array; user lấy từ Bearer chứ không role trong body.
+- Token token-<user.id>, lookup trong cùng state.users; không session map. Các
+  seed IDs customer-linh/admin-thao/staff-mai/staff-tuan/user-superadmin đúng mốc
+  tạm. G11 sẽ dùng cùng mảng khi handler thật được bàn giao, chưa kiểm G11 runtime.
+- Canonical catalogue.packages/shootTypes/extras; API services[].packages chỉ
+  project từ nguồn này. photoQuota Premium 30; internal price = 1800000 cho giá
+  chốt theo booking, giá “Từ”/theo người là null. Không bịa quote/extra price.
+- Chỉ import m02Routes nếu module thật có trong checkout và đủ seed M02; hiện
+  chưa có. Không khai báo registration M03 tưởng tượng. Core có context hook
+  planBookingWork nhưng chưa có callback/source M03 để gắn.
+- API/roles: POST auth/login public, GET auth/me bốn roles, GET catalogue public.
+  Browser routes: chưa có app. Handler thiếu trả 404 normal; error mode vẫn 500
+  theo quy tắc mọi request trừ login. Chưa seed GS-1024 hay entities của owner.
+
+### Quyết định tạm thời, lý do, tác động và việc review sau
+
+| Quyết định P04 | Lý do / tác động | Cần Nguyên/Tân review |
+| --- | --- | --- |
+| Dùng contract commit 091f4a1, chỉ nối Changes | Contract trước mock, không ép spec khớp code. Các câu NOT RUN/P03 phản ánh thời điểm P03; P04 report ghi kiểm mới. | IDs/credentials và schema dùng khi tích hợp. |
+| roles=null public; metadata method/path/roles/handle | M01 chạy độc lập, tương thích cách bàn giao m02Routes đã đọc; không tự import source ngoài checkout. | Registration/export đúng source local sau merge. |
+| users array chung; token tính ổn định từ ID | New RAM user có thể login ngay, restart reset seed nhưng token 5 seed accounts còn hợp lệ. | G11 create/login cùng store và mọi role/ownership handlers khi có. |
+| Catalogue canonical flat, response nested; price nội bộ suy từ dữ liệu | Không hai store; không lấy giá theo người làm tổng quote. Không thay shape public. | Quote/snapshot/extra và loadPackages adapter khi M02 sẵn sàng. |
+| Empty là projection response, không reset RAM | Nested arrays về [] nhưng state và auth object còn nguyên; đổi mode cần restart theo rubric. | M02 conflicts/available và M03 nested lists sau tích hợp. |
+| Không tự chốt mã 503/resource conflict ngoài M01 | Hiện không route đó; giữ blocker contract P03, chỉ serializer hỗ trợ status/fieldErrors/conflicts. | Owner chốt code rồi người dùng commit contract trước thay handler/consumer. |
+| Checker --only M01, strict values, fresh process mỗi file | Index có 21 endpoint nhưng chỉ 3 local. Không sửa index để làm đẹp coverage. | Chạy full checker khi đủ docs/handlers cả ba. |
+
+### Checks đã chạy và bằng chứng
+
+- RED trước code: entry mock/server.mjs chưa có, Node exit 1, p04-red.tap.
+- Lượt sandbox bị EACCES loopback được giữ riêng, không nhận PASS. Rerun cùng
+  code với quyền mạng local cho 12 ca đạt (TAP 13 gồm parent), p04-tests.tap.
+- Normal 154 ms, slow 2017 ms; error/login exception, empty nested không mutate,
+  auth 5 accounts, input errors, shared RAM/reset và token qua process restart
+  đã kiểm. 39 HTTP core + 2 CLI restart requests có log thật.
+- Checker gốc copy nguyên byte, SHA-256
+  d232d042c293bb1c006d005d2bdac6ff32d30c48895128c4ddf6b3e65bb37658.
+  Auth 9/9, catalogue 2/2 strict values, 0 FAIL và exit 0 trên Node v24.22.1
+  có sẵn; process server auth chạy default 3001. 12 checker requests log thật.
+- Node hệ thống v24.14.1 chạy core được nhưng checker catalogue có assertion
+  libuv lúc thoát, exit 3221226505 dù 2/2 response đúng. Lượt đầu và thử stdio-file
+  giữ trong evidence; stdio-file cũng tái hiện. Không sửa tool hay cài runtime;
+  chạy lại tool gốc bằng Node v24.22.1 thành công, command có trong JSON report.
+- Agent review read-only không có Critical/Important trong M01; biến thừa được
+  phát hiện, xác minh, xóa và retest. Đây là review nội bộ, không approval nhóm.
+- Kiểm tĩnh cuối đã chạy đạt 11 nhóm: Git/scope, contract chỉ nối Changes,
+  lịch sử giữ nguyên, prompt đúng nguyên văn/timestamp, checker nguyên byte,
+  seed khớp contract, 3 ảnh đúng kích thước, node --check/imports,
+  kết quả/logs đã ghi, local links/7 mục FRONTEND, git diff --check exit 0.
+  Hash 12 file và chi tiết trong [manifest](../../checks/pa3/vinh/p04-manifest.json).
+
+### Chưa làm và bàn giao sau P04
+
+**NOT RUN:** full API/checker coverage, HTTP chat/proposals/bookings/G11,
+payment/jobs/gallery/work-planner integration, React/router/auth UI/dev/preview/
+proxy/widths/keyboard/rendered HTML. M02/M03 chưa checkout, không giả có.
+
+Không cài dependency hoặc tạo client; target assets /shared chưa bundle, nguồn
+ảnh trong repo giữ nguyên. Không sửa contract/schema để chạy mock; không viết
+backend giả thay Nguyên/Tân. FRONTEND đóng góp kết quả M01, chưa có điểm self-score.
+
+Người dùng tự đọc diff và commit bằng GitHub Desktop, đề nghị:
+`feat(mock): add shared core auth and catalogue handlers`.
+Sau đó có thể tiếp tục bước độc lập theo ủy quyền; gửi interface/state/token/error
+cho Nguyên/Tân review sau. Review/sửa/retest trước nghiệm thu/merge/Done vẫn cần.
+Chưa commit/push/merge/đổi nhánh hoặc gửi comment; dừng ở P04.
+
+[Prompt P04](../../brief.md#pa3-m01-p04) · [AI-LOG](../../AI-LOG.md#pa3-m01-p04) ·
+[Báo cáo kiểm](../../checks/pa3/vinh/p04-report.md) · [Hướng dẫn mock](../../mock/README.md).

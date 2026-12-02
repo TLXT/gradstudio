@@ -1,8 +1,8 @@
 # FRONTEND — GradStudio PA03
 
-P03 ngày 02/12/2026: checkout M01 chưa có React app/mock/build. Đã review source
+P04 ngày 02/12/2026: checkout có mock core/auth/catalogue M01, chưa có React app/build. Đã review source
 M02 ở [PR #28](https://github.com/TLXT/gradstudio/pull/28) commit `ad1405a4a3bd8a994aa6198415a6468e9e88a2da`, chưa merge.
-Auth/catalogue điều chỉnh vẫn là draft; **baseline ba gói CHƯA ĐỦ DỮ LIỆU**,
+Auth/catalogue đã được triển khai theo contract commit tạm 091f4a1 và ủy quyền Vinh tự quyết trước; **baseline ba gói CHƯA ĐỦ DỮ LIỆU**,
 chưa có PR/contract Tân. Không dùng inventory source làm chứng nhận tích hợp.
 
 ## 1. Team
@@ -15,20 +15,25 @@ chưa có PR/contract Tân. Không dùng inventory source làm chứng nhận t�
 
 ## 2. How to run it
 
-**Chưa chạy được PA03:** chưa có `client/`, package/lockfile, `mock/server.mjs`
-hoặc `client/dist/`. Các lệnh rubric yêu cầu khi source tích hợp sẵn sàng sẽ là chạy mock,
-trong client dùng `npm ci`, `npm run dev`, `npm run build`, `npx vite preview`;
-P02 chưa có scripts/proxy để xác nhận các lệnh đó hoạt động. Cần kiểm versions
-Node/React/Vite/Router trước triển khai. Run/build/preview/mock: **NOT RUN**.
+Mock M01 chạy từ repo root bằng `node mock/server.mjs`, mặc định port 3001,
+không cần npm install. PORT/MOCK_MODE theo [hướng dẫn mock](mock/README.md).
+Hiện chỉ auth/catalogue; không tuyên bố các endpoint M02/M03 trong index đã có.
 
-PA02 vẫn xem được bằng cách mở `index.html` trực tiếp; cách đó không chạy PA03.
+Kiểm lại core: `node --test --test-reporter=tap checks/pa3/vinh/p04-core.test.mjs`.
+Checker M01: `node checks/pa3/vinh/p04-contract-check.mjs`; bản gốc tools/contract-check.mjs
+không sửa, runner dùng --only từng resource và strict values. Mỗi lượt fresh
+normal mock; xem [evidence và runtime đã dùng](checks/pa3/vinh/p04-report.md).
+
+Chưa có client/package/lockfile/dist, nên `npm ci`, dev/build/Vite preview/proxy
+chưa chạy được và **NOT RUN**; sẽ bổ sung khi có source. PA02 vẫn mở index.html
+trực tiếp, cách đó không chạy React PA03.
 
 <a id="demo-accounts"></a>
 
 ## 3. Demo accounts
 
 **BẢNG ĐỀ XUẤT — CHƯA ĐƯỢC NHÓM CHỐT.** Người dùng cho phép đề xuất trong
-lượt P02; chưa có seed/mock để login thật. Names/roles tối thiểu theo rubric;
+lượt P02; P04 đã có seed/mock local dùng đúng bảng này theo mốc contract tạm. Names/roles tối thiểu theo rubric;
 credentials/IDs do assistant đề xuất để nhóm review, không phải tài khoản thật.
 Bảng giữ đúng cột checker đọc; khi chốt đổi account cần sửa cả auth examples.
 
@@ -40,10 +45,10 @@ Bảng giữ đúng cột checker đọc; khi chốt đổi account cần sửa 
 | tuan | staff | tuan@gradstudio.test | tuan-demo |
 | superadmin | superadmin | superadmin@gradstudio.test | superadmin-demo |
 
-IDs P03 dự thảo đã đối chiếu: customer-linh, admin-thao, staff-mai, staff-tuan,
-user-superadmin. ID Thảo/Superadmin mới có trong fixture, chưa auth seed tích hợp.
-Email/password ở bảng vẫn là đề xuất Vinh; fixture M02 dùng mật khẩu riêng, không
-chứng minh bảng này login được. ID/tên/nguồn xem [01-auth.md](docs/api/01-auth.md#demo-accounts).
+IDs trong seed P04: customer-linh, admin-thao, staff-mai, staff-tuan,
+user-superadmin. Cả năm account đã login thành công qua mock M01; bảng vẫn là
+quyết định tạm của Vinh, chờ nhóm review. Fixture M02 dùng mật khẩu riêng, chưa
+kiểm G11/shared-users tích hợp. ID/tên/nguồn xem [01-auth.md](docs/api/01-auth.md#demo-accounts).
 Mai/Tuấn là hai account staff. Một user store chung cho auth và G11.
 Các password chỉ dùng demo local; không tái sử dụng mật khẩu thật.
 
@@ -81,7 +86,7 @@ Khi dùng quyết định PO phải bổ sung link thật và nội dung áp d�
 
 React, Vite và React Router là stack được người dùng yêu cầu; **chưa cài** và
 chưa chốt versions. Cách viết CSS/form/icon libraries còn chờ thống nhất,
-không có dependency mới trong P02/P03. Source React M02 ở PR chưa chứng minh build tích hợp. Thiết kế kế thừa PA02 theo [DESIGN](DESIGN.md);
+không có dependency mới trong P02–P04; mock chỉ dùng Node built-ins. Source React M02 ở PR chưa chứng minh build tích hợp. Thiết kế kế thừa PA02 theo [DESIGN](DESIGN.md);
 việc giữ style không mặc định đã chọn CSS framework. Bảng libraries cài thật
 sẽ bổ sung từ package/lockfile sau khi có source.
 
@@ -90,14 +95,15 @@ sẽ bổ sung từ package/lockfile sau khi có source.
 - Chưa nhóm chốt credentials/schema/error mapping/503 và catalogue projection;
   draft photoQuota chưa được M03 consumer xác nhận. Discussion bài gốc và bình luận
   là đề xuất, không phải cả ba đồng ý: [nguồn](https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601).
-- PR #28 còn mở/chưa merge; local chưa có resource docs 03–05/10–11, core/auth,
-  router/app hoặc asset đích. Chưa có PR/contract Tân cho 06–09; không đủ baseline.
+- Source M02 đã review ở PR #28 nhưng chưa có trong checkout; local chưa có
+  resource docs 03–05/10–11, router/app hoặc asset đích. Core/auth/catalogue M01 đã có. Chưa có PR/contract Tân cho 06–09; không đủ baseline.
 - M02 dùng shared-state interfaces đã đọc, nhưng callback jobs/reminders, session
   payment khi clash, selection/quota, trả 70% và photosReady/receive cần Nguyên/Tân
   chốt. Không khẳng định code Tân hoạt động hoặc ba gói đã tích hợp.
-- Kiểm tài liệu/static examples/byte checksum checker đã làm; HTTP/checker tích hợp,
-  token-restart/4 modes/build/preview/browser/widths/keyboard/rendered HTML: **NOT RUN**.
-  Kết quả fixture do Nguyên ghi không phải kết quả Vinh tự chạy trong P03.
+- P04 core/auth/catalogue: 12 ca kiểm đạt, checker riêng auth 9/9 và catalogue 2/2
+  strict values/exit 0; 4 modes và token-restart đã kiểm ở M01. Full API/G11/M02–M03,
+  React/build/preview/browser/widths/keyboard/rendered HTML: **NOT RUN**. Kết quả
+  fixture của Nguyên không thay kiểm tích hợp; xem [báo cáo P04](checks/pa3/vinh/p04-report.md).
 - Không có PR approval/baseline SHA chung hoặc điểm tự chấm trong lượt này.
 
 Tài liệu hiện hành: [API index](docs/api/README.md), [auth](docs/api/01-auth.md),

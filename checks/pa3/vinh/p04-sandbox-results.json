@@ -1,0 +1,74 @@
+{
+  "recordedAtUtc": "2026-12-02T03:41:15.570Z",
+  "node": "v24.14.1",
+  "sourceCommit": "091f4a131e5c0ecb0a31db51659adb8c327fd0d6",
+  "scope": "P04 M01 core/auth/catalogue; role/error metadata checked as core units, not G11/booking integration.",
+  "results": [
+    {
+      "name": "config PORT mặc định 3001, override và mode không hợp lệ",
+      "result": "PASS",
+      "ms": 1
+    },
+    {
+      "name": "5 tài khoản / 4 roles, Bearer và response không lộ password",
+      "result": "FAIL",
+      "message": "connect EACCES 127.0.0.1:61417"
+    },
+    {
+      "name": "validation login: field errors, password nguyên vẹn, Unicode limits",
+      "result": "FAIL",
+      "message": "connect EACCES 127.0.0.1:61419"
+    },
+    {
+      "name": "catalogue khớp example; shared normalized state không rò internal price",
+      "result": "FAIL",
+      "message": "connect EACCES 127.0.0.1:61421"
+    },
+    {
+      "name": "401/404/405, query/body errors và thiếu handler không giả tích hợp",
+      "result": "FAIL",
+      "message": "connect EACCES 127.0.0.1:61423"
+    },
+    {
+      "name": "users là cùng store: account thêm vào RAM login được, state mới reset",
+      "result": "FAIL",
+      "message": "connect EACCES 127.0.0.1:61425"
+    },
+    {
+      "name": "normal khoảng 150ms; slow 2s",
+      "result": "FAIL",
+      "message": "connect EACCES 127.0.0.1:61427"
+    },
+    {
+      "name": "error mode: login còn hoạt động, mọi API khác trả 500 chung",
+      "result": "FAIL",
+      "message": "connect EACCES 127.0.0.1:61429"
+    },
+    {
+      "name": "empty: mọi array rỗng, object/auth giữ shape, không sửa state seed",
+      "result": "FAIL",
+      "message": "connect EACCES 127.0.0.1:61431"
+    },
+    {
+      "name": "serializer giữ fieldErrors/conflicts; guard từ role thật, không lộ exception nội bộ",
+      "result": "PASS",
+      "ms": 1
+    },
+    {
+      "name": "CLI Node process restart: token vẫn hợp lệ và PORT override có tác dụng",
+      "result": "FAIL",
+      "message": "connect EACCES 127.0.0.1:61433"
+    },
+    {
+      "name": "một log method/path/status mỗi request; không log body/password/token",
+      "result": "FAIL",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(requestLog.length > 30)\n"
+    }
+  ],
+  "httpRequestCount": 0,
+  "notRun": [
+    "M02/M03 integration and full API checker",
+    "G11 handler integration",
+    "React/browser/E2E"
+  ]
+}

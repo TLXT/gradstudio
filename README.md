@@ -1,37 +1,37 @@
 # GradStudio — PA03 và bản PA02
 
-## PA03 — đang chuẩn bị tài liệu
+## PA03 — có mock M01, chưa có ứng dụng React
 
-PA03 được giao viết mới bằng React, Vite và React Router trong `client/`.
-Tại bước P01 ngày 02/12/2026, repo chưa có `client/`, `mock/`, `docs/api/`,
-package/lockfile hay bản build PA03. Lượt này chỉ sửa tài liệu; chưa tạo ứng dụng,
-server giả hoặc cài thư viện. Chưa có kết quả chạy/build/test PA03.
+P04 ngày 02/12/2026 đã có mock core/auth/catalogue, đọc seed và dùng state RAM
+chung, chỉ Node built-ins; không cài dependency. Chạy từ repo root:
 
-PA03 cần chạy ứng dụng bằng công cụ dự án và server giả theo contract,
-không mở source React bằng `file://`. Hướng dẫn lệnh cụ thể sẽ được bổ sung
-sau khi source, dependencies và scripts thực sự tồn tại và đã kiểm tra.
-Trạng thái dev/preview/build/mock/contract checker: **NOT RUN**.
+```powershell
+node mock/server.mjs
+```
 
-Thứ tự triển khai: thống nhất và commit/review contract → viết/commit mock
-→ frontend gọi API. Frontend chỉ gọi relative `/api`; không tự sửa contract
-hoặc mock để UI chạy. Mỗi người làm contract/mock/frontend/checks phần mình.
+Cổng mặc định 3001, `MOCK_MODE` normal/slow/error/empty; token demo còn hợp lệ
+qua restart. Hiện chỉ login/me/catalogue, chưa có handler Nguyên/Tân trong checkout.
+Hướng dẫn mode/state/registration và kiểm lại: [mock/README.md](mock/README.md).
+
+React/Vite/React Router sẽ viết mới trong `client/`; hiện chưa có client/package/
+lockfile/build, dev/preview/Vite proxy và browser checks **NOT RUN**. Source React
+không mở bằng file://. Không viết lệnh như thể frontend đã chạy.
 
 | Thành viên | Phạm vi PA03 |
 | --- | --- |
-| Lê Thái Vinh — 24120157 | M01/#25: G1, G2, G3, Customer G6; điều phối nền chung và FRONTEND. |
+| Lê Thái Vinh — 24120157 | M01/#25: G1, G2, G3, Customer G6; auth/catalogue/nền chung và FRONTEND. |
 | Nguyễn Đặng Khôi Nguyên — 24120394 | M02/#26: G4, G5, Admin G6, G10, G11; chat/proposals/booking-transitions. |
-| Trần Lê Xuân Tân — 24120136 | M03/#27: G7–G9; payments/jobs/gallery; tổng hợp báo cáo và dist/ZIP cuối. |
+| Trần Lê Xuân Tân — 24120136 | M03/#27: G7–G9; payments/jobs/gallery; báo cáo và dist/ZIP cuối. |
 
-- [AGENTS.md](AGENTS.md): quy tắc PA03, ownership, contract/mock và cách ghi nhận.
-- [DESIGN.md](DESIGN.md): PA03 kế thừa diện mạo/bố cục PA02 theo yêu cầu Vinh;
-  giữ phần PA02 gốc để tra cứu. Cách tổ chức CSS, routes và thư viện còn cần thống nhất.
-- [Handoff Vinh](docs/handoffs/vinh.md): thay đổi P01, bổ sung quyết định kế thừa
-  thiết kế PA02 và các nội dung kỹ thuật chờ Nguyên/Tân xác nhận.
-- [brief.md](brief.md#pa3-m01-p01): nguyên văn message P01, giữ prompt PA02.
-- [AI-LOG.md](AI-LOG.md#pa3-m01-p01): log P01 dưới `## PA#3`, giữ entries PA02.
+Nhóm cho Vinh dùng contract đã commit làm mốc tạm, tự quyết interface thuộc phạm
+vi mình và review sau; không chờ review từng bước. Nếu phải đổi contract/schema,
+người dùng commit contract trước mock/consumer. Review/sửa/retest trước nghiệm
+thu/merge/Done vẫn bắt buộc, không ghi Nguyên/Tân đã duyệt khi chưa có xác nhận.
 
-`FRONTEND.md`, resource contracts và hướng dẫn chạy PA03 sẽ được chuẩn bị
-ở các bước sau; P01 không tạo file rỗng để lấp cấu trúc.
+- [AGENTS](AGENTS.md), [DESIGN](DESIGN.md): rules PA03 và kế thừa diện mạo PA02.
+- [API index](docs/api/README.md), [FRONTEND](FRONTEND.md): contract tạm và trạng thái tích hợp.
+- [Handoff P04](docs/handoffs/vinh.md#pa3-m01-p04), [báo cáo checks](checks/pa3/vinh/p04-report.md).
+- [Prompt P04](brief.md#pa3-m01-p04), [AI-LOG P04](AI-LOG.md#pa3-m01-p04); giữ lịch sử PA02/P01–P03.
 
 ## PA02 — bản HTML/CSS đã có, giữ để tham khảo lịch sử
 
