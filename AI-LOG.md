@@ -927,3 +927,143 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Tool:** Codex, Git, PowerShell, GitHub REST API, Node.js, esbuild và Chrome headless.
 - **Changed:** Đồng bộ trạng thái kiểm thử trong contract và handoff. Thêm lệnh mở preview vào tài liệu kiểm thử để reviewer chạy lại. Ghi nguyên văn yêu cầu trong `brief.md`.
 - **Checks:** PR #28 đang mở từ `feature/Nguyen_Issue` vào `main`, đã yêu cầu Vinh và Tân review. Node test runner đạt 6/6 và CLI checker đạt 30/30 ví dụ M02, cộng một ví dụ đăng nhập fixture. Chrome kiểm tra lại cả bảy route trên preview ở 360/768/1280 px. Core/auth chung và G7–G9 **NOT RUN**.
+
+<a id="pa3-m01-p01"></a>
+
+### 2026-12-02T02:00:46.006+07:00 — M01/P01 — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex desktop; PowerShell/Git chỉ đọc, Python/pypdf từ runtime có sẵn
+  để đọc rubric; công cụ sửa file. Dùng skills executing-plans, humanizer và
+  verification-before-completion; systematic-debugging để xác định lỗi phạm vi
+  bộ kiểm link tài liệu. Không cài dependency.
+- **Asked:** Chỉ chuẩn bị tài liệu PA03: rules/ownership, README trạng thái thật,
+  DESIGN chờ nhóm chốt, handoff và log. [Toàn message P01](brief.md#pa3-m01-p01)
+  ghi đúng một entry; thời gian gửi 2026-12-02T02:00:46.006+07:00 lấy từ bản ghi hội thoại.
+- **Kept:** Code và hồ sơ PA02; toàn bộ prompt/entries cũ; nội dung rules/design/
+  README PA02 giữ trong phần lịch sử, chỉ hạ cấp headings để tách phạm vi.
+- **Changed:** AGENTS chuyển quy tắc hiện hành sang React/Vite/React Router,
+  contract trước mock/consumer và ownership #25–#27, giữ shared state/users;
+  ghi Nguyên sở hữu toàn bộ G11. README ghi PA03 chưa có source/cách chạy.
+  DESIGN ghi "Chưa thống nhất, cần nhóm xác nhận" và các việc cần chốt.
+  Thêm handoff Vinh, một entry prompt P01 và entry log này.
+- **Rejected:** Không phát sinh đầu ra AI bị người dùng/reviewer từ chối trong P01.
+  Placeholder quyết định thiết kế chưa có dữ liệu được giữ nguyên trong bản ghi
+  prompt; tài liệu ghi chưa thống nhất, không tự nhận đề xuất thành quyết định nhóm.
+- **Checks:** Git trước sửa: nhánh `Vinh_issue`, HEAD `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`,
+  status/diff/staged diff sạch. `client/`, `mock/`, `docs/api/` chưa tồn tại.
+  Python đối chiếu HEAD/bản ghi hội thoại: giữ đủ nội dung PA02, nguyên văn P01
+  4526 ký tự và thời gian Việt Nam thật, đúng một entry P01 ở mỗi log root.
+  Kiểm link/anchor mới và phạm vi sáu file: đạt; HEAD/nhánh/staging không đổi.
+  `git diff --check`: exit 0, chỉ có thông báo chính sách LF/CRLF hiện có.
+  Quét link lần đầu thất bại vì tính cả đường dẫn máy cá nhân trong prompt PA02;
+  `git show HEAD:brief.md` xác nhận nội dung có sẵn. Đã sửa bộ kiểm để bỏ fences/
+  lịch sử khi kiểm link mới, chạy lại đạt; giữ nguyên prompt lịch sử.
+  Build/mock/contract checker/browser/HTML validator PA03: **NOT RUN**,
+  chưa có ứng dụng và ngoài phạm vi P01.
+- **Review:** Chưa gửi PR, chưa nhận review Nguyên/Tân, chưa commit.
+  Dừng tại P01; [handoff](docs/handoffs/vinh.md) liệt kê việc cần nhóm xác nhận.
+
+
+<a id="pa3-m01-p01-design"></a>
+
+### 02/12/2026 03:45:39 UTC+7 — M01/P01-design — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex desktop, PowerShell/Git chỉ đọc, Python và công cụ sửa tài liệu;
+  đồng hồ công cụ UTC đổi sang UTC+7. Đây là thời điểm ghi nhận, không tự nhận
+  timestamp gửi prompt. Không cài thư viện hoặc thao tác ghi Git.
+- **Asked:** Vinh muốn giữ thiết kế PA02 và yêu cầu sửa các chỗ tương ứng;
+  [hai message thật](brief.md#pa3-m01-p01-design) ghi theo thứ tự, không thay
+  nguyên văn P01 đã lưu trước đó.
+- **Kept:** Thay đổi P01 chưa commit; nội dung PA02 và prompt/log cũ;
+  React/Vite/React Router, API và yêu cầu nghiệm thu PA03. Khối chung cũ đã
+  chèn trong mỗi prompt hướng dẫn và các prompt ngoài P01 giữ nguyên.
+- **Changed:** DESIGN chuyển từ chưa chọn thiết kế sang kế thừa diện mạo/bố cục
+  PA02 theo yêu cầu Vinh, giữ giá trị màu/font/spacing ở nguồn gốc trong cùng file;
+  tách lựa chọn CSS/routes/libs còn mở. Sửa AGENTS, mô tả README và handoff cho
+  nhất quán; cập nhật phần thiết kế và prompt P01 trong file hướng dẫn Downloads.
+- **Rejected:** Không có review đồng đội mới để ghi là đã duyệt. Không tự chọn
+  CSS framework/phiên bản hoặc coi giữ style là áp dụng lại HTML tĩnh/state demo.
+- **Checks:** Python đã kiểm giữ nguyên phần PA02 và mọi entry brief/AI-LOG cũ,
+  link/anchor tài liệu hiện hành, UTF-8/code fences; đủ 15 prompt hướng dẫn,
+  khối chung và mọi prompt ngoài P01 không đổi. File hướng dẫn Downloads khớp
+  bản đã kiểm. Không tạo client/mock/docs/api. `git diff --check`: exit 0,
+  chỉ thông báo LF/CRLF theo cấu hình có sẵn; nhánh/HEAD giữ nguyên, staging
+  không có thay đổi. Build/mock/contract checker/browser/W3C PA03: **NOT RUN**,
+  chỉ sửa tài liệu, chưa triển khai ứng dụng.
+- **Review:** Chưa nhận review Nguyên/Tân, chưa commit/push/merge.
+
+
+<a id="pa3-m01-p02"></a>
+
+### 2026-12-02T04:10:52.658+07:00 — M01/P02 — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex desktop, PowerShell/Git chỉ đọc, Python/pypdf/Pillow từ runtime
+  có sẵn, công cụ sửa file; executing-plans/humanizer/verification-before-completion.
+  Không cài thư viện.
+- **Asked:** Viết contract auth/catalogue, 5 accounts, API README/FRONTEND và hồ sơ,
+  chưa mock/consumer. [Toàn message + phản hồi làm rõ](brief.md#pa3-m01-p02)
+  có timestamp Việt Nam thật. Người dùng cho phép đề xuất bảng demo, chưa nhóm chốt.
+- **Kept:** Mọi file/entry P01/P01-design/PA02, yêu cầu giữ thiết kế PA02 và
+  ownership của Nguyên/Tân. Không biến placeholder credentials thành dữ liệu đã chốt.
+- **Changed:** Thêm 3 docs API draft với /api/Bearer/error shape, login/me/catalogue,
+  fields/limits/errors/http examples và Changes; thêm FRONTEND đủ 7 mục,
+  Team/Demo accounts đề xuất. Catalogue metadata local, nullable giá/thông số
+  chưa biết và reviews isDemo; bổ sung handoff/log thật, đúng một entry prompt P02.
+- **Rejected:** Không có output bị người dùng/reviewer từ chối. Khi thấy placeholder
+  accounts và repo không có credentials, đã hỏi; chỉ đề xuất sau khi người dùng cho phép.
+  Không tự ghi Nguyên/Tân đã chốt, không tạo mock/seed hoặc hardcode consumer.
+- **Checks:** Trước sửa Git sạch trên `Vinh_issue`, HEAD `137560bb07dd9f58d86473c7a603ef6984a1f7db`.
+  Đọc rubric/checker và đo 3 ảnh nguồn thật. Python kiểm tĩnh đạt: 11 cặp http
+  với JSON hợp lệ, index đủ 3 endpoint, 5 account/4 role và token/error/IDs khớp,
+  Premium/ảnh nguồn nhất quán, links/anchors/Changes/7 mục FRONTEND hợp lệ.
+  Chạy riêng parser demoAccounts/endpointTable nguyên bản từ checker bằng Node:
+  đọc đúng 5 account/3 endpoint; không chạy checker main/HTTP hoặc sửa tool.
+  Prompt P02 nguyên văn 3997 ký tự và clarification/timestamps khớp bản ghi;
+  entries cũ giữ nguyên, mỗi root log thêm một entry P02. `git diff --check`
+  exit 0; đúng 7 file tài liệu, HEAD/nhánh/staging giữ nguyên, chỉ thông báo LF/CRLF.
+  HTTP/contract checker/modes/token-restart/build/browser/W3C: **NOT RUN**,
+  chưa có ứng dụng/server. Kết quả kiểm tĩnh không là PASS chức năng.
+- **Review:** Chưa commit/push/merge hoặc nhận review nhóm; accounts/schema
+  và asset mapping cần Nguyên/Tân xác nhận. Dừng P02.
+
+
+<a id="pa3-m01-p03"></a>
+
+### 2026-12-02T04:41:42.174+07:00 — M01/P03 — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex desktop, web đọc GitHub; Python stdlib HTTP/HTMLParser/hashlib,
+  pypdf từ runtime để đọc rubric, PowerShell/Git chỉ đọc và công cụ sửa tài liệu.
+  Dùng executing-plans/humanizer/verification-before-completion và systematic-debugging
+  để kiểm lỗi định dạng diff; không cài thư viện.
+- **Asked:** Review PR #28 + toàn Discussion #29/comments, đối chiếu auth/error/
+  G3–G6/booking/M03/order/interfaces, chỉ sửa docs của Vinh đủ căn cứ. Message thật
+  [ở brief](brief.md#pa3-m01-p03); timestamp `2026-12-02T04:41:42.174+07:00` lấy từ bản ghi hội thoại.
+- **Kept:** PA02/P01/P01-design/P02, toàn entries cũ, source/contract/seed đồng đội
+  không đổi. Giữ credentials P02 là đề xuất, role/store chung và thiết kế PA02.
+- **Changed:** Review snapshot `ad1405a4a3bd8a994aa6198415a6468e9e88a2da` (PR mở, chưa merge); đối chiếu bài +
+  comment 20057601. Draft Vinh đồng bộ ID auth/catalogue theo source, thêm shootTypes/
+  shootTypeId và photoQuota, giữ priceVnd UI với mapping price chuẩn hóa cần review.
+  API index thêm 18 M02 endpoints có nguồn pin SHA nhưng chưa local; ghi serializer
+  fieldErrors/conflicts và blocker code 409/503. FRONTEND ghi remote routes/Not done;
+  handoff có findings/owner/line refs, không tuyên bố baseline đủ ba gói.
+- **Rejected:** Không có review đồng đội mới để ghi là approved. Không đổi code
+  Nguyên/Tân, không coi fields ban đầu là chuẩn khi comment/code cụ thể dùng fieldErrors;
+  không lấy mật khẩu/token fixture làm credentials auth thật. Không khẳng định code
+  Tân hoạt động khi chưa có PR/contract; không gọi kết quả đọc là E2E/HTTP PASS.
+- **Checks:** Git ban đầu sạch, HEAD `22c5e0b8f868bd5509db6cbfea46841956bda6f2`. Đọc metadata PR 48 file/3 commit,
+  0 comments/0 reviews, full Discussion 1 comment/0 replies và source đúng SHA.
+  So checksum checker PR với file đề gốc: giống byte. Sandbox HTTP lỗi DNS,
+  đọc nguồn thành công qua quyền mạng chỉ đọc; bs4 không có nên dùng HTMLParser
+  built-in, không cài package. Python kiểm 37 source blobs khớp Git tree, 18 M02
+  registrations/contract/index và 41 cặp request/response trên tài liệu (11 M01,
+  30 M02), JSON request/IDs/tokens/quota, sequence/examples, source links/line ranges,
+  Changes/7 mục FRONTEND và nguyên văn prompt 8231 ký tự đều đạt kiểm tĩnh.
+  Diff check đầu lỗi do CRLF phần bao quanh và 44 CR nguyên gốc trong prompt;
+  đã giữ prompt byte-for-byte, đổi phần bao quanh về LF đúng HEAD rồi chạy lại
+  git diff --check exit 0. Lịch sử log/handoff còn đủ, đúng 7 file tài liệu thay đổi,
+  HEAD/nhánh/staging giữ nguyên. Kiểm nguồn lại 04:58:42 UTC+7 ngày 02/12/2026:
+  PR head không đổi, vẫn open/chưa merge; Discussion comment inventory không đổi.
+  HTTP/checker tích hợp/4 modes/token-restart/E2E/build/browser/W3C: **NOT RUN**.
+- **Review:** Chưa commit/push/merge/comment GitHub; chưa ghi nhận xác nhận nhóm.
+  Baseline ba gói **CHƯA ĐỦ DỮ LIỆU**, thiếu M03. Dừng P03; xem
+  [handoff](docs/handoffs/vinh.md#pa3-m01-p03) để gửi owner review.
