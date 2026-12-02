@@ -1,0 +1,11 @@
+PASS LIVE initial/F5 no hero focus; skip link/hash/keyboard route focus
+PASS LIVE PA02/PA03 comparisons360/768/1024/1280, header hero slideshow cards shelf footer chat
+PASS LIVE slideshow pair/thumbnail/keyboard/note flip Escape and correct album link
+PASS LIVE each album/spread at4widths stable dimensions, limits, dialog Escape and cover focus
+PASS LIVE real WAAPI cover/leaf forward/back mobileX desktopY; rapid cover selection ends at last
+page.waitForFunction: Timeout 12000ms exceeded.
+    at D:\Downloads\pa\gradstudio\checks\pa3\vinh\index-pa02-frontend\browser.mjs:88:15
+    at async check (D:\Downloads\pa\gradstudio\checks\pa3\vinh\index-pa02-frontend\browser.mjs:13:36)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:82:3
+    at async using (D:\Downloads\pa\gradstudio\checks\pa3\vinh\index-pa02-frontend\browser-utils.mjs:25:315)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:24:1

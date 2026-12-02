@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(Math.abs(await page.evaluate(()=>scrollY)-200)<3)
+
+    at file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/extended.mjs:22:461
+    at async check (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/extended.mjs:14:39)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/extended.mjs:21:3
+    at async using (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser-utils.mjs:25:315)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/extended.mjs:15:1

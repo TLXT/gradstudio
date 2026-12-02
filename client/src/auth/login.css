@@ -1,0 +1,74 @@
+.login-layout {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 62rem;
+  margin-inline: auto;
+  padding-block: clamp(1rem, 5vw, 4rem);
+}
+.login-card { min-inline-size: 0; padding: clamp(1.25rem, 4vw, 3rem); }
+.login-card h1 {
+  margin-block-end: var(--space-2);
+  color: var(--color-brand);
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+}
+.login-description { margin-block-end: var(--space-5); color: var(--color-text-muted); }
+.login-password { position: relative; }
+.login-password input { padding-inline-end: 4.25rem; }
+.login-password-toggle {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 2px;
+  min-block-size: 44px;
+  min-inline-size: 3.55rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-brand);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.login-password-toggle:hover { background: var(--color-surface-soft); }
+.login-back { display: inline-flex; align-items: center; min-block-size: 44px; margin-block-start: var(--space-3); }
+.login-photo {
+  position: relative;
+  display: grid;
+  grid-row: 1;
+  isolation: isolate;
+  align-items: end;
+  min-block-size: clamp(9rem, 37vw, 15rem);
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-brand);
+}
+.login-photo img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center 39%;
+}
+.login-photo::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(0deg, rgba(16, 28, 22, .88), transparent 54%);
+}
+.login-photo figcaption {
+  color: #fff;
+  font: 500 clamp(1rem, 2.4vw, 1.5rem)/1.2 var(--font-heading);
+}
+@media (min-width: 48rem) {
+  .login-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .login-photo { grid-column: 1; padding: var(--space-6); }
+  .login-card { grid-column: 2; grid-row: 1; align-content: center; }
+}

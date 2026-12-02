@@ -1,0 +1,46 @@
+{
+  "recordedAtUtc": "2026-12-02T05:19:05.311029+00:00",
+  "scope": "Rendered DOM from built preview, not merely dist/index.html",
+  "reports": [
+    {
+      "file": "p06-catalogue.rendered.html",
+      "sha256": "bc550f45c02039f00155cdd5a8e9e0526bbfedd040808f101a42eb98c157312c",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p06-empty.rendered.html",
+      "sha256": "7831d90790138479f155e9d9ab05e7f5ecfa166bd4f432be4400dabbc5875e17",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p06-error.rendered.html",
+      "sha256": "b95bea28417b950f0cb709b01cb52112e2622c22750d8897bbcb909468a2579b",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p06-nested-empty.rendered.html",
+      "sha256": "1d2404b45849363116293413c47a054c99be4a38b7783f141a7da3c16f5fcf4b",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    }
+  ]
+}

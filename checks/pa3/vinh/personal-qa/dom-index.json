@@ -1,0 +1,473 @@
+{
+  "recordedAtUtc": "2026-12-02T08:13:48.913Z",
+  "HEAD": "9d032158310f2dbe1c7c8e3d3cc3647f0b47ce19",
+  "docs": [
+    {
+      "file": "services.rendered.html",
+      "route": "/",
+      "role": "public",
+      "scope": "LIVE_M01",
+      "mode": "normal",
+      "sha256": "8e2f31569294352bf7516a908f7510255ac7e0c70776a05ff83785d308f99763",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": {
+        "file": "../index-pa02-frontend/home-1280.rendered.html",
+        "sha256": "8e2f31569294352bf7516a908f7510255ac7e0c70776a05ff83785d308f99763",
+        "sameBytes": true
+      }
+    },
+    {
+      "file": "album-open.rendered.html",
+      "route": "/#gallery-graduation",
+      "role": "public",
+      "scope": "LIVE_M01",
+      "mode": "normal",
+      "sha256": "3f42462396b22aa179021cd9f9c7f902850fc0d891d16a97459f0a75e97f7d4d",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": {
+        "file": "../index-pa02-frontend/book-open.rendered.html",
+        "sha256": "f8a1a918ba1056e312e3b04d95915aea85c188286dd68cbf4715a2a2c0eddd2e",
+        "sameBytes": false
+      }
+    },
+    {
+      "file": "dialog-open.rendered.html",
+      "route": "/#gallery-graduation",
+      "role": "public",
+      "scope": "LIVE_M01",
+      "mode": "normal",
+      "sha256": "2934c4fde26a90901360cf50a39071a28e1d7b47812c6ee1bfd8b76a5f63e3a0",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": {
+        "file": "../index-pa02-frontend/dialog-open.rendered.html",
+        "sha256": "2934c4fde26a90901360cf50a39071a28e1d7b47812c6ee1bfd8b76a5f63e3a0",
+        "sameBytes": true
+      }
+    },
+    {
+      "file": "sign-in.rendered.html",
+      "route": "/sign-in",
+      "role": "public",
+      "scope": "LIVE_M01",
+      "mode": "normal",
+      "sha256": "aab4b64591edc33d89088f1c3d4f0f740db369cae800220d15ff8360a5c1f5ad",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": {
+        "file": "../index-pa02-frontend/sign-in.rendered.html",
+        "sha256": "ca300eda5d553e6a0356a719f98d8c6510db6a4b08b1d0324d50f30e51427178",
+        "sameBytes": false
+      }
+    },
+    {
+      "file": "sign-in-validation.rendered.html",
+      "route": "/sign-in",
+      "role": "public",
+      "scope": "LIVE_M01",
+      "mode": "normal",
+      "sha256": "fa3c1f661cd1ebbeb518bc66fe386ee7f3b51e2a30b153690b15925b573c4f41",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": null
+    },
+    {
+      "file": "forbidden.rendered.html",
+      "route": "/forbidden",
+      "role": "public",
+      "scope": "LIVE_M01",
+      "mode": "normal",
+      "sha256": "e0987e6b66192f6ae7c42f2ea52273f63ea3439e4582842785ca3a6a8b6d0316",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": null
+    },
+    {
+      "file": "not-found.rendered.html",
+      "route": "/missing",
+      "role": "public",
+      "scope": "LIVE_M01",
+      "mode": "normal",
+      "sha256": "d5f9ed02a2d2ea07ecd47bc7d5c88b9ee3f4b7242bd43842f39e0a31f672b31c",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": null
+    },
+    {
+      "file": "home-customer-linh.rendered.html",
+      "route": "/customer",
+      "role": "customer",
+      "scope": "LIVE_M01",
+      "mode": "normal",
+      "sha256": "65031b8473b2e2a77065d90883006974a57a239e51e9a4940bd6b7272659d31c",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": null
+    },
+    {
+      "file": "customer-chat-unavailable.rendered.html",
+      "route": "/customer/chat",
+      "role": "customer",
+      "scope": "LIVE_M01_MISSING_M02",
+      "mode": "normal",
+      "sha256": "7da6264e72dede5f2c9cf5d143c72fea730061892e20a8632ca0c3b464811760",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": null
+    },
+    {
+      "file": "customer-conversation-unavailable.rendered.html",
+      "route": "/customer/chat/conv-linh-01",
+      "role": "customer",
+      "scope": "LIVE_M01_MISSING_M02",
+      "mode": "normal",
+      "sha256": "f9d40bde21322bc6b840327acf0a6b4f6745c8e1046f183acc6794bb3e58840b",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": {
+        "file": "../index-pa02-frontend/direct-chat-live-404.rendered.html",
+        "sha256": "85279e29723e10083696ab7263d941b377d94d6408cd849009414b3a30e0f175",
+        "sameBytes": false
+      }
+    },
+    {
+      "file": "home-admin-thao.rendered.html",
+      "route": "/admin",
+      "role": "admin",
+      "scope": "LIVE_M01",
+      "mode": "normal",
+      "sha256": "3e70d6ce926fed869b48dab29856a9b6f67977fd98dcc7205469e0dedab59685",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": null
+    },
+    {
+      "file": "home-staff-mai.rendered.html",
+      "route": "/staff",
+      "role": "staff",
+      "scope": "LIVE_M01",
+      "mode": "normal",
+      "sha256": "5d5263acbb5d5e6c7b98da2a1cdc031c0766dadb4d08227b69b9e617130f1006",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": null
+    },
+    {
+      "file": "home-staff-tuan.rendered.html",
+      "route": "/staff",
+      "role": "staff",
+      "scope": "LIVE_M01",
+      "mode": "normal",
+      "sha256": "ef53393603d6db26bc0743ff3648e8056384d37f985a4078c54dd39797965ab1",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": null
+    },
+    {
+      "file": "home-user-superadmin.rendered.html",
+      "route": "/superadmin",
+      "role": "superadmin",
+      "scope": "LIVE_M01",
+      "mode": "normal",
+      "sha256": "2f1fbc5c0e2074dad7ea64c82ea1849f9f6bfcfc270fde027287b8262c111956",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": null
+    },
+    {
+      "file": "services-error.rendered.html",
+      "route": "/",
+      "role": "public",
+      "scope": "LIVE_M01",
+      "mode": "error",
+      "sha256": "b0ad544c503fbfd3333478ab741b49cdadf71d02ad252097ac30b73470eba4c8",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": {
+        "file": "../index-pa02-frontend/error.rendered.html",
+        "sha256": "b0ad544c503fbfd3333478ab741b49cdadf71d02ad252097ac30b73470eba4c8",
+        "sameBytes": true
+      }
+    },
+    {
+      "file": "services-empty.rendered.html",
+      "route": "/",
+      "role": "public",
+      "scope": "LIVE_M01",
+      "mode": "empty",
+      "sha256": "3ffe94722a64ba3430137b5aac874e541bfa3807b33d6edb727d1e9ec4026b5c",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": {
+        "file": "../index-pa02-frontend/empty.rendered.html",
+        "sha256": "3ffe94722a64ba3430137b5aac874e541bfa3807b33d6edb727d1e9ec4026b5c",
+        "sameBytes": true
+      }
+    },
+    {
+      "file": "customer-proposal-pending.rendered.html",
+      "route": "/customer/chat/conv-linh-01",
+      "role": "customer",
+      "scope": "UI_FIXTURE_M02_ABSENT",
+      "mode": "normal",
+      "sha256": "709b7880bb9830609c4ea21fa9bec5c188b2c942357900444814b09b080dbb4f",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": null
+    },
+    {
+      "file": "customer-proposal-accepted.rendered.html",
+      "route": "/customer/chat/conv-linh-01",
+      "role": "customer",
+      "scope": "UI_FIXTURE_M02_ABSENT",
+      "mode": "normal",
+      "sha256": "93aa24fb88a2cba491c02fca2f732ce15e7f2c63f9dac974995a68ee701d6db6",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": null
+    },
+    {
+      "file": "customer-proposal-declined.rendered.html",
+      "route": "/customer/chat/conv-linh-01",
+      "role": "customer",
+      "scope": "UI_FIXTURE_M02_ABSENT",
+      "mode": "normal",
+      "sha256": "03c6357c4cb126ca15d6850ea1a448a598ff1afa0e66d6aacc6d93458f03d986",
+      "metrics": {
+        "width": 1280,
+        "h1": 1,
+        "main": 1,
+        "lang": "vi",
+        "overflow": false,
+        "duplicateIds": []
+      },
+      "comparison": null
+    }
+  ],
+  "observations": [
+    {
+      "scope": "UI_FIXTURE",
+      "fixture": "checks/pa3/vinh/p08-ui-fixtures.json",
+      "variant": "pending",
+      "readContract": "03-chat.md@ad1405a4a3bd8a994aa6198415a6468e9e88a2da"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "fixture": "checks/pa3/vinh/p08-ui-fixtures.json",
+      "variant": "accepted",
+      "readContract": "03-chat.md@ad1405a4a3bd8a994aa6198415a6468e9e88a2da"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "fixture": "checks/pa3/vinh/p08-ui-fixtures.json",
+      "variant": "declined",
+      "readContract": "03-chat.md@ad1405a4a3bd8a994aa6198415a6468e9e88a2da"
+    }
+  ],
+  "pageErrors": [],
+  "external": [],
+  "logs": [
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/conversations 404"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/conversations/conv-linh-01 404"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "error",
+      "line": "GET /api/catalogue 500"
+    },
+    {
+      "mode": "empty",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    }
+  ]
+}

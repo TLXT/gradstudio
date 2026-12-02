@@ -1,0 +1,17 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to "chrome://settings/appearance", waiting until "load"
+
+    at D:\Downloads\pa\gradstudio\checks\pa3\vinh\personal-qa\native-controls-probe.mjs:9:14
+    at async using (D:\Downloads\pa\gradstudio\checks\pa3\vinh\personal-qa\browser-utils.mjs:25:310)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/personal-qa/native-controls-probe.mjs:5:1 {
+  log: [
+    '  - navigating to "chrome://settings/appearance", waiting until "load"'
+  ]
+}
+
+Node.js v24.14.1

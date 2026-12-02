@@ -1,0 +1,9 @@
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('section[aria-labelledby="opening-text-title"]').getByLabel('Gói chụp (không bắt buộc)', { exact: true }).locator('option[value="graduation-premium"]') to be visible
+    56 × locator resolved to hidden <option value="graduation-premium">Tốt nghiệp Premium</option>
+
+    at catalogueReady (D:\Downloads\pa\gradstudio\checks\pa3\vinh\p07-browser.mjs:111:160)
+    at D:\Downloads\pa\gradstudio\checks\pa3\vinh\p07-browser.mjs:122:11
+    at async check (D:\Downloads\pa\gradstudio\checks\pa3\vinh\p07-browser.mjs:24:9)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p07-browser.mjs:116:3

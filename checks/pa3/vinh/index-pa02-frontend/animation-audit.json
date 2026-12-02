@@ -1,0 +1,138 @@
+{
+  "scope": "Real API/real WAAPI; timeline paused at160ms/360ms solely for full-book screenshot, continuous live playback separately tested in browser.mjs",
+  "samples": [
+    {
+      "width": 360,
+      "kind": "cover",
+      "time": 160,
+      "axis": "rotateX",
+      "angle": "180",
+      "transform": "matrix3d(1, 0, 0, 0, 0, 0.839702, 0.543048, 0, 0, -0.543048, 0.839702, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "hidden",
+      "coverBackground": "rgb(122, 55, 52)"
+    },
+    {
+      "width": 360,
+      "kind": "cover",
+      "time": 360,
+      "axis": "rotateX",
+      "angle": "180",
+      "transform": "matrix3d(1, 0, 0, 0, 0, -0.746412, 0.665484, 0, 0, -0.665484, -0.746412, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "hidden",
+      "coverBackground": "rgb(122, 55, 52)"
+    },
+    {
+      "width": 360,
+      "kind": "next",
+      "time": 160,
+      "axis": "rotateX",
+      "angle": "180",
+      "transform": "matrix3d(1, 0, 0, 0, 0, 0.839702, 0.543048, 0, 0, -0.543048, 0.839702, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "hidden",
+      "coverBackground": null
+    },
+    {
+      "width": 360,
+      "kind": "next",
+      "time": 360,
+      "axis": "rotateX",
+      "angle": "180",
+      "transform": "matrix3d(1, 0, 0, 0, 0, -0.746412, 0.665484, 0, 0, -0.665484, -0.746412, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "hidden",
+      "coverBackground": null
+    },
+    {
+      "width": 360,
+      "kind": "previous",
+      "time": 160,
+      "axis": "rotateX",
+      "angle": "-180",
+      "transform": "matrix3d(1, 0, 0, 0, 0, 0.839702, -0.543048, 0, 0, 0.543048, 0.839702, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "hidden",
+      "coverBackground": null
+    },
+    {
+      "width": 360,
+      "kind": "previous",
+      "time": 360,
+      "axis": "rotateX",
+      "angle": "-180",
+      "transform": "matrix3d(1, 0, 0, 0, 0, -0.746412, -0.665484, 0, 0, 0.665484, -0.746412, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "hidden",
+      "coverBackground": null
+    },
+    {
+      "width": 1280,
+      "kind": "cover",
+      "time": 160,
+      "axis": "rotateY",
+      "angle": "-180",
+      "transform": "matrix3d(0.839702, 0, 0.543048, 0, 0, 1, 0, 0, -0.543048, 0, 0.839702, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "hidden",
+      "coverBackground": "rgb(122, 55, 52)"
+    },
+    {
+      "width": 1280,
+      "kind": "cover",
+      "time": 360,
+      "axis": "rotateY",
+      "angle": "-180",
+      "transform": "matrix3d(-0.746412, 0, 0.665484, 0, 0, 1, 0, 0, -0.665484, 0, -0.746412, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "hidden",
+      "coverBackground": "rgb(122, 55, 52)"
+    },
+    {
+      "width": 1280,
+      "kind": "next",
+      "time": 160,
+      "axis": "rotateY",
+      "angle": "-180",
+      "transform": "matrix3d(0.839702, 0, 0.543048, 0, 0, 1, 0, 0, -0.543048, 0, 0.839702, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "hidden",
+      "coverBackground": null
+    },
+    {
+      "width": 1280,
+      "kind": "next",
+      "time": 360,
+      "axis": "rotateY",
+      "angle": "-180",
+      "transform": "matrix3d(-0.746412, 0, 0.665484, 0, 0, 1, 0, 0, -0.665484, 0, -0.746412, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "hidden",
+      "coverBackground": null
+    },
+    {
+      "width": 1280,
+      "kind": "previous",
+      "time": 160,
+      "axis": "rotateY",
+      "angle": "180",
+      "transform": "matrix3d(0.839702, 0, -0.543048, 0, 0, 1, 0, 0, 0.543048, 0, 0.839702, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "hidden",
+      "coverBackground": null
+    },
+    {
+      "width": 1280,
+      "kind": "previous",
+      "time": 360,
+      "axis": "rotateY",
+      "angle": "180",
+      "transform": "matrix3d(-0.746412, 0, -0.665484, 0, 0, 1, 0, 0, 0.665484, 0, -0.746412, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "hidden",
+      "coverBackground": null
+    }
+  ],
+  "pageErrors": []
+}

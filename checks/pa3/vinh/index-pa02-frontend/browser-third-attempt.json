@@ -1,0 +1,991 @@
+{
+  "recordedAtUtc": "2026-12-02T07:22:53.650Z",
+  "baseHEAD": "10a6f1af5e79d01c890f8782712edb3fdb495dc6",
+  "cases": [
+    {
+      "name": "LIVE initial/F5 no hero focus; skip link/hash/keyboard route focus",
+      "result": "PASS"
+    },
+    {
+      "name": "LIVE PA02/PA03 comparisons360/768/1024/1280, header hero slideshow cards shelf footer chat",
+      "result": "PASS"
+    },
+    {
+      "name": "LIVE slideshow pair/thumbnail/keyboard/note flip Escape and correct album link",
+      "result": "PASS"
+    },
+    {
+      "name": "LIVE each album/spread at4widths stable dimensions, limits, dialog Escape and cover focus",
+      "result": "PASS"
+    },
+    {
+      "name": "LIVE real WAAPI cover/leaf forward/back mobileX desktopY; rapid cover selection ends at last",
+      "result": "FAIL",
+      "error": "locator.waitFor: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#gallery-portrait') to be visible\u001b[22m\n\n    at D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\index-pa02-frontend\\browser.mjs:72:196\n    at async check (D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\index-pa02-frontend\\browser.mjs:13:36)\n    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:69:3\n    at async using (D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\index-pa02-frontend\\browser-utils.mjs:25:315)\n    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:24:1"
+    }
+  ],
+  "matrix": [
+    {
+      "label": "normal-home",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "offers",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "shelf",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "consultation",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "footer",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "chat",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "normal-home",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "offers",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "shelf",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "consultation",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "footer",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "chat",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "normal-home",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "offers",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "shelf",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "consultation",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "footer",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "chat",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "normal-home",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "offers",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "shelf",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "consultation",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "footer",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "chat",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album1-spread1",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album1-spread2",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album1-spread3",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album2-spread1",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album2-spread2",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album2-spread3",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album3-spread1",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album3-spread2",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album3-spread3",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album1-spread1",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album1-spread2",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album1-spread3",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album2-spread1",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album2-spread2",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album2-spread3",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album3-spread1",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album3-spread2",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album3-spread3",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album1-spread1",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album1-spread2",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album1-spread3",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album2-spread1",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album2-spread2",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album2-spread3",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album3-spread1",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album3-spread2",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album3-spread3",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album1-spread1",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album1-spread2",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album1-spread3",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album2-spread1",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album2-spread2",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album2-spread3",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album3-spread1",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album3-spread2",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "album3-spread3",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BUTTON",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    }
+  ],
+  "motionFrames": [],
+  "fixtureRequests": [],
+  "logs": [
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    }
+  ],
+  "external": [],
+  "pageErrors": [],
+  "notRun": [
+    "Real chat/proposal/Admin HTTP: missing M02 handler",
+    "Native zoom200/screen reader/other browsers"
+  ]
+}

@@ -1,0 +1,21 @@
+warning: in the working copy of 'AI-LOG.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'FRONTEND.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/api/02-catalogue.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/api/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/handoffs/vinh.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'mock/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'mock/handlers/catalogue.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'AI-LOG.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'FRONTEND.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/api/02-catalogue.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/api/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/handoffs/vinh.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'mock/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'mock/handlers/catalogue.mjs', LF will be replaced by CRLF the next time Git touches it
+PASS HEAD/index/branch and all frontend/dist/assets/auth/core/modes/peer/prior evidence unchanged
+PASS Contract genuinely committed first; schema/endpoints/examples preserved; only Changes rows appended
+PASS Seed one normalized source and real normal HTTP exactly match entire committed example
+PASS Original assets/hash/dimensions/ordered album pages verified;26 future public copies explicitly pending
+PASS 7HTTP tests +1nested unit and original checker9auth+2catalogue; actual request logs consistent
+PASS Verbatim prompt with real Vietnam timestamp and prior logs/handoff byte-prefix retained
+Verified 6 groups; pending public asset copies 26

@@ -1,0 +1,63 @@
+{
+  "recordedAtUtc": "2026-12-02T07:01:44.772521+00:00",
+  "contractCommit": "61b508617b5d5102b662293050bfb77acaad2657",
+  "checks": [
+    {
+      "name": "HEAD/index/branch and all frontend/dist/assets/auth/core/modes/peer/prior evidence unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "Contract genuinely committed first; schema/endpoints/examples preserved; only Changes rows appended",
+      "result": "PASS"
+    },
+    {
+      "name": "Seed one normalized source and real normal HTTP exactly match entire committed example",
+      "result": "PASS"
+    },
+    {
+      "name": "Original assets/hash/dimensions/ordered album pages verified;26 future public copies explicitly pending",
+      "result": "PASS"
+    },
+    {
+      "name": "7HTTP tests +1nested unit and original checker9auth+2catalogue; actual request logs consistent",
+      "result": "PASS"
+    },
+    {
+      "name": "Verbatim prompt with real Vietnam timestamp and prior logs/handoff byte-prefix retained",
+      "result": "PASS"
+    }
+  ],
+  "futurePublicAssetCopies": [
+    "/shared/catalogue/pexels-15005450.webp",
+    "/shared/catalogue/pexels-1205651.webp",
+    "/shared/catalogue/pexels-19501563.webp",
+    "/shared/catalogue/pexels-16479971.webp",
+    "/shared/catalogue/pexels-16132529.webp",
+    "/shared/catalogue/pexels-7944064.webp",
+    "/shared/catalogue/pexels-26987551.webp",
+    "/shared/catalogue/pexels-7944061.webp",
+    "/shared/catalogue/pexels-30520306.webp",
+    "/shared/catalogue/pexels-35656174.webp",
+    "/shared/catalogue/pexels-5588404.webp",
+    "/shared/catalogue/pexels-9258380.webp",
+    "/shared/catalogue/pexels-5905618.webp",
+    "/shared/catalogue/pexels-6981007.webp",
+    "/shared/catalogue/pexels-36650153.webp",
+    "/shared/catalogue/pexels-6207367.webp",
+    "/shared/catalogue/pexels-20239591.webp",
+    "/shared/catalogue/pexels-33365000.webp",
+    "/shared/catalogue/pexels-20479949.webp",
+    "/shared/catalogue/pexels-26800055.webp",
+    "/shared/catalogue/pexels-18981183.webp",
+    "/shared/catalogue/pexels-10942081.webp",
+    "/shared/catalogue/pexels-4771446.webp",
+    "/shared/catalogue/pexels-30359448.webp",
+    "/shared/catalogue/video/gradstudio-video-nen.mp4",
+    "/shared/catalogue/video/gradstudio-video-nen-poster.jpg"
+  ],
+  "scope": "M01 mock stage; not UI/full peer integration",
+  "notRun": [
+    "Frontend/build/browser/HTML/focus/media playback",
+    "M02/M03/full index coverage"
+  ]
+}

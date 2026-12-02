@@ -1,0 +1,17 @@
+PASS Dev và preview đều proxy /api thật; public catalogue không cần login
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   {
++     height: 25.59375,
++     tag: 'A',
++     text: 'Bỏ qua đến nội dung chính'
++   }
++ ]
+- []
+
+    at semantics (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p05-browser.mjs:74:106)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p05-browser.mjs:98:140
+    at async check (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p05-browser.mjs:23:9)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p05-browser.mjs:92:3

@@ -1,0 +1,19 @@
+PASS Auth keyboard, lỗi 400, returnTo và sai quyền
+PASS G3 hai form giữ input sau HTTP 400
+PASS G7 hai route thanh toán thật tại 360/768/1280
+FAIL G8 lỗi 400 cho tiến độ và multipart đúng trường page.waitForResponse: Timeout 8000ms exceeded while waiting for event "response"
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.waitForResponse: Timeout 8000ms exceeded while waiting for event "response"
+    at api (D:\2026-2027\PT WEB\PA3\gradstudio\.pa3-remediation\checks\pa3\integration\check-pa3-fixes.mjs:100:45)
+    at D:\2026-2027\PT WEB\PA3\gradstudio\.pa3-remediation\checks\pa3\integration\check-pa3-fixes.mjs:599:23
+    at async step (D:\2026-2027\PT WEB\PA3\gradstudio\.pa3-remediation\checks\pa3\integration\check-pa3-fixes.mjs:127:20)
+    at async formRegressions (D:\2026-2027\PT WEB\PA3\gradstudio\.pa3-remediation\checks\pa3\integration\check-pa3-fixes.mjs:585:5)
+    at async file:///D:/2026-2027/PT%20WEB/PA3/gradstudio/.pa3-remediation/checks/pa3/integration/check-pa3-fixes.mjs:646:34 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v26.10.0

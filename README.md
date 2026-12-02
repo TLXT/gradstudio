@@ -1,10 +1,69 @@
-# PA02 GradStudio
+# GradStudio — PA03 và bản PA02
+
+## PA03 — Bản thử tích hợp M01, M02 và M03
+
+INDEX-PA02-F3 đã đưa bố cục/tương tác index PA02 vào React: hero/video local,
+Polaroid, kệ album/lật trang/dialog, tư vấn/footer và inline chat; sửa initial/F5
+không tự focus hero. [Report/ảnh/giới hạn kiểm](checks/pa3/vinh/index-pa02-frontend/report.md).
+
+Nhánh test nối catalogue, đăng nhập và chat khách của M01 với tư vấn/booking M02 và lịch chụp/thanh toán/công việc/gallery M03. Bản React nằm trong `client/`.
+
+Terminal 1, từ repo root:
+
+```powershell
+node mock/server.mjs
+```
+
+Terminal 2, từ repo root:
+
+```powershell
+cd client
+npm ci
+npm run dev
+```
+
+Mở địa chỉ Vite in ra (mặc định http://127.0.0.1:5173). Xem bản build, từ client/:
+
+```powershell
+npm run build
+npm run preview
+```
+
+Preview mặc định http://127.0.0.1:4173; cả dev và preview proxy /api tới
+http://localhost:3001. Mock mặc định normal, port 3001; modes/restart theo
+[mock README](mock/README.md). Giao diện chỉ relative /api; không cần CORS hay API URL riêng.
+
+Tài khoản/route thực và giới hạn: [FRONTEND](FRONTEND.md). Check G2:
+`npm --prefix client test`; [báo cáo P05](checks/pa3/vinh/p05-report.md) ghi commands,
+runtime, 4 modes, browser/widths, W3C rendered HTML và phần NOT RUN.
+G1 checks/evidence: [báo cáo P06](checks/pa3/vinh/p06-report.md),
+[handoff P06](docs/handoffs/vinh.md#pa3-m01-p06). Mốc M01 dùng `/#chat` cho tư vấn.
+Bản tích hợp mở trang riêng `/customer/chat` và giữ gói qua đăng nhập.
+[P07 report](checks/pa3/vinh/p07-report.md)
+tách UI fixture checks và HTTP thật ở mốc M01 trước khi ghép handler/seed G3.
+[P08 report](checks/pa3/vinh/p08-report.md): proposal decision UI có accept/decline,
+không tự tạo booking/giữ lịch. HTTP G6/Admin NOT RUN, W3C bị429; cần retest sau tích hợp.
+Dependencies Vinh đã cho phép được khóa trong client/package.json/package-lock.json;
+không cài thêm framework/form/icon library.
+
+- [AGENTS](AGENTS.md), [DESIGN](DESIGN.md): giữ lịch sử/diện mạo PA02.
+- [API index](docs/api/README.md): contract đã commit; P05–P07 không sửa docs/api/ hoặc mock/.
+- [Handoff P07 và blocker](docs/handoffs/vinh.md#pa3-m01-p07), [prompt](brief.md#pa3-m01-p07), [AI-LOG](AI-LOG.md#pa3-m01-p07).
+- Kiểm bản tích hợp bằng checker trên một mock mới và smoke test các route theo vai trò. Xem [FRONTEND](FRONTEND.md) để lấy tài khoản và URL.
+
+## PA02 — bản HTML/CSS đã có, giữ để tham khảo lịch sử
+
+Để xem PA02, mở `index.html` trực tiếp bằng trình duyệt từ thư mục repo.
+Thông tin và checks trong phần dưới thuộc PA02, không chứng nhận PA03.
+Nội dung README PA02 được giữ lại, chỉ hạ cấp heading để tách khỏi PA03.
+
+### PA02 GradStudio
 
 Bản mẫu HTML/CSS cho ba bước của một cuộc hẹn chụp ảnh. Linh xem dịch vụ,
 studio tư vấn và tạo booking mẫu, rồi Linh xem lịch đã thống nhất và
 xem khoản cọc chưa kết nối thanh toán.
 
-## Mở bản mẫu
+#### Mở bản mẫu
 
 Mở [index.html](index.html) trực tiếp từ thư mục đã giải nén. Cuối trang,
 chọn **Nhân viên studio: Mở hội thoại** để vào [Admin](admin-scheduling.html).
@@ -16,7 +75,7 @@ Nội dung chính và các liên kết chạy với JavaScript tắt. Bật Java
 thử chuyển album, tìm khách, tạo booking mẫu và góc studio. Nút cọc đang
 disabled kèm ghi chú chưa kết nối thanh toán. Dữ liệu demo được giữ riêng trong từng trang.
 
-## Thành viên và phân công
+#### Thành viên và phân công
 
 | MSSV | Họ và tên | Công việc |
 | --- | --- | --- |
@@ -24,7 +83,7 @@ disabled kèm ghi chú chưa kết nối thanh toán. Dữ liệu demo được 
 | 24120394 | Nguyễn Đặng Khôi Nguyên | Admin tư vấn và xử lý lịch |
 | 24120136 | Trần Lê Xuân Tân | Lịch chụp, tài liệu prototype, AI log và báo cáo tự chấm |
 
-## Tài liệu và minh chứng
+#### Tài liệu và minh chứng
 
 - [PROTOTYPE.md](PROTOTYPE.md) ghi luồng ba màn, ảnh đối chiếu và phạm vi mô phỏng.
 - [AGENTS.md](AGENTS.md) ghi quy tắc dự án. [DESIGN.md](DESIGN.md) ghi token,
@@ -46,7 +105,7 @@ disabled kèm ghi chú chưa kết nối thanh toán. Dữ liệu demo được 
   [checks](checks/) giữ kết quả W3C Nu theo tệp HTML và SHA-256 của dữ liệu
   đã gửi.
 
-## Kiểm tra trước khi nộp
+#### Kiểm tra trước khi nộp
 
 Tắt JavaScript, tải lại bằng `file://` và thử 360, 768, 1280 px. Dùng
 Accessibility pane để rà landmark, heading, label và tên điều khiển.

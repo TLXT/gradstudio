@@ -1,0 +1,176 @@
+{
+  "recordedAtUtc": "2026-12-02T03:55:49.009954+00:00",
+  "baseContractCommit": "091f4a131e5c0ecb0a31db51659adb8c327fd0d6",
+  "implementationCommit": "UNCOMMITTED; source hashes identify actual tested working-tree files",
+  "checks": [
+    {
+      "check": "Git/scope",
+      "result": "PASS",
+      "detail": "HEAD/branch/index unchanged; tracked changes restricted to eight authorized docs; new files only mock/tools/M01 checks; no client/dependencies/peer handlers."
+    },
+    {
+      "check": "Contract frozen",
+      "result": "PASS",
+      "detail": "Only one Changes row appended per API file; endpoint/schema/examples are identical to committed base."
+    },
+    {
+      "check": "Historical content",
+      "result": "PASS",
+      "detail": "Root logs/handoff are append-only against HEAD; PA02 README tail unchanged; bare CR preserved in historical prompt."
+    },
+    {
+      "check": "Exact prompt",
+      "result": "PASS",
+      "detail": {
+        "sentAtUtc": "2026-12-02T03:33:55.342Z",
+        "chars": 4887,
+        "sha256": "99f2e1c498c5824dafbc2a939baef0b8a7168af2f2d30c597e8611582d51b353",
+        "entries": 1
+      }
+    },
+    {
+      "check": "Original checker",
+      "result": "PASS",
+      "detail": {
+        "sha256": "d232d042c293bb1c006d005d2bdac6ff32d30c48895128c4ddf6b3e65bb37658",
+        "byteIdentical": true
+      }
+    },
+    {
+      "check": "Seed origin",
+      "result": "PASS",
+      "detail": "Five users exactly match auth table; projected catalogue equals committed HTTP example; no UI data source."
+    },
+    {
+      "check": "Photo metadata",
+      "result": "PASS",
+      "detail": [
+        {
+          "file": "assets/images/pexels-12794087.webp",
+          "dimensions": [
+            600,
+            600
+          ]
+        },
+        {
+          "file": "assets/images/pexels-5905436.webp",
+          "dimensions": [
+            900,
+            1200
+          ]
+        },
+        {
+          "file": "assets/images/pexels-16495457.webp",
+          "dimensions": [
+            854,
+            1280
+          ]
+        }
+      ]
+    },
+    {
+      "check": "Syntax/imports",
+      "result": "PASS",
+      "detail": {
+        "nodeCheck": [
+          "checks/pa3/vinh/p04-contract-check.mjs",
+          "checks/pa3/vinh/p04-core.test.mjs",
+          "mock/handlers/auth.mjs",
+          "mock/handlers/catalogue.mjs",
+          "mock/lib/auth.mjs",
+          "mock/lib/http.mjs",
+          "mock/lib/modes.mjs",
+          "mock/lib/state.mjs",
+          "mock/server.mjs",
+          "tools/contract-check.mjs"
+        ],
+        "mockImports": "only built-ins or relative modules"
+      }
+    },
+    {
+      "check": "Recorded runtime evidence",
+      "result": "PASS",
+      "detail": "12 core cases PASS; TAP13/0; 39 core+2 CLI+12 checker log lines; strict checker9/9 and2/2 exit0. sourceCommit field denotes pre-implementation contract base, not implementation commit."
+    },
+    {
+      "check": "Docs links/rubric",
+      "result": "PASS",
+      "detail": {
+        "localLinksChecked": 56,
+        "FRONTENDSections": 7
+      }
+    },
+    {
+      "check": "git diff --check",
+      "result": "PASS",
+      "detail": "exit0; only existing LF/CRLF conversion warnings, no Git configuration edits"
+    }
+  ],
+  "files": [
+    {
+      "path": "checks/pa3/vinh/p04-contract-check.mjs",
+      "bytes": 3505,
+      "sha256": "cca0b8f6f8e0137f2fd1b1ac0468386289458bda63b106d4044176cd63dd1d20"
+    },
+    {
+      "path": "checks/pa3/vinh/p04-core.test.mjs",
+      "bytes": 15803,
+      "sha256": "c3a4addfc9a665793537f46bb4ee1c070bf7153bade3ac3ea0378d819b667c79"
+    },
+    {
+      "path": "mock/data/catalogue.json",
+      "bytes": 5497,
+      "sha256": "47f4fc43c69c37ae06076c7ec93f21ff8967cde438c1669f4ef9f88aea84ba17"
+    },
+    {
+      "path": "mock/data/users.json",
+      "bytes": 784,
+      "sha256": "f6ffdb691248fca288d737c4a03f9d38d016731994457fb3c087baff8a0942a1"
+    },
+    {
+      "path": "mock/handlers/auth.mjs",
+      "bytes": 2523,
+      "sha256": "108018226515d1e5703f1f152ad3eb2ed2b70d2a6a9331e7a3ba06d9ee3690b3"
+    },
+    {
+      "path": "mock/handlers/catalogue.mjs",
+      "bytes": 681,
+      "sha256": "e428558b5aae3ba805f0e0204843ac578c10b7e1db67dd55ec83c2244e6373de"
+    },
+    {
+      "path": "mock/lib/auth.mjs",
+      "bytes": 404,
+      "sha256": "2d89d23ecde18104d51e94ee90fb7346af6d72d70cf3741331281039849b5828"
+    },
+    {
+      "path": "mock/lib/http.mjs",
+      "bytes": 2785,
+      "sha256": "4e185a77c3057235430b5dc4dceed902f5d5e27253d0c248575332c7cafe9e22"
+    },
+    {
+      "path": "mock/lib/modes.mjs",
+      "bytes": 552,
+      "sha256": "fa35baccfa038bdaf9fa81b1028b53ece84337a8f2b6d044ed14a2832bab792e"
+    },
+    {
+      "path": "mock/lib/state.mjs",
+      "bytes": 1480,
+      "sha256": "345af83f241399fff6fa049b225631bfbea8e91442dc6d7aa3df478218bff038"
+    },
+    {
+      "path": "mock/server.mjs",
+      "bytes": 4958,
+      "sha256": "6a5c1ba567dd543b3285a9297fb862dc681604b3a92f09a654d7a53e7f203dc0"
+    },
+    {
+      "path": "tools/contract-check.mjs",
+      "bytes": 26611,
+      "sha256": "d232d042c293bb1c006d005d2bdac6ff32d30c48895128c4ddf6b3e65bb37658"
+    }
+  ],
+  "notRun": [
+    "Full API coverage",
+    "M02/M03/G11 integration",
+    "React/build/browser/rendered HTML"
+  ]
+}

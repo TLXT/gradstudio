@@ -1,0 +1,260 @@
+{
+  "recordedAtUtc": "2026-12-02T06:32:18.147Z",
+  "sourceHEAD": "2fdd9f63d97dffef3c7d9d1b58b08afbc2d1a993",
+  "scope": "BEFORE implementation, visual audit only; no parity claim; no G6 integration",
+  "results": [
+    {
+      "width": 360,
+      "pa02": {
+        "width": 360,
+        "height": 850,
+        "scrollY": 0,
+        "documentHeight": 5597,
+        "overflow": false,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "text": "\n  Đến nội dung chính\n  \n    \n    \n    \n    \n    \n  \n\n  \n    \n      \n        GradStudio\n        \n   ",
+          "outline": "rgb(38, 43, 40) none 3px"
+        },
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Giữ một thời,nhớ một đời.",
+            "top": 262
+          },
+          {
+            "tag": "H2",
+            "text": "Mỗi kỷ niệm, một cách giữ.",
+            "top": 959.109375
+          },
+          {
+            "tag": "H2",
+            "text": "Tốt nghiệp",
+            "top": 0
+          },
+          {
+            "tag": "H2",
+            "text": "Chuyện kể qua khung hình.",
+            "top": 3544.828125
+          },
+          {
+            "tag": "H2",
+            "text": "Bạn kể một chút,studio cùng chuẩn bị.",
+            "top": 4000.828125
+          },
+          {
+            "tag": "H2",
+            "text": "GradStudio",
+            "top": 5067.140625
+          }
+        ],
+        "videos": [
+          {
+            "width": 1280,
+            "height": 720,
+            "duration": 10,
+            "paused": false,
+            "readyState": 4,
+            "poster": "file:///D:/Downloads/pa/gradstudio/assets/videos/gradstudio-video-nen-poster.jpg"
+          }
+        ],
+        "unloaded": [
+          "assets/images/pexels-20239591.webp",
+          "assets/images/pexels-15005450.webp",
+          "assets/images/pexels-5905436.webp",
+          "assets/images/pexels-20239591.webp"
+        ]
+      },
+      "pa03": {
+        "width": 360,
+        "height": 850,
+        "scrollY": 0,
+        "documentHeight": 7956,
+        "overflow": false,
+        "active": {
+          "tag": "H1",
+          "id": "catalogue-title",
+          "text": "Giữ một thời, nhớ một đời.",
+          "outline": "rgb(16, 16, 16) auto 1px"
+        },
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Giữ một thời, nhớ một đời.",
+            "top": 216.1875
+          },
+          {
+            "tag": "H2",
+            "text": "Danh mục dịch vụ",
+            "top": 1110.3125
+          },
+          {
+            "tag": "H2",
+            "text": "Dịch vụ thêm",
+            "top": 4399.734375
+          },
+          {
+            "tag": "H2",
+            "text": "Chuyện kể qua khung hình",
+            "top": 5135.765625
+          },
+          {
+            "tag": "H2",
+            "text": "Đánh giá",
+            "top": 6484.515625
+          },
+          {
+            "tag": "H2",
+            "text": "Chuẩn bị cho buổi chụp",
+            "top": 6925.953125
+          },
+          {
+            "tag": "H2",
+            "text": "Cùng bắt đầu câu chuyện của bạn",
+            "top": 7477.515625
+          }
+        ],
+        "videos": [],
+        "unloaded": [
+          "/shared/catalogue/pexels-5905436.webp",
+          "/shared/catalogue/pexels-16495457.webp",
+          "/shared/catalogue/pexels-12794087.webp",
+          "/shared/catalogue/pexels-5905436.webp",
+          "/shared/catalogue/pexels-16495457.webp"
+        ]
+      },
+      "observations": [
+        {
+          "kind": "PA02 reference page count",
+          "status": "Trang 3–4 / 6"
+        },
+        {
+          "kind": "PA02 dialog Escape returned focus",
+          "active": ""
+        },
+        {
+          "kind": "PA02 paired slideshow",
+          "selected": "Ảnh 2: Kỷ yếu lớp"
+        }
+      ],
+      "hashOnOpen": {
+        "width": 360,
+        "height": 850,
+        "scrollY": 5072,
+        "documentHeight": 7956,
+        "overflow": false,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "text": "\n    Bỏ qua đến nội dung chính▣GradStudioDịch vụĐăng nhậpGradStudioGiữ một thời, nhớ một đời.Dịch vụ",
+          "outline": "rgb(38, 43, 40) none 3px"
+        },
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Giữ một thời, nhớ một đời.",
+            "top": 216.1875
+          },
+          {
+            "tag": "H2",
+            "text": "Danh mục dịch vụ",
+            "top": 1110.3125
+          },
+          {
+            "tag": "H2",
+            "text": "Dịch vụ thêm",
+            "top": 4399.734375
+          },
+          {
+            "tag": "H2",
+            "text": "Chuyện kể qua khung hình",
+            "top": 5135.765625
+          },
+          {
+            "tag": "H2",
+            "text": "Đánh giá",
+            "top": 6484.515625
+          },
+          {
+            "tag": "H2",
+            "text": "Chuẩn bị cho buổi chụp",
+            "top": 6925.953125
+          },
+          {
+            "tag": "H2",
+            "text": "Cùng bắt đầu câu chuyện của bạn",
+            "top": 7477.515625
+          }
+        ],
+        "videos": [],
+        "unloaded": []
+      },
+      "pa03AfterF5": {
+        "width": 360,
+        "height": 850,
+        "scrollY": 0,
+        "documentHeight": 7956,
+        "overflow": false,
+        "active": {
+          "tag": "H1",
+          "id": "catalogue-title",
+          "text": "Giữ một thời, nhớ một đời.",
+          "outline": "rgb(16, 16, 16) auto 1px"
+        },
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Giữ một thời, nhớ một đời.",
+            "top": 216.1875
+          },
+          {
+            "tag": "H2",
+            "text": "Danh mục dịch vụ",
+            "top": 1110.3125
+          },
+          {
+            "tag": "H2",
+            "text": "Dịch vụ thêm",
+            "top": 4399.734375
+          },
+          {
+            "tag": "H2",
+            "text": "Chuyện kể qua khung hình",
+            "top": 5135.765625
+          },
+          {
+            "tag": "H2",
+            "text": "Đánh giá",
+            "top": 6484.515625
+          },
+          {
+            "tag": "H2",
+            "text": "Chuẩn bị cho buổi chụp",
+            "top": 6925.953125
+          },
+          {
+            "tag": "H2",
+            "text": "Cùng bắt đầu câu chuyện của bạn",
+            "top": 7477.515625
+          }
+        ],
+        "videos": [],
+        "unloaded": [
+          "/shared/catalogue/pexels-5905436.webp",
+          "/shared/catalogue/pexels-16495457.webp",
+          "/shared/catalogue/pexels-12794087.webp",
+          "/shared/catalogue/pexels-5905436.webp",
+          "/shared/catalogue/pexels-16495457.webp"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "requests": [
+    "GET /api/catalogue 200",
+    "GET /api/catalogue 200",
+    "GET /api/catalogue 200",
+    "GET /api/catalogue 200"
+  ]
+}

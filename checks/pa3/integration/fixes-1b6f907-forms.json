@@ -1,0 +1,727 @@
+{
+  "browser": "158.0.4370.45",
+  "steps": [
+    {
+      "name": "Auth keyboard, lỗi 400, returnTo và sai quyền",
+      "status": "PASS",
+      "route": "/forbidden"
+    },
+    {
+      "name": "G3 hai form giữ input sau HTTP 400",
+      "status": "PASS",
+      "route": "/customer/chat"
+    },
+    {
+      "name": "G7 hai route thanh toán thật tại 360/768/1280",
+      "status": "PASS",
+      "route": "/payments/result/pay-GS-1030-deposit-1"
+    },
+    {
+      "name": "G8 lỗi 400 cho tiến độ và multipart đúng trường",
+      "status": "PASS",
+      "route": "/staff/jobs/job-GS-1031-edit"
+    },
+    {
+      "name": "G5 check lịch và G10 link HTTPS hợp lệ",
+      "status": "PASS",
+      "route": "/bookings/GS-1032/gallery"
+    },
+    {
+      "name": "G9 lưu chọn lỗi 400 vẫn giữ checkbox",
+      "status": "PASS",
+      "route": "/bookings/GS-1033/gallery"
+    }
+  ],
+  "screenshots": [],
+  "routes": [],
+  "api": [
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 400,
+      "bearer": false
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1030?from=check#main",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01/messages",
+      "method": "POST",
+      "status": 400,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/customer/chat",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "POST",
+      "status": 400,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030/payments",
+      "method": "POST",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/test/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/payments/pay-GS-1030-deposit-1",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/payments/result/pay-GS-1030-deposit-1",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1030",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff",
+      "mode": "normal",
+      "path": "/api/me/jobs",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1031-edit",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1031-edit",
+      "method": "PATCH",
+      "status": 400,
+      "bearer": true
+    },
+    {
+      "actor": "tuan",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "mode": "normal",
+      "path": "/api/jobs/job-GS-1031-edit/previews",
+      "method": "POST",
+      "status": 400,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations",
+      "mode": "normal",
+      "path": "/api/conversations",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-24",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "mode": "normal",
+      "path": "/api/schedule/check",
+      "method": "POST",
+      "status": 400,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1032",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1032",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1032",
+      "mode": "normal",
+      "path": "/api/schedule/resources?date=2026-10-28",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1032",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1032/final-link",
+      "method": "PATCH",
+      "status": 400,
+      "bearer": true
+    },
+    {
+      "actor": "thao",
+      "route": "/admin/bookings/GS-1032",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1032/final-link",
+      "method": "PATCH",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "visitor",
+      "route": "/sign-in",
+      "mode": "normal",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1032/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1032/gallery",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1032/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1032/receive",
+      "method": "POST",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/catalogue",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings",
+      "mode": "normal",
+      "path": "/api/bookings",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1033/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1033/gallery",
+      "method": "GET",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "actor": "linh",
+      "route": "/bookings/GS-1033/gallery",
+      "mode": "normal",
+      "path": "/api/bookings/GS-1033/gallery/selection",
+      "method": "PUT",
+      "status": 400,
+      "bearer": true
+    }
+  ],
+  "console": [
+    {
+      "type": "error",
+      "route": "/sign-in",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "type": "error",
+      "route": "/customer/chat/conv-linh-01",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "type": "error",
+      "route": "/customer/chat",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "type": "error",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "type": "error",
+      "route": "/staff/jobs/job-GS-1031-edit",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "type": "error",
+      "route": "/admin/conversations/conv-linh-01/schedule",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "type": "error",
+      "route": "/admin/bookings/GS-1032",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "type": "error",
+      "route": "/bookings/GS-1033/gallery",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    }
+  ],
+  "mock": [
+    {
+      "mode": "normal",
+      "label": "forms",
+      "pid": 43160
+    }
+  ]
+}

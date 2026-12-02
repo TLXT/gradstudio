@@ -1,0 +1,6 @@
+Error: listen EADDRINUSE: address already in use :::3001
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at portFree (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p07-browser.mjs:27:38)
+    at file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p07-browser.mjs:112:44

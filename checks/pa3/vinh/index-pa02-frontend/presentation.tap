@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: presentation accepts committed catalogue and recursive empty, null video and nested empty pages
+ok 1 - presentation accepts committed catalogue and recursive empty, null video and nested empty pages
+  ---
+  duration_ms: 1.8083
+  type: 'test'
+  ...
+# Subtest: malformed presentation media URLs/arrays/page layout/IDs fail before render
+ok 2 - malformed presentation media URLs/arrays/page layout/IDs fail before render
+  ---
+  duration_ms: 2.458
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 113.8376

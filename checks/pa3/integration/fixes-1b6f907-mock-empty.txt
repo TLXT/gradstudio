@@ -1,0 +1,9 @@
+GradStudio mock listening PORT=3312 MODE=empty
+GET /api/catalogue 200
+GET /api/auth/me 200
+GET /api/auth/me 200
+GET /api/catalogue 200
+GET /api/bookings 200
+POST /api/auth/login 200
+GET /api/auth/me 200
+GET /api/jobs/job-GS-1031-edit 200

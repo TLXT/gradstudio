@@ -1,0 +1,48 @@
+/* Adapt the PA2 layout to live booking results inside the PA3 shell. */
+.appointments-page--react .appointments-dates {
+  grid-column: 1 / -1;
+}
+.appointments-page--react .appointments-result {
+  display: grid;
+  gap: var(--ap-4);
+}
+.appointments-page--react .appointments-ticket[data-status="booked"] .appointments-stamp,
+.appointments-page--react .appointments-ticket[data-status="completed"] .appointments-stamp {
+  color: var(--ap-forest);
+}
+.appointments-page--react .appointments-ticket-payment .g7-button {
+  inline-size: 100%;
+}
+.appointments-page--react .appointments-ticket-payment {
+  --g7-brand: var(--ap-forest);
+  --g7-brand-hover: var(--ap-forest-hover);
+  --g7-surface: var(--ap-card);
+  --g7-line: var(--ap-line);
+  --g7-control: var(--ap-control-border);
+  --g7-ink: var(--ap-ink);
+}
+.appointments-page--react .appointments-ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ap-4);
+}
+.appointments-page--react.appointments-header { z-index: 3; }
+.appointments-page--react .appointments-gallery img {
+  inline-size: 100%;
+}
+.appointments-page--react .appointments-schedule,
+.appointments-page--react #goc-studio,
+.appointments-page--react #ap-preparation {
+  scroll-margin-block-start: var(--ap-5);
+}
+.appointments-page--react .appointments-studio :is(.appointments-studio-camera, .appointments-studio-film):active {
+  filter: brightness(.88);
+}
+.appointments-receipt { display: none; }
+@media print {
+  body:has(> .appointments-receipt) > #root { display: none; }
+  body > .appointments-receipt { display: block; padding: 1cm; }
+  .appointments-page.appointments-receipt > * { display: block; }
+  .appointments-receipt dl > div { display: grid; grid-template-columns: 1fr 2fr; padding-block: var(--ap-2); }
+  .appointments-receipt dd { margin: 0; }
+}

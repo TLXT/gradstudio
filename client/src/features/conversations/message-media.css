@@ -1,0 +1,10 @@
+.message-media-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.message-media-text a { color: inherit; text-decoration: underline; }
+.message-media-text a:is(:hover, :focus-visible) { color: inherit; text-decoration-thickness: 2px; }
+.message-media-image { display: grid; justify-items: start; gap: var(--space-2); margin-block: var(--space-2); }
+.message-media-image img { inline-size: min(100%, 24rem); max-block-size: 22rem; object-fit: contain; border-radius: var(--radius-image); }
+.message-media-tools { display: grid; gap: var(--space-3); margin-block-end: var(--space-4); }
+.message-media-actions, .message-media-entry { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.message-media-entry input { flex: 1 1 12rem; }
+.message-media-list { display: grid; gap: var(--space-2); padding: 0; margin: 0; list-style: none; }
+.message-media-list li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); padding-inline: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); overflow-wrap: anywhere; }

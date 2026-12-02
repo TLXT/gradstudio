@@ -1,0 +1,8 @@
+PASS LIVE checkout: direct detail and decision both404; M02 is missing, not full G6
+locator.innerText: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.customer-chat-meta')
+
+    at D:\Downloads\pa\gradstudio\checks\pa3\vinh\p08-browser.mjs:159:60
+    at async check (D:\Downloads\pa\gradstudio\checks\pa3\vinh\p08-browser.mjs:24:9)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p08-browser.mjs:148:46

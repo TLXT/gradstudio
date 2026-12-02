@@ -1,3 +1,10 @@
+# Prompt thực tế — GradStudio
+
+## PA02 — lịch sử prompt
+
+Các prompt cũ dưới đây giữ nguyên để lưu vết PA02; không phải yêu cầu hiện hành
+cho `client/` PA03. Prompt PA03 bắt đầu ở heading `## PA#3` cuối file.
+
 ```text
 Đọc và tuân thủ AGENTS.md trong repository hiện tại. Thực hiện bước 5: chuẩn bị nền tảng CSS chung cho ba thành viên.
 
@@ -938,3 +945,2091 @@ Bỏ qua vấn đề 3
 ```text
 Là sao
 ```
+
+## PA#3
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:17 ICT (UTC+7)
+
+```text
+Hãy lên plan chi tiết những việc, những yêu cầu cần thực hiện để hoàn thành issue này của tôi. Hãy bắt đầu ghi brief.md cho phiên làm việc của tôi bắt đầu từ prompt này.
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:20 ICT (UTC+7)
+
+```text
+Xuất plan này ra một file .md cùng checklist chi tiết
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:33 ICT (UTC+7)
+
+```text
+Hãy thực hiện điều đó và nếu có việc cần tôi chốt, hãy phải hồi lại
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:43 ICT (UTC+7)
+
+```text
+Note vào trong [03-chat.md](docs/api/03-chat.md) những yêu cầu cần Vinh xem lại và chốt. Sau đó, tiến hành việc kế tiếp
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:49 ICT (UTC+7)
+
+```text
+Tương tự thêm checklist cho Tân và Vinh cần chốt trong [04-schedule.md](docs/api/04-schedule.md). Rồi tiến hành việc kế tiếp 
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:02 ICT (UTC+7)
+
+```text
+Hãy để lại checklist việc cần check trong [05-bookings.md](docs/api/05-bookings.md) để Tân và Vinh check. Sau đó hoàn thiện 10-admins.md và 11-settings.md. Nếu có vấn đề cần tôi quyết, report lại. Tôi đã cập nhật yêu cầu của pa3 trong [requirements](docs/pa3/requirements/) 
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:15 ICT (UTC+7)
+
+```text
+Tôi sẽ sử dụng giờ mở cửa mặc định là 8:00-19:00 hàng ngày. Với superadmin khi đổi thời gian nhắc, các lịch đã lập sẽ được giữ nguyên. Khi lịch đó được điều chỉnh thì sẽ được cập nhật theo setting mới nhất
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:17 ICT (UTC+7)
+
+```text
+Commit lại các file docs hiện tại. Tiến hành triển khai các phần việc kế tiếp theo plan
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:18 ICT (UTC+7)
+
+```text
+Hãy tạo PR để Vinh và Tân check lun nhé 
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:28 ICT (UTC+7)
+
+```text
+Tiếp tục các công việc kế 
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:36 ICT (UTC+7)
+
+```text
+Lên plan và thực hiện các task còn lại trong plan 
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:51 ICT (UTC+7)
+
+```text
+Hoàn thiện các task còn lại
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 01/12/2026 00:34 ICT (UTC+7)
+
+```text
+Commit push tạo PR cho tôi 
+```
+
+<a id="pa3-m01-p01"></a>
+
+### 2026-12-02T02:00:46.006+07:00 — M01/P01 — chuẩn bị tài liệu PA03
+
+- Người: Lê Thái Vinh — MSSV 24120157 — M01 / issue #25.
+- Công cụ: Codex desktop.
+- Thời gian gửi: 2026-12-02T02:00:46.006+07:00 (giờ Việt Nam, UTC+7), từ timestamp user message.
+- Git trước lượt: `Vinh_issue`, `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`, working tree sạch.
+- Bản ghi dưới đây là toàn message đã gửi, gồm khối chung và yêu cầu P01;
+  giữ nguyên ký tự escape, entity và placeholder trong message gốc.
+- SHA-256 của nội dung prompt UTF-8: `5de4fa12e9e611c7e37e199c300b289a7d58b2ee528384b7570aa51b3fb2461f`.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.\
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.\
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.\
+Mọi data screen và nested list có loading, error + Retry và empty.\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.\
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.\
+\
+Yêu cầu cụ thể của bước P01:\
+\
+Tôi muốn thực hiện Bước 01: chuẩn bị tài liệu làm việc cho PA03.\
+Lượt này chỉ sửa tài liệu, chưa tạo ứng dụng React, chưa viết server giả\
+và chưa cài thêm thư viện.\
+\
+1\. Cập nhật AGENTS.md — quy tắc làm việc của dự án\
+Ghi rõ PA03 dùng React, Vite và React Router. Đánh dấu các quy tắc HTML/CSS\
+tĩnh PA02 là quy tắc cũ, không áp dụng nhầm cho ứng dụng trong client/.\
+Quy trình API: viết và thống nhất tài liệu trước; sau đó mới viết server giả\
+và giao diện gọi API. Người làm giao diện không tự sửa tài liệu/server giả\
+để giao diện chạy; thiếu API hoặc chưa rõ dữ liệu thì báo người phụ trách.\
+\
+Ghi đầy đủ phân công theo issue #25:\
+\- Vinh phụ trách nền chung: cấu hình ứng dụng và thư viện cài đặt; đăng ký các\
+&#x20; trang và bố cục chung; đăng nhập, phần gọi API, CSS dùng chung; dữ liệu\
+&#x20; dùng chung, danh sách tài khoản và docs/api/README.md tổng hợp các API.\
+\- Nguyên phụ trách chat, đề xuất lịch (proposals), phần mã dùng chung quy định\
+&#x20; cách đổi trạng thái booking (booking-transitions), và toàn bộ Superadmin G11.\
+\- Tân phụ trách thanh toán, công việc nhân viên và thư viện ảnh.\
+\- Mỗi người tự làm tài liệu API, server giả, giao diện và kiểm tra phần mình;\
+&#x20; Vinh không làm toàn bộ server giả thay cả nhóm.\
+Không cài thư viện mới khi nhóm chưa thống nhất. Giữ đầy đủ nhật ký của mọi\
+người; không tự commit/push/merge/đổi nhánh hoặc sửa cấu hình Git.\
+\
+2\. Cập nhật README.md — hướng dẫn xem và chạy dự án\
+Phân biệt PA02 mở HTML trực tiếp bằng trình duyệt và PA03 cần chạy ứng dụng\
+React bằng công cụ của dự án. PA03 chưa có source thì ghi rõ chưa có;\
+không viết như thể ứng dụng đã chạy hoặc đã được kiểm tra.\
+\
+3\. Cập nhật DESIGN.md — quy ước thiết kế\
+Giữ nội dung PA02 trong phần riêng có nhãn lịch sử; thêm phần PA03.\
+Tình trạng thống nhất của nhóm: <điền các quyết định thật; nếu chưa bàn,\
+ghi “Chưa thống nhất, cần nhóm xác nhận”>.\
+Ghi rõ những việc cần nhóm chốt: màu/font/bố cục, cách viết CSS, danh sách\
+trang và địa chỉ trang, cách chuyển trang, các thư viện được dùng.\
+Không ghi đề xuất của AI thành quyết định nhóm đã chốt.\
+\
+4\. Ghi bàn giao và nhật ký\
+Cập nhật docs/handoffs/vinh.md: tài liệu đã sửa và nội dung chờ Nguyên/Tân\
+xác nhận. Ghi brief.md và AI-LOG.md theo khối chung, giữ lịch sử PA02.\
+Cuối lượt nêu file đã sửa và phần tôi cần gửi Nguyên/Tân kiểm tra, rồi dừng.\
+```
+
+
+<a id="pa3-m01-p01-design"></a>
+
+### 02/12/2026 — M01/P01-design — bổ sung yêu cầu kế thừa thiết kế
+
+- Người: Lê Thái Vinh — 24120157 — M01 / #25; công cụ: Codex desktop.
+- Thời điểm ghi nhận: 02/12/2026 03:45:39 UTC+7 theo đồng hồ công cụ;
+  không có timestamp gửi từng message để khẳng định thời gian gửi chính xác.
+- Git trước lượt: `Vinh_issue`, HEAD `cc6b027bd7418f1fb702a3c740bbe3371ff75ed7`;
+  AGENTS/AI-LOG/DESIGN/README/brief đang có thay đổi P01 chưa commit,
+  `docs/handoffs/` chưa được theo dõi. Không commit hoặc dựng lại lịch sử.
+- Hai message dưới đây được giữ theo thứ tự: câu hỏi nêu mong muốn thiết kế,
+  sau đó yêu cầu thực hiện. Không chép prompt mẫu chưa gửi thành prompt đã dùng.
+
+#### Message 1 — yêu cầu giải thích, có nội dung được chọn
+
+```text
+# Selected text:
+
+## Selection 1
+giữ thiết kế PA02; PA03 ghi “Chưa thống nhất, cần nhóm xác nhận
+
+## My request:
+design tôi muốn giữ thiết kế như hồi PA02 thì phải chỉnh trong design như thế nào
+```
+
+#### Message 2 — yêu cầu thực hiện
+
+```text
+thực hiện chỉnh sửa các chỗ tương ứng cho tôi
+```
+
+
+<a id="pa3-m01-p02"></a>
+
+### 2026-12-02T04:10:52.658+07:00 — M01/P02 — tài liệu auth/catalogue
+
+- Người: Lê Thái Vinh — 24120157 — M01/#25.
+- Tool: Codex desktop. Git trước lượt: `Vinh_issue`, `137560bb07dd9f58d86473c7a603ef6984a1f7db`, working tree sạch.
+- Thời gian gửi lấy từ user message, đổi UTC sang UTC+7. Nội dung giữ nguyên
+  placeholder/escape/entity, không thay bằng bảng assistant đề xuất.
+- SHA-256 prompt UTF-8: `5cd43eaa74a782a799112d92556ec00992652df10b7b7ddb56f2690edadb2be8`.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.\
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.\
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.\
+Mọi data screen và nested list có loading, error + Retry và empty.\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.\
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.\
+\
+Yêu cầu cụ thể của bước P02:\
+\
+Thực hiện Bước 02: viết tài liệu API cho đăng nhập và danh mục dịch vụ.\
+Được sửa phần tài liệu này; chưa viết server giả hoặc giao diện gọi API.\
+\
+1\. Viết docs/api/01-auth.md và docs/api/02-catalogue.md\
+Với mỗi cách gọi API (endpoint), mô tả rõ:\
+\- Địa chỉ và phương thức gọi, ví dụ GET để đọc hoặc POST để gửi.\
+\- Vai trò nào được gọi; thông tin trên đường dẫn hoặc phần tìm kiếm nếu có.\
+\- Dữ liệu phải gửi: tên trường, kiểu dữ liệu, bắt buộc hay không, giới hạn.\
+\- Kết quả thành công và các lỗi có thể xảy ra: 400 với lỗi từng ô nhập,\
+&#x20; 401 chưa đăng nhập, 403 sai quyền, 404 không tìm thấy, 409 xung đột nếu áp dụng.\
+\- Ví dụ gửi được và câu trả lời tương ứng, đặt trong hai khối mã ghi http.\
+&#x20; Không dùng dấu … thay dữ liệu phải gửi thật.\
+Mỗi file có mục ## Changes để ghi lịch sử thay đổi.\
+\
+2\. Thống nhất năm tài khoản dùng thử\
+Dữ liệu nhóm đã chốt: <điền bảng tài khoản, mã ID, email và mật khẩu thật>.\
+Tài khoản được API cấp token, tức mã dùng để nhận biết người đã đăng nhập.\
+Token đó phải còn dùng được sau khi khởi động lại server giả.\
+\
+3\. Tạo tài liệu tổng hợp\
+Trong docs/api/README.md, ghi đường dẫn chung /api, cách gửi token bằng\
+Authorization: Bearer, các mã kết quả và một cấu trúc báo lỗi chung.\
+Chỉ ghi API đăng nhập/danh mục đã mô tả; phần khác chờ Nguyên/Tân bàn giao.\
+Trong FRONTEND.md tạo 7 mục theo rubric; điền Team và Demo accounts trước.\
+Bảng tài khoản dùng đúng cột Name in examples | Role | E-mail | Password\
+để công cụ của đề tự đăng nhập. Phần chưa làm ghi tình trạng thật.\
+\
+4\. Làm rõ dữ liệu và phần chờ nhóm xác nhận\
+Gói, giá, dịch vụ thêm, ảnh mẫu, đánh giá và thông tin mô tả ảnh phải lấy\
+từ API; file ảnh/font vẫn nằm trong dự án hoặc được đóng gói trong bản build.\
+Liệt kê việc cần Nguyên/Tân xác nhận; cập nhật bàn giao và nhật ký rồi dừng.\
+```
+
+#### Phản hồi làm rõ trong cùng task P02 — 2026-12-02T04:12:22.195+07:00
+
+Nguyên văn message phản hồi user-input của người dùng; đây là quyền đề xuất,
+không phải nhóm đã chốt credentials:
+
+```text
+<send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_8ea229c3e38f4b1dad420909e5d6fd83\",0]","question":"Bảng 5 tài khoản trong P02 vẫn là placeholder và repo chưa có credentials. Bạn muốn cung cấp bảng đã chốt (ID, tên, role, email, mật khẩu cho linh/thao/mai/tuan/superadmin), hay cho phép tôi đề xuất một bảng tài khoản demo để bạn và nhóm review?","answer":"Cho phép đề xuất bảng demo, ghi rõ chưa được nhóm chốt"}]
+</send_user_message_question_reply>
+```
+
+
+<a id="pa3-m01-p03"></a>
+
+### 2026-12-02T04:41:42.174+07:00 — M01/P03 — review contract và điểm nối
+
+- Người: Lê Thái Vinh — 24120157 — M01/#25; Tool: Codex desktop.
+- Git trước lượt: `Vinh_issue`, `22c5e0b8f868bd5509db6cbfea46841956bda6f2`, working tree/staging sạch.
+- Thời gian gửi từ timestamp user message, đổi UTC → UTC+7, không đoán.
+- Giữ nguyên toàn message, gồm CR/escape/entity thực sự gửi; không sửa link hoặc
+  placeholder trong bản ghi. SHA-256 prompt UTF-8: `856eae4c81282526e29bfe7c21be1deeb4a011f6229ae28d8881203dcc948f4f`.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.
+\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.
+\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này
+\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.
+\
+
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè
+\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.
+\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.
+\
+
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,
+\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,
+\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.
+\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency
+\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.
+\
+
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.
+\
+Mọi data screen và nested list có loading, error + Retry và empty.
+\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,
+\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,
+\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.
+\
+
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.
+\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.
+\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry
+\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối
+\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt
+\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,
+\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,
+\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3
+\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;
+\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.
+\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần
+\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.
+\
+
+\
+Yêu cầu cụ thể của bước P03:
+\
+
+\
+Thực hiện Bước 03: review contract và điểm nối dùng chung; chuẩn bị
+\
+điều chỉnh phần tài liệu của Vinh theo quy ước nhóm. Không tự tuyên bố
+\
+baseline đã chốt khi chưa có xác nhận. Chưa viết mock hoặc frontend.
+\
+
+\
+Nguồn cần đọc:
+\
+\- AGENTS.md, docs/api/README.md, 01-auth.md, 02-catalogue.md,
+\
+&#x20; FRONTEND.md và docs/handoffs/vinh.md trong repo hiện tại.
+\
+\- PR của Nguyên, chưa merge: https\://github.com/TLXT/gradstudio/pull/28
+\
+\- Thảo luận chung: https\://github.com/TLXT/gradstudio/discussions/29
+\
+\- PR/contract của Tân: Chưa có link
+\
+
+\
+Trước khi làm: đọc status/diff và ghi HEAD; ghi mã commit mới nhất của
+\
+PR #28 mà bạn thực sự xem. Không tự commit, push, merge, đổi nhánh hoặc
+\
+gửi bình luận lên GitHub. Không ghi đè thay đổi chưa commit. Không mở được
+\
+PR/discussion/file nào thì báo rõ, không đoán và không nhận đã kiểm.
+\
+
+\
+Nguyên tắc dùng Discussion #29:
+\
+\- Tôi muốn các nội dung dùng chung được discussion đề cập đi theo hướng
+\
+&#x20; đề xuất trong đó. Đọc cả bài và các bình luận, đối chiếu rubric,
+\
+&#x20; contract của tôi và phiên bản thực tế của PR #28.
+\
+\- Phân biệt đề xuất ban đầu, bình luận bổ sung và xác nhận thực sự.
+\
+&#x20; Ưu tiên hướng cụ thể hơn ở bình luận bổ sung nếu phù hợp rubric và
+\
+&#x20; code/contract đã đọc. Không ghi Nguyên/Tân đồng ý khi chưa có xác nhận.
+\
+\- Nếu có mâu thuẫn hoặc chưa đủ dữ liệu để chọn, ghi rõ các phương án,
+\
+&#x20; tác động và người cần xác nhận; không suy đoán hoặc tự chốt thay nhóm.
+\
+
+\
+1\. Đăng nhập và tài khoản
+\
+\- So sánh 5 accounts/4 roles, email/mật khẩu demo và user ID trong các
+\
+&#x20; tài liệu của tôi với contract, seed và code thực tế của Nguyên.
+\
+\- Đối chiếu đề xuất customer-linh, staff-mai, staff-tuan trong discussion
+\
+&#x20; với u-linh, u-mai, u-tuan hiện tại. Chỉ đề xuất hoặc cập nhật phần tôi
+\
+&#x20; khi đã kiểm được IDs thực tế và các tham chiếu liên quan. Không coi
+\
+&#x20; ý kiến trong discussion là đồng thuận của nhóm.
+\
+\- Kiểm tra auth và G11 có dùng chung users store không. Nếu sửa ID,
+\
+&#x20; rà bảng tài khoản, ví dụ và mọi tham chiếu thuộc phần tôi; ghi Changes.
+\
+
+\
+2\. Error, quyền và auth chung
+\
+\- So sánh fields trong bài discussion, fieldErrors trong contract của tôi
+\
+&#x20; và conflicts trong M02. Theo hướng discussion để bảo đảm field errors
+\
+&#x20; hiện cạnh ô nhập và giữ được thông tin xung đột lịch.
+\
+\- Nêu rõ field nào có ở từng file, tác động và nguồn; nếu muốn thống nhất
+\
+&#x20; cần thay phần Nguyên, ghi câu hỏi cho owner, không tự sửa thay.
+\
+\- Kiểm Bearer, role, quyền sở hữu booking, token qua restart; không tự
+\
+&#x20; chọn cách xử lý khi chưa đủ tài liệu được nhóm xác nhận.
+\
+
+\
+3\. Chat/yêu cầu và proposal G3–G6
+\
+\- Đối chiếu payload tin nhắn, loại chụp, ngày/giờ, extras của Customer
+\
+&#x20; với contract và code Admin trong PR #28; kiểm IDs và liên kết hội thoại.
+\
+\- Kiểm proposal gắn customer/conversation/ID/status, chỉ đúng khách
+\
+&#x20; được đồng ý/từ chối qua API. Admin chỉ tạo booking sau khi khách đồng ý;
+\
+&#x20; không dùng cờ local để mở khóa. Phân biệt kiểm tài liệu/code với kiểm
+\
+&#x20; luồng hai phía thực tế; thiếu phần Customer thì ghi chưa kiểm được.
+\
+
+\
+4\. Booking, payments, jobs và gallery
+\
+\- Đối chiếu discussion với PR #28 về một booking/state và helper chuyển
+\
+&#x20; trạng thái do Nguyên phụ trách. Accept và Chờ cọc chưa giữ slot.
+\
+\- Kiểm đề xuất cọc thành công phải recheck tài nguyên, xử lý conflict 409,
+\
+&#x20; jobs/reminders khi xác nhận, đổi/hủy lịch. Dẫn file/dòng đã đọc.
+\
+\- Đối chiếu photoQuota với tên trường catalogue/booking thực tế, giới hạn
+\
+&#x20; ảnh, điều kiện trả 70% và nhận ảnh; nêu khác biệt và người xác nhận.
+\
+&#x20; Chỉ điều chỉnh catalogue của tôi khi đủ thông tin để sửa đúng.
+\
+\- Nếu chưa có contract/PR Tân, ghi các phần cần Tân xác nhận; không
+\
+&#x20; khẳng định code Tân hoạt động hoặc ba gói đã tích hợp.
+\
+
+\
+5\. Endpoint, dữ liệu mẫu và thứ tự ví dụ
+\
+\- Liệt kê endpoint đã kiểm trong contract PR #28: method, đường dẫn,
+\
+&#x20; role và file. Đối chiếu docs/api/README.md; chỉ cập nhật các endpoint
+\
+&#x20; có nguồn kiểm chứng, ghi link PR/commit và trạng thái chờ review.
+\
+\- Checker đọc README trước, rồi các file .md theo tên A–Z, trong file
+\
+&#x20; từ trên xuống, cùng một mock vừa khởi động, không restart giữa file.
+\
+&#x20; Kiểm sự phụ thuộc giữa ví dụ tạo request/proposal/booking/payment;
+\
+&#x20; tách ca từ chối/đồng ý để không trả lời hai lần một proposal đã kết thúc.
+\
+\- Đối chiếu đề xuất để 05-bookings tạo GS-1024 trước 06–09 và các fixture
+\
+&#x20; GS-1026/GS-1027 với file thực tế. Báo trùng ID hoặc sai thứ tự nếu có;
+\
+&#x20; không nói checker PASS chỉ từ việc đọc. Nếu chưa có mock tích hợp,
+\
+&#x20; kiểm thứ tự trên tài liệu và ghi chạy HTTP/checker tích hợp NOT RUN.
+\
+\- Kiểm tên handler/export, cách dùng shared state/users và route exports
+\
+&#x20; Nguyên bàn giao; nêu rõ interface nào còn chờ nhóm xác nhận.
+\
+
+\
+6\. Phạm vi sửa và bàn giao
+\
+\- Được sửa docs/api/README.md, 01-auth.md, 02-catalogue.md, FRONTEND.md
+\
+&#x20; và docs/handoffs/vinh.md thuộc phần tôi khi có đủ căn cứ. Mỗi thay đổi
+\
+&#x20; contract ghi ngày, nội dung, lý do và nguồn vào ## Changes; không chỉnh
+\
+&#x20; contract chỉ để code chạy. Không sửa contract/mock/source/seed của
+\
+&#x20; Nguyên/Tân; ghi rõ file/trường cần owner sửa và commit trước consumer.
+\
+\- Chỉ ghi baseline SHA và interface chung là đã chốt khi nhóm thực sự
+\
+&#x20; xác nhận; nếu chưa, nêu dự thảo, phần cần review và blocker cụ thể.
+\
+\- Ghi findings theo mức ảnh hưởng, mô tả, file/dòng hoặc link/commit,
+\
+&#x20; giá trị khác nhau, người xử lý và đề xuất. Tách kết quả đọc với các
+\
+&#x20; phép thử đã chạy, chưa chạy ghi NOT RUN; không tự ghi nhận xét là review
+\
+&#x20; của đồng đội. Không tự nhận PR #28 hoặc contract ba gói đã được duyệt.
+\
+\- Cập nhật brief.md và AI-LOG.md theo khối quy tắc chung, giữ entries cũ.
+\
+&#x20; Nếu chỉ có PR Nguyên, review phần đó trước; ghi phần Tân và kết luận
+\
+&#x20; baseline cả ba gói CHƯA ĐỦ DỮ LIỆU. Báo việc tôi cần gửi nhóm, rồi dừng.
+\
+```
+
+### 2026-12-01 · M03 · Brief chunggửi ở lượt soạn contract
+
+```text
+Tôi là Trần Lê Xuân Tân — 24120136 — M03 issue #27, TLXT/gradstudio. Làm PA#3 GradStudio theo rubric và final project brief đã cung cấp. Tôi phụ trách G7: lịch khách/cọc/nhắc lịch; G8: jobs/upload preview của Staff; G9: gallery/chọn ảnh/trả 70%/nhận ảnh. Vinh phụ trách nền chung và Nguyên phụ trách booking aggregate/transitions. Đây là PA3 viết mới, không bắt buộc giữ code/style PA2.\
+Đọc quy tắc PA3 hiện hành và source thực tế trước khi sửa. Nêu mâu thuẫn với file PA2 cũ. Không sửa ngoài phạm vi bước được giao; không thêm dependency, sửa config/lockfile/router/core dùng chung khi chưa phối hợp. Không tự commit, push, merge, đổi nhánh hoặc sửa cấu hình Git.\
+Thứ tự bắt buộc: contract được commit trước mock, mock được commit trước frontend consumer. Với bước FRONTEND: docs/api/ và mock/ chỉ đọc; chỉ gọi endpoint có contract, thiếu thì báo method/path/fields cần thêm, dừng riêng phần phụ thuộc đó. Đề xuất thay contract phải thành bước riêng có Changes và commit trước consumer, không âm thầm đổi contract/mock cho khớp UI.\
+Frontend chỉ gọi đường dẫn tương đối /api qua API client dùng chung; token/user lấy qua auth context/hook chung, mọi request sau đăng nhập gửi Bearer. Không tạo auth/store/server riêng. Dữ liệu nghiệp vụ hiển thị, quota, giá, giờ, ảnh và trạng thái phải từ API; label giao diện thông thường có thể viết trong component.\
+Dùng React Router theo nền chung; route trực tiếp, F5, Back, bảo vệ role và quay lại sau đăng nhập phải hoạt động. Data screens và nested lists có loading/error+Retry/empty; không polling vô hạn. Form có label, validation theo contract, field errors 400, giữ input và chặn submit đôi; upload kiểm type/size trước request.\
+Tuân thủ story Linh/Thảo/Mai/Tuấn/Phòng B/GS-1024, makeup13–14, chụp14–16, giá1.800.000, cọc540.000, còn1.260.000. Các giá trị này ở API/seed, không hardcode trong JSX. Khách không xác nhận giờ lần hai. Chỉ giữ slot sau cọc thành công và recheck tài nguyên qua helper chung. Không suy diễn hoàn thành/quá hạn theo ngày thật của máy.\
+360/768/1280 không tràn ngang; landmark, một h1 mỗi màn, heading đúng cấp, link điều hướng/button hành động; mục bấm đứng riêng cao ít nhất44px ở360. Assets local/bundled, không CDN/font/ảnh ngoài; dùng minh họa hoặc nguồn ảnh có quyền rõ. Cổng thử có nhãn thanh toán thử rõ ràng; không thêm nút đổi vai trò/demo vào sản phẩm.\
+Sau bước: liệt kê file thay đổi, route→role→G→endpoint, interfaces cần tích hợp, checks đã chạy và kết quả thật; chưa chạy ghi NOT RUN. Cập nhật handoff, lưu prompt thực tế và AI-LOG đúng lượt, không bịa lỗi/Rejected/PASS. Không sửa checker của thầy. Để tôi xem diff, kiểm tra và commit bằng GitHub Desktop trước bước tiếp.
+```
+
+### 2026-12-01 · M03 · Yêu cầu riêng cho bước contract
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.
+
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc PA2, ghi rõ mâu thuẫn và dùng quy trình PA3 đã xác nhận. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.
+
+Nguồn dùng cho lượt này:
+- Issue #27: https://github.com/TLXT/gradstudio/issues/27
+- PR #28 của Nguyên: https://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)
+- Discussion #29: https://github.com/TLXT/gradstudio/discussions/29
+- Đề xuất cập nhật của Tân: https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601
+
+## Mục tiêu và phạm vi
+
+Soạn contract M03 trước mock và React theo tiêu chí 5 và 9. Chỉ sửa docs/api/06-payments.md, 07-reminders.md, 08-jobs.md, 09-gallery.md, docs/handoffs/tan.md và entry của tôi trong brief.md/AI-LOG.md theo quy ước repo. Dùng tên file tương đương đã có. Gửi bảng endpoint cho Vinh ghép docs/api/README.md qua handoff.
+
+Đọc docs/api/05-bookings.md, mock/handlers/bookings.mjs, mock/lib/booking-transitions.mjs, mock/lib/m02-routes.mjs và docs/handoffs/nguyen.md trong PR #28 hoặc ref sẵn có. Đọc phản hồi mới trong Discussion #29 nếu truy cập được. Ưu tiên quyết định đã xác nhận và code thực tế. Phần chưa xác nhận dùng phương án dưới đây cho bản nháp và ghi rõ ai cần xác nhận. Tiếp tục soạn phần độc lập nếu thiếu core hoặc chưa đọc được phản hồi mới.
+
+## Quy ước API và booking chung
+
+Dùng relative /api, Bearer token, số nguyên VND do API quyết định và thời gian ISO 8601 có múi giờ. Customer chỉ thao tác booking của mình. Staff chỉ xem/cập nhật job được giao. API trả dữ liệu sau thao tác. G7 dùng GET /api/bookings và GET /api/bookings/{bookingId} của M02, với package, schedule, resourceLabels, payment và status. Booking ngoài quyền sở hữu trả 404 theo M02. Một booking chung từ G6 tới G10.
+Dùng error envelope của Vinh, giữ fieldErrors và conflicts từ M02 qua serializer. Nếu chưa chốt envelope, bản nháp dùng error.code, error.message và error.fields. Xác nhận ID auth khớp customer-linh, staff-mai, staff-tuan; đối chiếu bảng demo accounts trong FRONTEND.md. Handoff ghi route shape M02 { method, path, roles, handle } và các điểm Vinh cần xác nhận về auth, multipart, router và đăng ký handler.
+
+## Payments
+
+Dùng POST /api/bookings/{bookingId}/payments, POST /api/payments/{paymentId}/test-result và GET /api/payments/{paymentId}. Khởi tạo kind=deposit hoặc balance. Mô tả session gồm id, bookingId, kind, amount, currency và status pending/succeeded/failed. Response có targetUrl và returnUrl theo router thực tế. API quyết định số tiền. Trang result xác minh qua API, không suy ra paid từ query.
+Cọc chỉ mở cho pending_deposit chưa trả cọc. Thành công gọi confirmDeposit(state, bookingId, planBookingWork), chỉ đặt lịch, giữ slot và tạo jobs/reminders sau recheck. Đề xuất clash trả 409 RESOURCE_CONFLICT, session vẫn pending, booking/jobs/reminders giữ nguyên. Thiếu callback cần thiết thì mô tả 503 theo M02.
+Trả 70% kiểm đã cọc, chụp xong và có selection đã lưu hợp lệ, sau đó ghi booking.payment.balanceStatus. Fail giữ tài chính cũ. Gửi lại cùng kết quả trả trạng thái đã ghi, không cộng tiền hoặc tạo job lần nữa. Đổi kết quả đã chốt trả 409 PAYMENT_ALREADY_FINALIZED. Thử lại sau failed tạo session mới.
+
+## Reminders
+
+GET /api/me/reminders trả id, bookingId, scheduledAt, milestoneAt, channels, emailStatus và message của Customer hiện tại. Mốc nhắc là mốc sớm nhất, tính cả makeup, trừ settings.reminderOffsetHours (mặc định 24 giờ). Email mô phỏng với pending/sent/failed/cancelled. Tạo khi booking được xác nhận, đổi lịch thành công tính lại theo settings hiện hành, hủy thì đánh dấu cancelled. Trạng thái email không tự đổi theo đồng hồ máy.
+Mô tả callback đồng bộ planBookingWork({ state, previous, next, reminderAt }) trả đầy đủ { jobs, reminders } và giữ bản ghi booking khác. Phương án trong #29 là Tân viết và truyền callback vào confirmDeposit, Vinh đăng ký qua core cho route đổi/hủy của M02.
+
+## Jobs
+
+Dùng GET /api/me/jobs, GET/PATCH /api/jobs/{jobId} và POST /api/jobs/{jobId}/previews. Mô tả id, bookingId, assigneeId, taskType, startsAt, endsAt, location, status. Các loại makeup/shoot/edit và tiến độ pending → in_progress → completed. Chỉ Staff được giao xem/sửa. Staff phụ trách chụp/chỉnh của booking được upload theo contract. Mặc định bản nháp multipart/form-data, field file, một file/request, JPEG/PNG tối đa 5 MiB. Đánh dấu giới hạn là đề xuất nhóm. Lỗi file có thông báo tại field file. Preview hợp lệ vào cùng gallery.
+Đề xuất giao edit cho photographer, chỉ hoàn tất sau khi có selection và trả đủ, rồi cập nhật photosReady trên booking chung. Ghi rõ Nguyên cần xác nhận người phụ trách edit và tiến độ nào được giữ khi đổi lịch.
+
+## Gallery
+
+Dùng GET /api/bookings/{bookingId}/gallery, PUT /api/bookings/{bookingId}/gallery/selection và POST /api/bookings/{bookingId}/receive. Quota đọc từ catalogue theo booking.package.id, field đề xuất photoQuota, gói mẫu 30. PUT thay toàn bộ photoIds, mỗi ID phải thuộc booking, không trùng và trong quota. Cho lưu [] để bỏ chọn hết. Trả 70% cần chụp xong và selection đã lưu có ít nhất một ảnh hợp lệ. GET trả lại selection sau F5. Đề xuất trả canPayBalance, canReceive và blockingReasons.
+Khi đã trả đủ, photosReady và có finalFileUrl từ Admin G10, gọi receiveFinalFiles(state, bookingId, customerId) hiện có để chuyển completed. Gọi lại trả trạng thái hiện có. Mô tả quyền truy cập link giao ảnh theo contract.
+
+## Ví dụ checker và đầu ra
+
+Mỗi endpoint có method/path/role, quyền sở hữu, kiểu, giới hạn, request/response, điều kiện và lỗi áp dụng (400, 401, 403, 404, 409, 503 tùy endpoint). Thêm ít nhất một cặp request/response fenced http cho mỗi endpoint, dùng curl sh cho upload, demo-token placeholders theo FRONTEND.md và không có dấu ... trong request body. Thêm ## Changes từng file.
+Checker chạy README trước, các file theo tên và ví dụ từ trên xuống trên cùng mock normal mới. Để 05-bookings tạo GS-1024 rồi dùng cho cọc/jobs/gallery. 06-payments đứng trước 08–09 nên ví dụ trả 70% dùng fixture đã chụp và có selection. Nhận ảnh dùng fixture đủ điều kiện. Giữ GS-1026/GS-1027 cho M02, mô tả fixture clash riêng và fixture có ít nhất 31 preview. Ghi rõ fixture nào cần có trước và ví dụ nào biến đổi state.
+Bao phủ cọc fail/success/replay/clash, upload → gallery, selection và quota, trả 70% và receive. Ghi endpoint index, seed/preconditions và các giả định cần review trong handoff. Rà tĩnh request JSON, thứ tự ví dụ và coverage endpoint. Runtime checker ghi NOT RUN nếu chưa chạy trên mock tích hợp. Dừng ở diff tài liệu để tôi review và commit contract trước mock.
+
+Cuối lượt, báo file đã thay đổi, phần còn thiếu hoặc phụ thuộc Vinh/Nguyên, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```
+
+### 2026-12-01 · M03 · Áp dụng quyết định đã chốt cho contract
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.
+
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc file:// hoặc công nghệ PA2, áp dụng yêu cầu PA3 của tôi cho phần này: React/Vite trong client/, API-first và contract trước mock/React. Ghi mâu thuẫn để cập nhật mục PA3 trong quy tắc repo, rồi tiếp tục công việc. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.
+
+Nguồn dùng cho lượt này:
+- Issue #27: https://github.com/TLXT/gradstudio/issues/27
+- PR #28 của Nguyên: https://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)
+- Discussion #29: https://github.com/TLXT/gradstudio/discussions/29
+- Bối cảnh quyết định M03 của Tân: https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601
+
+## Mục tiêu và phạm vi
+
+Soạn contract M03 trước mock và React theo tiêu chí 5 và 9. Chỉ sửa docs/api/06-payments.md, 07-reminders.md, 08-jobs.md, 09-gallery.md, docs/handoffs/tan.md và entry của tôi trong brief.md/AI-LOG.md theo quy ước repo. Dùng tên file tương đương đã có. Gửi bảng endpoint cho Vinh ghép docs/api/README.md qua handoff.
+
+Đọc docs/api/05-bookings.md, mock/handlers/bookings.mjs, mock/lib/booking-transitions.mjs, mock/lib/m02-routes.mjs và docs/handoffs/nguyen.md trong PR #28 hoặc ref sẵn có. Discussion #29 dùng để tra cứu. TÔI ĐÃ CHỐT các quyết định dưới đây cho M03. Áp dụng ngay kể cả khi không mở được GitHub hoặc chưa có phản hồi. Nếu repo đã có interface chung tương đương, giữ tương thích và ghi mapping. Thiếu core chỉ ảnh hưởng việc chạy tích hợp, vẫn hoàn thành đủ bốn contract. Cuối lượt ghi mục “Điểm nối tích hợp” với file, interface và mapping cụ thể, bỏ mục “Cần nhóm xác nhận” cho các quyết định này.
+
+## Quy ước API và booking chung
+
+Dùng relative /api, Bearer token, số nguyên VND do API quyết định và thời gian ISO 8601 có múi giờ. Customer chỉ thao tác booking của mình. Staff chỉ xem/cập nhật job được giao. API trả dữ liệu sau thao tác. G7 dùng GET /api/bookings và GET /api/bookings/{bookingId} của M02, với package, schedule, resourceLabels, payment và status. Booking ngoài quyền sở hữu trả 404 theo M02. Một booking chung từ G6 tới G10.
+Auth dùng Authorization: Bearer <token>, dùng core chung và token demo còn dùng được sau restart. Map linh → customer-linh, mai → staff-mai, tuan → staff-tuan. Dùng ID Thảo/Superadmin có sẵn trong seed. Phân quyền theo role và quyền sở hữu/giao việc.
+Nếu core đã có envelope, giữ schema đó. Nếu chưa, contract M03 dùng { "error": { "code": "...", "message": "...", "fields": {}, "conflicts": [] } }, trong đó fields/conflicts là tùy chọn, chỉ trả khi áp dụng. Map M02Error.fieldErrors vào error.fields và giữ M02Error.conflicts trong error.conflicts. Ghi các mã lỗi và ví dụ tương ứng.
+Dùng router chung hiện có. Nếu chưa có, chốt BrowserRouter với /payments/test/:paymentId và /payments/result/:paymentId. Export m03Routes cùng shape { method, path, roles, handle } của M02 để core ghép với m02Routes. Chốt multipart/form-data với field file, một JPEG/PNG mỗi request, tối đa 5 MiB. Ghi các điểm nối này trong handoff.
+
+## Payments
+
+Dùng POST /api/bookings/{bookingId}/payments, POST /api/payments/{paymentId}/test-result và GET /api/payments/{paymentId}. Khởi tạo kind=deposit hoặc balance. Mô tả session gồm id, bookingId, kind, amount, currency và status pending/succeeded/failed. Response có targetUrl và returnUrl theo router thực tế. API quyết định số tiền. Trang result xác minh qua API, không suy ra paid từ query.
+Cọc chỉ mở cho pending_deposit chưa trả cọc. Thành công gọi confirmDeposit(state, bookingId, planBookingWork), chỉ đặt lịch, giữ slot và tạo jobs/reminders sau recheck. Khi clash, trả 409 RESOURCE_CONFLICT, session vẫn pending, booking/jobs/reminders giữ nguyên. Thiếu callback cần thiết thì mô tả 503 theo M02.
+Trả 70% kiểm đã cọc, chụp xong và có selection đã lưu hợp lệ, sau đó ghi booking.payment.balanceStatus. Fail giữ tài chính cũ. Gửi lại cùng kết quả trả trạng thái đã ghi, không cộng tiền hoặc tạo job lần nữa. Đổi kết quả đã chốt trả 409 PAYMENT_ALREADY_FINALIZED. Thử lại sau failed tạo session mới.
+
+## Reminders
+
+GET /api/me/reminders trả id, bookingId, scheduledAt, milestoneAt, channels, emailStatus và message của Customer hiện tại. Mốc nhắc là mốc sớm nhất, tính cả makeup, trừ settings.reminderOffsetHours (mặc định 24 giờ). Email mô phỏng với pending/sent/failed/cancelled. Tạo khi booking được xác nhận, đổi lịch thành công tính lại theo settings hiện hành, hủy thì đánh dấu cancelled. Trạng thái email không tự đổi theo đồng hồ máy.
+Mô tả callback đồng bộ planBookingWork({ state, previous, next, reminderAt }) trả đầy đủ { jobs, reminders } và giữ bản ghi booking khác. Tân viết và truyền callback vào confirmDeposit, Vinh đăng ký qua core cho route đổi/hủy của M02.
+
+## Jobs
+
+Dùng GET /api/me/jobs, GET/PATCH /api/jobs/{jobId} và POST /api/jobs/{jobId}/previews. Mô tả id, bookingId, assigneeId, taskType, startsAt, endsAt, location, status. Các loại makeup/shoot/edit và tiến độ pending → in_progress → completed. Chỉ Staff được giao xem/sửa. Staff phụ trách chụp/chỉnh của booking được upload theo contract. Dùng multipart/form-data, field file, một file/request, JPEG/PNG tối đa 5 MiB. Đây là giới hạn kỹ thuật M03. Lỗi file có thông báo tại field file. Preview hợp lệ vào cùng gallery.
+Giao edit cho photographer của booking. Chỉ hoàn tất sau khi có selection và trả đủ, rồi cập nhật photosReady trên booking chung. Khi đổi lịch thành công, giữ tiến độ job nếu taskType, assigneeId, startsAt, endsAt và location đều giữ nguyên. Nếu một trong các trường thay đổi, đưa job đó về pending. Khi đổi lịch thất bại, giữ nguyên toàn bộ jobs/reminders. Khi hủy, job không còn cập nhật được và reminder thành cancelled.
+
+## Gallery
+
+Dùng GET /api/bookings/{bookingId}/gallery, PUT /api/bookings/{bookingId}/gallery/selection và POST /api/bookings/{bookingId}/receive. Quota đọc từ catalogue theo booking.package.id, field photoQuota trên package, gói mẫu lưu 30 trong catalogue. PUT thay toàn bộ photoIds, mỗi ID phải thuộc booking, không trùng và trong quota. Cho lưu [] để bỏ chọn hết. Trả 70% cần chụp xong và selection đã lưu có ít nhất một ảnh hợp lệ. GET trả lại selection sau F5. Trả canPayBalance, canReceive và blockingReasons.
+Khi đã trả đủ, photosReady và có finalFileUrl từ Admin G10, gọi receiveFinalFiles(state, bookingId, customerId) hiện có để chuyển completed. Gọi lại trả trạng thái hiện có. Mô tả quyền truy cập link giao ảnh theo contract.
+
+## Ví dụ checker và đầu ra
+
+Mỗi endpoint có method/path/role, quyền sở hữu, kiểu, giới hạn, request/response, điều kiện và lỗi áp dụng (400, 401, 403, 404, 409, 503 tùy endpoint). Thêm ít nhất một cặp request/response fenced http cho mỗi endpoint, dùng curl sh cho upload, demo-token placeholders theo FRONTEND.md và không có dấu ... trong request body. Thêm ## Changes từng file.
+Checker chạy README trước, các file theo tên và ví dụ từ trên xuống trên cùng mock normal mới. Để 05-bookings tạo GS-1024 rồi dùng cho cọc/jobs/gallery. 06-payments đứng trước 08–09 nên ví dụ trả 70% dùng fixture đã chụp và có selection. Nhận ảnh dùng fixture đủ điều kiện. Giữ GS-1026/GS-1027 cho M02, mô tả fixture clash riêng và fixture có ít nhất 31 preview. Ghi rõ fixture nào cần có trước và ví dụ nào biến đổi state.
+Bao phủ cọc fail/success/replay/clash, upload → gallery, selection và quota, trả 70% và receive. Ghi endpoint index, seed/preconditions và các quyết định thực tế và mapping tích hợp trong handoff. Rà tĩnh request JSON, thứ tự ví dụ và coverage endpoint. Runtime checker ghi NOT RUN nếu chưa chạy trên mock tích hợp. Dừng ở diff tài liệu để tôi review và commit contract trước mock.
+
+Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```
+
+### 2026-12-02 · M03 · Review và commit React G7
+
+```text
+Tôi cho phép bạn tạo commit cục bộ cho Bước 3 trên nhánh feature/pa3-m03-tan. Giữ các thay đổi ngoài phạm vi đang có. Không push hay merge.\
+\
+1\. Rà và commit Bước 3 — React G7.\
+\- Kiểm tra nhánh, git status và diff. Xác nhận commit contract 003c0d1 và mock bb00afe có trong lịch sử nhánh.\
+\- Xác minh diff G7 có màn Lịch chụp của tôi, nhắc lịch và luồng cọc 30%. Nếu hiện chỉ có nền React/Vite, hoàn tất phần G7 còn thiếu trước khi gọi bước này là xong.\
+\- Chạy npm.cmd ci và npm.cmd run build trong client/. Nếu mock chung chưa chạy, vẫn kiểm build và ghi luồng G7 qua HTTP/browser là NOT RUN. Ghi kết quả thực tế vào handoff và AI log.\
+\- Stage theo từng file thuộc G7 và nền client cần thiết cho G7, cùng handoff/log liên quan. Chạy git diff --cached --check và xem git diff --cached --stat. Commit với message:\
+&#x20; M03: add customer bookings, reminders and deposit flow\
+\- Báo SHA commit G7. Nếu commit G7 đã có, dùng SHA hiện tại của commit đó.
+```
+
+### 2026-12-01 · M03 · Yêu cầu triển khai mock
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.\
+\
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc file:// hoặc công nghệ PA2, áp dụng yêu cầu PA3 của tôi cho phần này: React/Vite trong client/, API-first và contract trước mock/React. Ghi mâu thuẫn để cập nhật mục PA3 trong quy tắc repo, rồi tiếp tục công việc. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.\
+\
+Nguồn dùng cho lượt này:\
+\- Issue #27: https\://github.com/TLXT/gradstudio/issues/27\
+\- PR #28 của Nguyên: https\://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)\
+\- Discussion #29: https\://github.com/TLXT/gradstudio/discussions/29\
+\- Bối cảnh quyết định M03 của Tân: https\://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601\
+\
+Thực hiện riêng MOCK M03 theo contract đã commit. Được sửa mock/handlers/{payments,reminders,jobs,gallery}.mjs, seed tương ứng trong mock/data/, handoff và log của tôi; dùng tên thực tế đã thống nhất. Chưa viết frontend. docs/api chỉ đọc; nếu cần sửa schema, báo riêng trước.\
+Chỉ dùng Node built-ins. Đọc core/state/auth/error/mode wrappers của Vinh và booking-transitions của Nguyên, dùng đúng interface thực tế. Không tạo server, user store hoặc booking store riêng; gửi handler exports/registration cho Vinh. Nếu cần core/helper mới, chỉ rõ yêu cầu và phần phụ thuộc, không tự sửa file chung ngoài phạm vi.\
+Init payment lấy số tiền/điều kiện từ booking/package; trả target/return theo contract. Test success/failure và result phải cập nhật RAM một lần theo session; deposit success đi qua resource recheck/booking transition chung, không giữ slot trước đó; fail không đổi booking thành Đã đặt lịch. Remaining70 có preconditions đúng. Nhận ảnh kiểm đủ điều kiện contract rồi cập nhật booking chung Hoàn thành.\
+Jobs lọc đúng staff, update progress/upload preview vào cùng gallery khách; selection chặn vượt quota, lưu server state, nhắc lịch phản ánh settings chung và status từ API. Restart reset RAM theo thiết kế, token ổn định dùng core; đừng ghi giao dịch xuống seed file. Seed ID khớp chung và có>=31preview cho biên30/31, không tạo trước GS-1024 nếu flowG6 cần tạo nó.\
+Handlers tương thích normal/slow/error/empty của core, kể cả nested arrays[] và object detail còn tồn tại. Không bypass role, không tạo polling. Response fields/status phải đúng contract.\
+Chuẩn bị kiểm thử hành vi có ý nghĩa cho transitions/payment fail-success-replay/quota/permissions/receive; không ghi test chỉ lặp lại implementation. Chỉ chạy khi prerequisites có, ghi kết quả thật. Handoff ghi exact export/signature, registration, seed IDs và bước tái hiện; báo mọi điểm BLOCKED/NOT RUN.\
+\
+Điểm nối đã đối chiếu: confirmDeposit(state, bookingId, planBookingWork) và receiveFinalFiles(state, bookingId, customerId) thuộc M02. Dùng callback đồng bộ planBookingWork({ state, previous, next, reminderAt }) trả cả { jobs, reminders } và giữ dữ liệu booking khác. Tân cung cấp callback, bàn giao để Vinh nối vào core dùng chung cho đổi/hủy. Áp dụng chính xác cách xử lý clash, email status, đổi/hủy và quyền staff trong contract đã commit. Trả 70% cập nhật balanceStatus, hoàn tất edit cập nhật photosReady, finalFileUrl do M02/G10 lưu.\
+Checker: dùng bản gốc đã đối chiếu (PR #28 có bản .mjs), Node 18+ cho checker. Chạy toàn bộ examples trên mock normal vừa khởi động, xem FAIL, notes và coverage; giữ GS-1024 do G6 tạo, fixture riêng cho 70%, nhận ảnh, clash và 31 preview. Nếu core hoặc checker toàn repo chưa sẵn sàng, chạy các kiểm được trong phạm vi và ghi blocker chính xác.\
+\
+Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```
+
+### 2026-12-02 · M03 · Commit contract và triển khai mock
+
+```text
+Tôi cho phép bạn tạo một commit cục bộ chỉ chứa bốn contract M03 đã soạn. Tiếp tục ngay sang mock sau khi commit.\
+\
+1\. Kiểm tra đang ở feature/pa3-m03-tan. Đọc lại bốn file contract Payments, Reminders, Jobs và Gallery để bảo đảm chúng dùng các quyết định M03 tôi đã chốt. Stage đúng bốn file bằng tên thực tế trong checkout. Chạy git diff --cached --check và kiểm danh sách staged. Sau đó commit với message:\
+&#x20;  M03: define payments reminders jobs gallery contracts\
+\
+2\. Ghi SHA của commit contract. Tiếp tục viết handler, callback planBookingWork, seed và export m03Routes theo contract vừa commit. Đọc helper booking và registry M02 từ ref ad1405a mà không đổi nhánh. Dùng interface hiện có của PR #28. Nếu checkout chưa có core M01, viết và kiểm phần M03 chạy độc lập bằng Node built-ins. Test có thể truyền state và helper qua interface để kiểm logic. Không dựng thêm server, auth hay booking store riêng.\
+\
+3\. Chạy các kiểm thử hành vi có thể chạy thật. Ghi riêng NOT RUN cho checker HTTP toàn repo và kiểm thử bốn mode nếu checkout vẫn thiếu server nối chung. Handoff ghi tên export, chữ ký callback và nơi cần đăng ký để tích hợp. Trả SHA commit contract, danh sách file mock đã viết và kết quả kiểm thực tế. Giữ phần mock ở working tree để tôi review. Không push hay merge.
+```
+
+### 2026-12-02 · M03 · Điều tra lần chạy checker HTTP
+
+```text
+Tiếp tục M03 từ lỗi checker mới nhất. Checker đã đọc 40 ví dụ nhưng chưa có Demo accounts, ví dụ sign-in và API index. Request không cần token bị ECONNREFUSED ở localhost:3001.\
+\
+Kiểm tra checkout, refs và địa chỉ mock thực tế. Nếu nền chung đã có, dùng đúng auth và thông tin tài khoản demo từ seed. Hoàn thiện mục Demo accounts trong FRONTEND.md, cặp ví dụ HTTP đăng nhập và bảng method/path trong docs/api/README.md, giữ nội dung có sẵn. Kiểm tra route login thật, danh tính linh/mai/tuan/thao và các endpoint M02 mà ví dụ M03 gọi. Giữ nguyên checker và token placeholders.\
+\
+Nếu checkout còn thiếu core, tiếp tục viết và chạy kiểm thử handler/callback/seed M03 theo contract đã commit. Ghi chính xác file hoặc interface chung còn thiếu. Nếu đã có server tích hợp, khởi động mock normal mới, xác nhận port đang lắng nghe rồi chạy:\
+node docs/pa3/requirements/contract-check.mjs --base http\://localhost:3001\
+\
+Báo lần chạy nào thực sự gửi request và nhận status/body, lỗi nào thuộc setup, lỗi nào là API lệch contract. Không lặp lại kết luận BLOCKED cho cả phần mock nếu chỉ thiếu runtime tích hợp.
+```
+
+### 2026-12-02 · M03 · Review và commit mock
+
+```text
+Tiếp tục từ kết quả M03: 40/40 ví dụ replay trực tiếp và 51 test pass.\
+\
+1\. Review diff mock M03, kiểm tra commit contract đã có trước đó và chạy lại bộ test. Tôi cho phép tạo một commit cục bộ cho mock M03, gồm handler, callback, seed, test và các phần handoff/log của lượt này. Stage theo từng file, chạy git diff --cached --check và báo SHA sau khi commit. Không push hay merge.\
+\
+2\. Fetch và kiểm các ref tích hợp hiện có. Nếu đã có mock/server.mjs và core auth, đăng ký route M03 và planBookingWork theo interface thực tế. Đồng bộ bảng Demo accounts, ví dụ đăng nhập và API index với tài khoản và route thật. Giữ nguyên checker và token placeholders.\
+\
+3\. Nếu core vẫn chưa có trong các ref, hoàn thành phần chuẩn bị tích hợp có thể làm ngay: lập bảng method/path, export handler, vị trí nối callback và ID seed dùng thật. Ghi chính xác file còn thiếu. Giữ kết quả handler là PASS và phần HTTP tích hợp là NOT RUN. Không lặp lại kết luận toàn bộ M03 bị chặn.\
+\
+4\. Khi server tích hợp chạy được, khởi động mock normal mới, xác nhận port đang lắng nghe rồi chạy checker gốc. Báo số ví dụ thực sự nhận status/body và lỗi nào còn lại. Tách lượt chạy checker khỏi lượt kiểm browser vì checker làm thay đổi state.
+```
+
+### 2026-12-02 · PA3 · Khôi phục nền frontend
+
+```text
+Sửa lỗi không chạy được frontend PA3 trên nhánh feature/pa3-m03-tan. Tại root repo, Test-Path client/package.json và Test-Path client/package-lock.json đều trả False. Contract M03 đã commit ở 003c0d1, mock M03 ở bb00afe.\
+\
+1\. Kiểm tra git status, nhánh và các ref PA3 hiện có. Nếu có nền React/Vite dùng được, ưu tiên tái sử dụng package.json, lockfile, cấu hình Vite và app entry từ cùng một ref. Giữ các file client/src hiện có và thay đổi đang làm. Báo ref đã lấy.\
+\
+2\. Nếu các ref chưa có nền frontend, tôi cho phép bạn tạo nền React/Vite tối thiểu trong client/ để cả nhóm dùng chung. Giữ cấu trúc client/src/features hiện có. Tạo package.json, app entry và script dev/build/preview. Dùng React Router và một cấu hình Vite proxy /api đến port 3001 cho cả dev lẫn preview. Tạo package-lock.json bằng npm.cmd install trong client/. Chưa cần triển khai trọn G7 trong lượt sửa nền này.\
+\
+3\. Trên Windows, dùng npm.cmd. Chạy npm.cmd ci, npm.cmd run build, rồi khởi động dev và kiểm URL Local thực sự trả trang. Nếu mock chung chưa chạy, vẫn kiểm frontend khởi động được và ghi riêng phần gọi API G7 là NOT RUN. Giữ nguyên contract, mock và checker. Không push hay merge.\
+\
+Cuối lượt, báo file đã tạo hoặc lấy lại, nguồn của nền frontend, kết quả ci/build/dev và URL Local đã kiểm.
+```
+
+### 2026-12-02 · M03 · Frontend G7
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.\
+\
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc file:// hoặc công nghệ PA2, áp dụng yêu cầu PA3 của tôi cho phần này: React/Vite trong client/, API-first và contract trước mock/React. Ghi mâu thuẫn để cập nhật mục PA3 trong quy tắc repo, rồi tiếp tục công việc. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.\
+\
+Nguồn dùng cho lượt này:\
+\- Issue #27: https\://github.com/TLXT/gradstudio/issues/27\
+\- PR #28 của Nguyên: https\://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)\
+\- Discussion #29: https\://github.com/TLXT/gradstudio/discussions/29\
+\- Bối cảnh quyết định M03 của Tân: https\://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601\
+\
+Điều kiện và phạm vi: dùng contract rồi mock đã commit theo thứ tự. Chỉ sửa feature M03 được giao và handoff/log của tôi. Giữ docs/api và mock ở chế độ chỉ đọc. Dùng React Router, auth hook và API client chung, chỉ gọi relative /api đã có contract và gửi Bearer qua client. Nếu thiếu endpoint hoặc interface, nêu chính xác và tiếp tục phần độc lập. Không thêm dependency, sửa lockfile, router hoặc core chung.\
+Nghiệm thu chung: dữ liệu nghiệp vụ từ API, route trực tiếp/F5/Back và role guard, loading/error có Retry/empty kể cả danh sách lồng, label và lỗi 400 theo field, giữ input và chống gửi đôi. Kiểm 360/768/1280 px, không tràn ngang, một h1, heading đúng cấp, link/button semantic, mục bấm đứng riêng ≥44 px ở 360 px và asset cục bộ. Ghi kết quả chạy thật.\
+\
+Thực hiện FRONTEND G7 của M03 trên nền hiện có: customer-bookings/, customer-reminders/, payments/ trong client/src/features/, handoff/log của tôi. docs/api và mock chỉ đọc; không sửa router/config/auth/API client chung. Đọc đúng contract đã commit và exports dùng chung, báo thiếu endpoint thay vì tự thêm.\
+Lịch khách có list/detail và navigation thật, dữ liệu/current status từ API; hiển thị package/makeup13–14/shoot14–16/phòng/giá/cọc/còn lại theo response, không hỏi xác nhận giờ lần2. Nhắc lịch có when/channels/email status API, kể cả nested empty/loading/error+Retry.\
+Payment initiation lấy session và target/return từ API, mở trang test trong app có nhãn rõ và hai kết quả success/failure. Dùng cùng cấu trúc cho30% và70% sau này; result luôn kiểm qua API, không tin query success=true hoặc tự set Đã đặt lịch. Session không có/hết điều kiện hiển thị thông báo và lối quay về. Xử lý pending, errors, retry, chống gửi đôi; failure vẫn Chờ cọc30%, success chỉ phản ánh booking trả về sau recheck. Update từ API không cần reload toàn trang.\
+Xuất routes/props/signatures để Vinh đăng ký; handoff ghi paths thật, role, G, endpoints, seed route và route chỉ tồn tại sau initiation. Không thêm nút đổi role hoặc nút reset demo.\
+Kiểm normal/fail-success, direct route/F5/back/auth, loading/error/empty và build nếu có thể; nêu rõ checks không chạy được. Cuối lượt báo diff ngoài phạm vi nếu phát hiện; không commit/push.\
+\
+Dùng GET /api/bookings và GET /api/bookings/{bookingId} của PR #28 khi đã được tích hợp. Dùng đúng payment result, session/target/return và reminder fields trong contract M03 đã commit. Giữ đúng câu chuyện GS-1024, Phòng B, makeup 13–14h, chụp 14–16h, giá 1.800.000đ, cọc 540.000đ, còn 1.260.000đ bằng response từ API.\
+\
+Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```
+
+### 2026-12-02 · M03 · Frontend G8
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.\
+\
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc file:// hoặc công nghệ PA2, áp dụng yêu cầu PA3 của tôi cho phần này: React/Vite trong client/, API-first và contract trước mock/React. Ghi mâu thuẫn để cập nhật mục PA3 trong quy tắc repo, rồi tiếp tục công việc. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.\
+\
+Nguồn dùng cho lượt này:\
+\- Issue #27: https\://github.com/TLXT/gradstudio/issues/27\
+\- PR #28 của Nguyên: https\://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)\
+\- Discussion #29: https\://github.com/TLXT/gradstudio/discussions/29\
+\- Bối cảnh quyết định M03 của Tân: https\://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601\
+\
+Điều kiện và phạm vi: dùng contract rồi mock đã commit theo thứ tự. Chỉ sửa feature M03 được giao và handoff/log của tôi. Giữ docs/api và mock ở chế độ chỉ đọc. Dùng React Router, auth hook và API client chung, chỉ gọi relative /api đã có contract và gửi Bearer qua client. Nếu thiếu endpoint hoặc interface, nêu chính xác và tiếp tục phần độc lập. Không thêm dependency, sửa lockfile, router hoặc core chung.\
+Nghiệm thu chung: dữ liệu nghiệp vụ từ API, route trực tiếp/F5/Back và role guard, loading/error có Retry/empty kể cả danh sách lồng, label và lỗi 400 theo field, giữ input và chống gửi đôi. Kiểm 360/768/1280 px, không tràn ngang, một h1, heading đúng cấp, link/button semantic, mục bấm đứng riêng ≥44 px ở 360 px và asset cục bộ. Ghi kết quả chạy thật.\
+\
+Thực hiện riêng frontend G8 trong client/src/features/staff-jobs/ cùng assets/styles thực sự cần, handoff và log của tôi. Dùng contract jobs/gallery hiện có; docs/api và mock chỉ đọc; không sửa config/router/auth chung, gửi route exports cho Vinh.\
+Staff xem list/detail công việc của chính tài khoản: when/where/task/booking/progress từ API, trạng thái chuyển hợp lệ theo contract. Mai không xem/sửa việc Tuấn và ngược lại theo quyền API. Có link quay lại/home thật, direct/F5/Back hoạt động sau đăng ký router.\
+Update job và upload preview bằng form có label hiện rõ, validation trước gửi theo contract. File sai MIME/size bị chặn trước request và có lỗi cạnh field; server400 ánh xạ field/aria-describedby, giữ input có thể giữ được, chặn submit đôi. Với file input không được giả lập browser cho phép gán lại file; lỗi phải giữ lựa chọn nếu browser còn giữ và hướng dẫn chọn lại khi cần.\
+Upload hợp lệ cập nhật gallery booking chung theo API, không tạo gallery cục bộ riêng; ảnh dùng asset local/bundled hoặc đường dẫn API nội bộ theo contract. Mỗi data area có loading/error+Retry/empty, không fallback sang array hardcode.\
+Kiểm normal/invalid file/400/slow double-click/role/direct routes/build khi có thể; ghi setup và kết quả thật, không tự đánh PASS cho kiểm bằng tay chưa chạy. Báo route/endpoint/export và phần cần tích hợp.\
+\
+Dùng staff IDs và job/preview endpoint đã commit. Kiểm ma trận phân quyền Mai/Tuấn, xác nhận preview do Staff upload hiện trong gallery của Linh sau đổi tài khoản, trên cùng mock chưa restart. Kiểm mime/size theo contract hiện hành, áp dụng JPEG/PNG 5 MiB nếu bản đã duyệt dùng đúng mức này.\
+\
+Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```
+
+### 2026-12-02 · M03 · Frontend G9
+
+```text
+Tôi là Trần Lê Xuân Tân, phụ trách M03 (G7–G9), issue #27 của TLXT/gradstudio.\
+\
+Đọc AGENTS.md, rubric PA3, final project brief và source liên quan. Trước khi sửa, kiểm nhánh, commit và working tree. Nếu AGENTS.md còn quy tắc file:// hoặc công nghệ PA2, áp dụng yêu cầu PA3 của tôi cho phần này: React/Vite trong client/, API-first và contract trước mock/React. Ghi mâu thuẫn để cập nhật mục PA3 trong quy tắc repo, rồi tiếp tục công việc. Giữ thay đổi sẵn có, không tự đổi nhánh, commit, push hay merge.\
+\
+Nguồn dùng cho lượt này:\
+\- Issue #27: https\://github.com/TLXT/gradstudio/issues/27\
+\- PR #28 của Nguyên: https\://github.com/TLXT/gradstudio/pull/28 (mốc đã đối chiếu: ad1405a)\
+\- Discussion #29: https\://github.com/TLXT/gradstudio/discussions/29\
+\- Bối cảnh quyết định M03 của Tân: https\://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601\
+\
+Điều kiện và phạm vi: dùng contract rồi mock đã commit theo thứ tự. Chỉ sửa feature M03 được giao và handoff/log của tôi. Giữ docs/api và mock ở chế độ chỉ đọc. Dùng React Router, auth hook và API client chung, chỉ gọi relative /api đã có contract và gửi Bearer qua client. Nếu thiếu endpoint hoặc interface, nêu chính xác và tiếp tục phần độc lập. Không thêm dependency, sửa lockfile, router hoặc core chung.\
+Nghiệm thu chung: dữ liệu nghiệp vụ từ API, route trực tiếp/F5/Back và role guard, loading/error có Retry/empty kể cả danh sách lồng, label và lỗi 400 theo field, giữ input và chống gửi đôi. Kiểm 360/768/1280 px, không tràn ngang, một h1, heading đúng cấp, link/button semantic, mục bấm đứng riêng ≥44 px ở 360 px và asset cục bộ. Ghi kết quả chạy thật.\
+\
+Thực hiện riêng FRONTEND G9 trong client/src/features/customer-gallery/ và bổ sung payments/ đã có nếu cần dùng cho70%; handoff/log của tôi. Contract/mock chỉ đọc. Không tạo gateway riêng, không sửa file chung; gửi routes/exports cần Vinh tích hợp.\
+Gallery theo booking lấy previews/quota/selection từ API. Cho chọn/bỏ chọn/lưu/chọn lại theo contract, dùng checkbox hoặc control semantic với nhãn/focus rõ. Quota mặc định của gói30 là dữ liệu API, không hardcode giới hạn trong component. Chặn ảnh thứ31 khi đã chọn30, giải thích rõ và không tăng count; sau lưu/F5 lựa chọn đọc lại từ API.\
+Các giới hạn và lỗi400 của selection map vào form; giữ draft khi lỗi, chặn gửi đôi. Phân biệt draft chưa lưu và selection server nếu UI có cả hai. Nested gallery empty phải có thông báo và lối phù hợp.\
+Sau chụp và chọn ảnh theo preconditions contract, thanh toán phần còn lại70% qua cùng initiation/test/result. Không tự tính hoặc tự set paid từ query; failure giữ trạng thái tài chính trước đó, success đọc result API.\
+Chưa đủ thanh toán/chưa final link/chưa hoàn tất ảnh hoặc điều kiện contract khác: không cho Nhận ảnh, giải thích điều kiện thiếu. Sau Admin thêm link và mọi điều kiện đủ, Nhận ảnh gọi API rồi cập nhật Hoàn thành từ response. Link file phải mở được theo nguồn nội bộ/local nhóm đã thống nhất, không dẫn tới # hay mạng ngoài bắt buộc.\
+Kiểm quota30/31 với>=31preview thật, F5, remainder fail-success, receive trước/sau đủ điều kiện, direct route/role/modes và build nếu được. Báo đúng phần BLOCKED bởi API/Admin, không tự chỉnh contract hay giả trạng thái để demo.\
+\
+Đối chiếu booking.payment.balanceStatus, photosReady và finalFileUrl với M02. Nếu contract đã duyệt cho lưu [], kiểm cả bỏ chọn hết và điều kiện 70% bị chặn. Kiểm phải dùng cùng booking với G8 và G10. Receive đọc trạng thái từ API ứng với receiveFinalFiles, kể cả thử bấm lại. Kiểm link giao ảnh thực sự mở được khi chặn mạng ngoài.\
+\
+Cuối lượt, báo file đã thay đổi, điểm nối bàn giao và dữ kiện kỹ thuật còn thiếu trong checkout, lệnh và kết quả kiểm thực tế. Ca chưa chạy ghi NOT RUN. Nếu cập nhật hồ sơ, giữ entry của người khác và dùng đúng prompt đã gửi cùng kết quả thật.
+```
+
+### 2026-12-02 · M03 · Rà soát trước commit Bước 5
+
+```text
+Tôi cho phép tạo một commit cục bộ cho Bước 5 — React G9 trên nhánh feature/pa3-m03-tan.\
+\
+Kiểm tra nhánh, git status và diff. Rà G9 gồm gallery, lưu lựa chọn ảnh, thanh toán 70% qua luồng payment dùng chung và thao tác Nhận ảnh. Chạy npm.cmd run build trong client/. Nếu mock tích hợp chưa chạy, ghi kiểm thử HTTP/browser là NOT RUN.\
+\
+Stage đúng phần G9, route và handoff/log liên quan. Nếu file dùng chung chứa thay đổi khác, chỉ stage các hunk G9. Chạy git diff --cached --check, xem git diff --cached --stat rồi commit:\
+M03: complete gallery selection balance payment and receipt\
+\
+Báo SHA, file đã commit và kết quả build. Nếu G9 đã có commit, báo SHA hiện tại. Giữ nguyên các thay đổi ngoài G9. Không push hay merge.
+```
+
+### 2026-12-02 · PA03 · Nối frontend tại test/pa3-integration
+
+```text
+Nối các màn PA3 đã có vào app chung trên nhánh test/pa3-integration. Hiện npm.cmd run build và npm.cmd run preview đều thành công, nhưng trang / chỉ hiện “GradStudio PA3”. Ở commit be64f48, client/src/App.jsx chỉ đăng ký / và route 404.\
+\
+1\. Kiểm tra checkout và dùng lại nền chung\
+\- Kiểm tra git status, nhánh hiện tại, các ref mới nhất và AGENTS.md. Giữ thay đổi đang làm.\
+\- Đọc client/src/App.jsx, client/src/main.jsx, client/vite.config.js, docs/api/01-auth.md, docs/handoffs/nguyen.md, docs/handoffs/tan.md và route factories thực tế.\
+\- Nếu đã có app shell, auth, API client hoặc trang M01 của Vinh, tái sử dụng chúng. Nếu checkout chưa có, tạo phần nối frontend tối thiểu theo contract đã commit. Giữ một BrowserRouter, một AuthContext và một API client dùng chung.\
+\
+2\. Đăng ký route và làm điều hướng thật\
+\- M02: nối createM02Routes({ request, loadPackages }) cho các màn Admin/Superadmin đã có.\
+\- M03: nối createCustomerBookingRoutes, createCustomerReminderRoutes, createPaymentRoutes, createStaffJobRoutes và createCustomerGalleryRoutes. Kiểm chữ ký trong source và truyền đúng request, useAuth, signInPath và homePath ở nơi cần.\
+\- Thay trang / giữ chỗ bằng trang chủ M01 nếu đã có. Nếu chưa có, dùng một trang vào tối thiểu có nút Đăng nhập và lối vào chức năng theo vai trò sau khi đăng nhập. Ghi rõ G1 còn thiếu nếu catalogue chưa có.\
+\- Customer vào lịch chụp, nhắc lịch và gallery qua booking. Staff vào công việc. Admin vào hội thoại và quản lý lịch. Superadmin vào tài khoản Admin và cài đặt.\
+\- Kiểm cả truy cập URL trực tiếp. Khi chưa đăng nhập, chuyển sang đăng nhập rồi quay lại URL ban đầu nếu đúng quyền. Giữ trang 404 và xử lý rõ khi người dùng mở route sai vai trò.\
+\
+3\. Nối API theo contract\
+\- Gọi /api tương đối qua client chung. Gửi Bearer token ở route cần auth, hỗ trợ JSON và FormData cho upload. Dùng proxy Vite hiện có cho dev và preview.\
+\- Dùng trạng thái thực từ API. Khi mock chưa chạy, hiển thị lỗi và Retry ở nơi tải dữ liệu.\
+\- Giữ nguyên contract, checker và mock trong lượt nối frontend này. Nếu mock/server.mjs vẫn chưa có, hoàn thành phần router và UI làm được, rồi ghi đúng ca cần HTTP là NOT RUN.\
+\
+4\. Kiểm kết quả trên bản build\
+\- Trong client/, chạy npm.cmd ci nếu chưa cài dependencies, rồi npm.cmd run build và npm.cmd run preview.\
+\- Mở URL preview thật. Kiểm trang / có điều hướng, mở được trang đăng nhập, và route đã đăng ký không rơi vào 404 khi mở trực tiếp hoặc F5. Nếu mock tích hợp chạy, đăng nhập từng vai trò và kiểm menu, quyền truy cập cùng ít nhất một request thật của mỗi nhóm màn.\
+\- Báo file thay đổi, bảng URL → role → màn hình, kết quả build/preview và các ca PASS/FAIL/NOT RUN. Giữ diff để tôi review. Không merge vào main, không push và không xóa nhánh nguồn.
+```
+
+### 2026-12-02 · PA03 · Chạy mock tại worktree tích hợp
+
+```text
+**Preview 4173 mở được nhưng đăng nhập báo lỗi máy chủ, port 3001 chưa nghe. Hãy khởi động mock `normal` từ đúng worktree `test/pa3-integration`, kiểm đăng nhập Linh qua API, rồi giữ cả mock và preview chạy để tôi tự test. Nếu còn thiếu `mock/server.mjs`, tiếp tục phần tích hợp mock đã giao.**
+```
+
+### 2026-12-02 · M03 · Tự kiểm Bước 6 trên mock đang chạy
+
+```text
+Tự kiểm Bước 6 trên worktree test/pa3-integration đang chạy trên máy Windows. Tôi muốn nhận ảnh chụp trình duyệt làm bằng chứng, kèm PASS/FAIL/NOT RUN cho từng ca. Dùng preview và mock đang chạy. Giữ nguyên state hiện tại, không restart mock giữa các bước hoặc khi chưa lưu bằng chứng.\
+\
+1\. Kiểm tra preview, mock, nhánh và SHA thực tế. Nếu worktree có thay đổi chưa commit, ghi rõ bản test có dùng các thay đổi đó.\
+2\. Dùng tài khoản demo từ FRONTEND.md. Nếu GS-1024 chưa có, đi qua hội thoại để Linh đồng ý đề xuất và Thảo tạo booking. Nếu booking đã đi qua một trạng thái, ghi rõ những bước nào thực sự được quan sát trong lượt này.\
+3\. Chụp ảnh tại các mốc:\
+   \- GS-1024 ở Chờ cọc 30%.\
+   \- Cọc thất bại, booking vẫn Chờ cọc 30%.\
+   \- Cọc thành công, booking Đã đặt lịch và có nhắc lịch.\
+   \- Mai thấy việc makeup, Tuấn thấy việc chụp của GS-1024.\
+   \- Tuấn hoàn tất việc chụp và upload preview thành công.\
+   \- Linh mở gallery GS-1024 và thấy preview vừa upload.\
+4\. Nếu vướng ở bước nào, chụp đúng màn lỗi, ghi route và mã HTTP nếu có. Tiếp tục các ca độc lập thực hiện được. Chỉ ghi PASS cho hành vi đã quan sát.\
+5\. Lưu ảnh có tên theo từng mốc vào checks/pa3/tan/screens/ và trả link tới từng ảnh, kèm chú thích ảnh chứng minh điều gì. Giữ preview và mock chạy để tôi mở kiểm lại. Không push hay merge.
+```
+
+### 2026-12-02 · M03 · Bàn giao tích hợp Bước 7
+
+```text
+Hoàn tất Bước 7 của GradStudio trên worktree test/pa3-integration. Tôi cho phép commit, push nhánh test và mở PR vào main. Tôi sẽ tự merge. Giữ tất cả nhánh nguồn.\
+\
+1\. Kiểm tra git status, nhánh, SHA và diff. Đối chiếu với bản vừa chạy preview. Giữ mọi thay đổi ngoài phạm vi tích hợp.\
+2\. Cập nhật docs/handoffs/tan.md và AI-LOG.md bằng kết quả thực tế. Đưa ảnh đã chụp vào checks/pa3/tan/screens/ và dẫn link. Ghi rõ ca nào PASS, FAIL hoặc NOT RUN. Phân biệt test handler, checker HTTP và test trình duyệt. Chỉ ghi PASS khi có kết quả quan sát được.\
+3\. Rà các file router, auth, mock chung và tài liệu dùng để tái tạo bản đã test. Stage đúng phần liên quan, bỏ node_modules, file tạm và thông tin đăng nhập thật. Chạy git diff --cached --check rồi commit phần tích hợp còn thiếu. Giữ lịch sử commit G7, G8, G9 hiện có.\
+4\. Fetch origin/main và xem diff của nhánh test với main. Nếu đã có PR đúng nhánh này thì cập nhật PR đó. Nếu chưa, push test/pa3-integration và mở PR vào main. Trong PR ghi Refs #27, phần M01/M02/M03 đã ghép, cách chạy lại, kết quả test và các ca còn thiếu. Nếu còn lỗi chặn luồng chính, để PR ở dạng draft và ghi rõ lỗi.\
+5\. Trả link PR, SHA đã push và các mục tôi cần xem trước khi bấm Merge. Không merge, không bật auto-merge và không xóa nhánh nào.
+```
+
+
+<a id="pa3-m01-p04"></a>
+
+### 2026-12-02T10:33:55.342+07:00 — M01/P04 — mock core và auth/catalogue
+
+- Người: Lê Thái Vinh — 24120157 — M01/#25. Tool: Codex desktop.
+- Git trước lượt: Vinh_issue, `091f4a131e5c0ecb0a31db51659adb8c327fd0d6`, status/diff/staging sạch.
+- Thời gian gửi từ timestamp user message, đổi sang UTC+7.
+- Toàn message giữ nguyên; gồm khối chung, ủy quyền tự quyết và yêu cầu P04.
+- SHA-256 prompt UTF-8: `99f2e1c498c5824dafbc2a939baef0b8a7168af2f2d30c597e8611582d51b353`.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.\
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.\
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.\
+Mọi data screen và nested list có loading, error + Retry và empty.\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.\
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.\
+\
+Nhóm cho phép Vinh tự quyết trước các interface/quy ước chưa được review\
+trong phạm vi mình điều phối, rồi gửi Nguyên/Tân review sau; không cần chờ\
+review từng bước. Ghi quyết định tạm thời, lý do, tác động và phần cần review\
+trong handoff/log; không nói đồng đội đã duyệt khi chưa có xác nhận thật.\
+Dùng contract đã commit làm mốc tạm thời; nếu endpoint/schema cần đổi,\
+ghi Changes và để tôi commit contract trước mock/consumer. Không tự sửa\
+contract/mock để ép frontend chạy, không sửa resource của Nguyên/Tân.\
+Nếu thiếu source/contract/handler của đồng đội, không giả có hoặc tự làm thay;\
+ghi NOT RUN và tiếp tục phần độc lập. Review, sửa lỗi và retest vẫn cần\
+hoàn tất trước nghiệm thu/merge/Done. Không tự commit/push/merge/đổi nhánh.\
+\
+Yêu cầu cụ thể của bước P04:\
+\
+Thực hiện Bước 04: viết server giả dùng chung và phần đăng nhập/danh mục\
+của Vinh, theo contract đang có trong commit và các quyết định tạm thời được ghi lại.\
+Không sửa docs/api/ để khớp code. Nếu tài liệu có lỗi thì báo riêng để\
+người phụ trách sửa tài liệu trước trong một lượt được giao rõ.\
+\
+1\. Tạo nền server giả\
+Lệnh node mock/server.mjs phải chạy được mà không cần npm install.\
+Chỉ dùng chức năng sẵn có của Node; đọc PORT, mặc định cổng 3001.\
+Đọc dữ liệu mẫu từ mock/data/. Mọi người dùng chung một bộ dữ liệu trong\
+bộ nhớ RAM; khởi động lại thì trở về mẫu ban đầu. Danh sách users dùng\
+chung với phần quản lý tài khoản Superadmin G11 của Nguyên.\
+Chỉ gắn phần xử lý API của đồng đội khi source và interface thật đã có trong checkout;\
+không viết phần họ thay họ. Phần chưa có ghi NOT RUN/chờ tích hợp. Mỗi lần gọi API in một dòng: phương thức/đường dẫn/mã kết quả.\
+\
+2\. Xử lý đăng nhập và bốn chế độ\
+Đọc token để biết đúng user từ dữ liệu chung; không tin vai trò do giao diện\
+tự gửi. Token hợp lệ vẫn dùng được khi server giả khởi động lại.\
+Biến MOCK_MODE chọn:\
+\- normal: trả lời sau khoảng 150ms.\
+\- slow: trả lời sau 2 giây để thấy trạng thái đang tải.\
+\- error: trả 500 theo cấu trúc lỗi chung cho mọi yêu cầu trừ đăng nhập.\
+\- empty: mọi danh sách trong câu trả lời là [], kể cả danh sách bên trong\
+&#x20; một đối tượng; API trả một đối tượng vẫn trả đối tượng đó.\
+Không xóa dữ liệu gốc để tạo chế độ empty; ghi rõ tác động tới câu trả lời đăng nhập.\
+\
+3\. Tạo dữ liệu và chạy kiểm tra\
+Dữ liệu auth/catalogue phải đúng tài khoản, câu chuyện mẫu và thông tin ảnh;\
+không lấy danh sách viết sẵn trong mã giao diện làm nguồn dữ liệu.\
+Copy nguyên bản contract-check.mjs của đề vào tools/contract-check.mjs.\
+Kiểm nền server, đăng nhập và danh mục; chỉ kiểm toàn API khi đủ phần xử lý\
+của cả ba gói. Lưu kết quả và log gọi API thật vào checks/pa3/vinh/.\
+Cập nhật Changes của tài liệu liên quan, bàn giao và nhật ký rồi dừng.\
+```
+
+
+<a id="pa3-m01-p05"></a>
+
+### 2026-12-02T11:30:47.243+07:00 — M01/P05 — Lê Thái Vinh — 24120157
+
+- Git trước sửa: Vinh_issue, HEAD 4f35d1eea1c21f5c4f076b72c895dca4e4175df7, status/diff/index sạch.
+- Timestamp bản ghi user thật, UTC+7; toàn prompt nguyên văn dưới đây.
+- SHA256 UTF-8: `d6daf43d40680e2c4c547e9f87bb941e15315df5e9fe21f35734fb3f11d4deb6`.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.\
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.\
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.\
+Mọi data screen và nested list có loading, error + Retry và empty.\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.\
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.\
+\
+Nhóm cho phép Vinh tự quyết trước các interface/quy ước chưa được review\
+trong phạm vi mình điều phối, rồi gửi Nguyên/Tân review sau; không cần chờ\
+review từng bước. Ghi quyết định tạm thời, lý do, tác động và phần cần review\
+trong handoff/log; không nói đồng đội đã duyệt khi chưa có xác nhận thật.\
+Dùng contract đã commit làm mốc tạm thời; nếu endpoint/schema cần đổi,\
+ghi Changes và để tôi commit contract trước mock/consumer. Không tự sửa\
+contract/mock để ép frontend chạy, không sửa resource của Nguyên/Tân.\
+Nếu thiếu source/contract/handler của đồng đội, không giả có hoặc tự làm thay;\
+ghi NOT RUN và tiếp tục phần độc lập. Review, sửa lỗi và retest vẫn cần\
+hoàn tất trước nghiệm thu/merge/Done. Không tự commit/push/merge/đổi nhánh.\
+\
+Yêu cầu cụ thể của bước P05:\
+\
+Thực hiện Bước 05: tạo ứng dụng PA03 mới trong client/ và làm đăng nhập G2.\
+Dùng React/Vite/React Router và thiết kế PA02 theo tài liệu hiện hành. Với cách viết CSS/phiên bản chưa thống nhất, nêu phương án để Vinh quyết định; không tự cài dependency chưa được Vinh cho phép.\
+Chỉ cài thư viện được đồng ý. Không chỉ bọc HTML PA02 vào React;\
+không sửa docs/api/ hoặc mock/ trong lượt làm giao diện này.\
+\
+1\. Tạo phần dùng chung cho đăng nhập và gọi API\
+Dùng một API client, tức phần mã gọi API chung, chỉ gọi đường dẫn /api.\
+Nó tự gắn Authorization: Bearer với token người đang đăng nhập, đọc kết quả\
+và lỗi từng trường, hủy yêu cầu khi cần theo tài liệu API.\
+Dùng AuthContext và hook để các trang cùng đọc token/user. F5 khôi phục phiên\
+theo tài liệu API; đăng xuất xóa phiên. Phân biệt 401 do token sai với lỗi mạng\
+hoặc lỗi server 500, tránh bắt đăng nhập lại chỉ vì server tạm lỗi.\
+\
+2\. Tạo và bảo vệ các trang\
+Dùng React Router cho trang danh mục công khai, đăng nhập, trang chủ của\
+bốn vai trò, Forbidden (không đủ quyền) và NotFound (không có trang).\
+Mở thẳng địa chỉ, F5 và nút Back phải hoạt động. Người chưa đăng nhập mở\
+trang cần quyền thì chuyển tới đăng nhập; sau đó trở về trang vừa yêu cầu\
+nếu đúng quyền. Địa chỉ quay lại chỉ được nằm trong ứng dụng.\
+Sai vai trò thì hiện Forbidden, không chuyển qua lại vô tận giữa các trang.\
+Form đăng nhập có nhãn, giữ nội dung khi lỗi và chặn gửi hai lần khi đang chờ.\
+\
+3\. Tạo bố cục và thành phần chung\
+Dùng màu/bố cục PA02 theo DESIGN.md và các quyết định tạm thời của Vinh. Tạo các khối báo đang tải, lỗi + Thử lại,\
+chưa có dữ liệu và lỗi ô nhập để các trang dùng lại.\
+Nhận danh sách trang do các feature bàn giao; chỉ dẫn tới trang đã có thật.\
+Không giả lập chức năng đồng đội hoặc tạo link chính không hoạt động.\
+\
+4\. Cấu hình và kiểm chạy\
+Trong client/vite.config.js, cho cả server.proxy (khi phát triển) và\
+preview\.proxy (khi xem bản build) chuyển /api tới http\://localhost:3001.\
+Chạy build, kiểm G2; lưu kết quả thật, bàn giao và nhật ký rồi dừng.\
+Không tự thao tác Git.\
+```
+
+Phản hồi làm rõ riêng (nguyên văn) lúc 2026-12-02T11:33:00.495+07:00; cho phép cài bộ đã đề xuất:
+
+```text
+<send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_dc1289bfc7734e44b04f4c24f489ee5d\",0]","question":"Bạn đồng ý dùng CSS thuần + BrowserRouter và cài bộ React/React DOM 19.3.1, React Router DOM 7.18.7, Vite 8.4.1, @vitejs/plugin-react 6.3.0 (cùng dependency phụ do npm giải quyết) cho P05 không?","answer":"Đồng ý bộ đề xuất, triển khai tiếp P05"}]
+</send_user_message_question_reply>
+
+```
+
+
+<a id="pa3-m01-p06"></a>
+
+### 2026-12-02T12:00:36.019+07:00 — M01/P06 — Lê Thái Vinh — 24120157
+
+- HEAD trước sửa 590a36dda159b1d044461b479c3dafdae84c6f8e, Vinh_issue, status/diff/index sạch.
+- Timestamp từ bản ghi user message thật, UTC+7. Prompt nguyên văn toàn message.
+- SHA256 UTF-8 `b3d534d771a97f147614c9868e02244e0bcde835eab5e4af88e8b5c06c9f7ce1`.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.\
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.\
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.\
+Mọi data screen và nested list có loading, error + Retry và empty.\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.\
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.\
+\
+Nhóm cho phép Vinh tự quyết trước các interface/quy ước chưa được review\
+trong phạm vi mình điều phối, rồi gửi Nguyên/Tân review sau; không cần chờ\
+review từng bước. Ghi quyết định tạm thời, lý do, tác động và phần cần review\
+trong handoff/log; không nói đồng đội đã duyệt khi chưa có xác nhận thật.\
+Dùng contract đã commit làm mốc tạm thời; nếu endpoint/schema cần đổi,\
+ghi Changes và để tôi commit contract trước mock/consumer. Không tự sửa\
+contract/mock để ép frontend chạy, không sửa resource của Nguyên/Tân.\
+Nếu thiếu source/contract/handler của đồng đội, không giả có hoặc tự làm thay;\
+ghi NOT RUN và tiếp tục phần độc lập. Review, sửa lỗi và retest vẫn cần\
+hoàn tất trước nghiệm thu/merge/Done. Không tự commit/push/merge/đổi nhánh.\
+\
+Yêu cầu cụ thể của bước P06:\
+\
+Thực hiện Bước 06 G1: làm trang giới thiệu và danh mục dịch vụ công khai.\
+Làm trong client/src/features/catalogue/; không sửa docs/api/ hoặc mock/.\
+\
+1\. Tạo trang và phần mã cần dùng\
+Tạo routes.jsx để bàn giao các trang, api.js để gọi API, cùng các trang,\
+khối giao diện và CSS cần thiết theo bộ chuyển trang hiện có.\
+Người chưa đăng nhập vẫn xem được giới thiệu studio, dịch vụ, gói/giá,\
+dịch vụ thêm (extras), ảnh mẫu và đánh giá (reviews) từ API.\
+Không viết sẵn những danh sách/giá/đánh giá/ảnh nghiệp vụ trong component.\
+Thông tin ảnh lấy từ API; file ảnh/font nằm trong dự án hoặc bản build,\
+có nguồn và quyền dùng rõ.\
+\
+2\. Hiển thị đầy đủ khi tải, lỗi hoặc không có dữ liệu\
+Mọi phần tải dữ liệu đều có báo đang tải, lỗi kèm nút Thử lại và thông báo\
+khi danh sách rỗng; gồm cả extras, reviews, ảnh nằm trong dữ liệu một gói.\
+API trả rỗng thì không tự điền danh sách dự phòng vào JSX của giao diện.\
+\
+3\. Nối nút tư vấn với luồng khách hàng\
+Nút tư vấn/yêu cầu dùng liên kết của React Router tới trang khách phù hợp;\
+nếu cần đăng nhập thì đăng nhập xong quay lại trang đang muốn mở.\
+Không hứa giữ lịch trước khi cọc thành công và kiểm tra lại tài nguyên.\
+Không có nút đổi vai demo; chat không che nội dung ở 360px.\
+\
+4\. Kiểm và bàn giao\
+Kiểm normal/slow/error/empty và bố cục ở các chiều rộng đã quy định.\
+Xem log server để tránh gọi API lặp liên tục khi người dùng không thao tác.\
+Cập nhật bàn giao, nhật ký, bằng chứng kiểm tra thật rồi dừng.\
+```
+
+
+<a id="pa3-m01-p07"></a>
+
+### 2026-12-02T12:25:09.193+07:00 — M01/P07 — Lê Thái Vinh — 24120157
+
+- Trước sửa HEAD f884221677093c8ac28cdb1e60185ef680956a91, Vinh_issue, status/diff/index sạch.
+- Timestamp user thật UTC+7; giữ nguyên placeholder thực sự đã gửi, không sửa bản ghi.
+- Nguồn contract giải quyết ở handoff/report; prompt nguyên văn SHA256 `73a4be8a3b19a306b3fbb31add18e9649219dbfde3402832fada96a1434dcc50`.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.\
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.\
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.\
+Mọi data screen và nested list có loading, error + Retry và empty.\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.\
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.\
+\
+Nhóm cho phép Vinh tự quyết trước các interface/quy ước chưa được review\
+trong phạm vi mình điều phối, rồi gửi Nguyên/Tân review sau; không cần chờ\
+review từng bước. Ghi quyết định tạm thời, lý do, tác động và phần cần review\
+trong handoff/log; không nói đồng đội đã duyệt khi chưa có xác nhận thật.\
+Dùng contract đã commit làm mốc tạm thời; nếu endpoint/schema cần đổi,\
+ghi Changes và để tôi commit contract trước mock/consumer. Không tự sửa\
+contract/mock để ép frontend chạy, không sửa resource của Nguyên/Tân.\
+Nếu thiếu source/contract/handler của đồng đội, không giả có hoặc tự làm thay;\
+ghi NOT RUN và tiếp tục phần độc lập. Review, sửa lỗi và retest vẫn cần\
+hoàn tất trước nghiệm thu/merge/Done. Không tự commit/push/merge/đổi nhánh.\
+\
+Yêu cầu cụ thể của bước P07:\
+\
+Thực hiện Bước 07 G3: làm chat và gửi yêu cầu đặt chụp của khách.\
+Chỉ sửa giao diện trong client/src/features/customer-chat/ và các nút/liên kết,\
+đăng ký trang thuộc phần Vinh. Không sửa docs/api/ hoặc mock/.\
+Tài liệu API chat/yêu cầu của Nguyên: <điền đường dẫn file và mã commit thực tế>. Ghi đây là mốc dùng tạm nếu chưa được review.\
+Thiếu tài liệu hoặc API thì báo Nguyên, không tự nghĩ địa chỉ gọi.\
+\
+1\. Đọc và gửi nội dung qua API\
+Khách đã đăng nhập đọc được hội thoại và gửi tin nhắn.\
+Có form yêu cầu đặt chụp: loại chụp, ngày/giờ mong muốn, dịch vụ thêm theo\
+tài liệu API. G3 cho phép chat hoặc yêu cầu; làm cả hai form nếu bản API\
+đã được contract tại commit đó hỗ trợ, để kiểm đầy đủ yêu cầu về form của rubric.\
+Các danh mục cho người dùng chọn phải lấy từ API.\
+Sau khi gửi, dùng kết quả API trả về hoặc gọi lại đúng dữ liệu để hiển thị.\
+Admin phải đọc được cùng nội dung trong cùng hội thoại, không dùng dữ liệu\
+riêng chỉ xuất hiện ở trình duyệt khách.\
+\
+2\. Xử lý form và các trạng thái\
+Mỗi ô có nhãn; kiểm dữ liệu theo giới hạn trong contract đã commit. Lỗi 400 hiện cạnh đúng ô.\
+Giữ bản nháp khi lỗi, chỉ xóa khi API báo thành công; khi đang gửi thì chặn\
+gửi thêm. Lỗi 500 không được hiện tin như đã gửi, không tự gửi lại POST.\
+Hội thoại và các danh sách bên trong có đang tải/lỗi + Thử lại/chưa có dữ liệu.\
+Không tự gọi API lặp liên tục để dò tin mới. Nếu chưa hỗ trợ cập nhật trực tiếp,\
+có cách làm mới rõ ràng theo tài liệu API.\
+\
+3\. Ghi cách kiểm và bàn giao\
+Ghi mã hội thoại và dữ liệu mẫu thật. Trang chỉ tồn tại sau một thao tác thì\
+ghi rõ thao tác đó trong FRONTEND.md, để người kiểm biết cách mở trực tiếp.\
+Cập nhật FRONTEND, bàn giao, nhật ký và bằng chứng. Chưa kiểm được phía\
+Admin thì ghi NOT RUN phần đó, không báo luồng hai phía đã chạy.\
+```
+
+
+<a id="pa3-m01-p08"></a>
+
+### 2026-12-02T12:56:59.754+07:00 — Lê Thái Vinh — 24120157 — M01 / issue #25 — P08
+
+Thời gian message thực tế từ session, UTC+07:00. Giữ nguyên placeholder và dấu\ trong message đã gửi; mốc contract được giải quyết trong handoff, không sửa bản ghi.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.\
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.\
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.\
+Mọi data screen và nested list có loading, error + Retry và empty.\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.\
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.\
+\
+Nhóm cho phép Vinh tự quyết trước các interface/quy ước chưa được review\
+trong phạm vi mình điều phối, rồi gửi Nguyên/Tân review sau; không cần chờ\
+review từng bước. Ghi quyết định tạm thời, lý do, tác động và phần cần review\
+trong handoff/log; không nói đồng đội đã duyệt khi chưa có xác nhận thật.\
+Dùng contract đã commit làm mốc tạm thời; nếu endpoint/schema cần đổi,\
+ghi Changes và để tôi commit contract trước mock/consumer. Không tự sửa\
+contract/mock để ép frontend chạy, không sửa resource của Nguyên/Tân.\
+Nếu thiếu source/contract/handler của đồng đội, không giả có hoặc tự làm thay;\
+ghi NOT RUN và tiếp tục phần độc lập. Review, sửa lỗi và retest vẫn cần\
+hoàn tất trước nghiệm thu/merge/Done. Không tự commit/push/merge/đổi nhánh.\
+\
+Yêu cầu cụ thể của bước P08:\
+\
+Thực hiện Bước 08: phần khách đồng ý hoặc từ chối đề xuất lịch trong G6.\
+Làm trong customer-chat hiện có. Tài liệu API đề xuất của Nguyên:\
+<điền file và mã commit thật>. Không sửa docs/api/ hoặc mock/.\
+\
+1\. Hiện đề xuất trong hội thoại\
+Lấy mã đề xuất và trạng thái từ API. Hiển thị rõ ngày 24/10/2026:\
+makeup 13:00–14:00, chụp 14:00–16:00; thông tin Mai/Tuấn/Phòng B,\
+gói và giá phải lấy từ API.\
+\
+2\. Gửi lựa chọn của khách tới API\
+Khách bấm Đồng ý hoặc Từ chối cho đúng đề xuất. Khi chờ trả lời thì chặn\
+gửi hai lần. Nếu API lỗi, không tự hiện như khách đã xác nhận.\
+Xử lý các lỗi 400/401/403/404/409 nếu được tài liệu API quy định.\
+Trạng thái đề xuất và hội thoại phải theo kết quả API hoặc dữ liệu đọc lại.\
+Không dùng một cờ đúng/sai trong trình duyệt để mở khóa Tạo booking phía Admin.\
+Đề xuất cũ/đã trả lời không được gửi lại như đang chờ. Nếu có xung đột,\
+báo người dùng và tải trạng thái mới, không báo thành công giả.\
+\
+3\. Giữ đúng trách nhiệm và kiểm hai nhánh\
+Khách đồng ý chưa có nghĩa giữ lịch chính thức; không tự tạo booking hoặc\
+chuyển sang Đã đặt lịch. Không thêm nút mô phỏng phản hồi khách trên Admin.\
+Kiểm riêng nhánh từ chối và đồng ý bằng đề xuất còn hợp lệ; nếu khởi động\
+lại mock để trở về mẫu thì chạy lại các bước chuẩn bị đúng thứ tự.\
+Kiểm mở thẳng trang; lưu bằng chứng thật, bàn giao và nhật ký rồi dừng.\
+
+```
+
+
+<a id="pa3-m01-index-pa02-c1"></a>
+
+### 2026-12-02T13:27:43.095+07:00 — Lê Thái Vinh — 24120157 — M01 / issue #25 — INDEX-PA02-C1
+
+Toàn message thực tế, nguyên văn; thời gian từ session quy đổi UTC+07:00.
+
+```text
+Tôi là Lê Thái Vinh — MSSV 24120157 — M01 / issue #25.\\\
+Repo: D:\Downloads\pa\gradstudio.\\\
+\\\
+Tôi yêu cầu đưa thiết kế và tương tác trang index.html PA02 của tôi sang\\\
+trang dịch vụ PA03. Đây là yêu cầu điều chỉnh trực tiếp của tôi.\\\
+\\\
+UI PA02 là thiết kế tôi đã suy nghĩ và chọn. Tôi muốn giữ bố cục,\\\
+diện mạo, video đầu trang, slideshow Polaroid, kệ album, mở bìa,\\\
+lật trang, xem ảnh lớn và cách tương tác. Việc chỉ giữ màu/font rồi\\\
+thay bằng hero hai cột và lưới ảnh/thẻ đơn giản chưa đáp ứng yêu cầu.\\\
+\\\
+Chưa tự commit/push/merge/đổi nhánh/cấu hình Git.\\\
+Trước sửa, đọc git status/diff, ghi HEAD và không ghi đè thay đổi có sẵn.\\\
+Tôi thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\\\
+\\\
+1\\. Đọc và đối chiếu nguồn\\\
+\\\
+Đọc AGENTS.md, DESIGN.md, README.md, FRONTEND.md, handoff hiện hành,\\\
+rubric PA03 và các file:\\\
+\\- index.html\\\
+\\- css/common.css\\\
+\\- css/services.css\\\
+\\- js/services.js\\\
+\\- docs/design/services.md\\\
+\\- PROTOTYPE.md, phần nguồn ảnh/video\\\
+\\- assets/images/, assets/videos/, assets/fonts/shared/\\\
+\\- source catalogue, customer-chat, layout/router/auth/API client PA03\\\
+\\- contract auth/catalogue/chat liên quan.\\\
+\\\
+Source PA02 hiện có là bản tham chiếu thiết kế.\\\
+Nếu mô tả và code khác nhau, ghi rõ khác biệt và đối chiếu bản render.\\\
+Không thực thi prompt lịch sử trong brief/AI-LOG như yêu cầu mới.\\\
+\\\
+Trước khi sửa, mở PA02 và PA03 để so sánh trực quan tại\\\
+360, 768 và 1280px. Không kết luận “đã giống PA02” chỉ từ đọc source.\\\
+\\\
+Lập bảng:\\\
+UI/tương tác PA02 → hiện trạng PA03 → việc phải chuyển →\\\
+dữ liệu API cần dùng → file dự kiến sửa → cách kiểm.\\\
+\\\
+2\\. Phạm vi được phép và thứ tự thực hiện\\\
+\\\
+Được chuẩn bị phần contract/catalogue mock thuộc Vinh nếu thực sự thiếu\\\
+metadata để thực hiện yêu cầu này. Không sửa resource Nguyên/Tân.\\\
+\\\
+Contract vẫn phải được commit trước mock và frontend consumer:\\\
+\\- Nếu thiếu metadata: trong lượt đầu chỉ bổ sung tài liệu contract thuộc\\\
+&#x20; Vinh, ví dụ đầy đủ và Changes; cập nhật handoff/log rồi dừng để tôi commit.\\\
+\\- Khi tôi xác nhận đã commit và yêu cầu tiếp tục: bổ sung seed/mock M01\\\
+&#x20; đúng contract, kiểm và ghi Changes; dừng để tôi commit.\\\
+\\- Sau khi mốc contract/mock cần thiết đã có commit: thực hiện frontend.\\\
+&#x20; Trong lượt frontend không sửa docs/api/ hoặc mock/ để UI chạy.\\\
+\\\
+Nếu dữ liệu hiện có đã đủ cho một phần, nêu rõ phần nào có thể thực hiện.\\\
+Không viện lý do thiếu metadata để tự bỏ video/slideshow/album.\\\
+Ghi chính xác phần dữ liệu còn thiếu và phương án bổ sung của Vinh.\\\
+\\\
+Không thêm dependency hoặc đổi phiên bản chưa được tôi cho phép.\\\
+Dùng React/Vite/React Router, CSS thuần và các thư viện đã được duyệt.\\\
+Có thể chuyển CSS/asset phù hợp từ PA02; không sửa bản PA02 gốc.\\\
+\\\
+3\\. Các phần UI bắt buộc giữ\\\
+\\\
+A. Header và hero\\\
+\\- Giữ logo/biểu tượng, nhận diện, bố cục menu và tài khoản theo PA02,\\\
+&#x20; điều chỉnh trạng thái visitor/login theo AuthContext.\\\
+\\- Giữ khối mở đầu gồm header + hero tối thiểu bằng viewport theo PA02.\\\
+\\- Tiêu đề lớn ở giữa, mô tả, hai CTA và nét trang trí tương ứng.\\\
+\\- Giữ bố cục video: ảnh chuyển động ở hai mép, vùng giấy sáng ở giữa;\\\
+&#x20; mobile video nằm dưới phần chữ theo source PA02.\\\
+\\- Dùng video/poster local hiện có sau khi kiểm nguồn và metadata.\\\
+\\- Video phát lặp không tiếng khi trong viewport; có nút phát/dừng,\\\
+&#x20; giữ lựa chọn tạm dừng khi cuộn.\\\
+\\- Dừng khi ra ngoài viewport, tab ẩn hoặc dialog ảnh đang mở.\\\
+\\- Autoplay bị chặn, video lỗi hoặc reduced motion đều có poster/fallback.\\\
+&#x20; Không để lỗi video làm hỏng nội dung và nút chính.\\\
+\\\
+B. Slideshow phong cách và gói dịch vụ\\\
+\\- Giữ tiêu đề “Mỗi kỷ niệm, một cách giữ.” và tỉ lệ/khoảng cách PA02.\\\
+\\- Từ 1024px: slideshow trái, ba thẻ gói phải; màn nhỏ slideshow nằm trên.\\\
+\\- Giữ hai ảnh Polaroid đồng bộ theo chủ đề, ảnh thu nhỏ, trước/sau,\\\
+&#x20; phím mũi tên và trạng thái ảnh đang chọn.\\\
+\\- Polaroid nhỏ lật sang ghi chú; trở lại bằng nút hoặc Escape,\\\
+&#x20; trả focus đúng. Đổi chủ đề đưa thẻ về mặt ảnh.\\\
+\\- “Xem bộ ảnh” cuộn và mở đúng album tương ứng.\\\
+\\- Thẻ gói giữ ảnh 4:3, kích thước/căn hàng và CTA cuối thẻ.\\\
+&#x20; Giá/quyền lợi/gói/extras vẫn lấy từ API.\\\
+\\\
+C. Kệ album và sách mở\\\
+\\- Giữ tiêu đề “Chuyện kể qua khung hình.”, ba bìa và hình thức kệ sách.\\\
+\\- Bấm bìa: nhấc cuốn khỏi kệ, mở bìa xoay quanh gáy, hiện trang đầu.\\\
+\\- Những bìa còn lại sắp đúng thứ tự; đóng/đổi album đưa cuốn cũ về kệ.\\\
+\\- Chọn nhanh nhiều bìa phải kết thúc ở lựa chọn cuối, không kẹt animation.\\\
+\\- Giữ bìa cứng, gáy, mép giấy, góc gài ảnh và hai trang bằng kích thước.\\\
+\\- Giữ bố cục ảnh lớn ở lượt đầu, các lượt trang đôi và cách ghép ảnh\\\
+&#x20; ngang/dọc theo PA02. Không kéo méo ảnh.\\\
+\\- Lật một tờ hai mặt quanh gáy, đúng hướng trước/sau; mobile hai trang\\\
+&#x20; xếp dọc đổi hướng lật theo PA02.\\\
+\\- Chiều cao sách và vị trí điều khiển ổn định; số trang, trạng thái đầu/cuối\\\
+&#x20; và focus hoạt động đúng.\\\
+\\- Reduced motion mở/đổi trang ngay; không mất nội dung hoặc điều khiển.\\\
+\\- Mọi ảnh/nhóm album/thứ tự/caption/alt/ghi chú nghiệp vụ lấy từ API.\\\
+&#x20; Không dùng lại các mảng data hardcode hoặc data-\\\* PA02 làm nguồn PA03.\\\
+\\\
+D. Dialog, tư vấn, footer và chat\\\
+\\- Ảnh mở dialog xem lớn; nút Đóng, Escape, quản lý focus và trả focus.\\\
+\\- Giữ bố cục tư vấn, các bước chuẩn bị và footer của PA02.\\\
+\\- Giữ sự hiện diện của khung chat ở cuối trang theo ý tưởng PA02.\\\
+&#x20; Tái sử dụng component/API/state Customer chat đã có; không tạo hệ chat thứ hai.\\\
+\\- Các route chat hiện có vẫn hoạt động để mở trực tiếp/F5.\\\
+\\- Visitor được mời đăng nhập, quay lại đúng ngữ cảnh và gói đang quan tâm.\\\
+\\- Thay hội thoại mẫu, nút gửi bị khóa và link đổi vai demo PA02 bằng hành vi\\\
+&#x20; auth/API PA03. Không giữ link chuyển sang Admin bằng cách đổi vai giả.\\\
+\\- Chỉ link đến route đã có thật. Phần lịch chụp/feature peer chưa tích hợp\\\
+&#x20; cần trạng thái rõ, không tạo link chính dẫn tới trang lỗi.\\\
+\\- Nếu handler chat của Nguyên chưa có: giữ trạng thái lỗi/draft đúng,\\\
+&#x20; ghi NOT RUN gửi/nhận thật. Không tự viết backend hoặc dựng tin đã gửi.\\\
+\\\
+E. Những phần PA03 bổ sung\\\
+\\- Giữ các mục extras, reviews và dữ liệu bắt buộc G1.\\\
+&#x20; Sắp xếp chúng phù hợp thiết kế PA02, không bỏ vì PA02 chưa có.\\\
+\\- Không hứa giữ slot trước deposit success + resource recheck.\\\
+\\- Giữ các chức năng G1/G2/P07 đã có và sửa lỗi regression nếu thay layout chung.\\\
+\\
+F. Điều chỉnh focus khi mở trang và chuyển trang\
+\
+Hiện tại, khi vừa mở trang chủ, tiêu đề hero tự nhận focus và xuất hiện\
+một khung đen lớn. Tôi không muốn hành vi này trong giao diện.\
+\
+\- Kiểm tra xử lý focus trong AppLayout và các component liên quan.\
+&#x20; Không mặc định coi mọi lần render, mount hoặc thay đổi auth là chuyển trang.\
+\- Lần đầu mở trang chủ hoặc F5 với URL không có đích hash:\
+&#x20; không tự focus tiêu đề hero, không hiện khung focus lớn quanh tiêu đề\
+&#x20; và không tự chuyển focus vào input/nút nếu người dùng chưa yêu cầu.\
+\- Khôi phục phiên, thay đổi auth.status hoặc tải xong dữ liệu API không được\
+&#x20; tự kéo focus khỏi vị trí người dùng đang đọc, nhập liệu hoặc thao tác.\
+\- Khi chuyển trang bằng React Router, quản lý focus có chủ đích để người dùng\
+&#x20; bàn phím/trình đọc màn hình nhận biết nội dung mới. Không để focus ở phần tử\
+&#x20; đã bị unmount. Phân biệt điều hướng thực sự với cập nhật dữ liệu/auth.\
+\- Với liên kết cùng trang hoặc URL có hash, giữ đúng hành vi đến phần đích.\
+&#x20; Không để xử lý focus/scroll chung đưa người dùng ngược về hero.\
+\- Giữ skip link “Bỏ qua đến nội dung chính” hoạt động bằng bàn phím.\
+\- Giữ focus rõ khi Tab tới link, nút, input và các điều khiển tương tác.\
+&#x20; Không dùng outline:none toàn cục hoặc làm mất dấu focus để che khung đen.\
+\- Các hành vi focus do người dùng chủ động vẫn phải giữ:\
+&#x20; submit lỗi đưa tới trường lỗi phù hợp; mở dialog quản lý focus;\
+&#x20; đóng dialog trả focus; đóng ghi chú/album trả focus về điều khiển phù hợp.\
+\- Nếu cần sửa shared layout/focus handler, được sửa trong phạm vi nền chung\
+&#x20; của Vinh ở giai đoạn frontend. Nêu tác động và kiểm lại những route đã có.\
+&#x20; Không chỉ sửa CSS để giấu triệu chứng mà giữ nguyên việc tự cướp focus.\
+4\\. Dữ liệu và tài nguyên\\\
+\\\
+Catalogue hiện có thể chưa đủ video/slideshow/album metadata.\\\
+Rà rõ nhu cầu: video/poster, nhóm/chủ đề album, liên kết service/package,\\\
+cặp ảnh slideshow, ghi chú, bìa, thứ tự ảnh/trang và thông tin ảnh.\\\
+\\\
+Không tự thêm schema trực tiếp trong component.\\\
+Không tự biến một danh sách ba ảnh thành nội dung album PA02 đã hoàn chỉnh.\\\
+Không dùng ảnh lặp chỉ để lấp đầy các trang mà không ghi rõ.\\\
+\\\
+Ưu tiên asset PA02 hiện có khi đủ nguồn/quyền dùng.\\\
+Ảnh người phải kiểm quyền trước dùng; trường hợp chưa đủ căn cứ, báo rõ\\\
+asset cần thay nhưng giữ thiết kế và cơ chế tương tác.\\\
+File ảnh/video/font local/bundled; metadata nghiệp vụ qua API.\\\
+Không hotlink/CDN, không import seed JSON vào frontend.\\\
+\\\
+UI state như album đang mở, trang đang xem, dialog và video tạm dừng\\\
+được quản lý bằng state/hook React.\\\
+Business state như hội thoại, request và proposal vẫn từ API.\\\
+Không chạy nguyên script PA02 sửa DOM trên cây React; chuyển hành vi\\\
+sang component/hook, cleanup observer/listener và hủy animation khi cần.\\\
+\\\
+5\\. Kiểm thử và điều kiện hoàn thành\\\
+\\\
+So sánh PA02/PA03 ở cùng viewport và cùng vị trí cuộn:\\\
+\\- Header/hero/video.\\\
+\\- Slideshow + ba thẻ gói.\\\
+\\- Kệ album đóng, album mở và từng lượt trang.\\\
+\\- Tư vấn/footer/chat.\\\
+\\\
+Lưu ảnh đối chiếu thật và checklist từng tương tác đã kiểm.\\\
+Có thể chấp nhận khác nội dung do API/auth, nhưng phải ghi lý do;\\\
+không tự thay bố cục chính hoặc bỏ tương tác đã nêu.\\\
+\\\
+Kiểm:\\\
+\\- 360/768/1280, breakpoint1024, không tràn ngang, logo/menu/text không vỡ.\\\
+\\- Video: viewport/tab/dialog/user pause/reduced motion/error.\\\
+\\- Slideshow: trước/sau/thumbnail/keyboard/flip note.\\\
+\\- Album: chọn/đóng/đổi nhanh, lật đúng chiều, giới hạn trang, chiều cao,\\\
+&#x20; hash/Back nếu dùng và reduced motion.\\\
+\\- Dialog: keyboard/Escape/focus return.\\\
+\\- CTA: đúng gói qua login và chat, không mất ngữ cảnh.\\\
+\\- Normal/slow/error/empty, cả nested lists, Retry không spam.\\\
+\\- G2 regression: 5accounts/4roles, logout/F5/Back/Forbidden.\\\
+\\- Build/preview, local assets và HTML đã render bằng W3C.\\
+\- Focus khi mở trang:\
+&#x20; \+ Mở trang chủ trong tab mới và nhấn F5: tiêu đề hero không tự nhận focus,\
+&#x20;   không xuất hiện khung đen lớn ngay khi người dùng chưa thao tác.\
+&#x20; \+ Thử cả chưa đăng nhập và có token cần khôi phục; loading/auth/API hoàn tất\
+&#x20;   không tự đổi focus hoặc làm trang nhảy về đầu.\
+&#x20; \+ Chuyển route bằng bàn phím và chuột: nội dung mới được truy cập đúng,\
+&#x20;   không giữ focus trên phần tử đã bị gỡ và không cướp focus khi nhập liệu.\
+&#x20; \+ Dùng Tab: skip link, menu, CTA, form và điều khiển album có dấu focus rõ.\
+&#x20; \+ Mở URL có hash và bấm liên kết tới gói/album/chat: tới đúng phần đích,\
+&#x20;   không bị focus handler chung kéo ngược lên hero.\
+&#x20; \+ Submit form lỗi, mở/đóng dialog, lật ghi chú và đóng album:\
+&#x20;   focus vẫn được chuyển/trả đúng vị trí.\
+&#x20; \+ Kiểm lại login/logout, F5/Back và các role home sau khi sửa shared layout.\
+\- Lưu ảnh trang chủ ngay sau lần mở đầu, trước thao tác bàn phím/chuột,\
+&#x20; và evidence kiểm focus bằng bàn phím. Không dùng ảnh đã click ra ngoài\
+&#x20; để chứng minh lỗi tự focus ban đầu đã được sửa.\
+\\\
+Không ghi PASS dựa trên việc component tồn tại hoặc animation có khai báo.\\\
+Phân biệt đọc code, kiểm browser thật, fixture UI và API thật.\\\
+Phần chưa chạy phải ghi NOT RUN.\\\
+\\\
+6\\. Hồ sơ và bàn giao\\\
+\\\
+Cập nhật DESIGN.md phần PA03 và đặc tả phù hợp để ghi:\\\
+“Giữ toàn bộ bố cục và các tương tác trình bày của index PA02 theo\\\
+yêu cầu trực tiếp của Vinh”, kèm các thay đổi bắt buộc bởi auth/API.\\\
+Không sửa lịch sử PA02 hoặc ghi Nguyên/Tân đã duyệt khi chưa có thật.\\\
+\\\
+Ghi đúng một entry root brief.md cho toàn message thực tế này,\\\
+nguyên văn và timestamp Việt Nam thật; giữ mọi entry trước.\\\
+Thêm entry thật dưới PA#3 trong AI-LOG.md: Asked/Kept/Changed/Rejected/Checks.\\\
+Không bịa review, PASS, điểm hoặc quyết định PO.\\\
+\\\
+Cuối mỗi giai đoạn báo:\\\
+\\- File thực sự thay đổi và Git HEAD mốc.\\\
+\\- UI/tương tác nào đã chuyển, phần nào còn thiếu.\\\
+\\- Checks đã chạy, kết quả và evidence.\\\
+\\- Contract/data/peer blocker cụ thể.\\\
+\\- Tên commit đề nghị và việc tôi cần tự kiểm.\\\
+\\\
+Không tự thao tác Git. Dừng tại checkpoint cần tôi commit;\\\
+không viết consumer trước commit contract tương ứng.
+```
+
+
+<a id="pa3-m01-index-pa02-c1-continue"></a>
+
+### 2026-12-02T13:42:21.768+07:00 — Lê Thái Vinh — 24120157 — M01 — INDEX-PA02-C1 tiếp tục
+
+```text
+Tiếp tục công việc
+
+```
+
+
+<a id="pa3-m01-index-pa02-m2"></a>
+
+### 2026-12-02T13:52:52.192+07:00 — Lê Thái Vinh — 24120157 — M01 / issue #25 — INDEX-PA02-M2
+
+Message thực tế nguyên văn; timestamp session quy đổi UTC+07:00.
+
+```text
+Tôi là Lê Thái Vinh — 24120157 — M01 / issue #25.\
+Repo: D:\Downloads\pa\gradstudio.\
+\
+Tiếp tục công việc chuyển UI trang dịch vụ PA02 sang PA03.\
+Lượt này chỉ thực hiện giai đoạn mock/seed theo contract đã commit.\
+Chưa sửa frontend hoặc bắt đầu chuyển UI.\
+\
+Trước khi sửa:\
+\- Đọc AGENTS.md, git status/diff và ghi HEAD hiện tại.\
+\- Kiểm tra contract catalogue bổ sung metadata video, slideshow và album\
+&#x20; đã nằm trong commit thật trước lượt này. Báo SHA và kiểm tra Changes.\
+\- Không ghi đè thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh\
+&#x20; hoặc cấu hình Git; tôi thực hiện Git bằng GitHub Desktop.\
+\
+Đọc contract catalogue đã commit, docs/design/services-pa03.md,\
+handoff và báo cáo checkpoint trước. Đối chiếu metadata video/poster,\
+ba cặp Polaroid, album/ảnh/trang, thứ tự, alt/caption/credit và liên kết\
+service/package với asset thật được phép dùng.\
+\
+Thực hiện:\
+1\. Cập nhật seed catalogue và handler/mock M01 thuộc Vinh để response\
+&#x20;  đúng contract đã commit. Không đổi contract để khớp code.\
+2\. Dùng một shared state như hiện tại; giữ auth, catalogue và dữ liệu\
+&#x20;  liên quan đang hoạt động. Không sửa resource Nguyên/Tân.\
+3\. Kiểm normal/slow/error/empty, kể cả các danh sách lồng mới; empty\
+&#x20;  không sửa state gốc. Kiểm token và auth không bị ảnh hưởng.\
+4\. Chạy ví dụ HTTP/checker liên quan khi có đủ điều kiện; giữ log và\
+&#x20;  evidence thật trong checks/pa3/vinh/. Báo rõ phần nào NOT RUN.\
+5\. Ghi Changes trong tài liệu liên quan để lưu dấu thay đổi mock; không\
+&#x20;  đổi endpoint/schema/examples trong lượt này. Cập nhật handoff,\
+&#x20;  FRONTEND nếu cần, brief.md và AI-LOG.md theo nội dung thật.\
+\
+Nếu phát hiện contract thiếu hoặc sai khiến không thể triển khai đúng,\
+dừng phần phụ thuộc và báo cụ thể; không tự sửa schema để mock chạy.\
+Không tự tạo dữ liệu/asset thiếu hoặc nhận kiểm thử fixture là HTTP thật.\
+\
+Cuối lượt báo file thay đổi, HEAD, checks và kết quả, phần còn thiếu,\
+việc tôi cần kiểm và tên commit đề nghị. Dừng để tôi tự commit mock.
+
+```
+
+
+<a id="pa3-m01-index-pa02-f3"></a>
+
+### INDEX-PA02-F3 — Lê Thái Vinh — 24120157 — M01 / #25
+
+Thời gian message thực tế: 2026-12-02T14:02:21.786+07:00 (UTC+07:00, Việt Nam), lấy từ session event.
+HEAD trước sửa: `10a6f1af5e79d01c890f8782712edb3fdb495dc6`, status/diff sạch.
+
+```text
+Tôi là Lê Thái Vinh — 24120157 — M01 / issue #25.\
+Repo: D:\Downloads\pa\gradstudio.\
+\
+Tiếp tục chuyển trang dịch vụ PA03 sang UI và tương tác index.html PA02\
+theo yêu cầu của tôi trong prompt trước và bảng\
+docs/design/services-pa03.md. Lượt này thực hiện frontend.\
+\
+Trước khi sửa:\
+\- Đọc AGENTS.md, git status/diff, ghi HEAD và không ghi đè thay đổi có sẵn.\
+\- Kiểm tra contract metadata và mock tương ứng đã có commit riêng trước\
+&#x20; frontend consumer; báo SHA thực tế. Nếu chưa đủ, báo blocker và dừng\
+&#x20; phần phụ thuộc.\
+\- Không tự commit/push/merge/đổi nhánh/cấu hình Git. Tôi làm Git bằng\
+&#x20; GitHub Desktop.\
+\
+Đọc lại index.html, css/services.css, js/services.js, DESIGN.md,\
+docs/design/services.md, docs/design/services-pa03.md, source catalogue/\
+chat/layout hiện hành và contract đã commit. Xem ảnh đối chiếu baseline.\
+\
+Triển khai đầy đủ UI/tương tác đã thống kê trong services-pa03.md:\
+\- Header và hero PA02, video nền/poster local, phát/tạm dừng và xử lý\
+&#x20; viewport, tab ẩn, dialog, reduced motion và lỗi video.\
+\- Slideshow Polaroid đồng bộ, thumbnails, trước/sau, keyboard, lật\
+&#x20; ghi chú và mở đúng album.\
+\- Kệ album: nhấc/mở/đóng/đổi sách, lật trang hai mặt quanh gáy,\
+&#x20; đúng chiều responsive, xem ảnh lớn bằng dialog và trả focus.\
+\- Bố cục thẻ gói, tư vấn, footer và sự hiện diện khung chat theo PA02;\
+&#x20; kết nối auth/API/chat PA03 hiện có, không dùng hội thoại mẫu hoặc\
+&#x20; link đổi vai demo.\
+\- Giữ extras/reviews và các trạng thái dữ liệu PA03. Business data,\
+&#x20; metadata ảnh/video/album lấy theo contract/API; UI state dùng React.\
+\- Chuyển hành vi sang component/hook React, cleanup listeners/observers/\
+&#x20; animations. Không chạy nguyên script PA02 sửa DOM của React.\
+\
+Điều chỉnh focus:\
+\- Lần đầu mở trang chủ hoặc F5 không tự focus hero và không xuất hiện\
+&#x20; khung đen lớn quanh tiêu đề.\
+\- Khôi phục phiên, auth.status hoặc API tải xong không cướp focus.\
+\- Khi chuyển route, quản lý focus có chủ đích; giữ hash/skip link.\
+\- Giữ focus rõ khi Tab, focus lỗi form, dialog và trả focus sau đóng.\
+&#x20; Không tắt outline toàn cục hoặc chỉ giấu khung bằng CSS.\
+\- Kiểm lại các route đã có vì layout là phần dùng chung.\
+\
+Không sửa docs/api/ hoặc mock/ trong lượt frontend. Không tự thêm\
+dependency, không hotlink, không sửa source PA02 gốc hay làm thay\
+resource Nguyên/Tân. Handler chat thiếu thì giữ lỗi/draft đúng và ghi\
+NOT RUN luồng gửi/nhận thật.\
+\
+So sánh PA02 và PA03 tại 360/768/1280 và breakpoint 1024:\
+hero/video, slideshow/gói, từng trạng thái album, tư vấn/footer/chat.\
+Kiểm keyboard/focus, reduced motion, ảnh local, normal/slow/error/empty,\
+Retry, G2 regression, build/preview và HTML đã render. Lưu ảnh và\
+evidence thật; phân biệt fixture với API thật. Chưa chạy ghi NOT RUN.\
+\
+Cập nhật handoff, FRONTEND, DESIGN/đặc tả khi cần, brief.md và AI-LOG.md\
+theo kết quả thật; giữ lịch sử. Không nhận Nguyên/Tân đã duyệt khi chưa có.\
+\
+Cuối lượt báo file thay đổi, checks/kết quả, phần UI đã chuyển và còn\
+thiếu, blocker, việc tôi tự kiểm và tên commit đề nghị. Dừng sau frontend.
+
+```
+
+
+<a id="pa3-m01-personal-qa"></a>
+
+### M01-PERSONAL-QA — Lê Thái Vinh — 24120157 — M01 / #25
+
+Thời gian message thực tế: 2026-12-02T15:08:36.757+07:00 (Việt Nam, UTC+07:00), lấy từ session event.
+HEAD trước sửa `9d032158310f2dbe1c7c8e3d3cc3647f0b47ce19`; status/staged/unstaged sạch.
+
+```text
+Tôi là Lê Thái Vinh — 24120157 — M01 / issue #25 PA03.\
+Repo: D:\Downloads\pa\gradstudio.\
+\
+Hãy hoàn thiện phần công việc cá nhân còn lại của tôi: kiểm HTML đã render,\
+tự kiểm giao diện trên trình duyệt thật, xử lý phần Customer G6 nếu đã đủ\
+contract/API, và cập nhật hồ sơ cá nhân.\
+\
+Không thực hiện review chéo hay làm thay phần của Nguyên/Tân.\
+\
+\## Quy tắc trước khi thực hiện\
+\
+\- Đọc AGENTS.md hiện hành, README.md, FRONTEND.md, docs/handoffs/vinh.md,\
+&#x20; contract liên quan và báo cáo:\
+\
+&#x20; checks/pa3/vinh/index-pa02-frontend/report.md\
+\
+\- Đọc git status, staged/unstaged diff và ghi HEAD trước khi sửa.\
+&#x20; Không ghi đè thay đổi có sẵn. Ghi rõ nếu phát hiện thay đổi chưa commit\
+&#x20; liên quan đến các file cần sửa.\
+\
+\- Không tự commit, push, merge, đổi nhánh hoặc sửa cấu hình Git.\
+&#x20; Tôi sẽ thực hiện Git bằng GitHub Desktop.\
+\
+\- Dùng contract đã commit làm nguồn cho endpoint/schema/error.\
+&#x20; Frontend chỉ gọi relative /api. Không sửa docs/api/ hoặc mock/ để ép\
+&#x20; frontend chạy; không sửa resource của Nguyên/Tân.\
+\
+\- Không thêm dependency khi chưa được tôi đồng ý. Không dùng dữ liệu\
+&#x20; nghiệp vụ hardcode, asset/CDN bên ngoài hoặc tạo bằng chứng giả.\
+\
+\- Nhóm cho phép Vinh tự quyết trước các lựa chọn thuộc phạm vi mình điều phối,\
+&#x20; sau đó gửi nhóm review. Ghi rõ quyết định tạm và tác động trong handoff;\
+&#x20; không ghi đồng đội đã duyệt khi chưa có xác nhận thật.\
+\
+\## 1. Kiểm HTML đã render bằng W3C Nu\
+\
+\- Dùng bản build/preview hiện tại và mock phù hợp để lấy HTML sau khi React\
+&#x20; render. Đối chiếu các DOM đã lưu ở lượt trước; nếu source đã thay đổi thì\
+&#x20; tạo lại DOM từ bản hiện tại.\
+\
+\- Kiểm các màn/trạng thái thuộc phần tôi có thể tái hiện: trang dịch vụ,\
+&#x20; đăng nhập, các trang home theo role, Forbidden/NotFound, album mở, dialog,\
+&#x20; trạng thái lỗi/rỗng và Customer chat nếu có thể mở được.\
+\
+\- Phân biệt rõ DOM dùng API thật và DOM dùng fixture. Không dùng riêng\
+&#x20; client/dist/index.html làm bằng chứng cho HTML của các màn đã render.\
+\
+\- Ghi số errors, warnings, cách tái hiện và đường dẫn evidence cho từng màn.\
+&#x20; Nếu gặp HTTP 429 hoặc không truy cập được W3C, lưu lỗi thật, ghi NOT RUN\
+&#x20; cho phần chưa kiểm và tiếp tục công việc độc lập. Không ghi 0 errors khi\
+&#x20; checker chưa trả kết quả.\
+\
+\- Nếu phát hiện lỗi HTML thuộc phần tôi, sửa đúng phạm vi, build lại và kiểm\
+&#x20; lại các màn bị ảnh hưởng. Không sửa contract/mock để xử lý lỗi giao diện.\
+\
+\## 2. Tự kiểm giao diện trên trình duyệt thật\
+\
+Dùng ứng dụng chạy thật với API/mock hiện có. Lưu checklist, kết quả và\
+ảnh hoặc log thực tế vào checks/pa3/vinh/; phân biệt kiểm thủ công,\
+browser automation và fixture.\
+\
+Kiểm ít nhất:\
+\
+\- Trang dịch vụ tại 360, 768, 1024 và 1280 px; zoom 200%, không tràn ngang\
+&#x20; hoặc che mất nội dung/điều khiển.\
+\- Video: phát/tạm dừng, cuộn ra/vào viewport, chuyển sang tab khác rồi quay\
+&#x20; lại, mở dialog ảnh, reduced motion và lỗi video. Lựa chọn tạm dừng của\
+&#x20; người dùng phải được giữ.\
+\- Bàn phím và focus: mở trang/F5 không tự focus hero; Tab tới skip link,\
+&#x20; menu, CTA, form và điều khiển; chuyển route/hash; dialog/Escape/trả focus;\
+&#x20; lật ghi chú, mở/đóng album; lỗi form đưa focus hợp lý.\
+\- Album: chọn nhanh nhiều bìa, mở/đóng, trang trước/sau, giới hạn đầu/cuối,\
+&#x20; hướng lật mobile/desktop và reduced motion.\
+\- Kiểm lại đăng nhập/đăng xuất, F5/Back và route liên quan nếu sửa layout,\
+&#x20; auth hoặc focus dùng chung.\
+\
+Nếu môi trường không cho kiểm một hành vi thật, ghi NOT RUN và hướng dẫn\
+cụ thể để tôi tự kiểm. Không coi sự kiện giả lập là kiểm tab ẩn thật.\
+Sửa lỗi thuộc phạm vi tôi và chạy lại các kiểm tra liên quan.\
+\
+\## 3. Customer G6: tên nhân viên và phòng từ API\
+\
+\- Kiểm tra checkout hiện tại và nguồn thực tế được cung cấp trong repo để\
+&#x20; xác định Nguyên đã bổ sung contract/API/handler liên quan hay chưa.\
+&#x20; Ghi đường dẫn và SHA commit thực tế đã đọc.\
+\
+\- Nếu contract và dữ liệu API đã có tên nhân viên/phòng, đã commit trước\
+&#x20; consumer và đủ rõ: cập nhật frontend Customer G6 để hiển thị tên từ API;\
+&#x20; kiểm các trạng thái loading/error + Retry/empty phù hợp, quyền truy cập,\
+&#x20; phản hồi đồng ý/từ chối và regression chat liên quan.\
+\
+\- Nếu chưa đủ contract, dữ liệu hoặc handler: ghi rõ trường/endpoint đang\
+&#x20; thiếu, người phụ trách và phần NOT RUN. Không tự suy từ ID thành\
+&#x20; Mai/Tuấn/Phòng B, không tự thêm schema hoặc làm backend thay Nguyên.\
+&#x20; Tiếp tục các phần độc lập còn lại.\
+\
+\- Kiểm bằng fixture chỉ được ghi là kiểm UI bằng fixture. Chỉ nhận luồng API\
+&#x20; thật đã chạy khi thực sự gửi/nhận qua handler tương ứng.\
+\
+\## 4. Hồ sơ và bàn giao cá nhân\
+\
+\- Cập nhật docs/handoffs/vinh.md, FRONTEND.md khi có thay đổi liên quan và\
+&#x20; checks/pa3/vinh/ với file đã sửa, cách chạy, kết quả thật, evidence,\
+&#x20; blocker và phần chưa làm.\
+\
+\- Ghi phần đóng góp của tôi cho self-assessment trong handoff: tiêu chí,\
+&#x20; file/route và evidence thực tế để Tân tổng hợp. Không tự chấm điểm hoặc\
+&#x20; sửa báo cáo tổng hợp thay Tân nếu chưa được giao.\
+\
+\- Thêm đúng một entry vào root brief.md, chép nguyên văn toàn bộ message\
+&#x20; thực sự tôi gửi; ghi người, MSSV, M01, mã bước và thời gian Việt Nam thật.\
+&#x20; Thêm entry tương ứng dưới ## PA#3 trong root AI-LOG.md, gồm công cụ đã dùng,\
+&#x20; Asked/Kept/Changed/Rejected/Checks theo thực tế. Giữ nguyên log PA02 và\
+&#x20; các entry cũ. Nếu không xác định được nguyên văn hoặc thời gian thật,\
+&#x20; báo phần thiếu, không tự đoán.\
+\
+\- Không ghi PASS cho phép thử chưa chạy, không bịa review, quyết định PO,\
+&#x20; ảnh, link hoặc điểm.\
+\
+\## Cuối lượt\
+\
+Báo ngắn gọn:\
+\
+1\. HEAD ban đầu và file thực sự thay đổi.\
+2\. Các kiểm tra đã chạy, kết quả và link evidence.\
+3\. Các mục NOT RUN, lý do và việc tôi cần tự kiểm.\
+4\. Trạng thái Customer G6: đã làm được gì, còn phụ thuộc gì.\
+5\. Tên commit đề nghị cho các thay đổi của lượt này.\
+\
+Dừng sau khi hoàn thành phần có thể thực hiện; không tự thao tác Git.
+
+```
+
+<a id="pa3-prototype-navigation"></a>
+
+### PA03 · Điều hướng theo prototype và hiệu ứng nút · 02/12/2026 (giờ Việt Nam)
+
+Thông điệp hiển thị không kèm thời điểm gửi chính xác hoặc mã bước.
+
+```text
+Coi lại prototypr tích hợp tất cả lại y như prototype cách chuyển trang giống vậy hiện giờ còn đang thiếu Lịch chụp của tôi nữa dùng [$ui-ux-pro-max](C:\Users\tranl\\.codex\skills\ui-ux-pro-max\SKILL.md) thiết kế các nút trên trang lại cho đẹp khi bấm có hiệu ứng
+```
+
+
+### 2026-12-02 · PA03 · Căn chỉnh giao diện theo PA02
+
+```text
+Chỉnh giao diện GradStudio PA3 trên test/pa3-integration để giữ chất lượng hình ảnh và bố cục của prototype PA2, đồng thời nối các lối điều hướng còn thiếu. Làm trên bản vừa kiểm thử.
+
+Đọc DESIGN.md, PROTOTYPE.md, ba trang PA2 và ảnh tương ứng trong screenshots/ ở 360/768/1280 px. Đối chiếu với từng màn React trước khi sửa.
+
+Ưu tiên:
+1\. Dịch vụ: khôi phục bố cục, ảnh local và cách trình bày gói như prototype ở phần đã có API.
+2\. Admin tư vấn: tổ chức hội thoại, lịch tài nguyên và form thành các khu vực rõ ràng. Kiểm đi được bằng nút từ Hội thoại → Kiểm tra lịch → Tạo booking → Xem booking.
+3\. Lịch chụp: đưa ngày, giờ và trạng thái lên trước, dùng timeline makeup/chụp và khối chi phí như prototype. Kiểm đi được từ danh sách → chi tiết → thanh toán hoặc gallery → quay lại booking.
+4\. Staff, Gallery và Thanh toán: dùng cùng font, bảng màu, nút, input và kiểu trạng thái của PA2. Thêm đường quay lại ở nơi người dùng đang phải dán URL. Giữ giao diện thanh toán thử dễ nhận biết.
+
+Tái sử dụng thiết kế và asset local đã có. Giữ nguyên contract, mock, quyền, dữ liệu API và luồng thanh toán đã test. Không đưa dữ liệu tĩnh, nút đổi vai hay nút demo PA2 trở lại. Giữ loading, Retry, empty và lỗi cạnh trường.
+
+Build lại, mở preview, kiểm thực tế các lối điều hướng bằng nút/link, rồi chụp ảnh sau khi chỉnh ở 360 và 1280 px. Báo file sửa, link ảnh và ca còn NOT RUN. Giữ diff để tôi review, chưa merge vào main.
+```
+
+### 2026-12-02 · PA03 · Góc studio và album tương tác
+
+```text
+vẫn chưa giống còn quá đơn sơ thiếu tương tac màn hình như bản proposal bảng proposal có cả cái máy ảnh để tương tác tác tác với các ảnh trong một cái hộp có thể treo ảnh,... nói chung làm trang web thêm thú vị hơn nữa
+```
+
+### 2026-12-02 · PA03 · Cầm và lắc Polaroid
+
+```text
+Cho cầm vào ảnh lắc qua lavws lại như prototype đc không
+```
+
+<a id="pa3-integrate-ui-full"></a>
+
+### PA03 · Ghép UI vào nhánh full · 02/12/2026 (giờ Việt Nam)
+
+Thông điệp hiển thị không kèm thời điểm gửi chính xác hoặc mã bước.
+
+```text
+kết hợp test/PA3-integration vào test/PA-full hiện tại do bên đó tôi có chỉnh UI lại đa số rồi 
+```
+
+<a id="pa3-appointments-pa2-parity"></a>
+
+### PA03 · Khôi phục màn Lịch chụp PA2 · 02/12/2026 (giờ Việt Nam)
+
+Hai thông điệp theo thứ tự gửi. Không có mốc giờ chính xác trong thông điệp.
+
+```text
+Cái này không giống trong prototype của PA2 coi lại vào làm tương tác i vậy nguyên cái trang khác hoàn toàn prototype của PA2 luôn
+```
+
+```text
+Ở gưới lịch còn có khung ngày để kéo đi dưới nữa con cuốn sổ, bảng tranh,....
+```
+
+<a id="pa3-account-and-chat-page"></a>
+
+### PA03 · Menu tài khoản và trang chat riêng · 02/12/2026 (giờ Việt Nam)
+
+Ba thông điệp theo thứ tự gửi. Không có mốc giờ chính xác trong thông điệp.
+
+```text
+Làm phần này là cái avatar và tên khi bấm vào hiện ra list đăng nhập đăng xuất hồ sơ cá nhân đồ
+```
+
+```text
+Với Chat với Studio phải là 1 trang riêng theo prototype mà đúng không sao nó đang nằm chung 1 trang đầu vậy
+```
+
+```text
+Thiết kế lại như prototype luôn nha
+```
+
+<a id="pa3-chat-motion-recovery"></a>
+
+### PA03 · Thiết kế chat, chuyển động và lỗi kết nối · 02/12/2026 (giờ Việt Nam)
+
+Hai thông điệp theo thứ tự gửi. Không có mốc giờ chính xác trong thông điệp.
+
+```text
+Phần Chat với Studio còn quá đơn giản đầu tiên làm phần đó thu hút người dùng hơn tiếp theo chỉnh lại toàn bộ animation cho toàn bộ web như lật sách, xé vé, chuyển trang, làm nhiều animation chuyên nghiệp hơn
+```
+
+```text
+Đồng thời chú ý thêm các màn hình xử lí lỗi như mất mạng, mất kết nối API,... nói chung phải xử lí toàn bộ trường hợp người dùng có thể gặp
+```
+
+<a id="pa3-chat-media-deposit-help"></a>
+
+### PA03 · Ảnh và liên kết trong hội thoại, cảnh báo cọc · 02/12/2026 (giờ Việt Nam)
+
+Thông điệp kèm ảnh `codex-clipboard-26847528-ad9d-4850-a42a-0fa4991a6752.png`. Không có mốc giờ chính xác trong thông điệp.
+
+```text
+Làm cái phần hội thoại lại có thể gửi ảnh link,... sao nó đơn qianr quá vậy với cái thanh toán 30% còn bị cái này
+```
+
+<a id="pa3-date-film-copy"></a>
+
+### PA03 · Bỏ chữ thừa trên dải ngày · 02/12/2026 (giờ Việt Nam)
+
+Hai thông điệp theo thứ tự gửi. Thông điệp đầu kèm ảnh `codex-clipboard-04297600-46aa-4f77-8eec-bc6e6f2edcb2.png`. Không có mốc giờ chính xác trong thông điệp.
+
+```text
+Bỏ mấy cái như bảng beta này ra khỏi web
+```
+
+```text
+như khung xx/xx đồ nè
+```
+
+<a id="pa3-studio-workspaces-login"></a>
+
+### PA03 · Không gian làm việc studio và màn đăng nhập · 02/12/2026 (giờ Việt Nam)
+
+Hai thông điệp theo thứ tự gửi. Không có mốc giờ chính xác trong thông điệp.
+
+```text
+Trang quản trị hiện tại đang quá đơn giản chưa thể hiện rõ toàn bộ nội dung cần thiết
+```
+
+```text
+Sửa lại toàn bộ trang của các admin, nhân viên, superadmin đơn giản hóa dễ quản lý hơn, trang đăng nhập làm đẹp lên thu hút hơn chuyên nghiệp về phần chụp ảnh hơn
+```
+
+### PA03 · Sửa các điểm trừ sau audit · 02/12/2026
+
+Mốc trước lượt sửa là test/pa3-full tại 1b6f907 cùng diff worktree. [Đối chiếu trước và sau](checks/pa3/integration/fixes-1b6f907.md#trước-và-sau)
+
+```text
+Tự fix lại tất cả để được 100/100 các đầu công việc ưu tiên AI làm tự làm nếu không làm được cần làm tay thì ghi rõ ra
+```
+
+Các tiêu chí nghiệm thu lấy từ rubric và audit trước, gồm giữ đúng GS-1024, kiểm bốn mode và 400 theo field, đối chiếu checker, ba chiều rộng và Nu trên DOM. Workflow contract → mock → frontend áp dụng cho thay đổi mới. Kết quả và các việc cần nhóm xác nhận ghi trong [minh chứng sau sửa](checks/pa3/integration/fixes-1b6f907.md).
+
+
+<a id="pa3-chot-ban-cuoi"></a>
+
+### 2026-12-02 · PA03 · Chốt bản cuối
+
+~~~~text
+Chốt bản cuối GradStudio PA3 trong repo D:\2026-2027\PT WEB\PA3\gradstudio. Tôi cho phép commit, push nhánh test và merge PR tích hợp vào main. Giữ tất cả nhánh nguồn. Không force-push, reset hoặc nộp Classroom.\
+
+1\. Rà và commit bản cuối trên test/pa3-full\
+\- Kiểm git status, nhánh, SHA và diff. Fetch origin mới nhất. Xác nhận nhánh test chứa đủ M01, M02 và M03, cùng phần tích hợp đã test.\
+\- Kiểm phần dọn điều hướng đã có chưa: một nút Xem gói chụp, lối Lịch chụp hoạt động, một nút Làm mới thư viện ảnh và một lối Về danh sách hội thoại. Nếu chưa có và patch gradstudio-navigation-cleanup.patch có trong Downloads, chạy git apply --check trước khi áp dụng. Nếu patch xung đột, đọc diff hiện tại và giữ thay đổi hợp lệ.\
+\- Chạy npm.cmd run build trong client/. Mở preview và kiểm các lối vừa sửa bằng nút/link thực tế, nhất là Lịch chụp → Chi tiết → Xem thư viện ảnh → Về chi tiết lịch chụp.\
+\- Stage theo từng file thuộc phạm vi. Chạy git diff --cached --check, xem staged diff rồi commit phần hoàn thiện. Ghi SHA và kết quả kiểm thật. Nếu ảnh hoặc log thuộc một SHA khác, ghi đúng nguồn bằng chứng.\
+
+2\. Merge qua một PR vào main\
+\- Kiểm origin/main mới nhất và diff của PR. Dùng PR từ test/pa3-full vào main, hoặc mở PR đó nếu chưa có. Không merge lại từng PR nguồn đã nằm trong nhánh tích hợp.\
+\- Push nhánh test. Nếu PR sạch xung đột, build và smoke test đạt, và các kiểm tra bắt buộc trên GitHub cho phép, dùng Create a merge commit để giữ lịch sử contract → mock → frontend. Giữ nhánh test và các nhánh nguồn sau merge.\
+\- Nếu có lỗi chặn, conflict hoặc GitHub chưa cho merge, báo chính xác vướng ở đâu và giữ PR để xử lý. Không bypass branch protection.\
+
+3\. Build và kiểm lại từ main sau merge\
+\- Fetch origin. Dùng checkout sạch ở đúng SHA origin/main sau merge.\
+\- Trong client/, chạy npm.cmd ci rồi npm.cmd run build. Khởi động mock normal với seed mới và npm.cmd run preview. Kiểm trang chủ, đăng nhập Linh, mở Lịch chụp, chi tiết booking và gallery bằng điều hướng thật. Xác nhận các màn đó nhận dữ liệu qua /api.\
+\- Chạy contract-check.mjs nguyên gốc trên một phiên mock normal mới riêng. Báo số ví dụ PASS và độ phủ endpoint. Sau đó giữ mock và preview chạy với seed sạch để tôi mở kiểm lần cuối.\
+\- Giữ client/dist/ vừa build để đóng ZIP. Nếu dist được Git theo dõi, báo diff phát sinh và SHA nguồn dùng để build.\
+
+Cuối lượt trả: SHA commit dọn UI, link PR, SHA main sau merge, kết quả build,
+checker, các màn đã mở kiểm và URL preview tôi có thể mở ngay.
+~~~~

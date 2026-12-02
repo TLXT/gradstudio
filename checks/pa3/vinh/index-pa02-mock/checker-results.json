@@ -1,0 +1,53 @@
+{
+  "recordedAtUtc": "2026-12-02T06:56:50.249Z",
+  "contractCommit": "61b508617b5d5102b662293050bfb77acaad2657",
+  "base": "http://127.0.0.1:63103",
+  "scope": "M01 only; README has no HTTP example; auth then catalogue share same freshly-started normal mock, no restart between files; --only skips global coverage",
+  "summary": [
+    {
+      "file": "01-auth.md",
+      "code": 0,
+      "signal": null,
+      "node": "v24.22.1",
+      "command": [
+        "C:\\Users\\Lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+        "tools/contract-check.mjs",
+        "--base",
+        "http://127.0.0.1:63103",
+        "--repo",
+        ".",
+        "--only",
+        "01-auth.md",
+        "--strict-values",
+        "--json",
+        "D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\index-pa02-mock\\checker-01-auth.json"
+      ],
+      "stdout": "contract-check — 11 example(s) in 3 file(s) of docs\\api, sent to http://127.0.0.1:63103\nsign-in example: POST /api/auth/login (01-auth.md:106)\n\nPASS  01-auth.md:106  POST /api/auth/login → 200 (190 ms)\nPASS  01-auth.md:133  POST /api/auth/login → 200 (163 ms)\nPASS  01-auth.md:160  POST /api/auth/login → 200 (154 ms)\nPASS  01-auth.md:187  POST /api/auth/login → 200 (158 ms)\nPASS  01-auth.md:214  POST /api/auth/login → 200 (157 ms)\nPASS  01-auth.md:241  POST /api/auth/login → 400 (157 ms)\nPASS  01-auth.md:266  POST /api/auth/login → 401 (155 ms)\nPASS  01-auth.md:306  GET /api/auth/me → 200 (157 ms)\nPASS  01-auth.md:327  GET /api/auth/me → 401 (156 ms)\n\n\n9/9 examples answered as written; 0 FAIL line(s)\n",
+      "stderr": ""
+    },
+    {
+      "file": "02-catalogue.md",
+      "code": 0,
+      "signal": null,
+      "node": "v24.22.1",
+      "command": [
+        "C:\\Users\\Lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+        "tools/contract-check.mjs",
+        "--base",
+        "http://127.0.0.1:63103",
+        "--repo",
+        ".",
+        "--only",
+        "02-catalogue.md",
+        "--strict-values",
+        "--json",
+        "D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\index-pa02-mock\\checker-02-catalogue.json"
+      ],
+      "stdout": "contract-check — 11 example(s) in 3 file(s) of docs\\api, sent to http://127.0.0.1:63103\nsign-in example: POST /api/auth/login (01-auth.md:106)\n\nPASS  02-catalogue.md:219  GET /api/catalogue → 200 (182 ms)\nPASS  02-catalogue.md:1035  GET /api/catalogue?q=tot-nghiep → 400 (165 ms)\n\n\n2/2 examples answered as written; 0 FAIL line(s)\n",
+      "stderr": ""
+    }
+  ],
+  "notRun": [
+    "Full index21endpoints/M02/M03; actual handlers unavailable"
+  ]
+}

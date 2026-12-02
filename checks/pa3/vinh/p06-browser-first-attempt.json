@@ -1,0 +1,88 @@
+{
+  "recordedAtUtc": "2026-12-02T05:11:59.431Z",
+  "baseCommit": "590a36dda159b1d044461b479c3dafdae84c6f8e",
+  "node": "v24.22.1",
+  "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "cases": [
+    {
+      "name": "Public normal: đầy đủ G1 từ API, dev/preview, một GET catalogue khi không thao tác",
+      "result": "PASS",
+      "ms": 2426
+    },
+    {
+      "name": "Normal 360/768/1280: responsive/semantic/keyboard, assets local và ảnh đúng metadata",
+      "result": "FAIL",
+      "error": "locator.focus: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: 'Tư vấn gói này: Tốt nghiệp Premium', exact: true })\u001b[22m\n\n    at D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\p06-browser.mjs:114:89\n    at async check (D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\p06-browser.mjs:23:9)\n    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p06-browser.mjs:108:3"
+    }
+  ],
+  "matrix": [
+    {
+      "mode": "normal",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "mode": "normal",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "mode": "normal",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    }
+  ],
+  "pageErrors": [],
+  "external": [],
+  "requests": [
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    }
+  ],
+  "fixtures": [
+    "nested arrays emptied via route.fulfill",
+    "image network abort + retry",
+    "malformed response via route.fulfill"
+  ],
+  "notRun": [
+    "G3 Customer chat/request",
+    "M02/M03 integration",
+    "Native browser zoom200/screenreader/otherbrowsers"
+  ]
+}

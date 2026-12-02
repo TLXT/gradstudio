@@ -1,0 +1,1 @@
+{"staticGroups":8,"result":"PASS","filesHashed":70,"liveRequests":54,"fixtureRequests":33,"integration":"NOT RUN"}

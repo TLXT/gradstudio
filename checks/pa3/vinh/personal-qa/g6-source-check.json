@@ -1,0 +1,194 @@
+{
+  "scope": "Read Customer G6 interface from locally supplied remote ref; no peer review/fetch/integration",
+  "HEAD": "9d032158310f2dbe1c7c8e3d3cc3647f0b47ce19",
+  "M02Ref": "origin/feature/Nguyen_Issue",
+  "readCommit": "ad1405a4a3bd8a994aa6198415a6468e9e88a2da",
+  "checkoutContractFiles": [
+    "docs\\api\\01-auth.md",
+    "docs\\api\\02-catalogue.md",
+    "docs\\api\\README.md"
+  ],
+  "checkoutHandlerFiles": [
+    "mock\\handlers\\auth.mjs",
+    "mock\\handlers\\catalogue.mjs"
+  ],
+  "files": [
+    {
+      "file": "docs/api/03-chat.md",
+      "readCommit": "ad1405a4a3bd8a994aa6198415a6468e9e88a2da",
+      "sha256": "da73b183d80d1a379d76c9a67a5ca9ef9acd989538a8213cbe9ad855eb65e382",
+      "existsInCheckout": false,
+      "relevantLines": [
+        {
+          "line": 16,
+          "text": "| `POST /api/conversations/{conversationId}/proposals/{proposalId}/decision` | Khách sở hữu | `{ \"decision\": \"accept\" }` hoặc `{ \"decision\": \"decline\" }` | `200` và đề xuất sau khi hệ thống ghi nhận phản hồi. |"
+        },
+        {
+          "line": 22,
+          "text": "Endpoint lấy danh tính Khách từ token và lưu hội thoại mới với `status: \"unanswered\"`, `activeProposal: null` và `bookingId: null`. Tin mở đầu có thể là văn bản hoặc form yêu cầu chụp. Admin đọc nội dung đó qua API chi tiết hội thoại. Kiểm tra tài nguyên và tạo booking vẫn diễn ra ở G5/G6."
+        },
+        {
+          "line": 46,
+          "text": "| `schedule` | Object bắt buộc có cả `makeup` và `shoot`. `makeup` là object với `staffId`, `startsAt`, `endsAt` khi có makeup, hoặc `null`. `shoot` là object có `staffId`, `roomId`, `startsAt`, `endsAt`. Các ID tài nguyên phải tồn tại. |"
+        },
+        {
+          "line": 76,
+          "text": "| `activeProposal: null` | Khóa nút. Hiện “Cần gửi đề xuất lịch”. |"
+        },
+        {
+          "line": 87,
+          "text": "Chuỗi ví dụ bắt đầu từ `conv-linh-01`, có tin nhắn hỏi 09:00 của Linh và gói `graduation-premium`. Hội thoại bắt đầu ở `unanswered` với `activeProposal: null` và `bookingId: null`. Để các ca chạy nối tiếp, seed hoặc cách cấp ID phải cho hai đề xuất của hội thoại này lần lượt là `proposal-01` và `proposal-02`. Dùng tài khoản demo `thao` và `linh` trong `FRONTEND.md`. Các ca chỉ có mã HTTP xác minh trạng thái. Định dạng lỗi cần theo index API chung."
+        },
+        {
+          "line": 155,
+          "text": "      \"staffId\": \"staff-mai\","
+        },
+        {
+          "line": 160,
+          "text": "      \"staffId\": \"staff-tuan\","
+        },
+        {
+          "line": 161,
+          "text": "      \"roomId\": \"room-b\","
+        },
+        {
+          "line": 180,
+          "text": "      \"staffId\": \"staff-mai\","
+        },
+        {
+          "line": 185,
+          "text": "      \"staffId\": \"staff-tuan\","
+        },
+        {
+          "line": 186,
+          "text": "      \"roomId\": \"room-b\","
+        },
+        {
+          "line": 197,
+          "text": "POST /api/conversations/conv-linh-01/proposals/proposal-01/decision"
+        },
+        {
+          "line": 217,
+          "text": "      \"staffId\": \"staff-mai\","
+        },
+        {
+          "line": 222,
+          "text": "      \"staffId\": \"staff-tuan\","
+        },
+        {
+          "line": 223,
+          "text": "      \"roomId\": \"room-b\","
+        },
+        {
+          "line": 241,
+          "text": "      \"staffId\": \"staff-mai\","
+        },
+        {
+          "line": 246,
+          "text": "      \"staffId\": \"staff-tuan\","
+        },
+        {
+          "line": 247,
+          "text": "      \"roomId\": \"room-b\","
+        },
+        {
+          "line": 266,
+          "text": "      \"staffId\": \"staff-mai\","
+        },
+        {
+          "line": 271,
+          "text": "      \"staffId\": \"staff-tuan\","
+        },
+        {
+          "line": 272,
+          "text": "      \"roomId\": \"room-b\","
+        },
+        {
+          "line": 283,
+          "text": "POST /api/conversations/conv-linh-01/proposals/proposal-01/decision"
+        },
+        {
+          "line": 299,
+          "text": "POST /api/conversations/conv-linh-01/proposals/proposal-02/decision"
+        },
+        {
+          "line": 319,
+          "text": "      \"staffId\": \"staff-mai\","
+        },
+        {
+          "line": 324,
+          "text": "      \"staffId\": \"staff-tuan\","
+        },
+        {
+          "line": 325,
+          "text": "      \"roomId\": \"room-b\","
+        },
+        {
+          "line": 361,
+          "text": "        \"staffId\": \"staff-mai\","
+        },
+        {
+          "line": 366,
+          "text": "        \"staffId\": \"staff-tuan\","
+        },
+        {
+          "line": 367,
+          "text": "        \"roomId\": \"room-b\","
+        },
+        {
+          "line": 408,
+          "text": "          \"staffId\": \"staff-mai\","
+        },
+        {
+          "line": 413,
+          "text": "          \"staffId\": \"staff-tuan\","
+        },
+        {
+          "line": 414,
+          "text": "          \"roomId\": \"room-b\","
+        },
+        {
+          "line": 432,
+          "text": "          \"staffId\": \"staff-mai\","
+        },
+        {
+          "line": 437,
+          "text": "          \"staffId\": \"staff-tuan\","
+        },
+        {
+          "line": 438,
+          "text": "          \"roomId\": \"room-b\","
+        }
+      ]
+    },
+    {
+      "file": "mock/handlers/chat.mjs",
+      "readCommit": "ad1405a4a3bd8a994aa6198415a6468e9e88a2da",
+      "sha256": "655991c98b44b1814944752cae3dda32eab3d464a6b31d3a30dd290cc5144af4",
+      "existsInCheckout": false,
+      "relevantLines": [
+        {
+          "line": 16,
+          "text": "    activeProposal: conversation.proposals.find(item => item.id === conversation.activeProposalId) ?? null,"
+        },
+        {
+          "line": 162,
+          "text": "  m02Route('POST', '/api/conversations/{conversationId}/proposals/{proposalId}/decision', ['customer'], decideProposal),"
+        }
+      ]
+    },
+    {
+      "file": "mock/lib/m02-routes.mjs",
+      "readCommit": "ad1405a4a3bd8a994aa6198415a6468e9e88a2da",
+      "sha256": "364f5ff07edd0d362b6987c508f5a4fc21438ecc46f207f3dd8a483c6da3e26f",
+      "existsInCheckout": false,
+      "relevantLines": [
+        {
+          "line": 7,
+          "text": "export const m02Routes = [...chatRoutes, ...scheduleRoutes, ...bookingRoutes, ...adminRoutes, ...settingsRoutes];"
+        }
+      ]
+    }
+  ],
+  "blocker": "No local03-chat/handler/seed; committed M02 snapshot schedule only has staffId/roomId, no agreed display-name fields. Owner Nguyen. Do not infer names from IDs."
+}

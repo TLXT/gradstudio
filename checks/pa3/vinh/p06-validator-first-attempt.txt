@@ -1,0 +1,4 @@
+p06-catalogue.rendered.html FAIL 1 0
+p06-empty.rendered.html PASS 0 0
+p06-error.rendered.html PASS 0 0
+p06-nested-empty.rendered.html PASS 0 0

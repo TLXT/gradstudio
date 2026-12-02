@@ -1,0 +1,50 @@
+{
+ "base": "http://127.0.0.1:62916",
+ "examples": [
+  {
+   "where": "02-catalogue.md:117",
+   "request": "GET /api/catalogue",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "02-catalogue.md:302",
+   "request": "GET /api/catalogue?q=tot-nghiep",
+   "expected": 400,
+   "status": 400,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ ],
+ "endpoints": [
+  "POST /api/auth/login",
+  "GET /api/auth/me",
+  "GET /api/catalogue",
+  "GET /api/conversations",
+  "POST /api/conversations",
+  "GET /api/conversations/{conversationId}",
+  "POST /api/conversations/{conversationId}/messages",
+  "POST /api/conversations/{conversationId}/proposals",
+  "POST /api/conversations/{conversationId}/proposals/{proposalId}/decision",
+  "GET /api/schedule/resources",
+  "POST /api/schedule/check",
+  "GET /api/bookings",
+  "GET /api/bookings/{bookingId}",
+  "POST /api/bookings",
+  "PATCH /api/bookings/{bookingId}/schedule",
+  "POST /api/bookings/{bookingId}/cancel",
+  "PATCH /api/bookings/{bookingId}/final-link",
+  "GET /api/admins",
+  "POST /api/admins",
+  "GET /api/settings",
+  "PUT /api/settings"
+ ],
+ "covered": [
+  "GET /api/catalogue"
+ ],
+ "fails": 0
+}

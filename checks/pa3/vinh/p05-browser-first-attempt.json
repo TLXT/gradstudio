@@ -1,0 +1,44 @@
+{
+  "recordedAtUtc": "2026-12-02T04:41:51.790Z",
+  "baseCommit": "4f35d1eea1c21f5c4f076b72c895dca4e4175df7",
+  "node": "v24.22.1",
+  "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "cases": [
+    {
+      "name": "Dev và preview đều proxy /api thật; public catalogue không cần login",
+      "result": "PASS",
+      "ms": 1116
+    },
+    {
+      "name": "5 accounts / 4 roles: login UI, direct route, F5, logout và Back",
+      "result": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     height: 25.59375,\n+     tag: 'A',\n+     text: 'Bỏ qua đến nội dung chính'\n+   }\n+ ]\n- []\n\n    at semantics (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p05-browser.mjs:74:106)\n    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p05-browser.mjs:98:140\n    at async check (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p05-browser.mjs:23:9)\n    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p05-browser.mjs:92:3"
+    }
+  ],
+  "matrix": [],
+  "pageErrors": [],
+  "external": [],
+  "requests": [
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    }
+  ],
+  "notRun": [
+    "M02/M03 integration",
+    "Full G1 extras/photos/reviews",
+    "G3-G11"
+  ]
+}

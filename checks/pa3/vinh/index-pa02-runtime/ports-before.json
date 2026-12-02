@@ -1,0 +1,12 @@
+[
+  {
+    "LocalAddress": "::",
+    "LocalPort": 3001,
+    "OwningProcess": 40952
+  },
+  {
+    "LocalAddress": "127.0.0.1",
+    "LocalPort": 5173,
+    "OwningProcess": 31284
+  }
+]

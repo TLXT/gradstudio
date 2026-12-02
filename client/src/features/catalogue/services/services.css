@@ -1,0 +1,60 @@
+/* PA03 additions to the copied PA02 presentation; no global focus suppression. */
+.services-pa03 .container { width: 100%; max-width: 74rem; }
+.services-pa03 .services-brand { color: var(--color-brand); }
+.services-pa03 .services-hero { min-block-size: calc(100svh - var(--services-header-height, 190px)); }
+.services-pa03 .services-hero-copy { grid-row: 1; }
+.services-pa03 .services-video-controls { grid-row: 2; z-index: 1; max-inline-size: calc(100% - 2rem); }
+.services-pa03 .services-video-controls p { margin-block-start: .4rem; }
+.services-pa03 .services-consultation-actions { margin-block-start: var(--space-5); }
+.services-pa03 .services-account { min-block-size: 44px; }
+.services-pa03 .services-header { position: relative; z-index: 3; }
+.services-pa03 .services-nav a[href="/customer/chat"] { font-weight: 600; color: var(--color-brand); }
+.services-pa03 .services-gallery-turn-leaf .services-gallery-opening-cover { justify-items: center; text-align: center; background: var(--services-board-color); border-color: var(--services-board-color); color: var(--color-on-brand); }
+.services-polaroid a { display: block; }
+.services-polaroid-main-wrap { position: absolute; inset-block-start: 45px; inset-inline-end: 13px; inline-size: 62%; transform: rotate(2deg); }
+.services-polaroid-main-wrap .services-polaroid-main { position: relative; inset: auto; inline-size: 100%; transform: none; }
+.services-pa03 .services-album-stage { min-block-size: 420px; }
+.services-pa03 .services-album-note { inset-block-end: -1.4rem; }
+.services-pa03 .services-album-player { margin-block-start: 2rem; }
+.services-package-picture { border-radius: var(--radius-card) var(--radius-card) 0 0; overflow: clip; }
+.services-package-picture > a { display: block; }
+.services-package-picture img { display: block; inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 37%; }
+.services-package-card:last-child .services-package-picture img { object-position: center 28%; }
+.services-package-card:first-child .services-package-action .button { color: var(--color-on-brand); background: var(--color-brand); border-color: var(--color-brand); }
+.services-pa03 .services-package-action .button { min-block-size: 48px; }
+.services-pa03 .services-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem; }
+.services-pa03 .services-price-amount { font-size: inherit; font-weight: 600; white-space: nowrap; }
+.services-pa03 .services-price-unit { white-space: nowrap; }
+.services-pa03 .services-image-loading .state { padding: .25rem; font-size: .75rem; }
+.services-gallery-photo, .services-package-picture { position: relative; }
+.services-image-loading, .services-image-error { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1; padding: .5rem; background: var(--color-surface); }
+.services-image-loading { pointer-events: none; }
+.services-image-error button { max-inline-size: 100%; }
+.services-gallery-turn-leaf > .services-gallery-leaf-front,
+.services-gallery-turn-leaf > .services-gallery-leaf-back { position: absolute; inset: 0; backface-visibility: hidden; }
+.services-gallery-leaf-light { position: absolute; inset: 0; border-radius: var(--radius-image); background: linear-gradient(var(--leaf-shade-angle), var(--color-text), transparent 62%, var(--color-surface)); opacity: 0; }
+.services-gallery-leaf-front > .services-gallery-page,
+.services-gallery-leaf-back > .services-gallery-page { position: absolute; inset: 0; min-block-size: 0; inline-size: 100%; block-size: 100%; }
+.services-gallery-turn-reveal > .services-gallery-page { min-block-size: 0; block-size: 100%; }
+.services-gallery-turn-layer .services-gallery-page::after { content: none; }
+.services-gallery-collection-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: var(--space-3); }
+.services-volume-1 { --services-binding: var(--color-brand); }
+.services-volume-2 { --services-binding: color-mix(in srgb, var(--color-wine) 40%, var(--color-text)); }
+.services-dialog-photo { margin: 0; }
+.services-dialog-photo > a { display: block; }
+.services-gallery-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.services-pa03 .services-footer { padding-block-end: 0; }
+.services-pa03 .catalogue-extra-grid p, .services-pa03 .catalogue-review-grid p { margin-block-end: var(--space-2); }
+.services-pa03 .services-steps h3 { font-size: 1.125rem; margin-block-end: .35rem; }
+.services-pa03 .services-steps p { color: var(--color-text-muted); }
+.services-pa03 .services-steps li > span { flex: 0 0 1.5rem; white-space: nowrap; }
+@media (min-width: 48rem) {
+  .services-pa03 .services-album-stage { min-block-size: 465px; }
+}
+@media (min-width: 64rem) {
+  .services-pa03 .services-header-inner, .services-pa03 .services-offers, .services-pa03 .services-gallery-section > .container, .services-pa03 .services-consultation, .services-pa03 .services-footer-inner { max-width: 100rem; }
+  .services-pa03 .services-album-stage { min-block-size: 22.5rem; }
+  .services-polaroid-main-wrap { inset-block-start: 37px; inset-inline-end: 12px; inline-size: 65%; }
+  .services-pa03 .services-nav { gap: .75rem clamp(.75rem, 1.4vw, 1.75rem); }
+}
+@media (min-width: 80rem) { .services-pa03 .services-offers { max-width: 112rem; } }

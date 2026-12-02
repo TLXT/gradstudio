@@ -1,0 +1,159 @@
+{
+  "api": [
+    {
+      "width": 360,
+      "route": "/",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200
+    },
+    {
+      "width": 360,
+      "route": "/sign-in",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "width": 360,
+      "route": "/bookings",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200
+    },
+    {
+      "width": 360,
+      "route": "/bookings",
+      "method": "GET",
+      "path": "/api/bookings",
+      "status": 200
+    },
+    {
+      "width": 360,
+      "route": "/bookings/GS-1030",
+      "method": "GET",
+      "path": "/api/bookings/GS-1030",
+      "status": 200
+    },
+    {
+      "width": 360,
+      "route": "/bookings/GS-1030/gallery",
+      "method": "GET",
+      "path": "/api/bookings/GS-1030/gallery",
+      "status": 200
+    },
+    {
+      "width": 360,
+      "route": "/bookings/GS-1030/gallery",
+      "method": "GET",
+      "path": "/api/bookings/GS-1030/gallery",
+      "status": 200
+    },
+    {
+      "width": 360,
+      "route": "/bookings/GS-1030",
+      "method": "GET",
+      "path": "/api/bookings/GS-1030",
+      "status": 200
+    },
+    {
+      "width": 360,
+      "route": "/customer/chat",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200
+    },
+    {
+      "width": 360,
+      "route": "/customer/chat",
+      "method": "GET",
+      "path": "/api/conversations",
+      "status": 200
+    },
+    {
+      "width": 1280,
+      "route": "/",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200
+    },
+    {
+      "width": 1280,
+      "route": "/sign-in",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "width": 1280,
+      "route": "/bookings",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200
+    },
+    {
+      "width": 1280,
+      "route": "/bookings",
+      "method": "GET",
+      "path": "/api/bookings",
+      "status": 200
+    },
+    {
+      "width": 1280,
+      "route": "/bookings/GS-1030",
+      "method": "GET",
+      "path": "/api/bookings/GS-1030",
+      "status": 200
+    },
+    {
+      "width": 1280,
+      "route": "/bookings/GS-1030/gallery",
+      "method": "GET",
+      "path": "/api/bookings/GS-1030/gallery",
+      "status": 200
+    },
+    {
+      "width": 1280,
+      "route": "/bookings/GS-1030/gallery",
+      "method": "GET",
+      "path": "/api/bookings/GS-1030/gallery",
+      "status": 200
+    },
+    {
+      "width": 1280,
+      "route": "/bookings/GS-1030",
+      "method": "GET",
+      "path": "/api/bookings/GS-1030",
+      "status": 200
+    },
+    {
+      "width": 1280,
+      "route": "/customer/chat",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200
+    },
+    {
+      "width": 1280,
+      "route": "/customer/chat",
+      "method": "GET",
+      "path": "/api/conversations",
+      "status": 200
+    },
+    {
+      "width": 1280,
+      "route": "/sign-in",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "width": 1280,
+      "route": "/admin/conversations",
+      "method": "GET",
+      "path": "/api/conversations",
+      "status": 200
+    }
+  ],
+  "failures": []
+}

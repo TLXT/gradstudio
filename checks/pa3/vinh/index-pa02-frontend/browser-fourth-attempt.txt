@@ -1,0 +1,11 @@
+PASS LIVE initial/F5 no hero focus; skip link/hash/keyboard route focus
+Error: UNKNOWN: unknown error, open 'D:\Downloads\pa\gradstudio\checks\pa3\vinh\index-pa02-frontend\pa02-1024-initial.png'
+    at async open (node:internal/fs/promises:640:25)
+    at async Object.writeFile (node:internal/fs/promises:1253:14)
+    at async _Page.screenshot (C:\Users\Lenovo\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright-core\lib\coreBundle.js:61393:11)
+    at async shot (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:14:32)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:36:125
+    at async check (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:13:36)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:32:3
+    at async using (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser-utils.mjs:25:315)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:24:1

@@ -1,0 +1,340 @@
+{
+  "recordedAtUtc": "2026-12-02T05:18:41.410Z",
+  "baseCommit": "590a36dda159b1d044461b479c3dafdae84c6f8e",
+  "node": "v24.22.1",
+  "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "cases": [
+    {
+      "name": "Public normal: đầy đủ G1 từ API, dev/preview, một GET catalogue khi không thao tác",
+      "result": "PASS",
+      "ms": 2461
+    },
+    {
+      "name": "Normal 360/768/1280: responsive/semantic/keyboard, assets local và ảnh đúng metadata",
+      "result": "PASS",
+      "ms": 1580
+    },
+    {
+      "name": "CTA consultation signed out → login → customer; wrong-role → Forbidden; G2 năm tài khoản",
+      "result": "PASS",
+      "ms": 4435
+    },
+    {
+      "name": "Slow: loading từng section, không polling/spam GET",
+      "result": "PASS",
+      "ms": 4391
+    },
+    {
+      "name": "Error: tất cả sections có Retry; restart normal Retry không reload, double click coalesced",
+      "result": "PASS",
+      "ms": 977
+    },
+    {
+      "name": "Empty mode: object studio còn, toàn bộ lists rỗng không fallback; mọi width",
+      "result": "PASS",
+      "ms": 658
+    },
+    {
+      "name": "Nested-empty response fixture: packages/features/included extras/photos và các top lists",
+      "result": "PASS",
+      "ms": 473
+    },
+    {
+      "name": "Image error + Retry fixture và malformed API fixture không crash/hotlink",
+      "result": "PASS",
+      "ms": 488
+    }
+  ],
+  "matrix": [
+    {
+      "mode": "normal",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "mode": "normal",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "mode": "normal",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "mode": "slow",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "mode": "slow",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "mode": "slow",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "mode": "error",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "mode": "error",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "mode": "error",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "mode": "empty",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "mode": "empty",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "mode": "empty",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 2,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    }
+  ],
+  "pageErrors": [],
+  "external": [],
+  "requests": [
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "slow",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "error",
+      "line": "GET /api/catalogue 500"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "empty",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    }
+  ],
+  "fixtures": [
+    "nested arrays emptied via route.fulfill",
+    "image network abort + retry",
+    "malformed response via route.fulfill"
+  ],
+  "notRun": [
+    "G3 Customer chat/request",
+    "M02/M03 integration",
+    "Native browser zoom200/screenreader/otherbrowsers"
+  ]
+}
