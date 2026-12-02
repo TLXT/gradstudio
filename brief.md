@@ -1486,3 +1486,104 @@ Kiểm nền server, đăng nhập và danh mục; chỉ kiểm toàn API khi đ
 của cả ba gói. Lưu kết quả và log gọi API thật vào checks/pa3/vinh/.\
 Cập nhật Changes của tài liệu liên quan, bàn giao và nhật ký rồi dừng.\
 ```
+
+
+<a id="pa3-m01-p05"></a>
+
+### 2026-12-02T11:30:47.243+07:00 — M01/P05 — Lê Thái Vinh — 24120157
+
+- Git trước sửa: Vinh_issue, HEAD 4f35d1eea1c21f5c4f076b72c895dca4e4175df7, status/diff/index sạch.
+- Timestamp bản ghi user thật, UTC+7; toàn prompt nguyên văn dưới đây.
+- SHA256 UTF-8: `d6daf43d40680e2c4c547e9f87bb941e15315df5e9fe21f35734fb3f11d4deb6`.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.\
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.\
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.\
+Mọi data screen và nested list có loading, error + Retry và empty.\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.\
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.\
+\
+Nhóm cho phép Vinh tự quyết trước các interface/quy ước chưa được review\
+trong phạm vi mình điều phối, rồi gửi Nguyên/Tân review sau; không cần chờ\
+review từng bước. Ghi quyết định tạm thời, lý do, tác động và phần cần review\
+trong handoff/log; không nói đồng đội đã duyệt khi chưa có xác nhận thật.\
+Dùng contract đã commit làm mốc tạm thời; nếu endpoint/schema cần đổi,\
+ghi Changes và để tôi commit contract trước mock/consumer. Không tự sửa\
+contract/mock để ép frontend chạy, không sửa resource của Nguyên/Tân.\
+Nếu thiếu source/contract/handler của đồng đội, không giả có hoặc tự làm thay;\
+ghi NOT RUN và tiếp tục phần độc lập. Review, sửa lỗi và retest vẫn cần\
+hoàn tất trước nghiệm thu/merge/Done. Không tự commit/push/merge/đổi nhánh.\
+\
+Yêu cầu cụ thể của bước P05:\
+\
+Thực hiện Bước 05: tạo ứng dụng PA03 mới trong client/ và làm đăng nhập G2.\
+Dùng React/Vite/React Router và thiết kế PA02 theo tài liệu hiện hành. Với cách viết CSS/phiên bản chưa thống nhất, nêu phương án để Vinh quyết định; không tự cài dependency chưa được Vinh cho phép.\
+Chỉ cài thư viện được đồng ý. Không chỉ bọc HTML PA02 vào React;\
+không sửa docs/api/ hoặc mock/ trong lượt làm giao diện này.\
+\
+1\. Tạo phần dùng chung cho đăng nhập và gọi API\
+Dùng một API client, tức phần mã gọi API chung, chỉ gọi đường dẫn /api.\
+Nó tự gắn Authorization: Bearer với token người đang đăng nhập, đọc kết quả\
+và lỗi từng trường, hủy yêu cầu khi cần theo tài liệu API.\
+Dùng AuthContext và hook để các trang cùng đọc token/user. F5 khôi phục phiên\
+theo tài liệu API; đăng xuất xóa phiên. Phân biệt 401 do token sai với lỗi mạng\
+hoặc lỗi server 500, tránh bắt đăng nhập lại chỉ vì server tạm lỗi.\
+\
+2\. Tạo và bảo vệ các trang\
+Dùng React Router cho trang danh mục công khai, đăng nhập, trang chủ của\
+bốn vai trò, Forbidden (không đủ quyền) và NotFound (không có trang).\
+Mở thẳng địa chỉ, F5 và nút Back phải hoạt động. Người chưa đăng nhập mở\
+trang cần quyền thì chuyển tới đăng nhập; sau đó trở về trang vừa yêu cầu\
+nếu đúng quyền. Địa chỉ quay lại chỉ được nằm trong ứng dụng.\
+Sai vai trò thì hiện Forbidden, không chuyển qua lại vô tận giữa các trang.\
+Form đăng nhập có nhãn, giữ nội dung khi lỗi và chặn gửi hai lần khi đang chờ.\
+\
+3\. Tạo bố cục và thành phần chung\
+Dùng màu/bố cục PA02 theo DESIGN.md và các quyết định tạm thời của Vinh. Tạo các khối báo đang tải, lỗi + Thử lại,\
+chưa có dữ liệu và lỗi ô nhập để các trang dùng lại.\
+Nhận danh sách trang do các feature bàn giao; chỉ dẫn tới trang đã có thật.\
+Không giả lập chức năng đồng đội hoặc tạo link chính không hoạt động.\
+\
+4\. Cấu hình và kiểm chạy\
+Trong client/vite.config.js, cho cả server.proxy (khi phát triển) và\
+preview\.proxy (khi xem bản build) chuyển /api tới http\://localhost:3001.\
+Chạy build, kiểm G2; lưu kết quả thật, bàn giao và nhật ký rồi dừng.\
+Không tự thao tác Git.\
+```
+
+Phản hồi làm rõ riêng (nguyên văn) lúc 2026-12-02T11:33:00.495+07:00; cho phép cài bộ đã đề xuất:
+
+```text
+<send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_dc1289bfc7734e44b04f4c24f489ee5d\",0]","question":"Bạn đồng ý dùng CSS thuần + BrowserRouter và cài bộ React/React DOM 19.3.1, React Router DOM 7.18.7, Vite 8.4.1, @vitejs/plugin-react 6.3.0 (cùng dependency phụ do npm giải quyết) cho P05 không?","answer":"Đồng ý bộ đề xuất, triển khai tiếp P05"}]
+</send_user_message_question_reply>
+
+```

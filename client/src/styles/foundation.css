@@ -1,0 +1,267 @@
+/* Shared foundation only. Load before each page's own stylesheet. */
+@font-face {
+  font-family: "GS Merriweather";
+  src: url("../assets/fonts/shared/Merriweather-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GS Be Vietnam";
+  src: url("../assets/fonts/shared/BeVietnamPro-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GS Be Vietnam";
+  src: url("../assets/fonts/shared/BeVietnamPro-SemiBold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Shared film-journal palette: see DESIGN.md for roles and pairings. */
+  --color-background: #f5f0e6;
+  --color-surface: #fffcf5;
+  --color-surface-soft: var(--color-background);
+  --color-text: #262b28;
+  --color-text-muted: #62655b;
+  --color-border: #d3c9b9;
+  --color-control-border: #8a8171;
+  --color-brand: #284c3f;
+  --color-brand-hover: #1b392f;
+  --color-on-brand: var(--color-surface);
+  --color-wine: #7a3734;
+  /* Pale gold is decorative only, not text or functional indicators. */
+  --color-accent: #b59157;
+  /* Status foregrounds on light surfaces; always include a text label. */
+  --color-success: var(--color-brand);
+  --color-warning: var(--color-wine);
+  --color-danger: var(--color-wine);
+  --color-focus: #175e92;
+  --color-disabled-background: var(--color-border);
+  --color-disabled-text: var(--color-text);
+
+  --font-body: "GS Be Vietnam", "Segoe UI", Arial, sans-serif;
+  --font-heading: "GS Merriweather", "Times New Roman", serif;
+  --font-size-body: 1rem;
+  --line-height-body: 1.6;
+  --line-height-heading: 1.25;
+
+  /* 4, 8, 12, 16, 24, 32, 48, 64, 96 px at a 16 px root font size. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --container-max: 74rem;
+  --control-min-size: 2.75rem;
+  --button-min-size: 3rem;
+  --radius-image: 0.375rem;
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --shadow-paper: 0 2px 8px rgb(38 43 40 / 8%);
+  --shadow-raised: 0 8px 24px rgb(38 43 40 / 12%);
+  --border-width: 1px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  overflow-wrap: anywhere;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  margin-block: 0 var(--space-4);
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: var(--line-height-heading);
+}
+
+h1 {
+  font-size: clamp(2rem, 1rem + 3vw, 3.5rem);
+  line-height: 1.18;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1rem + 1.25vw, 2rem);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+:where(h4, h5, h6) {
+  font-size: 1.125rem;
+}
+
+:where(p, ul, ol, dl) {
+  margin-block: 0 var(--space-4);
+}
+
+:where(ul, ol) {
+  padding-inline-start: var(--space-5);
+}
+
+:where(img, video) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+
+a {
+  color: var(--color-brand);
+  text-underline-offset: 0.2em;
+}
+
+/* Keep native focus as a fallback; never remove outlines globally. */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+/* Use on <button> for actions and <a href="..."> for navigation. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-inline-size: var(--control-min-size);
+  min-block-size: var(--button-min-size);
+  max-inline-size: 100%;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-brand);
+  border-radius: var(--radius-control);
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.button--secondary {
+  background-color: var(--color-surface);
+  color: var(--color-brand);
+}
+
+.form-label {
+  display: block;
+  margin-block-end: var(--space-2);
+  font-weight: 600;
+}
+
+/* Text-like inputs, select and textarea; not checkbox/radio inputs. */
+.form-control {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--control-min-size);
+  max-inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+textarea.form-control {
+  resize: vertical;
+}
+
+.form-control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* Hover does not carry information that is unavailable on touch screens. */
+@media (hover: hover) {
+  a:hover {
+    color: var(--color-brand-hover);
+  }
+
+  .button:not(:disabled):not([aria-disabled="true"]):hover {
+    border-color: var(--color-brand-hover);
+    background-color: var(--color-brand-hover);
+    color: var(--color-on-brand);
+  }
+
+  .button--secondary:not(:disabled):not([aria-disabled="true"]):hover {
+    background-color: var(--color-surface-soft);
+    color: var(--color-brand-hover);
+  }
+
+  .form-control:not(:disabled):hover {
+    border-color: var(--color-brand);
+  }
+}
+
+/* aria-disabled styles appearance only; see DESIGN.md for link semantics. */
+.button:disabled,
+.button[aria-disabled="true"],
+.form-control:disabled {
+  border-color: var(--color-border);
+  background-color: var(--color-disabled-background);
+  color: var(--color-disabled-text);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* Literal media queries: CSS custom properties cannot define breakpoints here. */
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: var(--space-5);
+  }
+}
+
+@media (min-width: 64rem) {
+  .container {
+    padding-inline: var(--space-7);
+  }
+}

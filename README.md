@@ -1,37 +1,46 @@
 # GradStudio — PA03 và bản PA02
 
-## PA03 — có mock M01, chưa có ứng dụng React
+## PA03 — React app P05 và mock M01
 
-P04 ngày 02/12/2026 đã có mock core/auth/catalogue, đọc seed và dùng state RAM
-chung, chỉ Node built-ins; không cài dependency. Chạy từ repo root:
+P05 đã có client React/Vite/React Router, đăng nhập G2 và home theo bốn role;
+public catalogue mới có nền services/packages, chưa hoàn thành G1/G3/G6 hoặc
+tích hợp Nguyên/Tân. Node >=22.12 (đã dùng 24.14.1/24.22.1); không mở client bằng file://.
+
+Terminal 1, từ repo root:
 
 ```powershell
 node mock/server.mjs
 ```
 
-Cổng mặc định 3001, `MOCK_MODE` normal/slow/error/empty; token demo còn hợp lệ
-qua restart. Hiện chỉ login/me/catalogue, chưa có handler Nguyên/Tân trong checkout.
-Hướng dẫn mode/state/registration và kiểm lại: [mock/README.md](mock/README.md).
+Terminal 2, từ repo root:
 
-React/Vite/React Router sẽ viết mới trong `client/`; hiện chưa có client/package/
-lockfile/build, dev/preview/Vite proxy và browser checks **NOT RUN**. Source React
-không mở bằng file://. Không viết lệnh như thể frontend đã chạy.
+```powershell
+cd client
+npm ci
+npm run dev
+```
 
-| Thành viên | Phạm vi PA03 |
-| --- | --- |
-| Lê Thái Vinh — 24120157 | M01/#25: G1, G2, G3, Customer G6; auth/catalogue/nền chung và FRONTEND. |
-| Nguyễn Đặng Khôi Nguyên — 24120394 | M02/#26: G4, G5, Admin G6, G10, G11; chat/proposals/booking-transitions. |
-| Trần Lê Xuân Tân — 24120136 | M03/#27: G7–G9; payments/jobs/gallery; báo cáo và dist/ZIP cuối. |
+Mở địa chỉ Vite in ra (mặc định http://127.0.0.1:5173). Xem bản build, từ client/:
 
-Nhóm cho Vinh dùng contract đã commit làm mốc tạm, tự quyết interface thuộc phạm
-vi mình và review sau; không chờ review từng bước. Nếu phải đổi contract/schema,
-người dùng commit contract trước mock/consumer. Review/sửa/retest trước nghiệm
-thu/merge/Done vẫn bắt buộc, không ghi Nguyên/Tân đã duyệt khi chưa có xác nhận.
+```powershell
+npm run build
+npm run preview
+```
 
-- [AGENTS](AGENTS.md), [DESIGN](DESIGN.md): rules PA03 và kế thừa diện mạo PA02.
-- [API index](docs/api/README.md), [FRONTEND](FRONTEND.md): contract tạm và trạng thái tích hợp.
-- [Handoff P04](docs/handoffs/vinh.md#pa3-m01-p04), [báo cáo checks](checks/pa3/vinh/p04-report.md).
-- [Prompt P04](brief.md#pa3-m01-p04), [AI-LOG P04](AI-LOG.md#pa3-m01-p04); giữ lịch sử PA02/P01–P03.
+Preview mặc định http://127.0.0.1:4173; cả dev và preview proxy /api tới
+http://localhost:3001. Mock mặc định normal, port 3001; modes/restart theo
+[mock README](mock/README.md). Giao diện chỉ relative /api; không cần CORS hay API URL riêng.
+
+Tài khoản/route thực và giới hạn: [FRONTEND](FRONTEND.md). Check G2:
+`npm --prefix client test`; [báo cáo P05](checks/pa3/vinh/p05-report.md) ghi commands,
+runtime, 4 modes, browser/widths, W3C rendered HTML và phần NOT RUN.
+Dependencies Vinh đã cho phép được khóa trong client/package.json/package-lock.json;
+không cài thêm framework/form/icon library.
+
+- [AGENTS](AGENTS.md), [DESIGN](DESIGN.md): giữ lịch sử/diện mạo PA02.
+- [API index](docs/api/README.md): contract đã commit; P05 không sửa docs/api/ hoặc mock/.
+- [Handoff P05](docs/handoffs/vinh.md#pa3-m01-p05), [prompt](brief.md#pa3-m01-p05), [AI-LOG](AI-LOG.md#pa3-m01-p05).
+- M02/M03 chưa có source local. Baseline ba gói chưa đủ dữ liệu; review/sửa/retest trước merge/Done vẫn cần.
 
 ## PA02 — bản HTML/CSS đã có, giữ để tham khảo lịch sử
 

@@ -68,6 +68,27 @@ không ghi lời duyệt của đồng đội hoặc quyết định PO chưa x�
 Semantic/responsive/accessibility và dữ liệu API tiếp tục theo `AGENTS.md`
 và rubric PA03. Lượt bổ sung này chỉ sửa tài liệu, chưa triển khai giao diện.
 
+### 4. Lựa chọn triển khai P05 của Vinh (02/12/2026)
+
+Vinh đã chọn CSS thuần + BrowserRouter và cho phép cài bộ phiên bản trong
+client/package.json qua [phản hồi P05](brief.md#pa3-m01-p05), thời gian 2026-12-02T11:33:00.495+07:00.
+Đây là quyết định của Vinh để triển khai trước, không ghi Nguyên/Tân đã duyệt.
+Các lựa chọn “cần thống nhất” ở bảng P01/P03 phía trên được cụ thể hóa cho P05:
+
+- CSS chung trong client/src/styles/, foundation kế thừa css/common.css của
+  PA02; font local/bundled. App CSS bổ sung login/home/error/focus/responsive,
+  không sửa palette hoặc code PA02. Feature tiếp theo scope styles riêng.
+- BrowserRouter với /, /sign-in, /customer, /admin, /staff, /superadmin,
+  /forbidden và wildcard NotFound; chỉ gắn trang có source thật. Dev/preview
+  có SPA fallback và proxy; consumer chỉ relative /api.
+- React/React DOM19.3.1, Router DOM7.18.7, Vite8.4.1, plugin React6.3.0;
+  không form/CSS/icon library bổ sung. Versions khóa trong package/lockfile.
+- Login/home là màn mới cùng nền giấy/ngà/xanh rêu/đỏ rượu và form của PA02.
+  Public catalogue P05 chỉ nền services/packages, chưa thay thế G1 đầy đủ ở bước sau.
+
+Nguyên/Tân cần review route exports, shared components/auth/API và nhu cầu
+dependency trước tích hợp. Các quyết định còn lại vẫn ghi tạm trong handoff.
+
 <a id="lich-su-pa02"></a>
 
 ## PA02 — lịch sử thiết kế

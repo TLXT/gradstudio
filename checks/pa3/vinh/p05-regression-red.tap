@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: API: Bearer, one request, error metadata and AbortSignal
+ok 1 - API: Bearer, one request, error metadata and AbortSignal
+  ---
+  duration_ms: 15.7199
+  type: 'test'
+  ...
+# Subtest: API: 401 authenticated invalidates, public login does not; network and abort differ
+ok 2 - API: 401 authenticated invalidates, public login does not; network and abort differ
+  ---
+  duration_ms: 1.1813
+  type: 'test'
+  ...
+# Subtest: API refuses external/escaped paths and never sends request
+ok 3 - API refuses external/escaped paths and never sends request
+  ---
+  duration_ms: 0.341
+  type: 'test'
+  ...
+# Subtest: session restores through /me; 500/network retains token and Retry succeeds
+ok 4 - session restores through /me; 500/network retains token and Retry succeeds
+  ---
+  duration_ms: 1.3197
+  type: 'test'
+  ...
+# Subtest: session 401 clears token, logout clears context and draft user data
+ok 5 - session 401 clears token, logout clears context and draft user data
+  ---
+  duration_ms: 0.3982
+  type: 'test'
+  ...
+# Subtest: session ignores stale restore response after logout
+ok 6 - session ignores stale restore response after logout
+  ---
+  duration_ms: 0.3066
+  type: 'test'
+  ...
+# Subtest: session login uses API role; late old-token 401 cannot clear new token
+ok 7 - session login uses API role; late old-token 401 cannot clear new token
+  ---
+  duration_ms: 0.8307
+  type: 'test'
+  ...
+# Subtest: validation matches contract, Unicode count, normalized email and exact password
+ok 8 - validation matches contract, Unicode count, normalized email and exact password
+  ---
+  duration_ms: 0.2222
+  type: 'test'
+  ...
+# Subtest: late 401 from previous session cannot clear same-account stable token after relogin
+not ok 9 - late 401 from previous session cannot clear same-account stable token after relogin
+  ---
+  duration_ms: 1.3483
+  type: 'test'
+  location: 'D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\p05-core.test.mjs:71:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'anonymous'
+    - 'authenticated'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'authenticated'
+  actual: 'anonymous'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p05-core.test.mjs:80:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: safe returnTo only registered internal route; role guard decides Forbidden
+ok 10 - safe returnTo only registered internal route; role guard decides Forbidden
+  ---
+  duration_ms: 0.7574
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 101.9775

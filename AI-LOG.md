@@ -1003,3 +1003,41 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Review:** Chỉ review agent nội bộ, không Critical/Important trong M01; đã sửa
   minor và retest. Chưa ghi nhận Nguyên/Tân duyệt, chưa commit/push/merge/đổi nhánh.
   Dừng P04; [handoff](docs/handoffs/vinh.md#pa3-m01-p04).
+
+
+<a id="pa3-m01-p05"></a>
+
+### 2026-12-02T11:30:47.243+07:00 — M01/P05 — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex/PowerShell/read-only Git, Node/npm, Python stdlib, Playwright/
+  Chrome có sẵn ngoài repo, W3C Nu. Skills brainstorming/writing-plans/
+  executing-plans/test-driven-development/systematic-debugging/requesting-code-review/
+  receiving-code-review/verification-before-completion. Một reviewer agent read-only.
+- **Asked:** [Message P05 nguyên văn và phản hồi thật](brief.md#pa3-m01-p05).
+  React app/G2, API/AuthContext/guard/forms/layout/proxy/build/checks; không sửa
+  contracts/mock hoặc làm thay peer; ủy quyền quyết tạm/review sau.
+- **Kept:** HEAD 4f35d1eea1c21f5c4f076b72c895dca4e4175df7, source/schema mock/contract giữ nguyên, PA02 code/design
+  lịch sử và log trước. Vinh cho phép đúng bộ5deps/CSS/BrowserRouter lúc 2026-12-02T11:33:00.495+07:00.
+  Phần peer chưa có ghi NOT RUN, không chặn phần độc lập hoặc giả tích hợp.
+- **Changed:** client app/package/lock/Vite dev+preview proxy, singleton API client,
+  session/AuthContext/hook/RequireAuth/login/forms, bốn home/status pages/layout,
+  catalogue nền API, shared states/CSS và bundled local font/hero/licenses, dist.
+  README/FRONTEND/DESIGN hiện hành và handoff/log/evidence cập nhật thực tế.
+  Quyết định storage/route/generation/exports và tác động có trong handoff.
+- **Rejected:** Không tự cài trước khi Vinh đồng ý, không thêm framework/form/icon
+  libs, không sửa docs/api/mock để UI chạy, không nhận browser400 fixture là mock.
+  Không chấm điểm/ghi peer approval/nhận full G1 hoặc G3–G11 đã hoàn tất.
+- **Checks:** Test-first RED missing module; unit ban đầu9/9, reviewer tìm P2
+  late401 với token cùng account. Test regression RED9pass/1fail, fix generation
+  +token, retest10/10 và reviewer kiểm lại. Browser skip-link25.59px sửa44px;
+  runner cleanup signal và logo360 sửa, build/browser evidence cuối cập nhật.
+  Build exit0, browser10/10 gồm5accounts/4roles/direct/F5/Back/Forbidden/returnTo,
+  27 matrix checks360/768/1280 và 39 mockrequests. 4modes/restart/
+  Retry/no spam/double-submit, field400 fixture, network abort và 401 có thật.
+  W3C8 rendered DOM0errors/0warnings. Kiểm tĩnh cuối9nhóm đạt, hash46file source/
+  build/tool ở p05-manifest.json; prompt4991ký tự nguyên văn, contract/mock giữ
+  nguyên, history/HEAD/index không đổi, git diff --check exit0.
+  NOT RUN: fullG1/G3–G11/ba gói/fullchecker/zoom200/screenreader/otherbrowsers.
+- **Review:** Reviewer nội bộ xác nhận P2 fixed, không finding hệ quả khác trong
+  phần sửa; không phải Nguyên/Tân duyệt. Chưa commit/push/merge/đổi nhánh/config Git.
+  [Bàn giao](docs/handoffs/vinh.md#pa3-m01-p05), dừng P05.

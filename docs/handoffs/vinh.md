@@ -583,3 +583,112 @@ Chưa commit/push/merge/đổi nhánh hoặc gửi comment; dừng ở P04.
 
 [Prompt P04](../../brief.md#pa3-m01-p04) · [AI-LOG](../../AI-LOG.md#pa3-m01-p04) ·
 [Báo cáo kiểm](../../checks/pa3/vinh/p04-report.md) · [Hướng dẫn mock](../../mock/README.md).
+
+
+<a id="pa3-m01-p05"></a>
+
+## P05 — React scaffold và G2
+
+- Vinh /24120157/M01, prompt 2026-12-02T11:30:47.243+07:00. Trước sửa: nhánh Vinh_issue,
+  HEAD `4f35d1eea1c21f5c4f076b72c895dca4e4175df7`, status/diff/index sạch. Không commit/push/merge/đổi nhánh/config Git.
+- Vinh đồng ý CSS thuần + BrowserRouter và 5 direct dependencies lúc 2026-12-02T11:33:00.495+07:00;
+  [bản ghi thật](../../brief.md#pa3-m01-p05). Tạm chốt route/storage/interfaces trong
+  phạm vi nền chung, Nguyên/Tân review sau; không nhận đồng đội đã duyệt.
+- Không sửa docs/api/ hoặc mock/, không lấy source PR ngoài checkout, không tự
+  làm feature của peer. Chỉ catalogueRoutes có export frontend thực để tích hợp.
+
+### Files thêm/sửa và trách nhiệm
+
+Files source/config/assets thực sự tạo:
+
+- `client/index.html`
+- `client/package-lock.json`
+- `client/package.json`
+- `client/public/shared/ASSET-SOURCES.md`
+- `client/public/shared/catalogue/pexels-12794087.webp`
+- `client/public/shared/fonts/BeVietnamPro-OFL.txt`
+- `client/public/shared/fonts/Merriweather-OFL.txt`
+- `client/src/api/client.js`
+- `client/src/app/App.jsx`
+- `client/src/app/layouts/AppLayout.jsx`
+- `client/src/app/navigation.js`
+- `client/src/app/pages/RoleHome.jsx`
+- `client/src/app/pages/StatusPages.jsx`
+- `client/src/app/router.jsx`
+- `client/src/assets/fonts/shared/BeVietnamPro-OFL.txt`
+- `client/src/assets/fonts/shared/BeVietnamPro-Regular.ttf`
+- `client/src/assets/fonts/shared/BeVietnamPro-SemiBold.ttf`
+- `client/src/assets/fonts/shared/Merriweather-OFL.txt`
+- `client/src/assets/fonts/shared/Merriweather-Variable.ttf`
+- `client/src/auth/AuthContext.jsx`
+- `client/src/auth/LoginPage.jsx`
+- `client/src/auth/RequireAuth.jsx`
+- `client/src/auth/session.js`
+- `client/src/auth/validation.js`
+- `client/src/components/DataState.jsx`
+- `client/src/features/catalogue/CataloguePage.jsx`
+- `client/src/features/catalogue/api.js`
+- `client/src/features/catalogue/routes.jsx`
+- `client/src/main.jsx`
+- `client/src/styles/app.css`
+- `client/src/styles/foundation.css`
+- `client/vite.config.js`
+
+- package/lock/Vite/index/main: duy nhất một client chung; không bootstrap dự án khác.
+- api/client.js: singleton api, createApiClient, ApiError; relative /api, Bearer,
+  AbortSignal, unwrap error.fieldErrors/conflicts và .body tương thích feature.
+- auth/session.js: createSession(api,storage), tokenKey; AuthContext.jsx export
+  AuthProvider/useAuth, snapshot status/token/user/error/notice + login/logout/retry.
+- RequireAuth.jsx: roles prop, Outlet cho route hợp lệ, /sign-in returnTo,
+  Forbidden sai role; 500/network Retry không xóa token.
+- LoginPage/validation: validateLogin, giữ draft, field errors400, in-flight lock.
+- navigation/router/App/layout/pages: roleHomes/roleHome/safeReturnTo, registration,
+  header/footer/focus, bốn home G2 và status pages; chưa links feature không tồn tại.
+- components/DataState.jsx: LoadingState(children), ErrorState(error,onRetry),
+  EmptyState(children), FieldError(id,children); JSX props bình thường, không peer API.
+- catalogue api/getCatalogue(signal), routes/catalogueRoutes và page nền services/
+  packages lấy dữ liệu API, không claim hoàn tất G1; shared CSS/fonts/hero local.
+- dist/ là output build cuối từ chính source này, không ghép từ nhánh peer.
+
+Sửa root README.md (run app), FRONTEND.md (7mục/routes/libs/checks/Notdone),
+DESIGN.md (lựa chọn P05 của Vinh, PA02 giữ nguyên), handoff này, root brief và AI-LOG
+(append entries). Checks mới: p05-plan.md, p05-core.test.mjs, p05-browser.mjs,
+p05-validate.py, p05-verify.mjs, p05-report.md, p05-review.md; TAP/build/dependency/browser/HTTP/
+validator/HTML/screenshots/manifest cùng thư mục checks/pa3/vinh.
+
+### Quyết định tạm và tác động / review sau
+
+| Quyết định | Lý do và tác động | Cần review |
+| --- | --- | --- |
+| CSS thuần, BrowserRouter và 5 deps đã chọn | Vinh phê duyệt thật; giữ tokens/font PA02, URL trực tiếp và Vite fallback. Không thêm form/icon/CSS libs. | Peer gói styles/route export/dependency nhu cầu thực. |
+| localStorage chỉ token; restore /me | Không tin role cache/URL; F5 từ API, 500/network giữ token. Token là opaque. | Peers dùng useAuth/api chung, logout xóa state feature trước khi giao. |
+| Generation + token chống late401 | Token mock ổn định; chỉ so chuỗi không đủ phân biệt phiên cũ/mới. | Request feature dùng singleton/AbortSignal, không tạo client khác. |
+| Route home /customer,/admin,/staff,/superadmin | G2 hoạt động độc lập, chưa feature thì chỉ thông tin account và link thật. | Owner giao source routes.jsx thực; Vinh nhập guard/router và returnTo registry. |
+| safeReturnTo allowlist route thực | Chặn external/scheme/\/encoded slash/login/unknown, tránh redirect/loop. | Cập nhật allowlist khi tích hợp route thật; không đoán route từ PR cũ. |
+| Không StrictMode replay mount | Một initial request/resource ở dev như preview; không auto retry POST. | Peer effect cleanup/abort và log spam sau tích hợp. |
+
+Route→role→G→endpoints/seed: xem bảng thực trong [FRONTEND](../../FRONTEND.md#4-routes).
+POST /api/auth/login public; GET /api/auth/me bốn roles; GET /api/catalogue public.
+Không endpoint/schema/seed mới, không đụng resource Nguyên/Tân. Dependencies đã cài
+theo phản hồi thật; [package](../../client/package.json)/lock giữ versions.
+
+### Checks, evidence và Not done
+
+- Unit10/10, build exit0, browser10/10, 27 phép đo widths/routes/accounts,
+  39 HTTP mock thật. 400 mapping dùng fixture browser, network dùng abort,
+  được phân biệt rõ trong [report](../../checks/pa3/vinh/p05-report.md).
+- 8 rendered DOM W3C0errors/0warnings, SHA từng HTML ở validator JSON; không dùng
+  evidence PA02/dist shell để thay. Screenshot24 ảnh, xem report/JSON actual paths.
+- Kiểm tĩnh cuối 9 nhóm đạt; hash46 file trong p05-manifest.json; contract/mock,
+  lịch sử và Git HEAD/index không đổi, prompt4991ký tự khớp nguyên văn. Diff check exit0.
+- Reviewer agent nội bộ tìm P2 stable-token401; RED rồi fix/retest và xác nhận.
+  Đây không là review Nguyên/Tân, chưa điểm hoặc PR/baseline approval.
+- NOT RUN: fullG1/G3–G11/ba gói/full checker/nativezoom200/screenreader/otherbrowsers.
+  Source peer chưa checkout. FRONTEND đã đóng góp trạng thái thật; không tự chấm.
+- Người dùng đọc diff, thử UI bằng tài khoản, tự commit GitHub Desktop. Đề nghị
+  `feat(client): scaffold React app and role-based sign-in`.
+  Gửi Nguyên/Tân exports/auth/API/route registry/styles để review sau; không cần
+  chờ review từng bước độc lập nhưng review/sửa/retest trước merge/Done vẫn cần.
+
+[Prompt](../../brief.md#pa3-m01-p05) · [AI-LOG](../../AI-LOG.md#pa3-m01-p05) ·
+[Report](../../checks/pa3/vinh/p05-report.md). Dừng P05.
