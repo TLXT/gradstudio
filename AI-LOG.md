@@ -1146,3 +1146,40 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
   entries cũ giữ byte-prefix, HEAD/index/contract/mock/deps và P07 ngoài scope
   không đổi. git diff --check exit0; p08-manifest.json/p08-static.txt ghi chi tiết.
   Chưa gửi GitHub comments hoặc thao tác Git. Dừng P08, user tự review/commit.
+
+
+<a id="pa3-m01-index-pa02-c1"></a>
+
+### 2026-12-02T13:27:43.095+07:00 — M01/INDEX-PA02-C1 — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex/PowerShell/Git chỉ đọc; Chrome/Playwright/Node có sẵn,
+  Python/Pillow/pypdf có sẵn để đọc ảnh/PDF; web đọc27trangPexels +license.
+  Skills using-superpowers/brainstorming/writing-plans/verification-before-completion;
+  không install, Git mutation hoặc gửi comment. MốcHEAD2fdd9f63d97dffef3c7d9d1b58b08afbc2d1a993.
+- **Asked:** [Toànmessage nguyên văn](brief.md#pa3-m01-index-pa02-c1), giữ thiết
+  kế/tươngtác indexPA02, thực hiện đúng contract→commit→mock→commit→frontend.
+  Lời nhắc tiếp tục sau đó đã được ghi thật, không coi là xácnhận commit.
+- **Kept:** PA02index/CSS/JS/assets/PROTOTYPE/đặc tảcũ, lịch sửDESIGN/logs,
+  client/mock/seed/dist/deps/shared focus code và endpoints/roles/error/IDs/gía/
+  quota cũ. Không thực thi prompt lịch sử. Quyết định trực tiếpVinh, không PO/
+  peerapproval. Session timestamp VN thật, không tự đoán thời gian/prompt.
+- **Changed:** Chỉ contractM01/catalogue+index/Changes; DESIGNPA03 +đặc tảmới/
+  bảngmapping,filemap/checklist/FRONTEND/handoff; appendbrief/AI-LOG/evidence.
+  presentation.heroVideo/slides/albums/spreads/pages và Packagecover/eyebrow/
+  description; fullHTTPexample27ảnh từPA02. Không mock/frontendconsumer.
+- **Rejected:** Không có yêu cầu bị đồng đội từ chối được ghi nhận. Không bỏ
+  video/slideshow/album, dựng danh sáchảnh/thứtự JSX hoặc chuyển nguyên script
+  DOM lênReact. Không sửa focus trướccheckpoint, không giấuoutline/CSS hoặc
+  nhận album3ảnh đã đủ. Không nhận source/license đồng nghĩa modelrelease/
+  endorsement; creatorvideo chưa biết giữnull. Không bịa POreview/PASS/điểm.
+- **Checks:** Browserbaseline3widths/39PNG/0pageerrors, đo video1280×720/10s;
+  initial/F5heroH1focus đen tái hiện. Sách chỉ Tốtnghiệp/reducedmotion snapshots,
+  không kiểm animation; cácalbum khác đọcsource. Hai lượt audit chọnảnhẩn/
+  timing không hoàn tất được giữ; sửa runner để chụp trạng tháiổnđịnh, không
+  sửa PA02. Check JSONHTTP/IDs/links/27distinctphotos/9spreads/18pages/dimensions/
+  hashes/scope/history/logs/diffcheck ở verification.json/static.txt. New-schema
+  HTTP/checker/modes, frontend/focus/motion/regression/W3C **NOT RUN**. Peerchat
+  handler chưa checkout, gửi/nhận Admin **NOT RUN**; không claim UI giốngPA02.
+- **Handoff:** [C1/checkpoint](docs/handoffs/vinh.md#pa3-m01-index-pa02-c1).
+  Người dùng tự đọc diff/ảnh/contract, commit trước khi giao lượt mock; chưa
+  sourceconsumer/merge/Done. Dừng đúng giai đoạn contract, không tự làm bước sau.

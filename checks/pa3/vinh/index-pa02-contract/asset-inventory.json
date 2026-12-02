@@ -1,0 +1,277 @@
+{
+  "recordedAtUtc": "2026-12-02T06:37:09.515759+00:00",
+  "assets": [
+    {
+      "path": "assets/images/gradstudio-initial.svg",
+      "bytes": 260,
+      "sha256": "10ca91d0e7f717b46dbf22320ff910a0d341203cf32e218bd0cb9ed1f6f2821e"
+    },
+    {
+      "path": "assets/images/linh-initial.svg",
+      "bytes": 260,
+      "sha256": "40423e32235e0d6a5b1c5368c962c580b8ae49f3a09fa4966d9c79e645ecc253"
+    },
+    {
+      "path": "assets/images/pexels-10942081.webp",
+      "bytes": 33712,
+      "sha256": "820fa7a544c6118754629b119de7cac5ee092094bcc5b33f721e70d011c31236",
+      "width": 600,
+      "height": 600,
+      "author": "Son Pham",
+      "sourceUrl": "https://www.pexels.com/photo/close-up-shot-of-a-camera-placed-on-a-wooden-table-10942081/"
+    },
+    {
+      "path": "assets/images/pexels-1205651.webp",
+      "bytes": 77100,
+      "sha256": "0ba62defab1990ef21bc58824064139035e5f631f5bc7a891271c77aa5d1dac8",
+      "width": 1280,
+      "height": 854,
+      "author": "Emily Ranquist",
+      "sourceUrl": "https://www.pexels.com/photo/photography-of-people-graduating-1205651/"
+    },
+    {
+      "path": "assets/images/pexels-12794087.webp",
+      "bytes": 36706,
+      "sha256": "537b0cfad1d93af08b9db84d7c29db8550c8bb2d6df5193ef4d7bc193ddc770a",
+      "width": 600,
+      "height": 600,
+      "author": "Feyza Tuğba",
+      "sourceUrl": "https://www.pexels.com/photo/close-up-shot-of-square-academic-cap-and-diploma-on-concrete-surface-12794087/"
+    },
+    {
+      "path": "assets/images/pexels-15005450.webp",
+      "bytes": 76558,
+      "sha256": "589eef1bba04b3a648123296ef4b5344c8a5c5c21a9f5abbf10f34c00a939db1",
+      "width": 853,
+      "height": 1280,
+      "author": "Prabin basnet",
+      "sourceUrl": "https://www.pexels.com/photo/backview-of-a-female-graduate-in-academic-dress-holding-a-graduation-cap-15005450/"
+    },
+    {
+      "path": "assets/images/pexels-16132529.webp",
+      "bytes": 16146,
+      "sha256": "3375870fb046444ead9c5f5a8be905b32f32fe4cceeb60e1b9e4b4e33c50dff0",
+      "width": 600,
+      "height": 600,
+      "author": "Thayná Barsan",
+      "sourceUrl": "https://www.pexels.com/photo/back-view-of-a-woman-in-a-graduation-gown-16132529/"
+    },
+    {
+      "path": "assets/images/pexels-16479971.webp",
+      "bytes": 86782,
+      "sha256": "cdf97f8c4821801f06227627ae070b1192369ab6724cbd3bcb329712f10c7854",
+      "width": 900,
+      "height": 1200,
+      "author": "krar hb",
+      "sourceUrl": "https://www.pexels.com/photo/back-view-of-graduate-in-gown-and-academic-hat-16479971/"
+    },
+    {
+      "path": "assets/images/pexels-16495457.webp",
+      "bytes": 46650,
+      "sha256": "74eee8da4744260b332ec47db7f6c2ca2cf289eed287bb387b2ec5d993b94f5b",
+      "width": 854,
+      "height": 1280,
+      "author": "Margarita",
+      "sourceUrl": "https://www.pexels.com/photo/an-empty-photography-studio-16495457/"
+    },
+    {
+      "path": "assets/images/pexels-18981183.webp",
+      "bytes": 36886,
+      "sha256": "b64d069719b0bdc933669ab0f12466d2be8084d0d7cab876144fa93ec64e84ce",
+      "width": 800,
+      "height": 1100,
+      "author": "Olena Bohovyk",
+      "sourceUrl": "https://www.pexels.com/photo/vintage-camera-on-table-18981183/"
+    },
+    {
+      "path": "assets/images/pexels-19501563.webp",
+      "bytes": 42406,
+      "sha256": "64954af375db3cbd262c703c72dd90678a4008bd1961f3441e2e5e4ac3d7449a",
+      "width": 1280,
+      "height": 852,
+      "author": "Safari Consoler",
+      "sourceUrl": "https://www.pexels.com/photo/back-view-of-woman-and-people-in-academic-hats-19501563/"
+    },
+    {
+      "path": "assets/images/pexels-20239591.webp",
+      "bytes": 31114,
+      "sha256": "98609cea630b7e367cb220971066aa4f5716797b12c2c4497ba7b0639207d13d",
+      "width": 900,
+      "height": 1200,
+      "author": "alirezamani wedding team",
+      "sourceUrl": "https://www.pexels.com/photo/close-up-of-a-man-fixing-his-tie-20239591/"
+    },
+    {
+      "path": "assets/images/pexels-20479949.webp",
+      "bytes": 29900,
+      "sha256": "0dc67ed3173bd7263564215b8a713a2f34bc074fe74de80e8f1030de44bb8c94",
+      "width": 800,
+      "height": 1100,
+      "author": "Alexander Mass",
+      "sourceUrl": "https://www.pexels.com/photo/close-up-of-groom-in-suit-20479949/"
+    },
+    {
+      "path": "assets/images/pexels-26800055.webp",
+      "bytes": 15550,
+      "sha256": "18c0345b0f49ffe9f79b46dfa69e44e53db73d4cbe51fdb5acd8ef698349ada9",
+      "width": 600,
+      "height": 600,
+      "author": "Eduardo Gorghetto",
+      "sourceUrl": "https://www.pexels.com/photo/camera-lens-on-table-26800055/"
+    },
+    {
+      "path": "assets/images/pexels-26987551.webp",
+      "bytes": 37508,
+      "sha256": "52c2c10bf449181dd3e60b590ab1c37545753a0cf5c153a6aa25fbbc9621cb88",
+      "width": 600,
+      "height": 600,
+      "author": "Berna",
+      "sourceUrl": "https://www.pexels.com/photo/a-woman-in-a-graduation-gown-and-cap-is-holding-her-graduation-hat-26987551/"
+    },
+    {
+      "path": "assets/images/pexels-30359448.webp",
+      "bytes": 60780,
+      "sha256": "97f0fae62beaaa34f062ee8a64de4b45b9f42fc0bf014408dab8839d7434521a",
+      "width": 600,
+      "height": 600,
+      "author": "Sema Nur",
+      "sourceUrl": "https://www.pexels.com/photo/vintage-camera-and-accessories-on-wooden-table-30359448/"
+    },
+    {
+      "path": "assets/images/pexels-30520306.webp",
+      "bytes": 39392,
+      "sha256": "14ed45f33d66c43333846407fe6e0c433facf9b9f0cbc85c80204a70d89b5c1e",
+      "width": 1280,
+      "height": 854,
+      "author": "Pew Nguyen",
+      "sourceUrl": "https://www.pexels.com/photo/empty-school-corridor-with-natural-light-30520306/"
+    },
+    {
+      "path": "assets/images/pexels-33365000.webp",
+      "bytes": 32250,
+      "sha256": "c23ebbd4ce1623d358ef839db2d4d26f9ac2a527fba0714ba31207d74846c504",
+      "width": 854,
+      "height": 1280,
+      "author": "Darcy Lis | Photography & travels",
+      "sourceUrl": "https://www.pexels.com/photo/professional-photography-studio-setup-with-equipment-33365000/"
+    },
+    {
+      "path": "assets/images/pexels-35656174.webp",
+      "bytes": 81330,
+      "sha256": "6a59e9d87bdc44ccea791c6737e1a3ccf727ff5a46b81365ac73c9ca1290f51e",
+      "width": 1280,
+      "height": 854,
+      "author": "Yeşim Çolak",
+      "sourceUrl": "https://www.pexels.com/photo/empty-classroom-with-large-windows-and-desks-35656174/"
+    },
+    {
+      "path": "assets/images/pexels-36650153.webp",
+      "bytes": 52266,
+      "sha256": "53fe3725f03ad4a5a0d801b2d5eea32949fab8e4ae83cf2aebdec99d5183dc2e",
+      "width": 679,
+      "height": 934,
+      "author": "Valentin Ivantsov",
+      "sourceUrl": "https://www.pexels.com/photo/empty-classroom-with-wooden-desks-and-chalkboard-36650153/"
+    },
+    {
+      "path": "assets/images/pexels-4771446.webp",
+      "bytes": 56756,
+      "sha256": "add9de8dd25800934b8518a0b24ad988808339e5e74d5971420856e6ab9953a0",
+      "width": 600,
+      "height": 600,
+      "author": "Dương Nhân",
+      "sourceUrl": "https://www.pexels.com/photo/camera-lenses-on-table-4771446/"
+    },
+    {
+      "path": "assets/images/pexels-5588404.webp",
+      "bytes": 44256,
+      "sha256": "c13cd3226ec5e02e41c4d654130a4c758e51c02d62a6ebc1b04f0b202d2a5397",
+      "width": 600,
+      "height": 600,
+      "author": "Tony Schnagl",
+      "sourceUrl": "https://www.pexels.com/photo/student-studying-on-a-wooden-table-5588404/"
+    },
+    {
+      "path": "assets/images/pexels-5905436.webp",
+      "bytes": 97220,
+      "sha256": "3ffcb200511c67c5f465cf347805c2fb8eed7e74ce2b80ddf469d777de51ddcc",
+      "width": 900,
+      "height": 1200,
+      "author": "Katerina Holmes",
+      "sourceUrl": "https://www.pexels.com/photo/school-desk-with-stationery-and-backpacks-on-chairs-5905436/"
+    },
+    {
+      "path": "assets/images/pexels-5905618.webp",
+      "bytes": 37398,
+      "sha256": "195d019c2f59a223878b330d7cf84bb853de63db1aec594ee5b21dcdf989a94e",
+      "width": 800,
+      "height": 1100,
+      "author": "Katerina Holmes",
+      "sourceUrl": "https://www.pexels.com/photo/empty-desk-with-supplies-in-classroom-5905618/"
+    },
+    {
+      "path": "assets/images/pexels-6207367.webp",
+      "bytes": 27716,
+      "sha256": "d7063270d6d51abfe252e2fb8f49baa86f8cf033ffc354da622579d9a290551a",
+      "width": 674,
+      "height": 927,
+      "author": "Skylar Kang",
+      "sourceUrl": "https://www.pexels.com/photo/papers-with-pen-on-table-in-classroom-6207367/"
+    },
+    {
+      "path": "assets/images/pexels-6981007.webp",
+      "bytes": 39576,
+      "sha256": "146e2a2671448362094783ac2b3606e33a253575b216a19d361ad9ff5f8c3c4d",
+      "width": 600,
+      "height": 600,
+      "author": "Mikhail Nilov",
+      "sourceUrl": "https://www.pexels.com/photo/an-empty-classroom-6981007/"
+    },
+    {
+      "path": "assets/images/pexels-7944061.webp",
+      "bytes": 13682,
+      "sha256": "8aa246953a8f5acdc3ac81276a2d35fbd700c79f65463f28d3398d7085fc27f3",
+      "width": 600,
+      "height": 600,
+      "author": "Pavel Danilyuk",
+      "sourceUrl": "https://www.pexels.com/photo/photo-of-person-holding-black-academic-hat-7944061/"
+    },
+    {
+      "path": "assets/images/pexels-7944064.webp",
+      "bytes": 18756,
+      "sha256": "8cea783f7c5d30f48b6654f520081bc19476e75da1068cb9a75c9877e1fd8431",
+      "width": 680,
+      "height": 935,
+      "author": "Pavel Danilyuk",
+      "sourceUrl": "https://www.pexels.com/photo/photo-of-person-holding-graduation-cap-and-diploma-7944064/"
+    },
+    {
+      "path": "assets/images/pexels-9258380.webp",
+      "bytes": 46976,
+      "sha256": "bde04590ef9879a28a70e930533fffc39133a5252c47a28b37194f5fca6fe84a",
+      "width": 600,
+      "height": 600,
+      "author": "Erik Mclean",
+      "sourceUrl": "https://www.pexels.com/photo/vintage-classroom-with-rows-of-wooden-desks-and-chairs-9258380/"
+    },
+    {
+      "path": "assets/videos/gradstudio-video-nen-poster.jpg",
+      "bytes": 190104,
+      "sha256": "c28175e7d44b350f297413d7e3876acc0b4cca54a07b0444d89fa629dc73e76e"
+    },
+    {
+      "path": "assets/videos/gradstudio-video-nen.mp4",
+      "bytes": 2834235,
+      "sha256": "490183db230c2785a80b0a5555257fd360914c2e506ffecb46b53ac3e34ff3dc"
+    }
+  ],
+  "videoMeasuredInBrowser": {
+    "width": 1280,
+    "height": 720,
+    "durationSeconds": 10
+  },
+  "licenseSource": "https://www.pexels.com/license/",
+  "sourcePagesOpened": 27,
+  "rightsLimits": "Source/license review only; no independent model-release verification, no endorsement claim",
+  "targetCopies": "NOT DONE at contract checkpoint"
+}

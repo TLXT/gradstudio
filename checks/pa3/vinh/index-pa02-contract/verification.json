@@ -1,0 +1,238 @@
+{
+  "recordedAtUtc": "2026-12-02T06:49:21.010685+00:00",
+  "HEAD": "2fdd9f63d97dffef3c7d9d1b58b08afbc2d1a993",
+  "scope": "Documentation checkpoint only, not mock/consumer integration",
+  "checks": [
+    {
+      "name": "HEAD/branch/index and original PA02/client/mock/deps/all prior artifacts preserved",
+      "result": "PASS"
+    },
+    {
+      "name": "Full HTTP example JSON;27photos; package IDs/prices/quota/extras/error behavior retained",
+      "result": "PASS"
+    },
+    {
+      "name": "Slide/album/service/package links and ordered9spreads/18pages/27distinct photos",
+      "result": "PASS"
+    },
+    {
+      "name": "Local asset files/dimensions/hashes; actual MP4 metadata; source credits present",
+      "result": "PASS"
+    },
+    {
+      "name": "Before-change screenshots3widths, initial/F5 focus reproduced, local links and PA02 history",
+      "result": "PASS"
+    },
+    {
+      "name": "Verbatim message/time and single PA#3 task entry; all earlier logs/handoff bytes retained",
+      "result": "PASS"
+    }
+  ],
+  "notRun": [
+    "New-schema HTTP/contract-check against future mock",
+    "Frontend transition/focus fix/animations/role regression",
+    "W3C rendered HTML after frontend changes"
+  ],
+  "files": [
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/asset-inventory.json",
+      "sha256": "cf75013184ba6ba09faf306d11d0df2d13db00995f4b9ac30198936f08a79a6d"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/baseline-audit.mjs",
+      "sha256": "c44da2987c171a648e93dc453ba1fd8ca302d3c4a73f7900642899cd5fc92187"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/baseline-browser.json",
+      "sha256": "061946aed38dfa25f4b94f268a22ffdc9b5924d0ccd8d4e709686645fc7449aa"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/baseline-first-attempt.json",
+      "sha256": "7344b1e143a0386d919c072cebbb9967e60ebf4ab082c625328c33beb2da6fe8"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/baseline-second-attempt.json",
+      "sha256": "d953724ba43ce8e1763d8e67cd6cc985bd6d04bb55855fe723271e91223d074f"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/initial-state.json",
+      "sha256": "0b9047a8471ba35993fa002550a4ef38ba0f5e8b44aff95fa3baaf257bb1f78a"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-1280-book-1.png",
+      "sha256": "af2a43100746fc798f54133cc31469e525509edf37b2a8bc230b27b88098e3bf"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-1280-book-2.png",
+      "sha256": "09e864f8fcc6bb06dc76a1a31216ecdd93a8632afaf3118b18d4f06dbc677065"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-1280-book-3.png",
+      "sha256": "52da1ca5ac6e3ff3f93f330d2ec817e28f8b2dc944905f55389bff80ad1fbeb8"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-1280-chat.png",
+      "sha256": "84cd0ba4fbc12b414e24aef2691b18a6a2ba93c82742dd2b14e5e5cd3bbb5563"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-1280-dialog.png",
+      "sha256": "3818fb354b8dbe6805ff69eb1bedc352366187932050feb721d077064839d545"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-1280-initial.png",
+      "sha256": "0f734e271774bc366f2aa8f8db37c2ded6d2fa30cf4fe31cc5b44372178f0267"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-1280-note.png",
+      "sha256": "1f48b5fe125abf3a7743f4c17a0de1dfafb1adf587761998c0aea8648fd92b2a"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-1280-offers.png",
+      "sha256": "7fb03d3c5c004040ce8170170a3c2b0ee7391af380856ea1e5bdb2e9f9230b68"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-1280-shelf.png",
+      "sha256": "8a215c1318e8166a5472cad505278014589d3635fcff5f2cfed832bdb47ef6df"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-360-book-1.png",
+      "sha256": "aceadadb5b1f5ac7b2ee4d804014585de7637a2373607eafa4f477bd3e55c935"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-360-book-2.png",
+      "sha256": "d083bf7785bc1a2c30bc9e318ff1950810b2ae550356e279a4175102c7bf5f9d"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-360-book-3.png",
+      "sha256": "e93d54f06b02c171ee7f5746c22de7b3272558f7e66b0734558a7727d892f773"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-360-chat.png",
+      "sha256": "e4f615dc67316ecbc203c92b74979020625aea188d5462240abf963db97a0572"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-360-dialog.png",
+      "sha256": "9cdbe5fd67bad6c1c1c5d813aea876ac2aefe2d399bee320787c11e9fd2ef011"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-360-initial.png",
+      "sha256": "62d2ddbb78598cef364ac50cc052c1b0371ba38bbd8a0562931f0357d634f656"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-360-note.png",
+      "sha256": "3a9f2097b71e21d493ed96701832bca93bbeff98174d0cfa307d4faaf8df61c5"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-360-offers.png",
+      "sha256": "552c4d40952dbdb8429bb6f8577883b9c3100177c2917180a9ef08925503b56a"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-360-shelf.png",
+      "sha256": "d2904a30abe38a3d589e9fcb563aebe3060b10b966adfad88dcbdb72a6f62169"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-768-book-1.png",
+      "sha256": "9866e60546e9a56d4a217292f9f31f82d911cb8b624432fe471b689dabbd2651"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-768-book-2.png",
+      "sha256": "5467c6c1ff38c9d641bda9f6fdef68871b394b2259183d9ce4ca60d76e35466e"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-768-book-3.png",
+      "sha256": "cf5a56bce90ae12ba6bc3ba96100a20b03919c5a52416b286c0207487b986c04"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-768-chat.png",
+      "sha256": "5ba411321f5e8263dd2a642e681cbf440c667ac44adea8cbd19412cfe0837583"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-768-dialog.png",
+      "sha256": "951a1fc065b928d332440efceef09bb80ad2e9e1db64dbd8123a14c8997237da"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-768-initial.png",
+      "sha256": "b61cf1837c5ae1e991da2e4e934915be82bb6ebc2a0a6ae098862f26cc7025f1"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-768-note.png",
+      "sha256": "cdb7c6a2ffc2cbd844728178017585d7af5de36c31967bebaf47cb2b3f85be81"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-768-offers.png",
+      "sha256": "57702d2bda61a7e69c6e08e5e34b0d14cf18162d793dcf76f4ab082f4f140047"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-768-shelf.png",
+      "sha256": "2a898114644da9a552f1696489fb3d50617500c26d1b3e58d0ebf7c4b15300f9"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa02-structure.json",
+      "sha256": "c3ff194902e1e2e7270be551f17205f94ca91659f630d05f64d84720e4373c25"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa03-1280-consultation.png",
+      "sha256": "864b3da4859221c7137b012317bbf032881a3a95d2f1b6659e563e6a6692998a"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa03-1280-initial.png",
+      "sha256": "86f5e6a287230efbf1f9ab73e5492d8b47d321abdae3f8e90eff02c056f0c007"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa03-1280-offers.png",
+      "sha256": "199266a1c389701885372e80622de7116fa3f4f54cbfc2d1be2cc270528368a4"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa03-1280-photos.png",
+      "sha256": "5de4f2bc038dc4c1919718411aba20922fda3219b16f3b9a599ecdd37740d435"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa03-360-consultation.png",
+      "sha256": "920ade8a5f7bfebfa3fa3d3ce227cd5345b619f552fad5650547052a0a1f3969"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa03-360-initial.png",
+      "sha256": "46526828c5ac288e88d1e331f230e600fe1615d527c8c384bb769cb28d9e6766"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa03-360-offers.png",
+      "sha256": "68ba6919cb580332f427cc736779a427a0aaa0a4c452c22c9f9188c5e9ea91d3"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa03-360-photos.png",
+      "sha256": "1f2612d3142cb75bfbccc463f70c01637d385e30a5dabce8e522a99ae67cfbe7"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa03-768-consultation.png",
+      "sha256": "31324559e218fafb995caf65abbacf725617e596bd56eae4e90052ba9a614f13"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa03-768-initial.png",
+      "sha256": "c97347451cb04d1f771edcb83d700276d4af94962d267a7558145b073fcc36ef"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa03-768-offers.png",
+      "sha256": "baf3825e5ddb0258a248744423fecbebbe0ec30f792f6b44c774e68a40ba6590"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/pa03-768-photos.png",
+      "sha256": "09f9a83d2de0f46325d3d5ca57ae8bb9b04e7d3356fc488359a6637564d50be9"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/prompt-record.json",
+      "sha256": "dbf22c7310f7fc0cd51376d090bf139b9143e0ea9e747e9853470fb1c1a681d1"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/report.md",
+      "sha256": "c626f999abdd69315a246bb9841c092126e4a570ee6bdd9639455a9181aee5bf"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/static.txt",
+      "sha256": "7e4c222e14b0b1b3486ec99a55648ede8ad6d2b490b60e0a84e63e79b81e7d98"
+    },
+    {
+      "path": "checks/pa3/vinh/index-pa02-contract/verify.py",
+      "sha256": "fdb9e8a1994327f0dc7857ae5be657f2f848e691046fea47a1625cde03129b10"
+    }
+  ]
+}

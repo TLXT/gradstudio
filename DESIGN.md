@@ -89,6 +89,24 @@ Các lựa chọn “cần thống nhất” ở bảng P01/P03 phía trên đư
 Nguyên/Tân cần review route exports, shared components/auth/API và nhu cầu
 dependency trước tích hợp. Các quyết định còn lại vẫn ghi tạm trong handoff.
 
+### 5. Yêu cầu trực tiếp chuyển toàn bộ index PA02 — 02/12/2026
+
+“Giữ toàn bộ bố cục và các tương tác trình bày của index PA02 theo yêu cầu
+trực tiếp của Vinh”, kèm các thay đổi bắt buộc bởi auth/API. Không chỉ kế thừa
+màu/font rồi thay hero hai cột hoặc lưới ảnh đơn. Giữ header/hero/video hai mép,
+slideshow Polaroid/ghi chú, ba thẻ gói, kệ album/mở bìa/lật sách/dialog,
+tư vấn/footer/chat cuối trang. Giữ extras/reviews và các chức năng PA03 đã có.
+Nhãn/account/menu dùng auth thật, bỏ link đổi vai demo; metadata nghiệp vụ qua
+API, giữ slot chỉ sau deposit success và resource recheck.
+
+[Đặc tả PA03 và bảng đối chiếu đã render](docs/design/services-pa03.md) ghi
+nguồn/source differences/ảnh360–768–1280/filemap/checklist. Contract catalogue
+mở rộng presentation trước; chờ Vinh commit rồi mới mock/seed, commitmock rồi
+mới consumer. Giai đoạn hiện tại chỉ tài liệu; chưa chuyển UI hoặc sửa focus.
+Focus initial/F5/authrestore/APIready không tự về hero; route thật/skip/hash và
+formerror/dialog/album/note vẫn quản lý focus có chủ đích, không che bằng CSS.
+Đây là yêu cầu Vinh, không ghi đồng đội đã duyệt hoặc tự nhận PO quyết định.
+
 <a id="lich-su-pa02"></a>
 
 ## PA02 — lịch sử thiết kế

@@ -954,3 +954,103 @@ Commit đề nghị `feat(customer-chat): add customer proposal decisions`.
 Dừng P08, chưa nhận fullG6/issueDone/peer approval.
 
 [Prompt](../../brief.md#pa3-m01-p08) · [AI-LOG](../../AI-LOG.md#pa3-m01-p08).
+
+
+<a id="pa3-m01-index-pa02-c1"></a>
+
+## INDEX-PA02-C1 — giữ toàn bộ thiết kế index PA02, checkpoint contract
+
+Lê Thái Vinh —24120157—M01/#25,02/12/2026. HEAD
+`2fdd9f63d97dffef3c7d9d1b58b08afbc2d1a993`, Vinh_issue, working tree/staging
+sạch trước lượt này. Không Git mutation hoặc dựng lại lịch sử. Đây là yêu cầu
+trực tiếp của Vinh; không ghi Nguyên/Tân/PO đã duyệt. Message “Tiếp tục công việc”
+tiếp tục checkpoint hiện tại, không coi là đã commit hoặc cho phép bỏ checkpoint.
+
+### File thực sự sửa/thêm và phạm vi
+
+- `docs/api/02-catalogue.md`: mở rộng GET catalogue bằng presentation.heroVideo,
+  slides/albums/spreads/pages, metadata27ảnh và Package.coverPhotoId/eyebrow/
+  description; schema đầy đủ, full HTTP normal200/query400, Changes. Không thêm
+  endpoint/role/error hay đổi IDs/gía/quota; các field mới chưa có trong mock.
+- `docs/api/README.md`: trạng thái/schema checkpoint và Changes, giữ endpoint
+  index và resource peer. `DESIGN.md`: thêm phần PA03 yêu cầu toàn bộ thiết kế/
+  tương tác index, quy tắc focus có chủ đích; giữ phần lịch sử PA02.
+- Thêm `docs/design/services-pa03.md`: bảng UI PA02→PA03→chuyển→API→file→check,
+  ảnh đối chiếu, dữ liệu đủ/thiếu, filemap/kế hoạch/focus, khác mô tả/code/render.
+  Không sửa đặc tả PA02 cũ `docs/design/services.md`.
+- `FRONTEND.md`: Not done/checkpoint đúng tình trạng; handoff này và append
+  rootbrief/AI-LOG. `checks/pa3/vinh/index-pa02-contract/`:39PNG trước sửa,
+  baselinebrowser/DOMstructure, assetinventory/hash, snapshot407trackedfiles,
+  runner audit/verify và kết quả thật. Hai audit harness failures được giữ lại.
+- **Không sửa** index/css/js/assets/PROTOTYPE PA02, bất cứ client/source/dist,
+  mock/seed, shared focus implementation, package/lockfile hoặc resource Nguyên/Tân.
+  Chưa chuyển UI nào vào React. Đọc tài liệu không phải nghiệm thu code mới.
+
+### Quyết định Vinh tạm thời / tác động
+
+Giữ toàn bộ header/hero/video hai mép/slideshow Polaroid/flipnote/kệ sách/mở
+bìa/lật trang/dialog/tư vấn/footer/chat cuối trang, đồng thời giữ extras/reviews
+G1 và auth/route/P07/P08. Chuỗi nhóm/ghi chú/caption/ảnh/thứ tự làAPI; albumopen/
+spread/dialog/userpause là ReactUIstate; chat/request/proposal làAPIstate.
+
+Một GETcatalogue hiện có đủ giá/quyền lợi/extras/reviews/processSteps/auth/chat
+interface. Thiếu video/poster, cặpảnh/ghi chú/liên kếtalbum, cover/thứ tự/trang.
+Bổ sung presentation aggregate thay endpoint rời hoặc mảng hardcode JSX:
+3slides gắn3album/3gói;3album×3spread×2page,9ảnh riêng/album;27ảnh thật từPA02.
+Mỗi Package thêm coverPhotoId/eyebrow/description để giữ thẻ4:3; preserveIDs
+graduation-premium,package-yearbook,package-portrait/makeup/extra-costume.
+Normal/source references resolve; empty làm mọi array[], không xóa state hay
+lấy3ảnh lấp27trang. Videoobject/nullable/poster vẫn rõ khi thiếu metadata.
+Không đổi sharedstate schema booking/transitions hoặc GalleryG9 củaTân.
+
+Tác động ở lượt sau: mock normalizedpackages projection phải xuấtfields mới;
+P06/P07/P08consumer hiện có vẫn source cũ. Source mới chỉ được viết sau contract
+vàmock đãcommit; không chỉnh ngược docs/mock để UI chạy. New-schemaHTTP/checker
+NOT RUN vì mock hiện không trả presentation. Dữ liệu nguồn trong contract không
+có nghĩa assettarget đã copy/bundle. Không thêm dependency ngoài bộP05 đãduyệt.
+
+### Nguồn và findings thật
+
+Render PA02/PA03 trước sửa ở360/768/1280×850: hero PA02center+video, PA03two
+columns+singlephoto; slideshow/kệ sách chưa tồn tại PA03. Ảnh chụp cùng vùng
+ngữ nghĩa/viewport, ghi rõ tọa độ cuộn khác, không pixelparity. PA03initial/F5
+focusH1/khungđen tái hiện cả3widths. AppLayout:10–17 chạy focus theo pathname/
+auth.status; để sửa ở lượtfrontend, không chỉ CSSgiấuoutline.
+
+PA02video thực1280×720/10s, poster1280×720. Source PROTOTYPE có27ảnh và nguồn/
+license; đã mở27trangnguồn +PexelsLicense. Không tự nhận ảnh kháchStudio hoặc
+endorsement/modelrelease đã được kiểm riêng. Video7ảnh ghép, creator chưa có
+tên nguồn nênnull. Các WebPdimensions/hash trong assetinventory khớp filelocal;
+font/OFL giữ nguyên. Không có asset mới/hotlink trong lượt này.
+
+Sách khảo sát chỉ mở/lật albumTốtnghiệp với reducedmotion để chụp trạng thái
+ổn định; hai album còn lại đọc DOM/source. Không nhận đã kiểm animation/quick
+switch/tabdialogerror/mọi album. PA02caption sát/chồng nhãn tại768 được ghi để
+chỉnh spacing tốithiểu khi chuyển, không thay bố cục chính. Source PA02 nguyên.
+
+### Checks / chưa chạy / việc Vinh cần làm
+
+Browseraudit:3widths,39PNG,0pageerrors, khôngoverflow ban đầu; initialscreens
+trước input/click, F5/H1issue tái hiện. Verify tài liệu: JSONHTTP đầy đủ;
+IDs/gía/quota cũ,27ảnh khác nhau/9spread/18page/cặp ảnh/notes/references hợp lệ,
+nguồnfile/dimensions/hash và video metadata thật; HEAD/index/407file ngoài
+phạmvi, logs trước và lịch sửPA02 giữ nguyên; gitdiffcheck. Không dùng kiểm
+tài liệu làm PASS cho UI mới. Kết quả lệnh cuối ở verification.json/static.txt.
+
+**NOT RUN:** HTTP schema mới/contract-check trên mock tích hợp; frontend/motion/
+focusfix và G2/P07/P08 regression sau sửa, W3CrenderedHTML mới; chat thật/owner
+Admin do thiếuhandler M02. Giới hạn P08 tênnhânsự/phòng vẫn còn, không tự thêm
+API tài nguyên vào catalogue. Chưa có source/route appointments/payment củaTân;
+menu sẽ ghi chưa cófeature, không fake link chính hoặc đổi vai demo.
+
+Vinh xem contract ví dụ, bảng mapping và39ảnh baseline, tự commit bằngDesktop:
+`docs(api): define PA02 service presentation metadata`. Sau xácnhậnSHA và yêu
+cầu tiếp tục mới sửa seed/mock M01, kiểm/Changes rồi dừng commitmock. Chỉ sau
+mốccontract/mock mới chuyển frontend và sửafocus; giữ đầy đủ checklist A–F.
+Nguyên/Tân review tương thích IDs/state/interface sau, không đợi duyệt từng
+bước theo ủy quyền Vinh nhưng vẫn review/retest trước merge/Done. Không đã gửi
+comment hoặc messageGitHub. Dừng C1; không nhận đã giữ giống PA02 trên React.
+
+[Đặc tả/bảng đối chiếu](../design/services-pa03.md) ·
+[Prompt](../../brief.md#pa3-m01-index-pa02-c1) ·
+[AI-LOG](../../AI-LOG.md#pa3-m01-index-pa02-c1).

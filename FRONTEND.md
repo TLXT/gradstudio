@@ -121,6 +121,12 @@ license; [asset sources](client/public/shared/ASSET-SOURCES.md). Mock vẫn buil
 
 ## 7. Not done
 
+- INDEX-PA02-C1: Vinh yêu cầu giữ toàn bộ bố cục/tương tác indexPA02. Đã khảo
+  sát bản render360/768/1280 và bổ sung contractpresentation27ảnh/video/slides/
+  album; **chưa cập nhật mock/frontend**, vẫn còn initialfocusH1. Chờ commit
+  contract→mock→consumer theo [bảng đối chiếu/kế hoạch](docs/design/services-pa03.md).
+  Ảnh/checks C1 chỉ là baseline trước sửa, không evidence UI đã chuyển xong.
+
 - G1 public catalogue đã đọc đủ studio/services/packages/extras/photos/reviews/process
   từ API. CTA tư vấn nay tới /customer/chat, giữ packageId qua sign-in/returnTo;
   CustomerG3/G6 đã viết frontend nhưng thiếu API handler M02; G6 còn thiếu API tên nhân sự/phòng cho Customer.

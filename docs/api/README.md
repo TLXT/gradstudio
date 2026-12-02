@@ -207,6 +207,13 @@ empty mode không đổi `available:false` thành true hoặc xóa message để
 
 ## Catalogue và shared state
 
+Checkpoint INDEX-PA02-C1 (02/12/2026): [catalogue](02-catalogue.md) bổ sung
+presentation.heroVideo/slides/albums và metadata ảnh/thẻ gói để giữ thiết kế
+index PA02 theo yêu cầu trực tiếp Vinh. Method/path/public-role/error/IDs cũ
+giữ nguyên. **Chỉ contract mới; mock/seed và consumer chưa cập nhật.** Chờ Vinh
+commit contract trước lượt mock riêng, rồi commitmock trước frontend; không
+nhận schema mới đã được HTTP/checker kiểm. Không sửa resource M02/M03.
+
 API catalogue vẫn trả services/packages lồng nhau cho G1, nhưng core/seed cần
 một catalogue chuẩn hóa có `packages`, `shootTypes`, `extras` như M02 đã dùng.
 Xem [mapping trong catalogue](02-catalogue.md#p03-shared-catalogue). Đó là một
@@ -225,3 +232,4 @@ owner phải chốt đơn vị cho text/form trước consumer, xem finding P03-
 | 02/12/2026 | Vinh — M01/P02 | Tạo index draft chỉ auth/catalogue, /api/Bearer/error shape và thứ tự examples; ghi accounts là đề xuất được người dùng cho phép, chưa nhóm chốt. Chưa mock/consumer/HTTP checks. |
 | 02/12/2026 | Vinh — M01/P03 | Review https://github.com/TLXT/gradstudio/pull/28 tại ad1405a4a3bd8a994aa6198415a6468e9e88a2da và https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601; thêm inventory 18 endpoint M02 chưa merge, draft conflicts/serializer/state/example-order, giữ các quyết định auth/error còn thiếu. Chưa baseline ba gói; không đổi resource M02/M03 hoặc chạy HTTP. |
 | 02/12/2026 | Vinh — M01/P04 | Triển khai core/config/modes/state theo contract mốc 091f4a131e5c0ecb0a31db51659adb8c327fd0d6; chỉ ghi dấu vết mock/checks, không đổi endpoint/schema/example. Dùng mốc tạm theo ủy quyền tự quyết trước, chưa ghi nhận đồng đội duyệt; M02/M03 chưa checkout. Xem checks/pa3/vinh/p04-report.md và handoff P04. |
+| 02/12/2026 | Vinh — M01/INDEX-PA02-C1 | Ghi trạng thái contract presentation catalogue mới, giữ một GET/public/error/IDs; không thêm endpoint hoặc sửa resource peer. Theo message trực tiếp Vinh và khảo sát index@2fdd9f63d97dffef3c7d9d1b58b08afbc2d1a993; chờ commit trước mock/consumer. |

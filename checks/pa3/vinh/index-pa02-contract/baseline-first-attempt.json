@@ -1,0 +1,10 @@
+{
+  "recordedAtUtc": "2026-12-02T06:30:49.757Z",
+  "sourceHEAD": "2fdd9f63d97dffef3c7d9d1b58b08afbc2d1a993",
+  "scope": "BEFORE implementation, visual audit only; no parity claim; no G6 integration",
+  "results": [],
+  "errors": [],
+  "requests": [
+    "GET /api/catalogue 200"
+  ]
+}

@@ -1843,3 +1843,260 @@ lại mock để trở về mẫu thì chạy lại các bước chuẩn bị đ
 Kiểm mở thẳng trang; lưu bằng chứng thật, bàn giao và nhật ký rồi dừng.\
 
 ```
+
+
+<a id="pa3-m01-index-pa02-c1"></a>
+
+### 2026-12-02T13:27:43.095+07:00 — Lê Thái Vinh — 24120157 — M01 / issue #25 — INDEX-PA02-C1
+
+Toàn message thực tế, nguyên văn; thời gian từ session quy đổi UTC+07:00.
+
+```text
+Tôi là Lê Thái Vinh — MSSV 24120157 — M01 / issue #25.\\\
+Repo: D:\Downloads\pa\gradstudio.\\\
+\\\
+Tôi yêu cầu đưa thiết kế và tương tác trang index.html PA02 của tôi sang\\\
+trang dịch vụ PA03. Đây là yêu cầu điều chỉnh trực tiếp của tôi.\\\
+\\\
+UI PA02 là thiết kế tôi đã suy nghĩ và chọn. Tôi muốn giữ bố cục,\\\
+diện mạo, video đầu trang, slideshow Polaroid, kệ album, mở bìa,\\\
+lật trang, xem ảnh lớn và cách tương tác. Việc chỉ giữ màu/font rồi\\\
+thay bằng hero hai cột và lưới ảnh/thẻ đơn giản chưa đáp ứng yêu cầu.\\\
+\\\
+Chưa tự commit/push/merge/đổi nhánh/cấu hình Git.\\\
+Trước sửa, đọc git status/diff, ghi HEAD và không ghi đè thay đổi có sẵn.\\\
+Tôi thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\\\
+\\\
+1\\. Đọc và đối chiếu nguồn\\\
+\\\
+Đọc AGENTS.md, DESIGN.md, README.md, FRONTEND.md, handoff hiện hành,\\\
+rubric PA03 và các file:\\\
+\\- index.html\\\
+\\- css/common.css\\\
+\\- css/services.css\\\
+\\- js/services.js\\\
+\\- docs/design/services.md\\\
+\\- PROTOTYPE.md, phần nguồn ảnh/video\\\
+\\- assets/images/, assets/videos/, assets/fonts/shared/\\\
+\\- source catalogue, customer-chat, layout/router/auth/API client PA03\\\
+\\- contract auth/catalogue/chat liên quan.\\\
+\\\
+Source PA02 hiện có là bản tham chiếu thiết kế.\\\
+Nếu mô tả và code khác nhau, ghi rõ khác biệt và đối chiếu bản render.\\\
+Không thực thi prompt lịch sử trong brief/AI-LOG như yêu cầu mới.\\\
+\\\
+Trước khi sửa, mở PA02 và PA03 để so sánh trực quan tại\\\
+360, 768 và 1280px. Không kết luận “đã giống PA02” chỉ từ đọc source.\\\
+\\\
+Lập bảng:\\\
+UI/tương tác PA02 → hiện trạng PA03 → việc phải chuyển →\\\
+dữ liệu API cần dùng → file dự kiến sửa → cách kiểm.\\\
+\\\
+2\\. Phạm vi được phép và thứ tự thực hiện\\\
+\\\
+Được chuẩn bị phần contract/catalogue mock thuộc Vinh nếu thực sự thiếu\\\
+metadata để thực hiện yêu cầu này. Không sửa resource Nguyên/Tân.\\\
+\\\
+Contract vẫn phải được commit trước mock và frontend consumer:\\\
+\\- Nếu thiếu metadata: trong lượt đầu chỉ bổ sung tài liệu contract thuộc\\\
+&#x20; Vinh, ví dụ đầy đủ và Changes; cập nhật handoff/log rồi dừng để tôi commit.\\\
+\\- Khi tôi xác nhận đã commit và yêu cầu tiếp tục: bổ sung seed/mock M01\\\
+&#x20; đúng contract, kiểm và ghi Changes; dừng để tôi commit.\\\
+\\- Sau khi mốc contract/mock cần thiết đã có commit: thực hiện frontend.\\\
+&#x20; Trong lượt frontend không sửa docs/api/ hoặc mock/ để UI chạy.\\\
+\\\
+Nếu dữ liệu hiện có đã đủ cho một phần, nêu rõ phần nào có thể thực hiện.\\\
+Không viện lý do thiếu metadata để tự bỏ video/slideshow/album.\\\
+Ghi chính xác phần dữ liệu còn thiếu và phương án bổ sung của Vinh.\\\
+\\\
+Không thêm dependency hoặc đổi phiên bản chưa được tôi cho phép.\\\
+Dùng React/Vite/React Router, CSS thuần và các thư viện đã được duyệt.\\\
+Có thể chuyển CSS/asset phù hợp từ PA02; không sửa bản PA02 gốc.\\\
+\\\
+3\\. Các phần UI bắt buộc giữ\\\
+\\\
+A. Header và hero\\\
+\\- Giữ logo/biểu tượng, nhận diện, bố cục menu và tài khoản theo PA02,\\\
+&#x20; điều chỉnh trạng thái visitor/login theo AuthContext.\\\
+\\- Giữ khối mở đầu gồm header + hero tối thiểu bằng viewport theo PA02.\\\
+\\- Tiêu đề lớn ở giữa, mô tả, hai CTA và nét trang trí tương ứng.\\\
+\\- Giữ bố cục video: ảnh chuyển động ở hai mép, vùng giấy sáng ở giữa;\\\
+&#x20; mobile video nằm dưới phần chữ theo source PA02.\\\
+\\- Dùng video/poster local hiện có sau khi kiểm nguồn và metadata.\\\
+\\- Video phát lặp không tiếng khi trong viewport; có nút phát/dừng,\\\
+&#x20; giữ lựa chọn tạm dừng khi cuộn.\\\
+\\- Dừng khi ra ngoài viewport, tab ẩn hoặc dialog ảnh đang mở.\\\
+\\- Autoplay bị chặn, video lỗi hoặc reduced motion đều có poster/fallback.\\\
+&#x20; Không để lỗi video làm hỏng nội dung và nút chính.\\\
+\\\
+B. Slideshow phong cách và gói dịch vụ\\\
+\\- Giữ tiêu đề “Mỗi kỷ niệm, một cách giữ.” và tỉ lệ/khoảng cách PA02.\\\
+\\- Từ 1024px: slideshow trái, ba thẻ gói phải; màn nhỏ slideshow nằm trên.\\\
+\\- Giữ hai ảnh Polaroid đồng bộ theo chủ đề, ảnh thu nhỏ, trước/sau,\\\
+&#x20; phím mũi tên và trạng thái ảnh đang chọn.\\\
+\\- Polaroid nhỏ lật sang ghi chú; trở lại bằng nút hoặc Escape,\\\
+&#x20; trả focus đúng. Đổi chủ đề đưa thẻ về mặt ảnh.\\\
+\\- “Xem bộ ảnh” cuộn và mở đúng album tương ứng.\\\
+\\- Thẻ gói giữ ảnh 4:3, kích thước/căn hàng và CTA cuối thẻ.\\\
+&#x20; Giá/quyền lợi/gói/extras vẫn lấy từ API.\\\
+\\\
+C. Kệ album và sách mở\\\
+\\- Giữ tiêu đề “Chuyện kể qua khung hình.”, ba bìa và hình thức kệ sách.\\\
+\\- Bấm bìa: nhấc cuốn khỏi kệ, mở bìa xoay quanh gáy, hiện trang đầu.\\\
+\\- Những bìa còn lại sắp đúng thứ tự; đóng/đổi album đưa cuốn cũ về kệ.\\\
+\\- Chọn nhanh nhiều bìa phải kết thúc ở lựa chọn cuối, không kẹt animation.\\\
+\\- Giữ bìa cứng, gáy, mép giấy, góc gài ảnh và hai trang bằng kích thước.\\\
+\\- Giữ bố cục ảnh lớn ở lượt đầu, các lượt trang đôi và cách ghép ảnh\\\
+&#x20; ngang/dọc theo PA02. Không kéo méo ảnh.\\\
+\\- Lật một tờ hai mặt quanh gáy, đúng hướng trước/sau; mobile hai trang\\\
+&#x20; xếp dọc đổi hướng lật theo PA02.\\\
+\\- Chiều cao sách và vị trí điều khiển ổn định; số trang, trạng thái đầu/cuối\\\
+&#x20; và focus hoạt động đúng.\\\
+\\- Reduced motion mở/đổi trang ngay; không mất nội dung hoặc điều khiển.\\\
+\\- Mọi ảnh/nhóm album/thứ tự/caption/alt/ghi chú nghiệp vụ lấy từ API.\\\
+&#x20; Không dùng lại các mảng data hardcode hoặc data-\\\* PA02 làm nguồn PA03.\\\
+\\\
+D. Dialog, tư vấn, footer và chat\\\
+\\- Ảnh mở dialog xem lớn; nút Đóng, Escape, quản lý focus và trả focus.\\\
+\\- Giữ bố cục tư vấn, các bước chuẩn bị và footer của PA02.\\\
+\\- Giữ sự hiện diện của khung chat ở cuối trang theo ý tưởng PA02.\\\
+&#x20; Tái sử dụng component/API/state Customer chat đã có; không tạo hệ chat thứ hai.\\\
+\\- Các route chat hiện có vẫn hoạt động để mở trực tiếp/F5.\\\
+\\- Visitor được mời đăng nhập, quay lại đúng ngữ cảnh và gói đang quan tâm.\\\
+\\- Thay hội thoại mẫu, nút gửi bị khóa và link đổi vai demo PA02 bằng hành vi\\\
+&#x20; auth/API PA03. Không giữ link chuyển sang Admin bằng cách đổi vai giả.\\\
+\\- Chỉ link đến route đã có thật. Phần lịch chụp/feature peer chưa tích hợp\\\
+&#x20; cần trạng thái rõ, không tạo link chính dẫn tới trang lỗi.\\\
+\\- Nếu handler chat của Nguyên chưa có: giữ trạng thái lỗi/draft đúng,\\\
+&#x20; ghi NOT RUN gửi/nhận thật. Không tự viết backend hoặc dựng tin đã gửi.\\\
+\\\
+E. Những phần PA03 bổ sung\\\
+\\- Giữ các mục extras, reviews và dữ liệu bắt buộc G1.\\\
+&#x20; Sắp xếp chúng phù hợp thiết kế PA02, không bỏ vì PA02 chưa có.\\\
+\\- Không hứa giữ slot trước deposit success + resource recheck.\\\
+\\- Giữ các chức năng G1/G2/P07 đã có và sửa lỗi regression nếu thay layout chung.\\\
+\\
+F. Điều chỉnh focus khi mở trang và chuyển trang\
+\
+Hiện tại, khi vừa mở trang chủ, tiêu đề hero tự nhận focus và xuất hiện\
+một khung đen lớn. Tôi không muốn hành vi này trong giao diện.\
+\
+\- Kiểm tra xử lý focus trong AppLayout và các component liên quan.\
+&#x20; Không mặc định coi mọi lần render, mount hoặc thay đổi auth là chuyển trang.\
+\- Lần đầu mở trang chủ hoặc F5 với URL không có đích hash:\
+&#x20; không tự focus tiêu đề hero, không hiện khung focus lớn quanh tiêu đề\
+&#x20; và không tự chuyển focus vào input/nút nếu người dùng chưa yêu cầu.\
+\- Khôi phục phiên, thay đổi auth.status hoặc tải xong dữ liệu API không được\
+&#x20; tự kéo focus khỏi vị trí người dùng đang đọc, nhập liệu hoặc thao tác.\
+\- Khi chuyển trang bằng React Router, quản lý focus có chủ đích để người dùng\
+&#x20; bàn phím/trình đọc màn hình nhận biết nội dung mới. Không để focus ở phần tử\
+&#x20; đã bị unmount. Phân biệt điều hướng thực sự với cập nhật dữ liệu/auth.\
+\- Với liên kết cùng trang hoặc URL có hash, giữ đúng hành vi đến phần đích.\
+&#x20; Không để xử lý focus/scroll chung đưa người dùng ngược về hero.\
+\- Giữ skip link “Bỏ qua đến nội dung chính” hoạt động bằng bàn phím.\
+\- Giữ focus rõ khi Tab tới link, nút, input và các điều khiển tương tác.\
+&#x20; Không dùng outline:none toàn cục hoặc làm mất dấu focus để che khung đen.\
+\- Các hành vi focus do người dùng chủ động vẫn phải giữ:\
+&#x20; submit lỗi đưa tới trường lỗi phù hợp; mở dialog quản lý focus;\
+&#x20; đóng dialog trả focus; đóng ghi chú/album trả focus về điều khiển phù hợp.\
+\- Nếu cần sửa shared layout/focus handler, được sửa trong phạm vi nền chung\
+&#x20; của Vinh ở giai đoạn frontend. Nêu tác động và kiểm lại những route đã có.\
+&#x20; Không chỉ sửa CSS để giấu triệu chứng mà giữ nguyên việc tự cướp focus.\
+4\\. Dữ liệu và tài nguyên\\\
+\\\
+Catalogue hiện có thể chưa đủ video/slideshow/album metadata.\\\
+Rà rõ nhu cầu: video/poster, nhóm/chủ đề album, liên kết service/package,\\\
+cặp ảnh slideshow, ghi chú, bìa, thứ tự ảnh/trang và thông tin ảnh.\\\
+\\\
+Không tự thêm schema trực tiếp trong component.\\\
+Không tự biến một danh sách ba ảnh thành nội dung album PA02 đã hoàn chỉnh.\\\
+Không dùng ảnh lặp chỉ để lấp đầy các trang mà không ghi rõ.\\\
+\\\
+Ưu tiên asset PA02 hiện có khi đủ nguồn/quyền dùng.\\\
+Ảnh người phải kiểm quyền trước dùng; trường hợp chưa đủ căn cứ, báo rõ\\\
+asset cần thay nhưng giữ thiết kế và cơ chế tương tác.\\\
+File ảnh/video/font local/bundled; metadata nghiệp vụ qua API.\\\
+Không hotlink/CDN, không import seed JSON vào frontend.\\\
+\\\
+UI state như album đang mở, trang đang xem, dialog và video tạm dừng\\\
+được quản lý bằng state/hook React.\\\
+Business state như hội thoại, request và proposal vẫn từ API.\\\
+Không chạy nguyên script PA02 sửa DOM trên cây React; chuyển hành vi\\\
+sang component/hook, cleanup observer/listener và hủy animation khi cần.\\\
+\\\
+5\\. Kiểm thử và điều kiện hoàn thành\\\
+\\\
+So sánh PA02/PA03 ở cùng viewport và cùng vị trí cuộn:\\\
+\\- Header/hero/video.\\\
+\\- Slideshow + ba thẻ gói.\\\
+\\- Kệ album đóng, album mở và từng lượt trang.\\\
+\\- Tư vấn/footer/chat.\\\
+\\\
+Lưu ảnh đối chiếu thật và checklist từng tương tác đã kiểm.\\\
+Có thể chấp nhận khác nội dung do API/auth, nhưng phải ghi lý do;\\\
+không tự thay bố cục chính hoặc bỏ tương tác đã nêu.\\\
+\\\
+Kiểm:\\\
+\\- 360/768/1280, breakpoint1024, không tràn ngang, logo/menu/text không vỡ.\\\
+\\- Video: viewport/tab/dialog/user pause/reduced motion/error.\\\
+\\- Slideshow: trước/sau/thumbnail/keyboard/flip note.\\\
+\\- Album: chọn/đóng/đổi nhanh, lật đúng chiều, giới hạn trang, chiều cao,\\\
+&#x20; hash/Back nếu dùng và reduced motion.\\\
+\\- Dialog: keyboard/Escape/focus return.\\\
+\\- CTA: đúng gói qua login và chat, không mất ngữ cảnh.\\\
+\\- Normal/slow/error/empty, cả nested lists, Retry không spam.\\\
+\\- G2 regression: 5accounts/4roles, logout/F5/Back/Forbidden.\\\
+\\- Build/preview, local assets và HTML đã render bằng W3C.\\
+\- Focus khi mở trang:\
+&#x20; \+ Mở trang chủ trong tab mới và nhấn F5: tiêu đề hero không tự nhận focus,\
+&#x20;   không xuất hiện khung đen lớn ngay khi người dùng chưa thao tác.\
+&#x20; \+ Thử cả chưa đăng nhập và có token cần khôi phục; loading/auth/API hoàn tất\
+&#x20;   không tự đổi focus hoặc làm trang nhảy về đầu.\
+&#x20; \+ Chuyển route bằng bàn phím và chuột: nội dung mới được truy cập đúng,\
+&#x20;   không giữ focus trên phần tử đã bị gỡ và không cướp focus khi nhập liệu.\
+&#x20; \+ Dùng Tab: skip link, menu, CTA, form và điều khiển album có dấu focus rõ.\
+&#x20; \+ Mở URL có hash và bấm liên kết tới gói/album/chat: tới đúng phần đích,\
+&#x20;   không bị focus handler chung kéo ngược lên hero.\
+&#x20; \+ Submit form lỗi, mở/đóng dialog, lật ghi chú và đóng album:\
+&#x20;   focus vẫn được chuyển/trả đúng vị trí.\
+&#x20; \+ Kiểm lại login/logout, F5/Back và các role home sau khi sửa shared layout.\
+\- Lưu ảnh trang chủ ngay sau lần mở đầu, trước thao tác bàn phím/chuột,\
+&#x20; và evidence kiểm focus bằng bàn phím. Không dùng ảnh đã click ra ngoài\
+&#x20; để chứng minh lỗi tự focus ban đầu đã được sửa.\
+\\\
+Không ghi PASS dựa trên việc component tồn tại hoặc animation có khai báo.\\\
+Phân biệt đọc code, kiểm browser thật, fixture UI và API thật.\\\
+Phần chưa chạy phải ghi NOT RUN.\\\
+\\\
+6\\. Hồ sơ và bàn giao\\\
+\\\
+Cập nhật DESIGN.md phần PA03 và đặc tả phù hợp để ghi:\\\
+“Giữ toàn bộ bố cục và các tương tác trình bày của index PA02 theo\\\
+yêu cầu trực tiếp của Vinh”, kèm các thay đổi bắt buộc bởi auth/API.\\\
+Không sửa lịch sử PA02 hoặc ghi Nguyên/Tân đã duyệt khi chưa có thật.\\\
+\\\
+Ghi đúng một entry root brief.md cho toàn message thực tế này,\\\
+nguyên văn và timestamp Việt Nam thật; giữ mọi entry trước.\\\
+Thêm entry thật dưới PA#3 trong AI-LOG.md: Asked/Kept/Changed/Rejected/Checks.\\\
+Không bịa review, PASS, điểm hoặc quyết định PO.\\\
+\\\
+Cuối mỗi giai đoạn báo:\\\
+\\- File thực sự thay đổi và Git HEAD mốc.\\\
+\\- UI/tương tác nào đã chuyển, phần nào còn thiếu.\\\
+\\- Checks đã chạy, kết quả và evidence.\\\
+\\- Contract/data/peer blocker cụ thể.\\\
+\\- Tên commit đề nghị và việc tôi cần tự kiểm.\\\
+\\\
+Không tự thao tác Git. Dừng tại checkpoint cần tôi commit;\\\
+không viết consumer trước commit contract tương ứng.
+```
+
+
+<a id="pa3-m01-index-pa02-c1-continue"></a>
+
+### 2026-12-02T13:42:21.768+07:00 — Lê Thái Vinh — 24120157 — M01 — INDEX-PA02-C1 tiếp tục
+
+```text
+Tiếp tục công việc
+
+```
