@@ -1,6 +1,8 @@
 # FRONTEND — GradStudio PA03
 
-P08 ngày02/12/2026: frontend Customer chat/request và phản hồi proposal đã có source theo contract Nguyên
+INDEX-PA02-F3 ngày02/12/2026: G1 đã chuyển header/hero/video, Polaroid, kệ album/lật sách/dialog/tư vấn/footer và inline chat theo PA02; metadata từ API đã commit. Initial/F5 không tự focus hero. [Report hiện tại](checks/pa3/vinh/index-pa02-frontend/report.md).
+
+P08 (lịch sử) ngày02/12/2026: frontend Customer chat/request và phản hồi proposal đã có source theo contract Nguyên
 `ad1405a4a3bd8a994aa6198415a6468e9e88a2da` (remote, PR28 open/unmerged). Đây là mốc tạm, không approval nhóm.
 **G3 HTTP thật/two-sided Admin: NOT RUN** — checkout chưa có contract03/handler/seed
 M02; mock hiện trả404 chat. UI fixture checks không thay nghiệm thu backend tích hợp.
@@ -70,7 +72,8 @@ client nhận user/role từ API, không từ URL hoặc token đã tách chuỗ
 
 | Browser route | Role | G | Endpoints | Seed / điều kiện |
 | --- | --- | --- | --- | --- |
-| / | Public, mọi role | G1/P06 | GET /api/catalogue; /auth/me nếu có token lưu | catalogue seed; đủ studio/services/packages/extras/photos/reviews/process |
+| / | Public, mọi role | G1/INDEX-PA02-F3 | GET /api/catalogue; /auth/me nếu có token lưu | catalogue seed; đủ studio/services/packages/extras/photos/reviews/process |
+| /?packageId=graduation-premium&conversationId=conv-linh-01#chat | Public shell; nội dung chat chỉ customer sở hữu | G1/G3/CustomerG6 frontend | GET catalogue, GET conversations/detail, POST messages/decision theo cùng chatApi | package API qua login; conversationId sau mở/tạo thật hoặc conv-linh-01 sau M02 bàn giao. Hiện HTTP404+Retry, draft giữ; không lấy IDs fixture làm seed. |
 | /sign-in | Public | G2 | POST /api/auth/login; GET /api/auth/me khi khôi phục | 5 demo accounts; đã login thì về role home hoặc returnTo nội bộ |
 | /customer | customer | G2 home | GET /api/auth/me khi restore | customer-linh; link tới /customer/chat; backend chat còn thiếu |
 | /customer/chat | customer | G3 frontend | GET/POST /api/conversations; GET /api/catalogue | Có UI/source; chat API404 hiện tại. Mở mới bằng text hoặc booking_request, danh mục API. |
@@ -121,18 +124,9 @@ license; [asset sources](client/public/shared/ASSET-SOURCES.md). Mock vẫn buil
 
 ## 7. Not done
 
-- INDEX-PA02-M2: contractpresentation đã commit tại61b508617b5d5102b662293050bfb77acaad2657.
-  Mock/seed nay trả27ảnh/video/3cặpPolaroid/3album theo đúngcontract; HTTP7ca +
-  unitnested1ca,checker9auth/2catalogue đạt. **Mock chưa commit; frontend chưa
-  chuyển UI**, vẫn còn initialfocusH1 và26assetcopy /shared/ cần làm ở lượtUI.
-  [Report mock](checks/pa3/vinh/index-pa02-mock/report.md). Dừng để Vinh commitmock
-  trướcconsumer theo [bảng đối chiếu/kế hoạch](docs/design/services-pa03.md).
-  Ảnh/checks C1 chỉ là baseline trước sửa, không evidence UI đã chuyển xong.
-
-- G1 public catalogue đã đọc đủ studio/services/packages/extras/photos/reviews/process
-  từ API. CTA tư vấn nay tới /customer/chat, giữ packageId qua sign-in/returnTo;
-  CustomerG3/G6 đã viết frontend nhưng thiếu API handler M02; G6 còn thiếu API tên nhân sự/phòng cho Customer.
-  Không tự dựng video/album nhiều trang PA02 vì contract chưa có metadata đó.
+- INDEX-PA02-F3: contract61b5086 và mock10a6f1a đã commit trước frontend. Source UI/tương tác PA02 và26asset copies mới đã có; build/preview, unit30/30, browser9 nhóm/76measurements tại360/768/1024/1280, extended6 nhóm và empty-spread regression đạt. Ảnh/evidence ở [report F3](checks/pa3/vinh/index-pa02-frontend/report.md). Chưa có commit frontend: Vinh tự review/commit Desktop.
+- W3C Nu cho DOM hiện tại NOT RUN do HTTP429; chưa nhận0errors. Native tab-hidden headless không tạo được document.hidden=true, kiểm event fixture riêng; cần kiểm tab thật. Native zoom200%, screen reader/browser khácChrome NOT RUN.
+- G1 đọc metadata API cho video/27ảnh/3slideshow/3album, extras/reviews/process. CTA tư vấn hiện inline ở /#chat, giữ packageId qua sign-in; routes /customer/chat vẫn hoạt động trực tiếp. G3/G6 frontend dùng chung, nhưng thiếu M02 handler; CustomerG6 vẫn thiếu tên nhân sự/phòng từ API. Không nghiệm thu chat hai phía hoặc ba gói tích hợp từ UI fixtures.
 - Home G2 của admin/staff/superadmin chỉ có thông tin user + navigation thật;
   các feature M02/M03/G4–G11 chưa source local, không dựng thay đồng đội.
 - Full API/checker toàn index và shared-state xuyên ba gói: NOT RUN. Giữ findings

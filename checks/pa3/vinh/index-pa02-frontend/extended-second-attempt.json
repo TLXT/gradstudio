@@ -1,0 +1,54 @@
+{
+  "recordedAtUtc": "2026-12-02T07:35:56.816Z",
+  "cases": [
+    {
+      "name": "LIVE auth restoration and delayed real catalogue do not steal focus/scroll/draft",
+      "result": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(Math.abs(await p.evaluate(()=>scrollY)-before)<3)\n\n    at file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/extended.mjs:23:503\n    at async check (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/extended.mjs:14:39)\n    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/extended.mjs:21:3\n    at async using (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser-utils.mjs:25:315)\n    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/extended.mjs:15:1"
+    }
+  ],
+  "fixtures": [],
+  "observations": [
+    {
+      "test": "auth-restore",
+      "active": "Chat với studio ",
+      "scrollY": 200
+    }
+  ],
+  "logs": [
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/conversations 404"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/conversations 404"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    }
+  ],
+  "pageErrors": [
+    "Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+    "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  ],
+  "external": [],
+  "scope": "Real API auth/catalogue + explicitly labelled nested/chat/browser-fault fixtures; no real M02 integration"
+}

@@ -1,0 +1,242 @@
+{
+  "recordedAtUtc": "2026-12-02T07:25:36.123Z",
+  "baseHEAD": "10a6f1af5e79d01c890f8782712edb3fdb495dc6",
+  "cases": [
+    {
+      "name": "LIVE initial/F5 no hero focus; skip link/hash/keyboard route focus",
+      "result": "PASS"
+    },
+    {
+      "name": "LIVE PA02/PA03 comparisons360/768/1024/1280, header hero slideshow cards shelf footer chat",
+      "result": "FAIL",
+      "error": "Error: UNKNOWN: unknown error, open 'D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\index-pa02-frontend\\pa02-1024-initial.png'\n    at async open (node:internal/fs/promises:640:25)\n    at async Object.writeFile (node:internal/fs/promises:1253:14)\n    at async _Page.screenshot (C:\\Users\\Lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules\\playwright-core\\lib\\coreBundle.js:61393:11)\n    at async shot (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:14:32)\n    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:36:125\n    at async check (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:13:36)\n    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:32:3\n    at async using (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser-utils.mjs:25:315)\n    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:24:1"
+    }
+  ],
+  "matrix": [
+    {
+      "label": "normal-home",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "offers",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "shelf",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "consultation",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "footer",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "chat",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "normal-home",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "offers",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "shelf",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "consultation",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "footer",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "chat",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    },
+    {
+      "label": "normal-home",
+      "width": 1024,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "lang": "vi",
+      "active": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "badInputs": [],
+      "tiny": [],
+      "brokenVisible": []
+    }
+  ],
+  "motionFrames": [],
+  "fixtureRequests": [],
+  "logs": [
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    }
+  ],
+  "external": [],
+  "pageErrors": [],
+  "notRun": [
+    "Real chat/proposal/Admin HTTP: missing M02 handler",
+    "Native zoom200/screen reader/other browsers"
+  ]
+}

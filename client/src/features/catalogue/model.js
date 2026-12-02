@@ -41,5 +41,37 @@ export function validateCatalogue(data) {
     object(review); for (const key of ['id', 'authorName', 'text']) string(review[key]);
     if (!Number.isInteger(review.rating) || review.rating < 1 || review.rating > 5 || typeof review.isDemo !== 'boolean') fail();
   }
-  array(data.shootTypes); return data;
+  array(data.shootTypes);
+  const presentation = object(data.presentation);
+  const nullableString = value => { if (value !== null) string(value); };
+  if (presentation.heroVideo !== null) {
+    const video = object(presentation.heroVideo);
+    for (const key of ['id', 'posterAlt', 'licenseName']) string(video[key]);
+    if (!localPhotoPath(video.src) || !localPhotoPath(video.posterSrc) || video.mimeType !== 'video/mp4') fail();
+    for (const key of ['width', 'height', 'posterWidth', 'posterHeight']) if (!Number.isInteger(video[key]) || video[key] < 1 || video[key] > 16384) fail();
+    if (!Number.isFinite(video.durationSeconds) || video.durationSeconds <= 0 || video.durationSeconds > 600) fail();
+    array(video.sourcePhotoIds).forEach(string); nullableString(video.creator);
+    webLink(video.provenanceUrl); webLink(video.licenseUrl);
+  }
+  for (const service of data.services) for (const item of service.packages) {
+    nullableString(item.coverPhotoId); string(item.eyebrow); string(item.description);
+  }
+  for (const slide of array(presentation.slides)) {
+    object(slide); for (const key of ['id', 'title', 'serviceId', 'packageId', 'albumId', 'mainPhotoId', 'companionPhotoId']) string(slide[key]);
+    object(slide.note); string(slide.note.title); string(slide.note.body);
+  }
+  for (const album of array(presentation.albums)) {
+    object(album); for (const key of ['id', 'title', 'serviceId', 'packageId', 'coverPhotoId']) string(album[key]);
+    for (const spread of array(album.spreads)) {
+      object(spread); string(spread.id);
+      const pages = array(spread.pages); if (pages.length !== 0 && pages.length !== 2) fail();
+      for (const page of pages) {
+        object(page); string(page.id); nullableString(page.title); nullableString(page.body);
+        if (!['intro', 'featured', 'pair-stacked', 'pair-side-by-side'].includes(page.layout)) fail();
+        const ids = array(page.photoIds); ids.forEach(string);
+        if (ids.length > (page.layout === 'intro' ? 0 : page.layout === 'featured' ? 1 : 2)) fail();
+      }
+    }
+  }
+  return data;
 }

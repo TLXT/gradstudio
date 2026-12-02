@@ -1217,3 +1217,19 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Review:** Agentread-only assertions/projectedJSON/hash/ref không finding,
   đọc suiteoutputs không rerun. [Handoff](docs/handoffs/vinh.md#pa3-m01-index-pa02-m2).
   Dừng để Vinh tự kiểm/commitmock; không bắt đầu frontend hoặc tự thao tácGit.
+
+
+<a id="pa3-m01-index-pa02-f3"></a>
+
+### INDEX-PA02-F3 — Lê Thái Vinh — 24120157 — M01 / #25
+
+- **Thời gian yêu cầu:** 2026-12-02T14:02:21.786+07:00, Việt Nam; thời điểm thực hiện và kiểm thật có trong các artifact UTC. Không suy đoán thời điểm gửi.
+- **Tool:** Codex, PowerShell, apply_patch, Node built-ins, npm build đã được phép, Playwright/Chrome ngoài repo, Python stdlib/W3C Nu; agent review chỉ đọc. Không cài dependency hoặc thao tác Git ghi.
+- **Asked:** [Nguyên văn toàn message thực tế](brief.md#pa3-m01-index-pa02-f3), frontend giữ UI/tương tác index PA02 theo đặc tả; sửa focus, dùng API đã commit và giữ phạm vi ownership.
+- **Kept:** PA02/source/assets gốc và log cũ; một AuthContext/API client; contract `61b508617b5d5102b662293050bfb77acaad2657`, mock `10a6f1af5e79d01c890f8782712edb3fdb495dc6` đã có commit riêng trước consumer. Không sửa docs/api/, mock/, dependency/lockfile/router registry/auth hoặc resource đồng đội.
+- **Changed:** Home shell PA02, hero/video local, slideshow hai Polaroid/ghi chú, shelf/cover/book/leaf/dialog, cards/tư vấn/footer, extras/reviews và inline chat tái dùng P07/P08. Tách route focus khỏi auth/data. Copy đúng byte 24 ảnh + video/poster mới; 3 ảnh cũ giữ nguyên; build lại dist. Handoff/FRONTEND/DESIGN/đặc tả/README và evidence cập nhật thật.
+- **Rejected:** Chưa có phản hồi từ chối của đồng đội được ghi nhận. Không fake role/chat, fallback business data, consumer sửa mock/contract, điểm/Done/PO hoặc peer approval giả. Agent review không thay review Nguyên/Tân.
+- **Checks:** Unit 30/30, build exit0; browser 9 nhóm, 76 phép đo tại360/768/1024/1280, 36 album/spread states, 4 mode API thật/G2 5accounts4roles/F5/Back/Forbidden/hash/skip/draft/Retry. Extended6 nhóm phân rõ nested/chat fixtures và real auth/catalogue; không pageerror hoặc external request ở hai suite cuối. Regression empty-spread RED→GREEN; 12 ảnh lấy mẫu timeline WAAPI thật, không gọi đó là phát liên tục. Đã sửa loading ảnh làm đổi chiều cao sách, ref cha chưa mount khi mở, empty-spread khóa nút, selector bìa qua wrapper và heading inline. Header dành trước vùng account để auth restore không đổi chiều cao. [Report/lệnh](checks/pa3/vinh/index-pa02-frontend/report.md).
+- **Giới hạn:** W3C rendered DOM NOT RUN do HTTP429 ngay request đầu, dừng phần còn lại. Native tab-hidden headless NOT RUN; kiểm visibility event fixture được ghi riêng. Native zoom200%, screen reader, browser khác Chrome NOT RUN. M02/M03 không có handler/source local: chat/proposal HTTP hai phía/G11/booking/payment/jobs/gallery/full checker NOT RUN; chat fixture không thay tích hợp. Customer G6 tên nhân sự/phòng vẫn chờ owner.
+- **Quyết định tạm:** Home có shell riêng ngoài main để giữ vị trí header/footer/chat; route khác dùng shell cũ. Embedded/direct chat cùng component, không store thứ hai. Giữ hai link auth đủ44px nên reserve account88px; điều chỉnh khoảng Polaroid tránh đè caption; rỗng giữ empty-state thay nội dung PA02 hardcode. Cần Vinh/Nguyên/Tân review sau, chưa nói đồng đội đã duyệt.
+- **Review:** Agent chỉ đọc tìm2P2 (empty spread/selector bìa), đã sửa và retest; ghi chú heading inline đã sửa. Dừng sau frontend để Vinh tự kiểm và tự commit qua Desktop; không commit/push/merge/đổi nhánh/Gitconfig.

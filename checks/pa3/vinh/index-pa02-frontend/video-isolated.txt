@@ -1,0 +1,1 @@
+PASS LIVE video viewport/user pause/tab/dialog/reduced motion; media blocked/error are isolated browser fault cases

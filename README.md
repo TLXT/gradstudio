@@ -2,6 +2,10 @@
 
 ## PA03 — G1/G2, frontend Customer chat/proposal P07–P08 và mock M01
 
+INDEX-PA02-F3 đã đưa bố cục/tương tác index PA02 vào React: hero/video local,
+Polaroid, kệ album/lật trang/dialog, tư vấn/footer và inline chat; sửa initial/F5
+không tự focus hero. [Report/ảnh/giới hạn kiểm](checks/pa3/vinh/index-pa02-frontend/report.md).
+
 P06 đã có G1 công khai: studio/services/packages/extras/photos/reviews từ API,
 loading/error Retry/empty cả nested lists. P05 G2/login/home bốn roles được giữ;
 frontend chat/request P07 đã có nhưng handler Nguyên chưa checkout nên HTTP chat404,
@@ -36,8 +40,8 @@ Tài khoản/route thực và giới hạn: [FRONTEND](FRONTEND.md). Check G2:
 `npm --prefix client test`; [báo cáo P05](checks/pa3/vinh/p05-report.md) ghi commands,
 runtime, 4 modes, browser/widths, W3C rendered HTML và phần NOT RUN.
 G1 checks/evidence: [báo cáo P06](checks/pa3/vinh/p06-report.md),
-[handoff P06](docs/handoffs/vinh.md#pa3-m01-p06). CTA tư vấn mở /customer/chat,
-giữ gói qua đăng nhập rồi quay lại. [P07 report](checks/pa3/vinh/p07-report.md)
+[handoff P06](docs/handoffs/vinh.md#pa3-m01-p06). CTA tư vấn hiện mở /?packageId=…#chat,
+giữ gói qua đăng nhập rồi quay lại; /customer/chat vẫn có để mở trực tiếp. [P07 report](checks/pa3/vinh/p07-report.md)
 tách UI fixture checks và HTTP thật; cần Nguyên bàn giao handler/seed trước chạy G3.
 [P08 report](checks/pa3/vinh/p08-report.md): proposal decision UI có accept/decline,
 không tự tạo booking/giữ lịch. HTTP G6/Admin NOT RUN, W3C bị429; cần retest sau tích hợp.

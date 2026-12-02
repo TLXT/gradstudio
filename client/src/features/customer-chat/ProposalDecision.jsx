@@ -5,7 +5,8 @@ import { canRespond, proposalLabels } from './proposals.js';
 import ResourceState from './ResourceState.jsx';
 import ProposalSummary from './ProposalSummary.jsx';
 
-export default function ProposalDecision({ conversationId, resource, catalogue }) {
+export default function ProposalDecision({ conversationId, resource, catalogue, headingLevel = 2 }) {
+  const Heading = headingLevel === 4 ? 'h4' : 'h2', ProposalHeading = headingLevel === 4 ? 'h5' : 'h3';
   const [pending, setPending] = useState(null), [error, setError] = useState(null), [receipt, setReceipt] = useState('');
   const lock = useRef(false), controller = useRef(null), waiting = useRef(null), latest = useRef(resource), feedback = useRef(null);
   latest.current = resource;
@@ -39,7 +40,7 @@ export default function ProposalDecision({ conversationId, resource, catalogue }
     }
   }
   return <section className="customer-chat-proposal" aria-labelledby="proposal-section-title">
-    <h2 id="proposal-section-title">Đề xuất lịch hiện tại</h2>
+    <Heading id="proposal-section-title">Đề xuất lịch hiện tại</Heading>
     {(error || receipt) && <div ref={feedback} className={`state${error ? ' state--error' : ''}`} role={error ? 'alert' : 'status'} tabIndex={-1}>
       <p>{error ? error.message : receipt}</p>
       {error?.status === 409 && <p>Đề xuất đã thay đổi hoặc có phản hồi khác. Đang tải trạng thái mới; chưa ghi nhận lựa chọn này thành công.</p>}
@@ -48,9 +49,9 @@ export default function ProposalDecision({ conversationId, resource, catalogue }
     <ResourceState resource={resource}>{conversation => {
       const proposal = conversation.activeProposal;
       if (!proposal) return <EmptyState>Studio chưa gửi đề xuất lịch.</EmptyState>;
-      return <article className="paper" aria-labelledby="active-proposal-title"><h3 id="active-proposal-title">Đề xuất {proposal.id}</h3>
+      return <article className="paper" aria-labelledby="active-proposal-title"><ProposalHeading id="active-proposal-title">Đề xuất {proposal.id}</ProposalHeading>
         <p className="customer-chat-proposal-status">{proposalLabels[proposal.status]}</p>
-        <ProposalSummary conversation={conversation} catalogue={catalogue} />
+        <ProposalSummary conversation={conversation} catalogue={catalogue} headingLevel={headingLevel === 4 ? 6 : 4} />
         <p>Đồng ý đề xuất chưa giữ lịch và không tự tạo booking. Lịch chỉ được giữ sau khi cọc thành công và tài nguyên được kiểm tra lại.</p>
         {canRespond(conversation) ? <fieldset disabled={!!pending} aria-busy={!!pending} aria-describedby={error?.fieldErrors?.decision ? 'proposal-decision-error' : undefined}>
           <legend>Phản hồi của bạn</legend><div className="customer-chat-proposal-actions">

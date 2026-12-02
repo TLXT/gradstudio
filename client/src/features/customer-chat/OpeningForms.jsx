@@ -7,16 +7,17 @@ import { conversationPath } from './paths.js';
 import ResourceState from './ResourceState.jsx';
 
 const blank = () => ({ packageId: '', text: '', shootTypeId: '', preferredDate: '', preferredTime: '', extraIds: [] });
-function OpeningForm({ mode, catalogue, busy, onCreate, initialPackage }) {
+function OpeningForm({ mode, catalogue, busy, onCreate, initialPackage, headingLevel }) {
+  const Heading = headingLevel === 3 ? 'h3' : 'h2';
   const [draft, setDraft] = useState(blank), [errors, setErrors] = useState({}), [error, setError] = useState('');
   const tried = useRef(false), summary = useRef(null);
   const prefix = `opening-${mode}`;
   const prefilled = useRef(false);
   const [packageResolved, setPackageResolved] = useState(!initialPackage);
-  const intentPending = !!initialPackage && !packageResolved;
+  const intentPending = !!initialPackage && (!packageResolved || prefilled.current !== initialPackage);
   useEffect(() => {
-    if (catalogue.status !== 'ready' || prefilled.current) return;
-    prefilled.current = true;
+    if (catalogue.status !== 'ready' || prefilled.current === initialPackage) return;
+    prefilled.current = initialPackage;
     const packageId = preselectedPackage(initialPackage, catalogue.data);
     if (packageId) setDraft(previous => ({ ...previous, packageId }));
     setPackageResolved(true);
@@ -41,7 +42,7 @@ function OpeningForm({ mode, catalogue, busy, onCreate, initialPackage }) {
   const packages = catalogue.data?.services.flatMap(service => service.packages) ?? [];
   const booking = mode === 'booking_request';
   return <section className="paper customer-chat-form" aria-labelledby={`${prefix}-title`}>
-    <h2 id={`${prefix}-title`}>{booking ? 'Yêu cầu đặt chụp mới' : 'Mở cuộc trò chuyện mới'}</h2>
+    <Heading id={`${prefix}-title`}>{booking ? 'Yêu cầu đặt chụp mới' : 'Mở cuộc trò chuyện mới'}</Heading>
     <form onSubmit={submit} noValidate aria-busy={busy}>
       <fieldset disabled={busy}>
         <legend className="visually-hidden">{booking ? 'Thông tin yêu cầu chụp' : 'Thông tin cuộc trò chuyện'}</legend>
@@ -71,15 +72,15 @@ function OpeningForm({ mode, catalogue, busy, onCreate, initialPackage }) {
     </form>
   </section>;
 }
-export default function OpeningForms({ catalogue }) {
+export default function OpeningForms({ catalogue, onCreated, headingLevel = 2 }) {
   const [busy, setBusy] = useState(false), lock = useRef(false), controller = useRef(null);
   const navigate = useNavigate();
   const [query] = useSearchParams();
   useEffect(() => () => controller.current?.abort(), []);
   async function create(body) {
     if (lock.current) return; lock.current = true; setBusy(true); controller.current = new AbortController();
-    try { const result = await chatApi.create(body, controller.current.signal); if (!controller.current.signal.aborted) navigate(conversationPath(result.id)); }
+    try { const result = await chatApi.create(body, controller.current.signal); if (!controller.current.signal.aborted) { if (onCreated) onCreated(result); else navigate(conversationPath(result.id)); } }
     finally { lock.current = false; if (!controller.current.signal.aborted) setBusy(false); }
   }
-  return <div className="customer-chat-opening-forms"><OpeningForm mode="text" catalogue={catalogue} busy={busy} onCreate={create} initialPackage={query.get('packageId')} /><OpeningForm mode="booking_request" catalogue={catalogue} busy={busy} onCreate={create} initialPackage={query.get('packageId')} /></div>;
+  return <div className="customer-chat-opening-forms"><OpeningForm mode="text" catalogue={catalogue} busy={busy} onCreate={create} initialPackage={query.get('packageId')} headingLevel={headingLevel} /><OpeningForm mode="booking_request" catalogue={catalogue} busy={busy} onCreate={create} initialPackage={query.get('packageId')} headingLevel={headingLevel} /></div>;
 }

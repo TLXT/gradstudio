@@ -1,0 +1,9 @@
+PASS LIVE initial/F5 no hero focus; skip link/hash/keyboard route focus
+PASS LIVE PA02/PA03 comparisons360/768/1024/1280, header hero slideshow cards shelf footer chat
+PASS LIVE slideshow pair/thumbnail/keyboard/note flip Escape and correct album link
+AssertionError [ERR_ASSERTION]: [680.6875,590.375,590.375]
+    at file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:62:13
+    at async check (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:13:36)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:52:3
+    at async using (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser-utils.mjs:25:315)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser.mjs:24:1

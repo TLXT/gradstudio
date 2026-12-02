@@ -1,0 +1,34 @@
+initial {
+  paused: false,
+  ready: 1,
+  hidden: false,
+  scrollY: 0,
+  rect: { top: 103, bottom: 850, height: 747 },
+  button: 'Tạm dừng video nền'
+}
+before play {
+  paused: true,
+  ready: 4,
+  hidden: false,
+  scrollY: 0,
+  rect: { top: 103, bottom: 850, height: 747 },
+  button: 'Phát video nền'
+}
+after play {
+  paused: false,
+  ready: 4,
+  hidden: false,
+  scrollY: 0,
+  rect: { top: 103, bottom: 850, height: 747 },
+  button: 'Tạm dừng video nền'
+}
+before auth {
+  scrollY: 200,
+  active: '<a class="services-text-link" href="#chat">Chat với studio <svg class="services-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11a8 8 0 0 1-8 8H6l-4 3 1-7a8 8 0 1 1 18-4Z"></path><path d="M7 10h10m-10 4h6"></path></svg></a>',
+  header: 103
+}
+after auth {
+  scrollY: 234,
+  active: '<a class="services-text-link" href="#chat">Chat với studio <svg class="services-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11a8 8 0 0 1-8 8H6l-4 3 1-7a8 8 0 1 1 18-4Z"></path><path d="M7 10h10m-10 4h6"></path></svg></a>',
+  header: 137
+}

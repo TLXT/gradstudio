@@ -2149,3 +2149,74 @@ Cuối lượt báo file thay đổi, HEAD, checks và kết quả, phần còn 
 việc tôi cần kiểm và tên commit đề nghị. Dừng để tôi tự commit mock.
 
 ```
+
+
+<a id="pa3-m01-index-pa02-f3"></a>
+
+### INDEX-PA02-F3 — Lê Thái Vinh — 24120157 — M01 / #25
+
+Thời gian message thực tế: 2026-12-02T14:02:21.786+07:00 (UTC+07:00, Việt Nam), lấy từ session event.
+HEAD trước sửa: `10a6f1af5e79d01c890f8782712edb3fdb495dc6`, status/diff sạch.
+
+```text
+Tôi là Lê Thái Vinh — 24120157 — M01 / issue #25.\
+Repo: D:\Downloads\pa\gradstudio.\
+\
+Tiếp tục chuyển trang dịch vụ PA03 sang UI và tương tác index.html PA02\
+theo yêu cầu của tôi trong prompt trước và bảng\
+docs/design/services-pa03.md. Lượt này thực hiện frontend.\
+\
+Trước khi sửa:\
+\- Đọc AGENTS.md, git status/diff, ghi HEAD và không ghi đè thay đổi có sẵn.\
+\- Kiểm tra contract metadata và mock tương ứng đã có commit riêng trước\
+&#x20; frontend consumer; báo SHA thực tế. Nếu chưa đủ, báo blocker và dừng\
+&#x20; phần phụ thuộc.\
+\- Không tự commit/push/merge/đổi nhánh/cấu hình Git. Tôi làm Git bằng\
+&#x20; GitHub Desktop.\
+\
+Đọc lại index.html, css/services.css, js/services.js, DESIGN.md,\
+docs/design/services.md, docs/design/services-pa03.md, source catalogue/\
+chat/layout hiện hành và contract đã commit. Xem ảnh đối chiếu baseline.\
+\
+Triển khai đầy đủ UI/tương tác đã thống kê trong services-pa03.md:\
+\- Header và hero PA02, video nền/poster local, phát/tạm dừng và xử lý\
+&#x20; viewport, tab ẩn, dialog, reduced motion và lỗi video.\
+\- Slideshow Polaroid đồng bộ, thumbnails, trước/sau, keyboard, lật\
+&#x20; ghi chú và mở đúng album.\
+\- Kệ album: nhấc/mở/đóng/đổi sách, lật trang hai mặt quanh gáy,\
+&#x20; đúng chiều responsive, xem ảnh lớn bằng dialog và trả focus.\
+\- Bố cục thẻ gói, tư vấn, footer và sự hiện diện khung chat theo PA02;\
+&#x20; kết nối auth/API/chat PA03 hiện có, không dùng hội thoại mẫu hoặc\
+&#x20; link đổi vai demo.\
+\- Giữ extras/reviews và các trạng thái dữ liệu PA03. Business data,\
+&#x20; metadata ảnh/video/album lấy theo contract/API; UI state dùng React.\
+\- Chuyển hành vi sang component/hook React, cleanup listeners/observers/\
+&#x20; animations. Không chạy nguyên script PA02 sửa DOM của React.\
+\
+Điều chỉnh focus:\
+\- Lần đầu mở trang chủ hoặc F5 không tự focus hero và không xuất hiện\
+&#x20; khung đen lớn quanh tiêu đề.\
+\- Khôi phục phiên, auth.status hoặc API tải xong không cướp focus.\
+\- Khi chuyển route, quản lý focus có chủ đích; giữ hash/skip link.\
+\- Giữ focus rõ khi Tab, focus lỗi form, dialog và trả focus sau đóng.\
+&#x20; Không tắt outline toàn cục hoặc chỉ giấu khung bằng CSS.\
+\- Kiểm lại các route đã có vì layout là phần dùng chung.\
+\
+Không sửa docs/api/ hoặc mock/ trong lượt frontend. Không tự thêm\
+dependency, không hotlink, không sửa source PA02 gốc hay làm thay\
+resource Nguyên/Tân. Handler chat thiếu thì giữ lỗi/draft đúng và ghi\
+NOT RUN luồng gửi/nhận thật.\
+\
+So sánh PA02 và PA03 tại 360/768/1280 và breakpoint 1024:\
+hero/video, slideshow/gói, từng trạng thái album, tư vấn/footer/chat.\
+Kiểm keyboard/focus, reduced motion, ảnh local, normal/slow/error/empty,\
+Retry, G2 regression, build/preview và HTML đã render. Lưu ảnh và\
+evidence thật; phân biệt fixture với API thật. Chưa chạy ghi NOT RUN.\
+\
+Cập nhật handoff, FRONTEND, DESIGN/đặc tả khi cần, brief.md và AI-LOG.md\
+theo kết quả thật; giữ lịch sử. Không nhận Nguyên/Tân đã duyệt khi chưa có.\
+\
+Cuối lượt báo file thay đổi, checks/kết quả, phần UI đã chuyển và còn\
+thiếu, blocker, việc tôi tự kiểm và tên commit đề nghị. Dừng sau frontend.
+
+```

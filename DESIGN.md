@@ -102,10 +102,30 @@ API, giữ slot chỉ sau deposit success và resource recheck.
 [Đặc tả PA03 và bảng đối chiếu đã render](docs/design/services-pa03.md) ghi
 nguồn/source differences/ảnh360–768–1280/filemap/checklist. Contract catalogue
 mở rộng presentation trước; chờ Vinh commit rồi mới mock/seed, commitmock rồi
-mới consumer. Giai đoạn hiện tại chỉ tài liệu; chưa chuyển UI hoặc sửa focus.
+mới consumer. Checkpoint frontend INDEX-PA02-F3 đã chuyển UI và sửa focus theo
+contract61b5086/mock10a6f1a có commit riêng; [report và giới hạn kiểm](checks/pa3/vinh/index-pa02-frontend/report.md).
 Focus initial/F5/authrestore/APIready không tự về hero; route thật/skip/hash và
 formerror/dialog/album/note vẫn quản lý focus có chủ đích, không che bằng CSS.
 Đây là yêu cầu Vinh, không ghi đồng đội đã duyệt hoặc tự nhận PO quyết định.
+
+### 6. Triển khai frontend INDEX-PA02-F3 — 02/12/2026
+
+Home dùng header/main/footer/chat riêng để giữ bố cục index PA02; các route
+khác giữ shell chung, auth/API/router không nhân bản. Slideshow/album/ảnh/video
+nhận metadata qua API; state React chỉ quản lý trình bày. Hai mặt lá sách là
+component React, WAAPI chỉ biến đổi hình học; cleanup animation/listener/observer.
+Inline chat tái dùng source P07/P08 và direct routes, không business store mới.
+
+Điều chỉnh có lý do: vùng account dành88px cho hai hành động44px tránh layout
+shift khi restore auth; Polaroid thêm khoảng tránh caption chồng nhau; extras/
+reviews và empty-state quyền lợi thiếu giữ yêu cầu G1/API. Tên gói/caption/note
+giữ đúng API, không dùng nội dung PA02 hardcode để lấp dữ liệu. Không pixel-perfect
+do auth/API/states bổ sung; giữ bố cục và cơ chế tương tác theo yêu cầu Vinh.
+
+Initial/F5 không hash không tự focus hero. Route thật/hash/skip/error/dialog/
+note/album close có focus chủ đích, auth/data refresh không chạy lại focus.
+Native tab-hidden/zoom200% và W3C (429) còn cần kiểm; source review bằng agent
+không thay đồng đội review hoặc PO quyết định. Chi tiết hiện trạng trong đặc tả/handoff.
 
 <a id="lich-su-pa02"></a>
 

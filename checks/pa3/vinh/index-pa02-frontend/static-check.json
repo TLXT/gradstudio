@@ -1,0 +1,57 @@
+{
+  "recordedAtUtc": "2026-12-02T07:50:11.279114+00:00",
+  "checks": [
+    {
+      "name": "HEAD/branch/staging and committed contract-before-mock-before-current-consumer",
+      "result": "PASS",
+      "detail": "10a6f1af5e79d01c890f8782712edb3fdb495dc6"
+    },
+    {
+      "name": "All484baseline files checked; only authorized frontend/docs/evidence/build changed",
+      "result": "PASS",
+      "detail": {
+        "changedTracked": 21,
+        "untracked": 275,
+        "contractMockPA02OldEvidenceUnchanged": true
+      }
+    },
+    {
+      "name": "Old log/handoff/credits byte prefixes and PA02 design/history retained; one exact3107-char prompt",
+      "result": "PASS",
+      "detail": {
+        "timestampVietnam": "2026-12-02T14:02:21.786+07:00",
+        "characters": 3107,
+        "sha256": "51265466be990162981e3126541f7cbf7a1512136e29879c4b22f844162f6b20",
+        "anchor": "pa3-m01-index-pa02-f3"
+      }
+    },
+    {
+      "name": "27photos+MP4+poster byte-identical originals/public/dist; CSScopy exact; FRONTEND seven sections",
+      "result": "PASS",
+      "detail": {
+        "mediaFiles": 29,
+        "newPublicCopies": 26
+      }
+    },
+    {
+      "name": "Final test artifacts and honest429/native-hidden limits",
+      "result": "PASS",
+      "detail": {
+        "unit": 30,
+        "browserGroups": 9,
+        "extendedGroups": 6,
+        "measurements": 76,
+        "sampledLeafFrames": 12,
+        "W3C": "NOT RUN429"
+      }
+    },
+    {
+      "name": "Git diff --check",
+      "result": "PASS",
+      "detail": {
+        "exitCode": 0,
+        "note": "Git config not modified; advisory CRLF output is not a whitespace error"
+      }
+    }
+  ]
+}

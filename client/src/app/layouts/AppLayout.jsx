@@ -1,21 +1,15 @@
-import { useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { roleHome } from '../navigation.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
+import useRouteFocus from '../useRouteFocus.js';
 
 export default function AppLayout() {
   const auth = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const heading = document.querySelector('main h1');
-      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); document.title = `${heading.textContent} — GradStudio`; }
-      if (!location.hash) window.scrollTo(0, 0);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [location.pathname, auth.status]);
+  useRouteFocus();
   function logout() { auth.logout(); navigate('/sign-in', { replace: true }); }
+  if (location.pathname === '/') return <Outlet />;
   return <>
     <a className="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
     <header className="site-header">

@@ -145,3 +145,29 @@ vẫn làfocus cóchủđích. Kiểm rolehome/signin/logout/F5/Back bị ảnhh
 initialfocus. Chưa seed/mock/consumer mới; contract đang chờcommit củaVinh.
 Build/checker4mode schema mới/W3C/animation/taberror/role-regression sau sửa:
 **NOT RUN**. Khảo sát39PNG/source/metadata không chứng minh frontend đã giốngPA02.
+
+
+## Checkpoint hiện tại INDEX-PA02-F3 — frontend — 02/12/2026
+
+Các mục C1 ở trên là baseline trước sửa, không phải trạng thái giao diện hiện tại.
+Contract61b508617b5d5102b662293050bfb77acaad2657 và mock10a6f1af5e79d01c890f8782712edb3fdb495dc6 đã commit riêng trước consumer.
+
+| Phần trong bảng chuyển UI | Triển khai thực tế | Kiểm/evidence hiện tại |
+| --- | --- | --- |
+| Header/hero/video | Symbols/ServicesHeader/Hero/HeroVideo, local MP4/poster; React observer và control | 4widths, initial/F5 screenshots trước input, video real playback/userpause/viewport/dialog/reduced/error. Native tab hidden NOT RUN, event fixture ghi riêng. |
+| Slideshow/gói | StyleSlideshow/ServiceCards, API pairs/thumbs/notes/3gói; keyboard/Escape/albumhash | Browser thật3topics và4widths; empty/single-slide/missingrefs fixtures riêng, không fallback data. |
+| Kệ/sách | AlbumShelf/AlbumBook/AlbumPage/TurningLeaf, lift/cover/2faces/hướng X-Y/stableheight/rapidselection | 3albums×3spreads×4widths=36states;6live motionframes+12paused timeline samples; empty-spread regression RED→GREEN. |
+| Dialog/focus | PhotoDialog native modal/credit/close/Escape/focusreturn; useRouteFocus tách title/route/auth | keyboard/hash/skip/loginerror/restore/draft, delayed catalogue focus giữ. Không outline:none toàn cục. |
+| Tư vấn/footer/chat | Process API, ServicesFooter; InlineCustomerChat tái dùng P07/P08, route trực tiếp giữ | API M01 thật; M02 HTTP404/draft thật; chatcreate/message/accept fixtures không thay backend hai phía. |
+| Extras/reviews/states/assets | DataState/ResourceState cũ, recursive empty từ API,26copies mới hash giữ nguyên nguồn |4mode thật16width-measurements, Retry1GET/no polling; unit30/build75modules. |
+
+[Report/lệnh/evidence](../../checks/pa3/vinh/index-pa02-frontend/report.md) ·
+[Manifest từng file](../../checks/pa3/vinh/index-pa02-frontend/manifest.json) ·
+[Handoff và interface](../handoffs/vinh.md#pa3-m01-index-pa02-f3).
+
+Khác biệt đã ghi: header reserve88px cho auth44px×2, khoảng Polaroid tránh caption
+đè, empty quyền lợi thiếu/nội dung API, extras/reviews và login/chat thật thay demo.
+Không sửa PA02 gốc; không coi mục lịch sử C1/M2 là việc chưa làm của F3.
+W3C Nu rendered DOM NOT RUN do429, không nhận0errors. Native tab/zoom200%,
+screenreader/browser khác Chrome và G3/G6 hai phía cần kiểm tiếp. Chưa có peer
+approval/baseline ba gói/Done; Vinh tự kiểm/commit frontend, không tự thao tácGit.

@@ -1,0 +1,2 @@
+PASS LIVE initial/F5 no hero focus; skip link/hash/keyboard route focus
+ABORTED harness run: incorrect exact heading wait; no completed test claim. Only owned process tree stopped.

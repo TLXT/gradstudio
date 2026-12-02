@@ -1,0 +1,17 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Initial page must not focus the hero before any user action
+    at file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/focus-red.mjs:9:9
+    at async using (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/browser-utils.mjs:25:315)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/index-pa02-frontend/focus-red.mjs:4:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'H1',
+  expected: 'H1',
+  operator: 'notStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.14.1
