@@ -1,0 +1,42 @@
+{
+  "recordedAtUtc": "2026-12-02T08:17:33.774Z",
+  "results": [
+    {
+      "name": "LIVE media currentTime advances with visible viewport",
+      "result": "PASS"
+    },
+    {
+      "name": "LIVE userpause survives out/in; media time stops",
+      "result": "PASS"
+    },
+    {
+      "name": "LIVE existing image-link activation without scroll: dialog pauses video, close resumes",
+      "result": "PASS"
+    },
+    {
+      "name": "LIVE viewport out pauses; viewport in resumes when user did not pause",
+      "result": "PASS"
+    },
+    {
+      "name": "BROWSER_EMULATED_MEDIA reduced motion uses poster, no video src",
+      "result": "PASS"
+    },
+    {
+      "name": "BROWSER_MEDIA_FAULT mp4 aborted then Retry releases fault and real playback recovers",
+      "result": "PASS"
+    }
+  ],
+  "logs": [
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    }
+  ],
+  "pageErrors": [],
+  "external": [],
+  "nativeHiddenTab": "NOT RUN; separate native-browser-probe measured no visibility transition"
+}

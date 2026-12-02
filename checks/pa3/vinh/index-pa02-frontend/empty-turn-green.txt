@@ -1,0 +1,1 @@
+PASS UI_FIXTURE empty first spread can move next/back without a stuck transition

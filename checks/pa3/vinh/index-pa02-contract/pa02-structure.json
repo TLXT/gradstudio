@@ -1,0 +1,393 @@
+{
+  "slides": [
+    {
+      "servicesSlide": "",
+      "servicesCollection": "graduation",
+      "theme": "Tốt nghiệp",
+      "package": "Tốt nghiệp Premium",
+      "note": "Thử áo tốt nghiệp và bó hoa. Chụp chân dung riêng trước, rồi chụp cùng bạn bè ở sân trường.",
+      "photo": "assets/images/pexels-16479971.webp",
+      "companion": "assets/images/pexels-16132529.webp"
+    },
+    {
+      "servicesSlide": "",
+      "servicesCollection": "class",
+      "theme": "Kỷ yếu lớp",
+      "package": "Kỷ yếu lớp",
+      "note": "Chụp cả lớp trước, rồi chia nhóm nhỏ. Cầu thang, hành lang và sân trường là những góc dễ tạo dáng.",
+      "photo": "assets/images/pexels-5905436.webp",
+      "companion": "assets/images/pexels-5588404.webp"
+    },
+    {
+      "servicesSlide": "",
+      "servicesCollection": "portrait",
+      "theme": "Chân dung",
+      "package": "Chân dung / CV",
+      "note": "Chọn vest cho ảnh CV hoặc áo dài cho ảnh lưu niệm. Nền gọn và ánh sáng dịu giúp gương mặt nổi bật.",
+      "photo": "assets/images/pexels-20239591.webp",
+      "companion": "assets/images/pexels-20479949.webp"
+    }
+  ],
+  "albums": [
+    {
+      "id": "gallery-graduation",
+      "theme": "graduation",
+      "title": "Bộ ảnh tốt nghiệp",
+      "spreads": [
+        {
+          "index": 0,
+          "pages": [
+            {
+              "className": "services-gallery-page services-gallery-page--opening",
+              "text": "",
+              "photos": []
+            },
+            {
+              "className": "services-gallery-page",
+              "text": "",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-15005450.webp",
+                  "alt": "Một người mặc áo tốt nghiệp giơ mũ, nhìn từ phía sau.",
+                  "width": 853,
+                  "height": 1280,
+                  "caption": "Khoảnh khắc nâng mũ"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "pages": [
+            {
+              "className": "services-gallery-page services-gallery-page--stacked",
+              "text": "Mũ bay ngày tốt nghiệp\nCùng dự lễ tốt nghiệp",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-1205651.webp",
+                  "alt": "Các tân cử nhân nhìn từ phía sau cùng tung mũ lên cao.",
+                  "width": 1280,
+                  "height": 854,
+                  "caption": "Mũ bay ngày tốt nghiệp"
+                },
+                {
+                  "src": "assets/images/pexels-19501563.webp",
+                  "alt": "Các tân cử nhân đội mũ trong buổi lễ, nhìn từ phía sau.",
+                  "width": 1280,
+                  "height": 852,
+                  "caption": "Cùng dự lễ tốt nghiệp"
+                }
+              ]
+            },
+            {
+              "className": "services-gallery-page services-gallery-page--paired",
+              "text": "Bó hoa ngày nhận bằng\nBước đi ngày nhận bằng",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-16479971.webp",
+                  "alt": "Một người mặc áo tốt nghiệp cầm bó hoa trước tường gạch, nhìn từ phía sau.",
+                  "width": 900,
+                  "height": 1200,
+                  "caption": "Bó hoa ngày nhận bằng"
+                },
+                {
+                  "src": "assets/images/pexels-16132529.webp",
+                  "alt": "Một người mặc lễ phục cầm bằng bước đi, nhìn từ phía sau.",
+                  "width": 600,
+                  "height": 600,
+                  "caption": "Bước đi ngày nhận bằng"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "pages": [
+            {
+              "className": "services-gallery-page services-gallery-page--paired",
+              "text": "",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-7944064.webp",
+                  "alt": "Cận cảnh tay cầm mũ tốt nghiệp và tấm bằng buộc nơ đỏ.",
+                  "width": 680,
+                  "height": 935,
+                  "caption": "Tấm bằng thắt nơ đỏ"
+                },
+                {
+                  "src": "assets/images/pexels-12794087.webp",
+                  "alt": "Mũ tốt nghiệp và bằng cuộn đặt trên nền bê tông.",
+                  "width": 600,
+                  "height": 600,
+                  "caption": "Mũ và bằng tốt nghiệp"
+                }
+              ]
+            },
+            {
+              "className": "services-gallery-page services-gallery-page--paired",
+              "text": "",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-26987551.webp",
+                  "alt": "Một người nâng mũ tốt nghiệp trên lối đi có hàng cây, nhìn từ phía sau.",
+                  "width": 600,
+                  "height": 600,
+                  "caption": "Khoảnh khắc ngoài trời"
+                },
+                {
+                  "src": "assets/images/pexels-7944061.webp",
+                  "alt": "Cận cảnh tay cầm mũ đen và cuộn bằng.",
+                  "width": 600,
+                  "height": 600,
+                  "caption": "Cận cảnh lễ phục"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gallery-class",
+      "theme": "class",
+      "title": "Bộ ảnh kỷ yếu lớp",
+      "spreads": [
+        {
+          "index": 0,
+          "pages": [
+            {
+              "className": "services-gallery-page services-gallery-page--opening",
+              "text": "\n                Album 02\n                Kỷ yếu lớp\n                9 ảnh tham khảo\n              ",
+              "photos": []
+            },
+            {
+              "className": "services-gallery-page",
+              "text": "\n                \n                  \n                    \n                  \n                  Bàn học và ba lô\n                \n              ",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-5905436.webp",
+                  "alt": "Sách vở trên bàn học và ba lô treo trên ghế.",
+                  "width": 900,
+                  "height": 1200,
+                  "caption": "Bàn học và ba lô"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "pages": [
+            {
+              "className": "services-gallery-page services-gallery-page--stacked",
+              "text": "\n                \n                  \n                    \n                  \n                  Hành lang giờ tan lớp\n                \n                \n                  \n                    \n                  \n                  Ánh sáng bên cửa sổ\n                \n              ",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-30520306.webp",
+                  "alt": "Hành lang trường vắng với ánh sáng tự nhiên.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Hành lang giờ tan lớp"
+                },
+                {
+                  "src": "assets/images/pexels-35656174.webp",
+                  "alt": "Lớp học vắng với cửa sổ lớn và những dãy bàn.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Ánh sáng bên cửa sổ"
+                }
+              ]
+            },
+            {
+              "className": "services-gallery-page services-gallery-page--paired",
+              "text": "\n                \n                  \n                    \n                  \n                  Một buổi tự học\n                \n                \n                  \n                    \n                  \n                  Dãy bàn gỗ\n                \n              ",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-5588404.webp",
+                  "alt": "Góc nhìn từ trên cao của người đang viết bên bàn học.",
+                  "width": 600,
+                  "height": 600,
+                  "caption": "Một buổi tự học"
+                },
+                {
+                  "src": "assets/images/pexels-9258380.webp",
+                  "alt": "Những dãy bàn gỗ có sách trong lớp học vắng.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Dãy bàn gỗ"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "pages": [
+            {
+              "className": "services-gallery-page services-gallery-page--paired",
+              "text": "\n                \n                  \n                    \n                  \n                  Góc bàn và bảng trắng\n                \n                \n                  \n                    \n                  \n                  Phòng học và kệ sách\n                \n              ",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-5905618.webp",
+                  "alt": "Bàn học và chiếc ghế có ba lô đặt trước bảng trắng.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Góc bàn và bảng trắng"
+                },
+                {
+                  "src": "assets/images/pexels-6981007.webp",
+                  "alt": "Lớp học trống với kệ sách và các cụm bàn.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Phòng học và kệ sách"
+                }
+              ]
+            },
+            {
+              "className": "services-gallery-page services-gallery-page--paired",
+              "text": "\n                \n                  \n                    \n                  \n                  Bảng xanh cuối lớp\n                \n                \n                  \n                    \n                  \n                  Trang vở trên bàn\n                \n              ",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-36650153.webp",
+                  "alt": "Các dãy bàn gỗ hướng về bảng xanh trong lớp học trống.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Bảng xanh cuối lớp"
+                },
+                {
+                  "src": "assets/images/pexels-6207367.webp",
+                  "alt": "Giấy và bút trên bàn học bằng gỗ.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Trang vở trên bàn"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gallery-portrait",
+      "theme": "portrait",
+      "title": "Bộ ảnh chân dung",
+      "spreads": [
+        {
+          "index": 0,
+          "pages": [
+            {
+              "className": "services-gallery-page services-gallery-page--opening",
+              "text": "\n                Album 03\n                Chân dung\n                9 ảnh tham khảo\n              ",
+              "photos": []
+            },
+            {
+              "className": "services-gallery-page",
+              "text": "\n                \n                  \n                    \n                  \n                  Chỉnh cà vạt trước khi chụp\n                \n              ",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-20239591.webp",
+                  "alt": "Cận cảnh tay chỉnh cà vạt trên áo sơ mi trắng.",
+                  "width": 900,
+                  "height": 1200,
+                  "caption": "Chỉnh cà vạt trước khi chụp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "pages": [
+            {
+              "className": "services-gallery-page services-gallery-page--paired",
+              "text": "\n                \n                  \n                    \n                  \n                  Ánh vàng trong studio\n                \n                \n                  \n                    \n                  \n                  Chuẩn bị ánh sáng\n                \n              ",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-16495457.webp",
+                  "alt": "Studio trống với các chân đèn và ánh sáng vàng.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Ánh vàng trong studio"
+                },
+                {
+                  "src": "assets/images/pexels-33365000.webp",
+                  "alt": "Ghế và đèn chụp ảnh trong studio trống.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Chuẩn bị ánh sáng"
+                }
+              ]
+            },
+            {
+              "className": "services-gallery-page services-gallery-page--paired",
+              "text": "\n                \n                  \n                    \n                  \n                  Chi tiết vest màu be\n                \n                \n                  \n                    \n                  \n                  Ống kính trên bàn\n                \n              ",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-20479949.webp",
+                  "alt": "Cận cảnh tay chỉnh cà vạt và hoa cài trên vest màu be.",
+                  "width": 800,
+                  "height": 1100,
+                  "caption": "Chi tiết vest màu be"
+                },
+                {
+                  "src": "assets/images/pexels-26800055.webp",
+                  "alt": "Một ống kính máy ảnh đặt trên mặt bàn gỗ.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Ống kính trên bàn"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "pages": [
+            {
+              "className": "services-gallery-page services-gallery-page--paired",
+              "text": "\n                \n                  \n                    \n                  \n                  Máy ảnh dưới đèn vàng\n                \n                \n                  \n                    \n                  \n                  Máy ảnh và cuộn phim\n                \n              ",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-18981183.webp",
+                  "alt": "Máy ảnh cổ trên bàn gỗ với đèn chân máy phía sau.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Máy ảnh dưới đèn vàng"
+                },
+                {
+                  "src": "assets/images/pexels-10942081.webp",
+                  "alt": "Máy ảnh phim và hộp phim đặt trên bàn gỗ.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Máy ảnh và cuộn phim"
+                }
+              ]
+            },
+            {
+              "className": "services-gallery-page services-gallery-page--paired",
+              "text": "\n                \n                  \n                    \n                  \n                  Bộ ống kính\n                \n                \n                  \n                    \n                  \n                  Dụng cụ chụp ảnh\n                \n              ",
+              "photos": [
+                {
+                  "src": "assets/images/pexels-4771446.webp",
+                  "alt": "Các ống kính đặt trên bàn gỗ có nắng chiếu.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Bộ ống kính"
+                },
+                {
+                  "src": "assets/images/pexels-30359448.webp",
+                  "alt": "Máy ảnh phim và phụ kiện trên bàn gỗ.",
+                  "width": 0,
+                  "height": 0,
+                  "caption": "Dụng cụ chụp ảnh"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

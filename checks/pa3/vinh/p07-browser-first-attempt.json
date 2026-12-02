@@ -1,0 +1,45 @@
+{
+  "recordedAtUtc": "2026-12-02T05:41:25.938Z",
+  "baseCommit": "f884221677093c8ac28cdb1e60185ef680956a91",
+  "scope": "LIVE M01 auth/catalogue + observed missing chat handler; functional chat results are UI_FIXTURE ONLY",
+  "cases": [
+    {
+      "name": "Regression: package intent cannot submit text before catalogue resolves (UI fixture)",
+      "result": "FAIL",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('section[aria-labelledby=\"opening-text-title\"]').getByLabel('Gói chụp (không bắt buộc)', { exact: true }).locator('option[value=\"graduation-premium\"]') to be visible\u001b[22m\n\u001b[2m    56 × locator resolved to hidden <option value=\"graduation-premium\">Tốt nghiệp Premium</option>\u001b[22m\n\n    at catalogueReady (D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\p07-browser.mjs:111:160)\n    at D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\p07-browser.mjs:122:11\n    at async check (D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\p07-browser.mjs:24:9)\n    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p07-browser.mjs:116:3"
+    }
+  ],
+  "matrix": [],
+  "pageErrors": [],
+  "external": [],
+  "requests": [
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    }
+  ],
+  "fixtureRequests": [
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    }
+  ],
+  "notRun": [
+    "Real HTTP chat create/list/detail/send",
+    "Admin reads shared conversation",
+    "Shared M02 state/handler integration",
+    "Full G3 end-to-end",
+    "Native browser zoom200/AT/otherbrowsers"
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "recordedAtUtc": "2026-12-02T03:46:06.423Z",
+  "node": "v24.14.1",
+  "sourceCommit": "091f4a131e5c0ecb0a31db51659adb8c327fd0d6",
+  "scope": "P04 M01 core/auth/catalogue; role/error metadata checked as core units, not G11/booking integration.",
+  "results": [
+    {
+      "name": "config PORT mặc định 3001, override và mode không hợp lệ",
+      "result": "PASS",
+      "ms": 1
+    },
+    {
+      "name": "5 tài khoản / 4 roles, Bearer và response không lộ password",
+      "result": "PASS",
+      "ms": 1603
+    },
+    {
+      "name": "validation login: field errors, password nguyên vẹn, Unicode limits",
+      "result": "PASS",
+      "ms": 1897
+    },
+    {
+      "name": "catalogue khớp example; shared normalized state không rò internal price",
+      "result": "PASS",
+      "ms": 155
+    },
+    {
+      "name": "401/404/405, query/body errors và thiếu handler không giả tích hợp",
+      "result": "PASS",
+      "ms": 943
+    },
+    {
+      "name": "users là cùng store: account thêm vào RAM login được, state mới reset",
+      "result": "PASS",
+      "ms": 160
+    },
+    {
+      "observation": "response-delay",
+      "mode": "normal",
+      "ms": 154
+    },
+    {
+      "observation": "response-delay",
+      "mode": "slow",
+      "ms": 2017
+    },
+    {
+      "name": "normal khoảng 150ms; slow 2s",
+      "result": "PASS",
+      "ms": 2175
+    },
+    {
+      "name": "error mode: login còn hoạt động, mọi API khác trả 500 chung",
+      "result": "PASS",
+      "ms": 632
+    },
+    {
+      "name": "empty: mọi array rỗng, object/auth giữ shape, không sửa state seed",
+      "result": "PASS",
+      "ms": 475
+    },
+    {
+      "name": "serializer giữ fieldErrors/conflicts; guard từ role thật, không lộ exception nội bộ",
+      "result": "PASS",
+      "ms": 0
+    },
+    {
+      "name": "CLI Node process restart: token vẫn hợp lệ và PORT override có tác dụng",
+      "result": "PASS",
+      "ms": 478
+    },
+    {
+      "name": "một log method/path/status mỗi request; không log body/password/token",
+      "result": "PASS",
+      "ms": 0
+    }
+  ],
+  "httpRequestCount": 39,
+  "requests": [
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 400"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 401"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 401"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 401"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 400"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 400"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 400"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 415"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 400"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 400"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 400"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 401"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 401"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/conversations 404"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/catalogue 405"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue?q=tot-nghiep 400"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 400"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "slow",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "error",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "error",
+      "line": "GET /api/auth/me 500"
+    },
+    {
+      "mode": "error",
+      "line": "GET /api/catalogue 500"
+    },
+    {
+      "mode": "error",
+      "line": "GET /api/not-registered 500"
+    },
+    {
+      "mode": "empty",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "empty",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "empty",
+      "line": "GET /api/auth/me 200"
+    }
+  ],
+  "notRun": [
+    "M02/M03 integration and full API checker",
+    "G11 handler integration",
+    "React/browser/E2E"
+  ]
+}

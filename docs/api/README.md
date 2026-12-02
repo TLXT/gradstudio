@@ -98,43 +98,52 @@ không gắn trường được đặc tả theo resource; ví dụ `Bạn khôn
 `Không thể xử lý yêu cầu. Vui lòng thử lại.`; các message này là nội dung draft.
 Resource chỉ khai báo lỗi thực sự áp dụng; không thêm lỗi quyền giả cho public catalogue.
 
-## Endpoint đã đối chiếu — chưa xác nhận tích hợp
+## Endpoint đăng ký trên nhánh test
 
 | Method | Path | Roles | Resource / nguồn | Trạng thái |
 | --- | --- | --- | --- | --- |
-| POST | `/api/auth/login` | Public | [01-auth.md](01-auth.md#login) | Draft M01 local |
-| GET | `/api/auth/me` | customer, admin, staff, superadmin | [01-auth.md](01-auth.md#me) | Draft M01 local |
-| GET | `/api/catalogue` | Public | [02-catalogue.md](02-catalogue.md#catalogue) | Draft M01 local |
-| GET | `/api/conversations` | admin, customer (chỉ hội thoại mình) | [docs/api/03-chat.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md); [mock/handlers/chat.mjs:154](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L154) | PR #28 chưa merge; chờ review |
-| POST | `/api/conversations` | customer | [docs/api/03-chat.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md); [mock/handlers/chat.mjs:155](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L155) | PR #28 chưa merge; chờ review |
-| GET | `/api/conversations/{conversationId}` | admin, customer sở hữu | [docs/api/03-chat.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md); [mock/handlers/chat.mjs:156](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L156) | PR #28 chưa merge; chờ review |
-| POST | `/api/conversations/{conversationId}/messages` | admin, customer sở hữu | [docs/api/03-chat.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md); [mock/handlers/chat.mjs:160](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L160) | PR #28 chưa merge; chờ review |
-| POST | `/api/conversations/{conversationId}/proposals` | admin | [docs/api/03-chat.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md); [mock/handlers/chat.mjs:161](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L161) | PR #28 chưa merge; chờ review |
-| POST | `/api/conversations/{conversationId}/proposals/{proposalId}/decision` | customer sở hữu | [docs/api/03-chat.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md); [mock/handlers/chat.mjs:162](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L162) | PR #28 chưa merge; chờ review |
-| GET | `/api/schedule/resources` | admin; query date bắt buộc | [docs/api/04-schedule.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/04-schedule.md); [mock/handlers/schedule.mjs:203](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/schedule.mjs#L203) | PR #28 chưa merge; chờ review |
-| POST | `/api/schedule/check` | admin | [docs/api/04-schedule.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/04-schedule.md); [mock/handlers/schedule.mjs:204](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/schedule.mjs#L204) | PR #28 chưa merge; chờ review |
-| GET | `/api/bookings` | admin, customer (chỉ booking mình) | [docs/api/05-bookings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/05-bookings.md); [mock/handlers/bookings.mjs:89](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/bookings.mjs#L89) | PR #28 chưa merge; chờ review |
-| GET | `/api/bookings/{bookingId}` | admin, customer sở hữu | [docs/api/05-bookings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/05-bookings.md); [mock/handlers/bookings.mjs:90](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/bookings.mjs#L90) | PR #28 chưa merge; chờ review |
-| POST | `/api/bookings` | admin | [docs/api/05-bookings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/05-bookings.md); [mock/handlers/bookings.mjs:91](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/bookings.mjs#L91) | PR #28 chưa merge; chờ review |
-| PATCH | `/api/bookings/{bookingId}/schedule` | admin | [docs/api/05-bookings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/05-bookings.md); [mock/handlers/bookings.mjs:92](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/bookings.mjs#L92) | PR #28 chưa merge; chờ review |
-| POST | `/api/bookings/{bookingId}/cancel` | admin | [docs/api/05-bookings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/05-bookings.md); [mock/handlers/bookings.mjs:93](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/bookings.mjs#L93) | PR #28 chưa merge; chờ review |
-| PATCH | `/api/bookings/{bookingId}/final-link` | admin | [docs/api/05-bookings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/05-bookings.md); [mock/handlers/bookings.mjs:94](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/bookings.mjs#L94) | PR #28 chưa merge; chờ review |
-| GET | `/api/admins` | superadmin | [docs/api/10-admins.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/10-admins.md); [mock/handlers/admins.mjs:31](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/admins.mjs#L31) | PR #28 chưa merge; chờ review |
-| POST | `/api/admins` | superadmin | [docs/api/10-admins.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/10-admins.md); [mock/handlers/admins.mjs:35](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/admins.mjs#L35) | PR #28 chưa merge; chờ review |
-| GET | `/api/settings` | superadmin | [docs/api/11-settings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/11-settings.md); [mock/handlers/settings.mjs:33](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/settings.mjs#L33) | PR #28 chưa merge; chờ review |
-| PUT | `/api/settings` | superadmin | [docs/api/11-settings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/11-settings.md); [mock/handlers/settings.mjs:37](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/settings.mjs#L37) | PR #28 chưa merge; chờ review |
+| POST | `/api/auth/login` | Public | [01-auth.md](01-auth.md#login) | M01 · đã đăng ký trên nhánh test |
+| GET | `/api/auth/me` | customer, admin, staff, superadmin | [01-auth.md](01-auth.md#me) | M01 · đã đăng ký trên nhánh test |
+| GET | `/api/catalogue` | Public | [02-catalogue.md](02-catalogue.md#catalogue) | M01 · đã đăng ký trên nhánh test |
+| GET | `/api/conversations` | admin, customer (chỉ hội thoại mình) | [docs/api/03-chat.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md); [mock/handlers/chat.mjs:154](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L154) | M02 · đã đăng ký trên nhánh test |
+| POST | `/api/conversations` | customer | [docs/api/03-chat.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md); [mock/handlers/chat.mjs:155](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L155) | M02 · đã đăng ký trên nhánh test |
+| GET | `/api/conversations/{conversationId}` | admin, customer sở hữu | [docs/api/03-chat.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md); [mock/handlers/chat.mjs:156](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L156) | M02 · đã đăng ký trên nhánh test |
+| POST | `/api/conversations/{conversationId}/messages` | admin, customer sở hữu | [docs/api/03-chat.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md); [mock/handlers/chat.mjs:160](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L160) | M02 · đã đăng ký trên nhánh test |
+| POST | `/api/conversations/{conversationId}/proposals` | admin | [docs/api/03-chat.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md); [mock/handlers/chat.mjs:161](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L161) | M02 · đã đăng ký trên nhánh test |
+| POST | `/api/conversations/{conversationId}/proposals/{proposalId}/decision` | customer sở hữu | [docs/api/03-chat.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md); [mock/handlers/chat.mjs:162](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs#L162) | M02 · đã đăng ký trên nhánh test |
+| GET | `/api/schedule/resources` | admin; query date bắt buộc | [docs/api/04-schedule.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/04-schedule.md); [mock/handlers/schedule.mjs:203](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/schedule.mjs#L203) | M02 · đã đăng ký trên nhánh test |
+| POST | `/api/schedule/check` | admin | [docs/api/04-schedule.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/04-schedule.md); [mock/handlers/schedule.mjs:204](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/schedule.mjs#L204) | M02 · đã đăng ký trên nhánh test |
+| GET | `/api/bookings` | admin, customer (chỉ booking mình) | [docs/api/05-bookings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/05-bookings.md); [mock/handlers/bookings.mjs:89](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/bookings.mjs#L89) | M02 · đã đăng ký trên nhánh test |
+| GET | `/api/bookings/{bookingId}` | admin, customer sở hữu | [docs/api/05-bookings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/05-bookings.md); [mock/handlers/bookings.mjs:90](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/bookings.mjs#L90) | M02 · đã đăng ký trên nhánh test |
+| POST | `/api/bookings` | admin | [docs/api/05-bookings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/05-bookings.md); [mock/handlers/bookings.mjs:91](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/bookings.mjs#L91) | M02 · đã đăng ký trên nhánh test |
+| PATCH | `/api/bookings/{bookingId}/schedule` | admin | [docs/api/05-bookings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/05-bookings.md); [mock/handlers/bookings.mjs:92](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/bookings.mjs#L92) | M02 · đã đăng ký trên nhánh test |
+| POST | `/api/bookings/{bookingId}/cancel` | admin | [docs/api/05-bookings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/05-bookings.md); [mock/handlers/bookings.mjs:93](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/bookings.mjs#L93) | M02 · đã đăng ký trên nhánh test |
+| PATCH | `/api/bookings/{bookingId}/final-link` | admin | [docs/api/05-bookings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/05-bookings.md); [mock/handlers/bookings.mjs:94](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/bookings.mjs#L94) | M02 · đã đăng ký trên nhánh test |
+| GET | `/api/admins` | superadmin | [docs/api/10-admins.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/10-admins.md); [mock/handlers/admins.mjs:31](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/admins.mjs#L31) | M02 · đã đăng ký trên nhánh test |
+| POST | `/api/admins` | superadmin | [docs/api/10-admins.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/10-admins.md); [mock/handlers/admins.mjs:35](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/admins.mjs#L35) | M02 · đã đăng ký trên nhánh test |
+| GET | `/api/settings` | superadmin | [docs/api/11-settings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/11-settings.md); [mock/handlers/settings.mjs:33](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/settings.mjs#L33) | M02 · đã đăng ký trên nhánh test |
+| PUT | `/api/settings` | superadmin | [docs/api/11-settings.md](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/11-settings.md); [mock/handlers/settings.mjs:37](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/settings.mjs#L37) | M02 · đã đăng ký trên nhánh test |
 
-21 method/path trên gồm 3 M01 và 18 M02. Không tồn tại local 03–05/10–11 ở P03;
-chạy checker trên checkout hiện tại sẽ chưa có examples local cho 18 dòng M02.
-Không xóa endpoint đã kiểm khỏi inventory để che thiếu, không tuyên bố checker PASS.
+| POST | `/api/bookings/{bookingId}/payments` | customer | [06-payments.md](06-payments.md) | Đã đăng ký trên nhánh test |
+| GET | `/api/payments/{paymentId}` | customer | [06-payments.md](06-payments.md) | Đã đăng ký trên nhánh test |
+| POST | `/api/payments/{paymentId}/test-result` | customer | [06-payments.md](06-payments.md) | Đã đăng ký trên nhánh test |
+| GET | `/api/me/reminders` | customer | [07-reminders.md](07-reminders.md) | Đã đăng ký trên nhánh test |
+| GET | `/api/me/jobs` | staff | [08-jobs.md](08-jobs.md) | Đã đăng ký trên nhánh test |
+| GET | `/api/jobs/{jobId}` | staff | [08-jobs.md](08-jobs.md) | Đã đăng ký trên nhánh test |
+| PATCH | `/api/jobs/{jobId}` | staff | [08-jobs.md](08-jobs.md) | Đã đăng ký trên nhánh test |
+| POST | `/api/jobs/{jobId}/previews` | staff | [08-jobs.md](08-jobs.md) | Đã đăng ký trên nhánh test |
+| GET | `/api/bookings/{bookingId}/gallery` | customer | [09-gallery.md](09-gallery.md) | Đã đăng ký trên nhánh test |
+| PUT | `/api/bookings/{bookingId}/gallery/selection` | customer | [09-gallery.md](09-gallery.md) | Đã đăng ký trên nhánh test |
+| POST | `/api/bookings/{bookingId}/receive` | customer | [09-gallery.md](09-gallery.md) | Đã đăng ký trên nhánh test |
+
+Bảng gồm 32 method/path của M01, M02 và M03.
 
 ## Demo accounts và trạng thái xác nhận
 
 [FRONTEND.md / Demo accounts](../../FRONTEND.md#demo-accounts) là bảng credentials
 để checker đọc. ID/tên/role cũng ghi trong [auth](01-auth.md#demo-accounts).
 Năm accounts đề xuất theo rubric: linh/customer, thao/admin, mai/staff,
-tuan/staff, superadmin/superadmin. **Chưa được nhóm chốt**; không gọi là accounts
-đã hoạt động hoặc seed đã có. Khi review đổi credentials/ID phải sửa cả hai bảng
+tuan/staff, superadmin/superadmin. Tài khoản demo được nạp từ `mock/data/users.json` trên nhánh test. Khi review đổi credentials/ID phải sửa cả hai bảng
 và examples trước mock/consumer; sau đó handler G11 dùng chung user store.
 
 ## Thứ tự examples và kiểm tra
@@ -143,14 +152,13 @@ README không có executable http examples. Thứ tự đích sau review/merge l
 README → 01-auth → 02-catalogue → 03-chat → 04-schedule → 05-bookings →
 06-payments → 07-reminders → 08-jobs → 09-gallery → 10-admins → 11-settings.
 Checker đọc theo tên A–Z và từ trên xuống trên **một mock normal mới**, không
-restart giữa files. 06–09 chưa có để review, không coi thứ tự toàn nhóm đã chứng minh.
+restart giữa files. 06–09 có fixture riêng; kết quả checker tích hợp ghi trong biên bản kiểm thử.
 
 03 của PR từ chối proposal-01, tạo proposal-02 rồi accept proposal-02; ca trả lời
 proposal-01 đã bị thay mong đợi 409, không phải chấp nhận hai quyết định cho một
 proposal. 05 tạo GS-1024 trước 06–09; GS-1026 đổi rồi hủy và GS-1027 lưu link dùng
 fixtures riêng, không lấy GS-1024 làm ca hủy. Không seed sẵn GS-1024.
-Tân phải giao fixture riêng cho balance ở 06 và receive ở 09; hai fixture IDs mới
-chưa chốt, không chiếm GS-1026/GS-1027. Seed đó phải có owner truy cập được và
+Ca balance ở 06 dùng GS-1031, ca receive ở 09 dùng GS-1032. GS-1026/GS-1027 tiếp tục dành cho M02. Seed đó phải có owner truy cập được và
 đúng điều kiện selection/payment/edit, không dùng query để bỏ qua trạng thái.
 
 Mỗi ví dụ request/answer được fenced `http` và body request là JSON đầy đủ,
@@ -207,6 +215,13 @@ empty mode không đổi `available:false` thành true hoặc xóa message để
 
 ## Catalogue và shared state
 
+Checkpoint INDEX-PA02-C1 (02/12/2026): [catalogue](02-catalogue.md) bổ sung
+presentation.heroVideo/slides/albums và metadata ảnh/thẻ gói để giữ thiết kế
+index PA02 theo yêu cầu trực tiếp Vinh. Method/path/public-role/error/IDs cũ
+giữ nguyên. **Chỉ contract mới; mock/seed và consumer chưa cập nhật.** Chờ Vinh
+commit contract trước lượt mock riêng, rồi commitmock trước frontend; không
+nhận schema mới đã được HTTP/checker kiểm. Không sửa resource M02/M03.
+
 API catalogue vẫn trả services/packages lồng nhau cho G1, nhưng core/seed cần
 một catalogue chuẩn hóa có `packages`, `shootTypes`, `extras` như M02 đã dùng.
 Xem [mapping trong catalogue](02-catalogue.md#p03-shared-catalogue). Đó là một
@@ -224,3 +239,9 @@ owner phải chốt đơn vị cho text/form trước consumer, xem finding P03-
 | --- | --- | --- |
 | 02/12/2026 | Vinh — M01/P02 | Tạo index draft chỉ auth/catalogue, /api/Bearer/error shape và thứ tự examples; ghi accounts là đề xuất được người dùng cho phép, chưa nhóm chốt. Chưa mock/consumer/HTTP checks. |
 | 02/12/2026 | Vinh — M01/P03 | Review https://github.com/TLXT/gradstudio/pull/28 tại ad1405a4a3bd8a994aa6198415a6468e9e88a2da và https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601; thêm inventory 18 endpoint M02 chưa merge, draft conflicts/serializer/state/example-order, giữ các quyết định auth/error còn thiếu. Chưa baseline ba gói; không đổi resource M02/M03 hoặc chạy HTTP. |
+| 02/12/2026 | Vinh — M01/P04 | Triển khai core/config/modes/state theo contract mốc 091f4a131e5c0ecb0a31db51659adb8c327fd0d6; chỉ ghi dấu vết mock/checks, không đổi endpoint/schema/example. Dùng mốc tạm theo ủy quyền tự quyết trước, chưa ghi nhận đồng đội duyệt; M02/M03 chưa checkout. Xem checks/pa3/vinh/p04-report.md và handoff P04. |
+| 02/12/2026 | Vinh — M01/INDEX-PA02-C1 | Ghi trạng thái contract presentation catalogue mới, giữ một GET/public/error/IDs; không thêm endpoint hoặc sửa resource peer. Theo message trực tiếp Vinh và khảo sát index@2fdd9f63d97dffef3c7d9d1b58b08afbc2d1a993; chờ commit trước mock/consumer. |
+| 02/12/2026 | Vinh — M01/INDEX-PA02-M2 | Triển khai seed/projection catalogue presentation đúng contract đã commit61b508617b5d5102b662293050bfb77acaad2657;27ảnh tổng(24thêm),video/slides/albums. Chỉ dấu vết mock, không đổi endpoint/schema/example/IDs/gía/quota. HTTP7ca+unitnested1ca,checker9auth/2catalogue đạt; core/auth/users/modes giữ nguyên, frontend/peer NOT RUN. Xem checks/pa3/vinh/index-pa02-mock/report.md và handoff M2. |
+
+
+**Tích hợp PA3:** M01/M02 giữ trường lỗi `error.fieldErrors`. Các ví dụ đã commit của M03 dùng `error.fields` cho lỗi theo trường. API client đọc cả hai dạng, giữ `conflicts` khi có.

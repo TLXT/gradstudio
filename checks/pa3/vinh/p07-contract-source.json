@@ -1,0 +1,28 @@
+{
+  "PR": 28,
+  "State": "open",
+  "Merged": false,
+  "Head": "ad1405a4a3bd8a994aa6198415a6468e9e88a2da",
+  "CheckedAtUTC": "2026-12-02T05:26:19.4614356Z",
+  "ownerContractCommit": "ad1405a4a3bd8a994aa6198415a6468e9e88a2da",
+  "localBaseCommit": "f884221677093c8ac28cdb1e60185ef680956a91",
+  "localContractPresent": false,
+  "localHandlerPresent": false,
+  "files": [
+    {
+      "path": "docs/api/03-chat.md",
+      "url": "https://raw.githubusercontent.com/TLXT/gradstudio/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md",
+      "sha256": "da73b183d80d1a379d76c9a67a5ca9ef9acd989538a8213cbe9ad855eb65e382"
+    },
+    {
+      "path": "mock/handlers/chat.mjs",
+      "url": "https://raw.githubusercontent.com/TLXT/gradstudio/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs",
+      "sha256": "655991c98b44b1814944752cae3dda32eab3d464a6b31d3a30dd290cc5144af4"
+    },
+    {
+      "path": "mock/data/conversations.json",
+      "url": "https://raw.githubusercontent.com/TLXT/gradstudio/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/data/conversations.json",
+      "sha256": "87080e743dd2f9431bbad0cd9979ed63c8a252d1ec28205849567c86e2d21abd"
+    }
+  ]
+}

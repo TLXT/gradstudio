@@ -1,0 +1,2 @@
+POST /api/auth/login 200
+GET /api/auth/me 200

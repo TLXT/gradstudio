@@ -1,0 +1,23 @@
+export const roleHomes = Object.freeze({ customer: '/customer', admin: '/admin', staff: '/staff', superadmin: '/superadmin' });
+const paths = new Set(['/', ...Object.values(roleHomes)]);
+export const roleHome = role => roleHomes[role] ?? '/forbidden';
+
+export function safeReturnTo(value) {
+  if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')
+    || /[\\\u0000-\u0020]/u.test(value) || /%(?:2f|5c|00)/i.test(value)) return null;
+  try {
+    const parsed = new URL(value, 'http://gradstudio.invalid');
+    const originalPath = value.split(/[?#]/u)[0];
+    const featurePath = [
+      /^\/customer\/chat(?:\/[^/]+)?$/,
+      /^\/bookings(?:\/[^/]+(?:\/gallery)?)?$/,
+      /^\/account\/reminders$/,
+      /^\/payments\/(?:test|result)\/[^/]+$/,
+      /^\/staff\/jobs(?:\/[^/]+)?$/,
+      /^\/admin\/(?:bookings(?:\/[^/]+)?|conversations(?:\/[^/]+(?:\/schedule)?)?)$/,
+      /^\/superadmin\/(?:admins|settings)$/,
+    ].some(pattern => pattern.test(parsed.pathname));
+    if (parsed.origin !== 'http://gradstudio.invalid' || parsed.pathname !== originalPath || !(paths.has(parsed.pathname) || featurePath)) return null;
+    return parsed.pathname + parsed.search + parsed.hash;
+  } catch { return null; }
+}

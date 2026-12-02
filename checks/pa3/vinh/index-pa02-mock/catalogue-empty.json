@@ -1,0 +1,36 @@
+{
+  "studio": {
+    "id": "gradstudio",
+    "name": "GradStudio",
+    "headline": "Giữ một thời, nhớ một đời.",
+    "description": "Từ ngày nhận bằng đến những buổi gặp gỡ bạn bè. Cùng GradStudio giữ lại một phiên bản thật đẹp của bạn.",
+    "heroPhotoId": "photo-graduation",
+    "processSteps": []
+  },
+  "services": [],
+  "shootTypes": [],
+  "extras": [],
+  "photos": [],
+  "reviews": [],
+  "presentation": {
+    "heroVideo": {
+      "id": "hero-film-journal",
+      "src": "/shared/catalogue/video/gradstudio-video-nen.mp4",
+      "mimeType": "video/mp4",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 10,
+      "posterSrc": "/shared/catalogue/video/gradstudio-video-nen-poster.jpg",
+      "posterAlt": "Bố cục Polaroid hai mép, vùng giấy sáng ở giữa cho tiêu đề studio.",
+      "posterWidth": 1280,
+      "posterHeight": 720,
+      "sourcePhotoIds": [],
+      "creator": null,
+      "provenanceUrl": "https://github.com/TLXT/gradstudio/blob/2fdd9f63d97dffef3c7d9d1b58b08afbc2d1a993/PROTOTYPE.md#nguồn-ảnh-và-video",
+      "licenseName": "Pexels License — ảnh thành phần",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    "slides": [],
+    "albums": []
+  }
+}

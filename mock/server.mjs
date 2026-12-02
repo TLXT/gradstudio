@@ -1,109 +1,123 @@
-import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { setTimeout as wait } from 'node:timers/promises';
-import { authRoutes, userForToken } from './lib/auth.mjs';
-import { confirmDeposit, receiveFinalFiles } from './lib/booking-transitions.mjs';
-import { HttpError, readBody } from './lib/http-body.mjs';
-import { M02Error } from './lib/m02-request.mjs';
-import { m02Routes } from './lib/m02-routes.mjs';
-import { M03Error } from './lib/m03-request.mjs';
-import { m03Routes, planBookingWork } from './lib/m03-routes.mjs';
+import { access, readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { authRoutes } from './handlers/auth.mjs';
+import { catalogueRoutes } from './handlers/catalogue.mjs';
+import { userFromBearer } from './lib/auth.mjs';
+import { MockError, readBody, requireRole, sendJson, serializeError } from './lib/http.mjs';
+import { applyMode, modes, waitForMode } from './lib/modes.mjs';
 import { createState } from './lib/state.mjs';
 
-const mode = process.env.MOCK_MODE ?? 'normal';
-if (!['normal', 'slow', 'error', 'empty'].includes(mode)) {
-  throw new Error('MOCK_MODE phải là normal, slow, error hoặc empty.');
-}
-const port = 3001;
-const state = await createState();
-const routes = [...authRoutes, ...m02Routes, ...m03Routes].map(route => ({
-  ...route,
-  pattern: new RegExp(`^${route.path.replace(/\{(\w+)\}/g, '(?<$1>[^/]+)')}/?$`),
-}));
+import { HttpError, readBody as readFeatureBody } from './lib/http-body.mjs';
+import { M03Error } from './lib/m03-request.mjs';
+import { m03Routes, planBookingWork as defaultBookingWork } from './lib/m03-routes.mjs';
+import { confirmDeposit, receiveFinalFiles } from './lib/booking-transitions.mjs';
+
 const previewPath = '/demo/gs-1027-final.webp';
-const preview = await readFile(new URL(`../client/public${previewPath}`, import.meta.url));
-const m02ErrorCodes = {
-  400: 'VALIDATION_ERROR', 401: 'UNAUTHENTICATED', 403: 'FORBIDDEN', 404: 'NOT_FOUND',
-  409: 'CONFLICT', 503: 'BOOKING_WORK_UNAVAILABLE',
-};
+const preview = await readFile(new URL('../client/public' + previewPath, import.meta.url));
 
-function sendJson(response, { status, body }) {
-  response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
-  response.end(JSON.stringify(body, mode === 'empty' ? (_key, value) => Array.isArray(value) ? [] : value : null));
-}
-
-function serializeError(error) {
-  let { status, code, message } = error;
-  let details;
-  if (error instanceof HttpError) {
-    details = error.details;
-  } else if (error instanceof M02Error) {
-    code = error.conflicts ? 'RESOURCE_CONFLICT' : m02ErrorCodes[status];
-    details = { fieldErrors: error.fieldErrors ?? {}, conflicts: error.conflicts };
-  } else if (error instanceof M03Error) {
-    details = { fields: error.fieldErrors, conflicts: error.conflicts };
-  } else {
-    console.error(error);
-    return { status: 500, body: { error: {
-      code: 'INTERNAL_ERROR', message: 'Không thể xử lý yêu cầu. Vui lòng thử lại.', fieldErrors: {},
-    } } };
+function serializeFeatureError(error) {
+  if (error instanceof M03Error || error instanceof HttpError) {
+    const details = error instanceof HttpError ? error.details : { fields: error.fieldErrors, conflicts: error.conflicts };
+    return { status: error.status, body: { error: { code: error.code, message: error.message, ...details } } };
   }
-  return { status, body: { error: { code, message, ...details } } };
+  const result = serializeError(error);
+  if (error?.conflicts) result.body.error.code = 'RESOURCE_CONFLICT';
+  if (error?.status === 503) result.body.error.code = 'BOOKING_WORK_UNAVAILABLE';
+  return result;
 }
 
-const server = createServer(async (request, response) => {
-  const startedAt = Date.now();
-  let pathname = '/';
-  response.setHeader('Cache-Control', 'no-store');
-  response.once('finish', () => {
-    console.log(`${request.method} ${pathname} ${response.statusCode} ${Date.now() - startedAt} ms`);
+export function readConfig(env = process.env) {
+  const value = env.PORT ?? '3001';
+  if (!/^\d+$/.test(String(value)) || Number(value) > 65535) throw new Error('PORT phải là số nguyên từ 0 đến 65535.');
+  const mode = env.MOCK_MODE ?? 'normal';
+  if (!modes.includes(mode)) throw new Error(`MOCK_MODE phải là ${modes.join(', ')}.`);
+  return { port: Number(value), mode };
+}
+
+function pathPattern(path) {
+  return new RegExp('^' + path.split('/').map(part => {
+    const parameter = part.match(/^\{(\w+)\}$/);
+    return parameter ? `(?<${parameter[1]}>[^/]+)` : part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }).join('/') + '$');
+}
+
+async function checkoutRoutes(state) {
+  const moduleUrl = new URL('./lib/m02-routes.mjs', import.meta.url);
+  try { await access(moduleUrl); }
+  catch (error) { if (error.code === 'ENOENT') return []; throw error; }
+  const { m02Routes } = await import(moduleUrl);
+  if (!Array.isArray(m02Routes)) throw new Error('m02Routes trong checkout phải là array đã bàn giao.');
+  for (const name of ['availability', 'settings', 'conversations', 'bookings']) {
+    if (!(name in state)) throw new Error(`Handler M02 đã có nhưng thiếu seed ${name}.json; không dựng seed thay owner.`);
+  }
+  return m02Routes;
+}
+
+export async function createMockServer({ state, mode = 'normal', log = console.log, planBookingWork = defaultBookingWork } = {}) {
+  if (!modes.includes(mode)) throw new Error('MOCK_MODE không hợp lệ.');
+  state ??= await createState();
+  const optional = await checkoutRoutes(state);
+  const routes = [...authRoutes, ...catalogueRoutes, ...optional, ...(state.m03 ? m03Routes : [])].map(route => {
+    if (typeof route.handle !== 'function' || !route.method || !route.path) throw new Error('Route handler không hợp lệ.');
+    return { ...route, pattern: pathPattern(route.path) };
   });
-  try {
-    const url = new URL(request.url, 'http://localhost');
-    pathname = url.pathname;
-    const matches = routes.filter(route => route.pattern.test(pathname));
-    const route = matches.find(item => item.method === request.method);
-    await wait(mode === 'slow' ? 2000 : 150);
-    if (response.destroyed) return;
-    if (mode === 'error' && route?.path !== '/api/auth/login') {
-      throw new HttpError(500, 'MOCK_ERROR', 'Server giả đang ở chế độ lỗi.');
-    }
-    if (pathname === previewPath && ['GET', 'HEAD'].includes(request.method)) {
-      response.writeHead(200, { 'Content-Type': 'image/webp', 'Content-Length': preview.length });
-      response.end(request.method === 'HEAD' ? undefined : preview);
-      return;
-    }
-    if (!matches.length) throw new HttpError(404, 'NOT_FOUND', 'Không tìm thấy đường dẫn.');
-    if (!route) {
-      response.setHeader('Allow', matches.map(item => item.method).join(', '));
-      throw new HttpError(405, 'METHOD_NOT_ALLOWED', 'Phương thức không được hỗ trợ.');
-    }
-
-    const user = userForToken(state.users, request.headers.authorization);
-    const match = route.pattern.exec(pathname);
-    const params = Object.fromEntries(Object.entries(match.groups ?? {}).map(([key, value]) => {
-      try {
-        return [key, decodeURIComponent(value)];
-      } catch {
-        throw new HttpError(400, 'VALIDATION_ERROR', 'Tham số đường dẫn không hợp lệ.');
+  const server = createServer(async (req, res) => {
+    res.once('finish', () => log(`${req.method} ${req.url} ${res.statusCode}`));
+    let result;
+    let headers = {};
+    await waitForMode(mode);
+    try {
+      const url = new URL(req.url, 'http://localhost');
+      if (mode === 'error' && !(req.method === 'POST' && url.pathname === '/api/auth/login')) {
+        req.resume();
+        throw new MockError(500, 'MOCK_ERROR', 'Server giả đang ở chế độ lỗi.');
       }
-    }));
-    // Protected handlers already report role errors. Skip body parsing for a denied request.
-    const canReadBody = !route.roles.length || route.roles.includes(user?.role);
-    const body = canReadBody ? await readBody(request, route) : undefined;
-    if (response.destroyed) return;
-    const result = await route.handle({
-      state, user, params, query: url.searchParams, body, planBookingWork,
-      bookingTransitions: { confirmDeposit, receiveFinalFiles },
-    });
-    sendJson(response, result);
-  } catch (error) {
-    if (!response.destroyed) sendJson(response, serializeError(error));
-  } finally {
-    if (!request.readableEnded) request.resume();
-  }
-});
+      if (url.pathname === previewPath && ['GET', 'HEAD'].includes(req.method)) {
+        res.writeHead(200, { 'Content-Type': 'image/webp', 'Content-Length': preview.length });
+        res.end(req.method === 'HEAD' ? undefined : preview);
+        return;
+      }
+      const matching = routes.filter(route => route.pattern.test(url.pathname));
+      const route = matching.find(item => item.method === req.method);
+      if (!route) {
+        req.resume();
+        if (!matching.length) throw new MockError(404, 'NOT_FOUND', 'Không tìm thấy dữ liệu.');
+        headers = { Allow: [...new Set(matching.map(item => item.method))].join(', ') };
+        throw new MockError(405, 'METHOD_NOT_ALLOWED', 'Phương thức không được hỗ trợ.');
+      }
+      const user = userFromBearer(state, req.headers.authorization);
+      const params = Object.fromEntries(Object.entries(url.pathname.match(route.pattern).groups ?? {})
+        .map(([key, value]) => [key, decodeURIComponent(value)]));
+      const isM01 = route.path === '/api/auth/login' || route.path === '/api/auth/me' || route.path === '/api/catalogue';
+      if (isM01 && Array.isArray(route.roles)) requireRole(user, route.roles);
+      const canReadBody = !route.roles?.length || route.roles.includes(user?.role);
+      const rawBody = isM01 ? await readBody(req) : undefined;
+      const body = !isM01 && canReadBody ? await readFeatureBody(req, route) : undefined;
+      if (!canReadBody) req.resume();
+      result = await route.handle({
+        state, user, params, query: url.searchParams, request: req, rawBody,
+        body, planBookingWork, bookingTransitions: { confirmDeposit, receiveFinalFiles },
+      });
+      if (!result || !Number.isInteger(result.status) || result.body === undefined) throw new Error('Handler phải trả status/body.');
+    } catch (error) {
+      req.resume();
+      result = serializeFeatureError(error);
+    }
+    sendJson(res, result.status, applyMode(result.body, mode), headers);
+  });
+  return server;
+}
 
-server.listen(port, 'localhost', () => {
-  console.log(`GradStudio mock (${mode}) — http://localhost:${server.address().port}`);
-});
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const { port, mode } = readConfig();
+    const server = await createMockServer({ mode });
+    server.on('error', error => { console.error(`Mock startup failed: ${error.message}`); process.exitCode = 1; });
+    server.listen(port, () => console.error(`GradStudio mock listening PORT=${server.address().port} MODE=${mode}`));
+  } catch (error) {
+    console.error(`Mock startup failed: ${error.message}`);
+    process.exitCode = 1;
+  }
+}

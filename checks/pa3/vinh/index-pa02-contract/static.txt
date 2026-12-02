@@ -1,0 +1,19 @@
+warning: in the working copy of 'AI-LOG.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'DESIGN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'FRONTEND.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/api/02-catalogue.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/api/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/handoffs/vinh.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'AI-LOG.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'DESIGN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'FRONTEND.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/api/02-catalogue.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/api/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/handoffs/vinh.md', LF will be replaced by CRLF the next time Git touches it
+PASS HEAD/branch/index and original PA02/client/mock/deps/all prior artifacts preserved
+PASS Full HTTP example JSON;27photos; package IDs/prices/quota/extras/error behavior retained
+PASS Slide/album/service/package links and ordered9spreads/18pages/27distinct photos
+PASS Local asset files/dimensions/hashes; actual MP4 metadata; source credits present
+PASS Before-change screenshots3widths, initial/F5 focus reproduced, local links and PA02 history
+PASS Verbatim message/time and single PA#3 task entry; all earlier logs/handoff bytes retained
+Verified 6 groups. No product code or mock edited.

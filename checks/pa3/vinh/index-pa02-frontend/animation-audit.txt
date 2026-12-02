@@ -1,0 +1,1 @@
+PASS12 sampled real leaf frames with nontransparent cover and two backface-hidden faces

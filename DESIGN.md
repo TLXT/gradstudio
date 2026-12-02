@@ -68,6 +68,65 @@ không ghi lời duyệt của đồng đội hoặc quyết định PO chưa x�
 Semantic/responsive/accessibility và dữ liệu API tiếp tục theo `AGENTS.md`
 và rubric PA03. Lượt bổ sung này chỉ sửa tài liệu, chưa triển khai giao diện.
 
+### 4. Lựa chọn triển khai P05 của Vinh (02/12/2026)
+
+Vinh đã chọn CSS thuần + BrowserRouter và cho phép cài bộ phiên bản trong
+client/package.json qua [phản hồi P05](brief.md#pa3-m01-p05), thời gian 2026-12-02T11:33:00.495+07:00.
+Đây là quyết định của Vinh để triển khai trước, không ghi Nguyên/Tân đã duyệt.
+Các lựa chọn “cần thống nhất” ở bảng P01/P03 phía trên được cụ thể hóa cho P05:
+
+- CSS chung trong client/src/styles/, foundation kế thừa css/common.css của
+  PA02; font local/bundled. App CSS bổ sung login/home/error/focus/responsive,
+  không sửa palette hoặc code PA02. Feature tiếp theo scope styles riêng.
+- BrowserRouter với /, /sign-in, /customer, /admin, /staff, /superadmin,
+  /forbidden và wildcard NotFound; chỉ gắn trang có source thật. Dev/preview
+  có SPA fallback và proxy; consumer chỉ relative /api.
+- React/React DOM19.3.1, Router DOM7.18.7, Vite8.4.1, plugin React6.3.0;
+  không form/CSS/icon library bổ sung. Versions khóa trong package/lockfile.
+- Login/home là màn mới cùng nền giấy/ngà/xanh rêu/đỏ rượu và form của PA02.
+  Public catalogue P05 chỉ nền services/packages, chưa thay thế G1 đầy đủ ở bước sau.
+
+Nguyên/Tân cần review route exports, shared components/auth/API và nhu cầu
+dependency trước tích hợp. Các quyết định còn lại vẫn ghi tạm trong handoff.
+
+### 5. Yêu cầu trực tiếp chuyển toàn bộ index PA02 — 02/12/2026
+
+“Giữ toàn bộ bố cục và các tương tác trình bày của index PA02 theo yêu cầu
+trực tiếp của Vinh”, kèm các thay đổi bắt buộc bởi auth/API. Không chỉ kế thừa
+màu/font rồi thay hero hai cột hoặc lưới ảnh đơn. Giữ header/hero/video hai mép,
+slideshow Polaroid/ghi chú, ba thẻ gói, kệ album/mở bìa/lật sách/dialog,
+tư vấn/footer/chat cuối trang. Giữ extras/reviews và các chức năng PA03 đã có.
+Nhãn/account/menu dùng auth thật, bỏ link đổi vai demo; metadata nghiệp vụ qua
+API, giữ slot chỉ sau deposit success và resource recheck.
+
+[Đặc tả PA03 và bảng đối chiếu đã render](docs/design/services-pa03.md) ghi
+nguồn/source differences/ảnh360–768–1280/filemap/checklist. Contract catalogue
+mở rộng presentation trước; chờ Vinh commit rồi mới mock/seed, commitmock rồi
+mới consumer. Checkpoint frontend INDEX-PA02-F3 đã chuyển UI và sửa focus theo
+contract61b5086/mock10a6f1a có commit riêng; [report và giới hạn kiểm](checks/pa3/vinh/index-pa02-frontend/report.md).
+Focus initial/F5/authrestore/APIready không tự về hero; route thật/skip/hash và
+formerror/dialog/album/note vẫn quản lý focus có chủ đích, không che bằng CSS.
+Đây là yêu cầu Vinh, không ghi đồng đội đã duyệt hoặc tự nhận PO quyết định.
+
+### 6. Triển khai frontend INDEX-PA02-F3 — 02/12/2026
+
+Home dùng header/main/footer/chat riêng để giữ bố cục index PA02; các route
+khác giữ shell chung, auth/API/router không nhân bản. Slideshow/album/ảnh/video
+nhận metadata qua API; state React chỉ quản lý trình bày. Hai mặt lá sách là
+component React, WAAPI chỉ biến đổi hình học; cleanup animation/listener/observer.
+Inline chat tái dùng source P07/P08 và direct routes, không business store mới.
+
+Điều chỉnh có lý do: vùng account dành88px cho hai hành động44px tránh layout
+shift khi restore auth; Polaroid thêm khoảng tránh caption chồng nhau; extras/
+reviews và empty-state quyền lợi thiếu giữ yêu cầu G1/API. Tên gói/caption/note
+giữ đúng API, không dùng nội dung PA02 hardcode để lấp dữ liệu. Không pixel-perfect
+do auth/API/states bổ sung; giữ bố cục và cơ chế tương tác theo yêu cầu Vinh.
+
+Initial/F5 không hash không tự focus hero. Route thật/hash/skip/error/dialog/
+note/album close có focus chủ đích, auth/data refresh không chạy lại focus.
+Native tab-hidden/zoom200% và W3C (429) còn cần kiểm; source review bằng agent
+không thay đồng đội review hoặc PO quyết định. Chi tiết hiện trạng trong đặc tả/handoff.
+
 <a id="lich-su-pa02"></a>
 
 ## PA02 — lịch sử thiết kế

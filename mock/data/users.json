@@ -2,36 +2,36 @@
   {
     "id": "customer-linh",
     "name": "Nguyễn Thùy Linh",
-    "role": "customer",
     "email": "linh@gradstudio.test",
-    "password": "linh-demo"
+    "password": "linh-demo",
+    "role": "customer"
   },
   {
     "id": "admin-thao",
     "name": "Thảo",
-    "role": "admin",
     "email": "thao@gradstudio.test",
-    "password": "thao-demo"
+    "password": "thao-demo",
+    "role": "admin"
   },
   {
     "id": "staff-mai",
     "name": "Mai",
-    "role": "staff",
     "email": "mai@gradstudio.test",
-    "password": "mai-demo"
+    "password": "mai-demo",
+    "role": "staff"
   },
   {
     "id": "staff-tuan",
     "name": "Tuấn",
-    "role": "staff",
     "email": "tuan@gradstudio.test",
-    "password": "tuan-demo"
+    "password": "tuan-demo",
+    "role": "staff"
   },
   {
     "id": "user-superadmin",
     "name": "Superadmin",
-    "role": "superadmin",
     "email": "superadmin@gradstudio.test",
-    "password": "superadmin-demo"
+    "password": "superadmin-demo",
+    "role": "superadmin"
   }
 ]

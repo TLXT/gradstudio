@@ -1,0 +1,10 @@
+PASS Dev và preview đều proxy /api thật; public catalogue không cần login
+PASS 5 accounts / 4 roles: login UI, direct route, F5, logout và Back
+PASS Signed-out protected returnTo, query/hash, wrong role Forbidden; unknown route
+PASS Login validation, wrong credentials giữ draft; keyboard/labels/focus và 3 widths
+PASS 400 field errors thật từ API client tới field (browser fault fixture, không sửa mock)
+PASS Catalogue, Forbidden, NotFound semantic/rendered HTML và 360/768/1280
+PASS Slow 2s: loading hiện, không request spam và không submit đôi
+PASS Error: /me 500 giữ token, Retry sau restart normal không reload
+PASS Network restore giữ phiên; token sai 401 xóa phiên và yêu cầu login
+PASS Empty: service list rỗng, object/auth vẫn hoạt động, không fallback business data

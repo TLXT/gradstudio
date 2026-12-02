@@ -1,0 +1,7 @@
+PASS HEAD/branch/index and contract/mock/deps/config unchanged
+PASS P07 preexisting changes/artifacts preserved; logs/handoff are byte-prefix appends
+PASS Only P08 scope added on top of dirty baseline; git diff --check
+PASS Exactly one verbatim P08 prompt/real timestamp and one PA#3 log entry
+PASS Consumer uses pinned API, no fixture data/Admin API/local business flags; FRONTEND7 sections
+PASS Browser evidence, fixture boundary, PNG/DOM/build hashes and honest W3C429 status
+Verified 6 groups; hashed 82 files.

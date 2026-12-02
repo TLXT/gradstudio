@@ -1,46 +1,69 @@
-class ApiError extends Error {
-  constructor(status, details) {
-    super(details.message);
+export class ApiError extends Error {
+  constructor(message, { status = 0, code = 'NETWORK_ERROR', fieldErrors = {}, conflicts, cause } = {}) {
+    super(message, { cause });
     this.name = 'ApiError';
-    this.status = status;
-    this.code = details.code;
-    this.fieldErrors = details.fieldErrors ?? details.fields;
-    this.conflicts = details.conflicts;
-    this.body = details;
+    Object.assign(this, { status, code, fieldErrors, conflicts });
+    // Compatibility for feature handlers expecting an unwrapped API error body.
+    this.body = { code, message, fieldErrors, ...(conflicts ? { conflicts } : {}) };
   }
 }
 
-const unavailable = 'Không thể tải dữ liệu từ máy chủ. Vui lòng thử lại.';
-
-export async function requestApi(path, { method = 'GET', body, signal, token } = {}) {
-  if (!path.startsWith('/api/')) throw new Error('Đường dẫn API phải bắt đầu bằng /api/.');
-
-  const headers = { Accept: 'application/json' };
-  if (token) headers.Authorization = `Bearer ${token}`;
-  let payload = body;
-  if (body !== undefined && !(body instanceof FormData)) {
-    headers['Content-Type'] = 'application/json';
-    payload = JSON.stringify(body);
+function apiPath(path) {
+  if (typeof path !== 'string' || !path.startsWith('/api/') || /[\\\s]/u.test(path)) {
+    throw new TypeError('API client chỉ nhận đường dẫn tương đối /api/.');
   }
-
-  let response;
-  try {
-    response = await fetch(path, { method, headers, body: payload, signal });
-  } catch (error) {
-    if (signal?.aborted) throw error;
-    throw new ApiError(0, { message: unavailable });
+  const url = new URL(path, 'http://gradstudio.invalid');
+  if (url.origin !== 'http://gradstudio.invalid' || !url.pathname.startsWith('/api/')) {
+    throw new TypeError('Đường dẫn API không hợp lệ.');
   }
-
-  if (response.status === 204) return null;
-  let data;
-  try {
-    data = await response.json();
-  } catch (error) {
-    if (signal?.aborted) throw error;
-    throw new ApiError(response.status, { message: unavailable });
-  }
-  if (!response.ok) {
-    throw new ApiError(response.status, data?.error ?? { message: unavailable });
-  }
-  return data;
+  return path;
 }
+
+export function createApiClient({ fetchImpl = (...args) => globalThis.fetch(...args) } = {}) {
+  let handlers = { getToken: () => null, onUnauthorized: () => {} };
+  return {
+    setAuthHandlers(next) {
+      handlers = next;
+      return () => { if (handlers === next) handlers = { getToken: () => null, onUnauthorized: () => {} }; };
+    },
+    async request(path, { method = 'GET', body, signal, auth = true } = {}) {
+      apiPath(path);
+      const usedToken = auth ? handlers.getToken() : null;
+      const revision = handlers.getRevision?.();
+      const headers = new Headers({ Accept: 'application/json' });
+      if (usedToken) headers.set('Authorization', `Bearer ${usedToken}`);
+      const multipart = body instanceof FormData;
+      if (body !== undefined && !multipart) headers.set('Content-Type', 'application/json');
+      let response;
+      try {
+        response = await fetchImpl(path, {
+          method, headers, signal, cache: 'no-store',
+          ...(body !== undefined ? { body: multipart ? body : JSON.stringify(body) } : {}),
+        });
+      } catch (cause) {
+        if (cause.name === 'AbortError' || signal?.aborted) throw cause;
+        throw new ApiError('Không kết nối được với studio. Kiểm tra kết nối rồi thử lại.', { cause });
+      }
+      let payload;
+      try { payload = await response.json(); }
+      catch (cause) {
+        if (cause.name === 'AbortError' || signal?.aborted) throw cause;
+        if (response.status === 401 && auth) handlers.onUnauthorized(usedToken, revision);
+        throw new ApiError('Phản hồi máy chủ không hợp lệ. Vui lòng thử lại.', {
+          status: response.status, code: 'INVALID_RESPONSE', cause,
+        });
+      }
+      if (!response.ok) {
+        if (response.status === 401 && auth) handlers.onUnauthorized(usedToken, revision);
+        const error = payload?.error ?? {};
+        throw new ApiError(error.message || 'Không xử lý được yêu cầu. Vui lòng thử lại.', {
+          status: response.status, code: error.code || 'HTTP_ERROR',
+          fieldErrors: error.fieldErrors ?? error.fields ?? {}, conflicts: error.conflicts,
+        });
+      }
+      return payload;
+    },
+  };
+}
+
+export const api = createApiClient();

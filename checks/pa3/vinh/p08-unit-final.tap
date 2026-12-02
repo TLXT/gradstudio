@@ -1,0 +1,36 @@
+✔ API: Bearer, one request, error metadata and AbortSignal (16.9729ms)
+✔ API: 401 authenticated invalidates, public login does not; network and abort differ (1.0488ms)
+✔ API refuses external/escaped paths and never sends request (0.2902ms)
+✔ session restores through /me; 500/network retains token and Retry succeeds (1.5567ms)
+✔ session 401 clears token, logout clears context and draft user data (0.5161ms)
+✔ session ignores stale restore response after logout (0.4125ms)
+✔ session login uses API role; late old-token 401 cannot clear new token (1.0531ms)
+✔ validation matches contract, Unicode count, normalized email and exact password (0.319ms)
+✔ late 401 from previous session cannot clear same-account stable token after relogin (0.6815ms)
+✔ safe returnTo only registered internal route; role guard decides Forbidden (0.3728ms)
+✔ accept committed catalogue, empty top/nested lists and nullable package fields (4.8639ms)
+✔ reject malformed required lists, unsafe photo URL and invalid review rating (4.5567ms)
+✔ price keeps null distinct from zero, starting prices and per-person units (0.404ms)
+✔ photo and included-extra references use API IDs only; missing reference has no fallback (1.4482ms)
+✔ image paths accept only local shared paths, reject traversal/encoded separators/protocol (0.1843ms)
+✔ opening text payload uses contract, optional package null and trimmed text (1.0455ms)
+✔ booking request payload has exactly committed fields and selected API IDs (0.4338ms)
+✔ date/time validation checks calendar, does not compare fixed story to today (0.1824ms)
+✔ text3000 uses owner UTF16 limit; follow-up field is text, not message.text (0.1052ms)
+✔ API paths/method/body/signal exactly contract; empty list valid and malformed data fails (0.6555ms)
+✔ new routes stay inside app, encode IDs and survive sign-in returnTo (0.3177ms)
+✔ package query is preserved through sign-in but only a catalogue ID can prefill (0.1671ms)
+✔ only current pending proposal can respond, including empty messages object (1.3284ms)
+✔ history never guesses active state for an old proposal (0.1054ms)
+✔ schedule date/time rendered from API timestamps; no ID-to-name mapping (0.1638ms)
+✔ package/price lookup is API ID-based, no fallback to premium or price0 (0.1137ms)
+✔ decision endpoint/body use exact conversation/proposal IDs and no local business flags (1.317ms)
+✔ mismatched response ID/status and malformed proposal cannot fake a successful decision (0.3432ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.8086

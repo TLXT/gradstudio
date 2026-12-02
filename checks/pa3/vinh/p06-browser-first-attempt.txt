@@ -1,0 +1,8 @@
+PASS Public normal: đầy đủ G1 từ API, dev/preview, một GET catalogue khi không thao tác
+locator.focus: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('link', { name: 'Tư vấn gói này: Tốt nghiệp Premium', exact: true })
+
+    at D:\Downloads\pa\gradstudio\checks\pa3\vinh\p06-browser.mjs:114:89
+    at async check (D:\Downloads\pa\gradstudio\checks\pa3\vinh\p06-browser.mjs:23:9)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p06-browser.mjs:108:3

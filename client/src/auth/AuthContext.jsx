@@ -1,68 +1,22 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { requestApi } from '../api/client.js';
+import { createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { api } from '../api/client.js';
+import { createSession } from './session.js';
 
 const AuthContext = createContext(null);
-const storageKey = 'gradstudio.pa3.token';
-const guest = { token: null, user: null, status: 'guest', error: null };
-
-function initialSession() {
-  const token = sessionStorage.getItem(storageKey);
-  return token ? { ...guest, token, status: 'loading' } : guest;
-}
-
 export function AuthProvider({ children }) {
-  const [session, setSession] = useState(initialSession);
-  const { token, status } = session;
-
-  const signOut = useCallback(() => {
-    sessionStorage.removeItem(storageKey);
-    setSession(guest);
-  }, []);
-
-  const request = useCallback(async (path, options) => {
-    try {
-      return await requestApi(path, { ...options, token });
-    } catch (error) {
-      if (error.status === 401 && token && sessionStorage.getItem(storageKey) === token) signOut();
-      throw error;
-    }
-  }, [token, signOut]);
-
-  useEffect(() => {
-    if (!token || status !== 'loading') return;
-
-    const controller = new AbortController();
-    const { signal } = controller;
-    request('/api/auth/me', { signal }).then(({ user }) => {
-      if (!signal.aborted) setSession({ token, user, status: 'ready', error: null });
-    }).catch(error => {
-      if (!signal.aborted && error.status !== 401) {
-        setSession({ token, user: null, status: 'error', error });
-      }
-    });
-    return () => controller.abort();
-  }, [request, status, token]);
-
-  async function signIn(credentials, signal) {
-    const { token, user } = await requestApi('/api/auth/login', {
-      method: 'POST', body: credentials, signal,
-    });
-    if (signal.aborted) return;
-    sessionStorage.setItem(storageKey, token);
-    setSession({ token, user, status: 'ready', error: null });
-  }
-
-  function retrySession() {
-    setSession(previous => ({ ...previous, status: 'loading', error: null }));
-  }
-
-  return (
-    <AuthContext.Provider value={{ ...session, request, signIn, signOut, retrySession }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  const [session] = useState(() => {
+    let storage;
+    try { storage = window.localStorage; }
+    catch { storage = { getItem() { throw new Error('Storage unavailable'); } }; }
+    return createSession(api, storage);
+  });
+  const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot);
+  useEffect(() => { void session.initialize(); return () => session.dispose(); }, [session]);
+  const value = useMemo(() => ({ ...snapshot, login: session.login, logout: session.logout, retry: session.retry }), [session, snapshot]);
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
-
 export function useAuth() {
-  return useContext(AuthContext);
+  const auth = useContext(AuthContext);
+  if (!auth) throw new Error('useAuth cần AuthProvider.');
+  return auth;
 }

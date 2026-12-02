@@ -1,13 +1,7 @@
-import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
-import '../../css/common.css';
-import App from './App.jsx';
+import App from './app/App.jsx';
+import './styles/foundation.css';
+import './styles/app.css';
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </StrictMode>,
-);
+// No StrictMode mount replay: one initial request per resource in dev and preview.
+createRoot(document.getElementById('root')).render(<App />);

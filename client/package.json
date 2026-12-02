@@ -1,23 +1,22 @@
 {
-  "name": "gradstudio-pa3-client",
+  "name": "gradstudio-pa03",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": "^20.19.0 || >=22.12.0"
-  },
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test ../checks/pa3/vinh/p05-core.test.mjs"
   },
+  "engines": { "node": ">=22.12.0" },
   "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-router-dom": "^7.0.0"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.7"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^5.0.0",
-    "vite": "^7.0.0"
+    "@vitejs/plugin-react": "6.3.0",
+    "vite": "8.4.1"
   }
 }

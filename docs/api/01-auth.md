@@ -402,3 +402,4 @@ thay cho checks HTTP/restart/Browser G2: **NOT RUN**.
 | --- | --- | --- |
 | 02/12/2026 | Vinh — M01/P02 | Tạo draft login/me, User/token/error/examples và bảng 5 demo accounts theo quyền đề xuất người dùng đã cho. Chưa nhóm chốt; chưa mock/HTTP checks/consumer. |
 | 02/12/2026 | Vinh — M01/P03 | Đổi IDs/tên Linh và mọi auth/token examples theo seed/fixture của ad1405a4a3bd8a994aa6198415a6468e9e88a2da; giữ credentials P02 là đề xuất, phân biệt fixture password/token. Nguồn https://github.com/TLXT/gradstudio/pull/28, https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601. Chưa nhóm chốt/auth runtime. |
+| 02/12/2026 | Vinh — M01/P04 | Triển khai users/auth/Bearer theo contract mốc 091f4a131e5c0ecb0a31db51659adb8c327fd0d6; chỉ ghi dấu vết mock/checks, không đổi endpoint/schema/example. Dùng mốc tạm theo ủy quyền tự quyết trước, chưa ghi nhận đồng đội duyệt; M02/M03 chưa checkout. Xem checks/pa3/vinh/p04-report.md và handoff P04. |

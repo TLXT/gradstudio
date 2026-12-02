@@ -1,0 +1,111 @@
+{
+  "recordedAtUtc": "2026-12-02T06:11:09.888Z",
+  "scope": "UI_FIXTURE ONLY for proposal functionality; real M01 login/catalogue, missing M02404 observed",
+  "cases": [
+    {
+      "name": "LIVE checkout: direct detail and decision both404; M02 is missing, not full G6",
+      "result": "PASS",
+      "ms": 1608
+    },
+    {
+      "name": "UI_FIXTURE fresh accept: exact POST, double-click lock through refetch, API statuses only",
+      "result": "FAIL",
+      "error": "locator.innerText: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.customer-chat-meta')\u001b[22m\n\n    at D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\p08-browser.mjs:159:60\n    at async check (D:\\Downloads\\pa\\gradstudio\\checks\\pa3\\vinh\\p08-browser.mjs:24:9)\n    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p08-browser.mjs:148:46"
+    }
+  ],
+  "matrix": [],
+  "pageErrors": [],
+  "external": [],
+  "requests": [
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/conversations/conv-linh-01 404"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/conversations/conv-linh-01/proposals/proposal-linh-02/decision 404"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    }
+  ],
+  "fixtureRequests": [
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "accept"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    }
+  ],
+  "observed": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    }
+  ],
+  "notRun": [
+    "Real HTTP accept/decline and ownership",
+    "Admin reads shared customer decision",
+    "Deposit/resource/booking integration",
+    "Customer resource names not supplied by contract",
+    "Native zoom200/screen reader/other browsers"
+  ]
+}

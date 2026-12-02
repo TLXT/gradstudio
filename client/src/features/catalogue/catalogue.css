@@ -1,0 +1,53 @@
+.catalogue-g1 { padding-block-end: var(--space-7); }
+.catalogue-g1 h2 { font-size: clamp(1.75rem, 1.25rem + 2vw, 3rem); }
+.catalogue-g1 h3 { font-size: 1.5rem; }
+.catalogue-g1 h4 { font-size: 1.25rem; }
+.catalogue-g1 h5 { font: 600 .85rem var(--font-body); margin-block: var(--space-5) var(--space-2); }
+.catalogue-opening { display: grid; align-items: center; gap: var(--space-6); padding-block: var(--space-7); }
+.catalogue-opening-copy h1 { max-inline-size: 14ch; }
+.catalogue-opening-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.catalogue-opening-photo { margin: var(--space-3); transform: rotate(2deg); }
+.catalogue-page-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding-block: var(--space-4); border-block: 1px solid var(--color-border); }
+.catalogue-page-nav a, .catalogue-credit a { display: inline-flex; align-items: center; min-block-size: 44px; }
+.catalogue-section { padding-block: var(--space-7); scroll-margin-block-start: var(--space-4); }
+.catalogue-section > h2 { text-align: center; margin-block-end: var(--space-6); }
+.catalogue-service-grid, .catalogue-extra-grid, .catalogue-gallery, .catalogue-review-grid { display: grid; gap: var(--space-5); align-items: start; }
+.catalogue-service { padding: var(--space-5); min-inline-size: 0; }
+.catalogue-service-type { font-size: .75rem; color: var(--color-wine); letter-spacing: .08em; }
+.catalogue-package { padding-block-start: var(--space-5); border-block-start: 1px solid var(--color-border); margin-block-start: var(--space-5); }
+.catalogue-package > h4 { margin-block-end: var(--space-3); }
+.catalogue-price { color: var(--color-wine); font-weight: 600; font-size: 1.1rem; }
+.catalogue-package-details { margin: var(--space-4) 0; display: grid; gap: var(--space-3); }
+.catalogue-package-details dt { font-size: .8rem; color: var(--color-text-muted); }
+.catalogue-package-details dd { margin: 0; }
+.catalogue-package-photos { display: grid; gap: var(--space-4); }
+.catalogue-consult-link { margin-block-start: var(--space-5); inline-size: 100%; }
+.catalogue-photo { margin: 0; padding: var(--space-3); background: var(--color-surface); border: 1px solid var(--color-border); box-shadow: var(--shadow-paper); min-inline-size: 0; }
+.catalogue-photo-frame { position: relative; background: var(--color-background); }
+.catalogue-photo img { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.catalogue-opening-photo img { aspect-ratio: 1; }
+.catalogue-photo-pending { opacity: 0; }
+.catalogue-photo-message { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: var(--space-2); }
+.catalogue-photo-message p { font-size: .85rem; }
+.catalogue-photo-message .state { padding: var(--space-2); margin: 0; }
+.catalogue-photo figcaption { padding-block-start: var(--space-3); font-size: .85rem; }
+.catalogue-credit { display: block; color: var(--color-text-muted); padding-block-start: var(--space-2); }
+.catalogue-credit a { margin-inline-end: var(--space-3); }
+.catalogue-extra-grid, .catalogue-review-grid { list-style: none; padding: 0; margin: 0; }
+.catalogue-review-label { color: var(--color-wine); font-size: .8rem; }
+.catalogue-review-grid blockquote { margin: var(--space-4) 0; }
+.catalogue-review-author { font-weight: 600; }
+.catalogue-process { list-style: decimal-leading-zero; display: grid; gap: var(--space-5); margin: 0; padding-inline-start: var(--space-6); }
+.catalogue-process li { padding-inline-start: var(--space-2); }
+.catalogue-process li::marker { font: 1.25rem var(--font-heading); color: var(--color-wine); }
+.catalogue-consultation { border-block-start: 1px solid var(--color-border); text-align: center; }
+.catalogue-consultation > p { max-inline-size: 42rem; margin-inline: auto; }
+@media (min-width: 48rem) {
+  .catalogue-opening { grid-template-columns: 1.2fr 1fr; padding-block: var(--space-8); min-block-size: 70vh; }
+  .catalogue-extra-grid, .catalogue-review-grid, .catalogue-process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalogue-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 64rem) {
+  .catalogue-service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .catalogue-process { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

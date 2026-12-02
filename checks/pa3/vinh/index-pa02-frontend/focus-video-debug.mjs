@@ -1,0 +1,11 @@
+import {using,wait} from './browser-utils.mjs';
+await using(async({base,context})=>{
+ const ctx=await context({reducedMotion:'no-preference'}),p=await ctx.newPage();
+ await p.goto(base+'/');await p.locator('#hero-title em').waitFor();
+ const state=()=>p.evaluate(()=>{const v=document.querySelector('video'),r=v.getBoundingClientRect();return {paused:v.paused,ready:v.readyState,hidden:document.hidden,scrollY,rect:{top:r.top,bottom:r.bottom,height:r.height},button:document.querySelector('.services-video-controls').textContent};});
+ await p.waitForFunction(()=>!document.querySelector('video').paused);console.log('initial',await state());
+ await p.getByRole('button',{name:'Tạm dừng video nền',exact:true}).click();await p.locator('#gallery').scrollIntoViewIfNeeded();await p.evaluate(()=>scrollTo(0,0));await wait(300);console.log('before play',await state());
+ await p.getByRole('button',{name:'Phát video nền',exact:true}).click();await wait(500);console.log('after play',await state());await ctx.close();
+ const auth=await context(),a=await auth.newPage();await a.goto(base+'/sign-in');await a.getByLabel('Email',{exact:true}).fill('linh@gradstudio.test');await a.getByLabel('Mật khẩu',{exact:true}).fill('linh-demo');await a.getByRole('button',{name:'Đăng nhập',exact:true}).click();await a.waitForURL(base+'/customer');const token=await a.evaluate(()=>localStorage.getItem('gradstudio.pa3.token'));await auth.close();
+ const delayed=await context();await delayed.addInitScript(value=>localStorage.setItem('gradstudio.pa3.token',value),token);const d=await delayed.newPage();await d.route('**/api/auth/me',async route=>{await wait(900);await route.continue();});await d.goto(base+'/');await d.locator('#hero-title em').waitFor();const focus=d.locator('.services-hero .services-text-link');await focus.focus();await d.evaluate(()=>scrollTo(0,200));console.log('before auth',await d.evaluate(()=>({scrollY,active:document.activeElement.outerHTML,header:document.querySelector('header').getBoundingClientRect().height})));await d.getByLabel('Tin nhắn mở đầu',{exact:true}).waitFor();console.log('after auth',await d.evaluate(()=>({scrollY,active:document.activeElement.outerHTML,header:document.querySelector('header').getBoundingClientRect().height})));await delayed.close();
+});

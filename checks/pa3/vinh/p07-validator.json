@@ -1,0 +1,106 @@
+{
+  "recordedAtUtc": "2026-12-02T05:53:45.086095+00:00",
+  "scope": "Rendered DOM from built preview, not merely dist/index.html",
+  "reports": [
+    {
+      "file": "p07-empty-detail.rendered.html",
+      "sha256": "0b344b7c418755fc011e2ac1efd99fda3108427c445c484a3cb54a6c88644491",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p07-empty-list.rendered.html",
+      "sha256": "84d1fe57dda65efeb4ea0432e39c82bc3d8307e265de6784a62935f715c01aec",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p07-error-detail.rendered.html",
+      "sha256": "6b962c5d3f30f16f7c916341ccd8aeb331842fcf6520555908ed2db6c7ec88e2",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p07-error-list.rendered.html",
+      "sha256": "ae35d517e53f25351a1ef1d27797e881c289a2d6acc7a46b86182e0207ca67eb",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p07-live-missing-handler.rendered.html",
+      "sha256": "81a47aa125e27802767d9fc79815cb3ea97390d23c3c908f749dc1f0649eed86",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p07-normal-detail.rendered.html",
+      "sha256": "04441b125bb37677401941673fd5843f56135ecd445fdb891f6f92dd8e17b50a",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p07-normal-list.rendered.html",
+      "sha256": "d83267445ca784075f2369e01226f57b158b7d7ceeb3fbffc4f366c0f9e6c7d5",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p07-request.rendered.html",
+      "sha256": "7b031dd6e7a3213e4a81116306afde086d0b3b142fc833841cba4823302ea75b",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p07-slow-detail.rendered.html",
+      "sha256": "04441b125bb37677401941673fd5843f56135ecd445fdb891f6f92dd8e17b50a",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p07-slow-list.rendered.html",
+      "sha256": "d83267445ca784075f2369e01226f57b158b7d7ceeb3fbffc4f366c0f9e6c7d5",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    }
+  ]
+}

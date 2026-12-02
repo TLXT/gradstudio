@@ -1,0 +1,12 @@
+home-360.rendered.html NOT RUN None None
+home-1280.rendered.html NOT RUN None None
+book-open.rendered.html NOT RUN None None
+dialog-open.rendered.html NOT RUN None None
+note-open.rendered.html NOT RUN None None
+error.rendered.html NOT RUN None None
+empty.rendered.html NOT RUN None None
+sign-in.rendered.html NOT RUN None None
+inline-live-404.rendered.html NOT RUN None None
+inline-proposal-fixture.rendered.html NOT RUN None None
+direct-proposal-fixture.rendered.html NOT RUN None None
+inline-created-fixture.rendered.html NOT RUN None None

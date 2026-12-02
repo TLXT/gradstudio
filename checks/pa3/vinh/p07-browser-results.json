@@ -1,0 +1,957 @@
+{
+  "recordedAtUtc": "2026-12-02T05:53:27.978Z",
+  "baseCommit": "f884221677093c8ac28cdb1e60185ef680956a91",
+  "scope": "LIVE M01 auth/catalogue + observed missing chat handler; functional chat results are UI_FIXTURE ONLY",
+  "cases": [
+    {
+      "name": "Regression: package intent cannot submit text before catalogue resolves (UI fixture)",
+      "result": "PASS",
+      "ms": 2656
+    },
+    {
+      "name": "Live checkout: chat404, drafts preserved/no optimistic message/no automatic POST retry",
+      "result": "PASS",
+      "ms": 1316
+    },
+    {
+      "name": "Package CTA through sign-in; unknown package query never prefills (UI fixtures)",
+      "result": "PASS",
+      "ms": 1722
+    },
+    {
+      "name": "Both forms create only after201; double submit one POST, response/refetch displayed (UI fixtures)",
+      "result": "PASS",
+      "ms": 1750
+    },
+    {
+      "name": "400/500 preserve opening drafts and field error association (UI fixtures)",
+      "result": "PASS",
+      "ms": 1442
+    },
+    {
+      "name": "Booking and reply400/500 field errors preserve drafts (UI fixtures)",
+      "result": "PASS",
+      "ms": 2117
+    },
+    {
+      "name": "Reply fields/draft/response refetch and no polling (UI fixtures)",
+      "result": "PASS",
+      "ms": 1569
+    },
+    {
+      "name": "UI fixture normal/slow/error/empty × both routes ×360/768/1280, direct/F5 and keyboard",
+      "result": "PASS",
+      "ms": 15124
+    },
+    {
+      "name": "Auth direct routes and wrong role guard remains real M01",
+      "result": "PASS",
+      "ms": 1732
+    }
+  ],
+  "matrix": [
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "normal",
+      "path": "/customer/chat",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "normal",
+      "path": "/customer/chat",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "normal",
+      "path": "/customer/chat",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "normal",
+      "path": "/customer/chat/conv-linh-01",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "normal",
+      "path": "/customer/chat/conv-linh-01",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "normal",
+      "path": "/customer/chat/conv-linh-01",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "slow",
+      "path": "/customer/chat",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "slow",
+      "path": "/customer/chat",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "slow",
+      "path": "/customer/chat",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "slow",
+      "path": "/customer/chat/conv-linh-01",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "slow",
+      "path": "/customer/chat/conv-linh-01",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "slow",
+      "path": "/customer/chat/conv-linh-01",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "error",
+      "path": "/customer/chat",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "error",
+      "path": "/customer/chat",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "error",
+      "path": "/customer/chat",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "error",
+      "path": "/customer/chat/conv-linh-01",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "error",
+      "path": "/customer/chat/conv-linh-01",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "error",
+      "path": "/customer/chat/conv-linh-01",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "empty",
+      "path": "/customer/chat",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "empty",
+      "path": "/customer/chat",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "empty",
+      "path": "/customer/chat",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "empty",
+      "path": "/customer/chat/conv-linh-01",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "empty",
+      "path": "/customer/chat/conv-linh-01",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "empty",
+      "path": "/customer/chat/conv-linh-01",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    }
+  ],
+  "pageErrors": [],
+  "external": [],
+  "requests": [
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/conversations 404"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/conversations 404"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/conversations 404"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    }
+  ],
+  "fixtureRequests": [
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "POST",
+      "body": {
+        "packageId": null,
+        "message": {
+          "type": "text",
+          "text": "Xin tư vấn UI fixture."
+        }
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/fixture-conv-text",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "POST",
+      "body": {
+        "packageId": "graduation-premium",
+        "message": {
+          "type": "booking_request",
+          "request": {
+            "shootTypeId": "graduation-individual",
+            "preferredDate": "2026-10-24",
+            "preferredTime": "09:00",
+            "extraIds": [
+              "makeup"
+            ]
+          }
+        }
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/fixture-conv-request",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "POST",
+      "body": {
+        "packageId": null,
+        "message": {
+          "type": "text",
+          "text": "Draft giữ nguyên."
+        }
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "POST",
+      "body": {
+        "packageId": null,
+        "message": {
+          "type": "text",
+          "text": "Draft giữ nguyên."
+        }
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "POST",
+      "body": {
+        "packageId": null,
+        "message": {
+          "type": "booking_request",
+          "request": {
+            "shootTypeId": "graduation-individual",
+            "preferredDate": "2026-10-24",
+            "preferredTime": "09:00",
+            "extraIds": []
+          }
+        }
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/messages",
+      "method": "POST",
+      "body": {
+        "text": "Draft trả lời giữ nguyên."
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "POST",
+      "body": {
+        "packageId": null,
+        "message": {
+          "type": "booking_request",
+          "request": {
+            "shootTypeId": "graduation-individual",
+            "preferredDate": "2026-10-24",
+            "preferredTime": "09:00",
+            "extraIds": []
+          }
+        }
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/messages",
+      "method": "POST",
+      "body": {
+        "text": "Draft trả lời giữ nguyên."
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/messages",
+      "method": "POST",
+      "body": {
+        "text": "Tin nhắn API fixture."
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    }
+  ],
+  "notRun": [
+    "Real HTTP chat create/list/detail/send",
+    "Admin reads shared conversation",
+    "Shared M02 state/handler integration",
+    "Full G3 end-to-end",
+    "Native browser zoom200/AT/otherbrowsers"
+  ]
+}

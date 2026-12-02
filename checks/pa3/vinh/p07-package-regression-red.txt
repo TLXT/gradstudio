@@ -1,0 +1,7 @@
+AssertionError [ERR_ASSERTION]: Không được gửi mất packageId trong lúc danh mục đang tải.
+
+false !== true
+
+    at file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p07-browser.mjs:121:12
+    at async check (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p07-browser.mjs:24:9)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p07-browser.mjs:116:3

@@ -1,0 +1,9 @@
+PASS Regression: package intent cannot submit text before catalogue resolves (UI fixture)
+PASS Live checkout: chat404, drafts preserved/no optimistic message/no automatic POST retry
+PASS Package CTA through sign-in; unknown package query never prefills (UI fixtures)
+PASS Both forms create only after201; double submit one POST, response/refetch displayed (UI fixtures)
+PASS 400/500 preserve opening drafts and field error association (UI fixtures)
+PASS Booking and reply400/500 field errors preserve drafts (UI fixtures)
+PASS Reply fields/draft/response refetch and no polling (UI fixtures)
+PASS UI fixture normal/slow/error/empty × both routes ×360/768/1280, direct/F5 and keyboard
+PASS Auth direct routes and wrong role guard remains real M01

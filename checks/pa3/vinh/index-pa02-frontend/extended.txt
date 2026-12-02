@@ -1,0 +1,6 @@
+PASS LIVE auth restoration and delayed real catalogue do not steal focus/scroll/draft
+PASS UI_FIXTURE nested lists/single slide/missing photo references keep empty states, not fallback albums
+PASS BROWSER_MEDIA_FAULT image failure has Retry; no duplicate catalogue request
+PASS BROWSER_PLAY_REJECTION_FIXTURE keeps poster and manual play recovers; real video after release
+PASS UI_FIXTURE inline create/message/proposal reuse direct-route content; no second catalogue load/store
+PASS LIVE saved open-book/dialog/note DOM and Back/hash; keyboard form errors still focus labelled field

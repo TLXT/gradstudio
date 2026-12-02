@@ -1,0 +1,86 @@
+{
+  "recordedAtUtc": "2026-12-02T04:47:43.472643+00:00",
+  "scope": "Rendered DOM from built preview, not merely dist/index.html",
+  "reports": [
+    {
+      "file": "p05-admin.rendered.html",
+      "sha256": "c97b07116e29ac3aabb02b12b438e62bbef0073c181e67e17c8fd9f0f292cc77",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p05-catalogue.rendered.html",
+      "sha256": "fce9e3a2677af4ff3eeae583a356d08fa3fc32b1b202467d0f719b3c0ed5dd4f",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p05-customer.rendered.html",
+      "sha256": "6db3dcc1f11116c3014297c2b725fa371e5b6b421070564322fada858ae089bd",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p05-forbidden.rendered.html",
+      "sha256": "2eb3ff4400c6b23544af1adddebd23833cc731cc16a9e1612af8e2bd0a49eb51",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p05-not-found.rendered.html",
+      "sha256": "90ccdeae87182e758b591a353c209c5b47914aaf327f32e58f9fd5980a896c95",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p05-sign-in.rendered.html",
+      "sha256": "4593d636711e3e51d2f9c53b6cf2f82d52e129cf4167b4d84ce1e906c1bd0564",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p05-staff.rendered.html",
+      "sha256": "5d7492e4dc6428474c5402547bc301ab1ec333524c254fe9d19a83c523edf085",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p05-superadmin.rendered.html",
+      "sha256": "7c0a45b4bb54b3d2cabad642cee6af7aa6f439619f05e22ebb2bfd86e1201a75",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    }
+  ]
+}

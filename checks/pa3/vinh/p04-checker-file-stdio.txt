@@ -1,0 +1,9 @@
+contract-check — 11 example(s) in 3 file(s) of docs\api, sent to http://127.0.0.1:53367
+sign-in example: POST /api/auth/login (01-auth.md:106)
+
+PASS  02-catalogue.md:117  GET /api/catalogue → 200 (187 ms)
+PASS  02-catalogue.md:302  GET /api/catalogue?q=tot-nghiep → 400 (166 ms)
+
+
+2/2 examples answered as written; 0 FAIL line(s)
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 76

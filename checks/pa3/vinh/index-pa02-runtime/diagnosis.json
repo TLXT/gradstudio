@@ -1,0 +1,163 @@
+{
+  "recordedAtUtc": "2026-12-02T07:57:20.652Z",
+  "requests": [
+    {
+      "label": "mock3001",
+      "url": "http://127.0.0.1:3001/api/catalogue",
+      "status": 200,
+      "durationMs": 169,
+      "headers": {
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-length": "4158",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Wed, 02 Dec 2026 07:57:20 GMT",
+        "keep-alive": "timeout=5"
+      },
+      "sha256": "a6a271d869a69a9f852c5fa2748aaa73246852c4cb670e18ccf820eb215a6f98",
+      "keys": [
+        "studio",
+        "services",
+        "shootTypes",
+        "extras",
+        "photos",
+        "reviews"
+      ],
+      "photoCount": 3,
+      "missing": [
+        "presentation",
+        "services.service-graduation.packages.graduation-premium.coverPhotoId",
+        "services.service-graduation.packages.graduation-premium.eyebrow",
+        "services.service-graduation.packages.graduation-premium.description",
+        "services.service-yearbook.packages.package-yearbook.coverPhotoId",
+        "services.service-yearbook.packages.package-yearbook.eyebrow",
+        "services.service-yearbook.packages.package-yearbook.description",
+        "services.service-portrait.packages.package-portrait.coverPhotoId",
+        "services.service-portrait.packages.package-portrait.eyebrow",
+        "services.service-portrait.packages.package-portrait.description"
+      ],
+      "validation": {
+        "result": "FAIL",
+        "message": "Chưa đọc được danh mục dịch vụ. Vui lòng thử lại.",
+        "status": 502,
+        "code": "INVALID_RESPONSE"
+      }
+    },
+    {
+      "label": "vite5173",
+      "url": "http://127.0.0.1:5173/api/catalogue",
+      "status": 200,
+      "durationMs": 169,
+      "headers": {
+        "cache-control": "no-store",
+        "connection": "close",
+        "content-length": "4158",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Wed, 02 Dec 2026 07:57:20 GMT",
+        "vary": "Origin"
+      },
+      "sha256": "a6a271d869a69a9f852c5fa2748aaa73246852c4cb670e18ccf820eb215a6f98",
+      "keys": [
+        "studio",
+        "services",
+        "shootTypes",
+        "extras",
+        "photos",
+        "reviews"
+      ],
+      "photoCount": 3,
+      "missing": [
+        "presentation",
+        "services.service-graduation.packages.graduation-premium.coverPhotoId",
+        "services.service-graduation.packages.graduation-premium.eyebrow",
+        "services.service-graduation.packages.graduation-premium.description",
+        "services.service-yearbook.packages.package-yearbook.coverPhotoId",
+        "services.service-yearbook.packages.package-yearbook.eyebrow",
+        "services.service-yearbook.packages.package-yearbook.description",
+        "services.service-portrait.packages.package-portrait.coverPhotoId",
+        "services.service-portrait.packages.package-portrait.eyebrow",
+        "services.service-portrait.packages.package-portrait.description"
+      ],
+      "validation": {
+        "result": "FAIL",
+        "message": "Chưa đọc được danh mục dịch vụ. Vui lòng thử lại.",
+        "status": 502,
+        "code": "INVALID_RESPONSE"
+      }
+    }
+  ],
+  "browser": {
+    "url": "http://127.0.0.1:5173/",
+    "reducedMotion": false,
+    "active": {
+      "tag": "BODY",
+      "id": ""
+    },
+    "errorCount": 6,
+    "videoCount": 0,
+    "slides": 0,
+    "covers": 0,
+    "network": [
+      {
+        "url": "http://127.0.0.1:5173/src/api/client.js",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5173/api/catalogue",
+        "status": 200
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "currentValidatorServed": true
+  },
+  "currentCheckout": {
+    "keys": [
+      "studio",
+      "services",
+      "shootTypes",
+      "extras",
+      "photos",
+      "reviews",
+      "presentation"
+    ],
+    "photoCount": 27,
+    "slides": 3,
+    "albums": 3,
+    "equalsCommittedExample": false,
+    "validation": "PASS"
+  },
+  "sourceTimes": {
+    "mock/handlers/catalogue.mjs": {
+      "modifiedAtUtc": "2026-12-02T06:55:59.638Z"
+    },
+    "mock/data/catalogue.json": {
+      "modifiedAtUtc": "2026-12-02T06:55:59.249Z"
+    },
+    "client/src/features/catalogue/model.js": {
+      "modifiedAtUtc": "2026-12-02T07:08:26.207Z"
+    }
+  },
+  "assets": [
+    {
+      "src": "/shared/catalogue/video/gradstudio-video-nen.mp4",
+      "status": 206,
+      "contentType": "video/mp4",
+      "contentRange": "bytes 0-31/2834235"
+    },
+    {
+      "src": "/shared/catalogue/video/gradstudio-video-nen-poster.jpg",
+      "status": 206,
+      "contentType": "image/jpeg",
+      "contentRange": "bytes 0-31/190104"
+    },
+    {
+      "src": "/shared/catalogue/pexels-15005450.webp",
+      "status": 206,
+      "contentType": "image/webp",
+      "contentRange": "bytes 0-31/76558"
+    }
+  ]
+}

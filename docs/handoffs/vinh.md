@@ -466,3 +466,831 @@ Git, không gửi GitHub comment/review. Không đồng bộ PR về checkout b�
   `docs(api): review M02 contracts and align M01 integration draft`.
 
 [Prompt P03](../../brief.md#pa3-m01-p03) · [AI-LOG P03](../../AI-LOG.md#pa3-m01-p03).
+
+
+<a id="pa3-m01-p04"></a>
+
+## P04 — mock core/auth/catalogue độc lập
+
+- Vinh — 24120157 — M01/#25. Prompt gửi `2026-12-02T10:33:55.342+07:00` (UTC+7), từ bản ghi thật.
+- Git trước sửa: Vinh_issue, HEAD `091f4a131e5c0ecb0a31db51659adb8c327fd0d6`, working tree/staging sạch.
+- Nhóm cho Vinh tự quyết interface chung thuộc phạm vi mình và review sau; P04
+  dùng contract đã commit làm mốc tạm. Không coi đó là Nguyên/Tân đã duyệt các
+  giá trị cụ thể hoặc baseline ba gói đã hoàn tất.
+- Checkout không có M02/M03 source/handler/seed. Không dùng cache PR ngoài repo,
+  không tự viết thay; đã làm tiếp core/auth/catalogue và ghi phần thiếu NOT RUN.
+
+### File mới thực sự có trong P04
+
+| File | Trách nhiệm |
+| --- | --- |
+| `mock/server.mjs` | CLI/config/route registration có điều kiện, HTTP lifecycle/log |
+| `mock/lib/http.mjs` | MockError/serializer/role guard/body/JSON |
+| `mock/lib/auth.mjs` | Bearer/token/public user từ shared users |
+| `mock/lib/modes.mjs` | Delay và response empty projection |
+| `mock/lib/state.mjs` | Load seed JSON thành một state, normalized catalogue price |
+| `mock/handlers/auth.mjs` | authRoutes cho login/me, validation theo contract |
+| `mock/handlers/catalogue.mjs` | catalogueRoutes, project response không lộ internal price |
+| `mock/data/users.json` | 5 accounts từ bảng auth đã commit |
+| `mock/data/catalogue.json` | Một nguồn catalogue chuẩn hóa từ example đã commit |
+| `mock/README.md` | Cách chạy/config/exports/state/integration/Changes |
+| `tools/contract-check.mjs` | Bản gốc nguyên byte từ đề |
+| `checks/pa3/vinh/p04-core.test.mjs` | Bộ kiểm 12 ca HTTP/core và evidence recorder |
+| `checks/pa3/vinh/p04-contract-check.mjs` | Runner --only hai resource trên fresh mock |
+| `checks/pa3/vinh/p04-report.md` | Kết quả thật, commands, scope và giới hạn |
+| `checks/pa3/vinh/p04-review.md` | Review nội bộ, không phải review Nguyên/Tân |
+
+Evidence do chương trình ghi thật gồm: `checks/pa3/vinh/contract-auth.json`, `checks/pa3/vinh/contract-auth.txt`, `checks/pa3/vinh/contract-catalogue-first-attempt.txt`, `checks/pa3/vinh/contract-catalogue.json`, `checks/pa3/vinh/contract-catalogue.txt`, `checks/pa3/vinh/p04-checker-file-stdio.txt`, `checks/pa3/vinh/p04-checker-first-attempt.json`, `checks/pa3/vinh/p04-checker-results.json`, `checks/pa3/vinh/p04-cli-requests.log`, `checks/pa3/vinh/p04-contract-requests.log`, `checks/pa3/vinh/p04-red.tap`, `checks/pa3/vinh/p04-requests.log`, `checks/pa3/vinh/p04-results.json`, `checks/pa3/vinh/p04-sandbox-denied.tap`, `checks/pa3/vinh/p04-sandbox-results.json`, `checks/pa3/vinh/p04-tests.tap`.
+Các file này là output kiểm thử, không phải fixture ghi tay báo PASS.
+`p04-manifest.json` ghi hash 12 file source/seed/tool/test để nhận diện code chưa commit.
+
+File sẵn có cập nhật: README.md (cách chạy mock hiện tại), FRONTEND.md (trạng thái
+mock/checks, vẫn đủ 7 mục), docs/api/README.md/01-auth.md/02-catalogue.md (**chỉ nối
+Changes, không đổi nội dung endpoint/schema/examples**), handoff này, brief.md,
+AI-LOG.md (nối entry thật). Không sửa AGENTS/DESIGN, source PA02 hoặc file owner.
+
+### Exports/interfaces đang dùng
+
+- createMockServer({state,mode,log,planBookingWork}) async → http.Server chưa listen;
+  readConfig(env) → {port,mode}. Mỗi instance chỉ có một shared state.
+- createState(dataDirectory?) đọc JSON thực có, tạo users/catalogue hiện tại;
+  authRoutes/catalogueRoutes có method/path/roles/handle. Public dùng roles=null,
+  protected dùng roles array; user lấy từ Bearer chứ không role trong body.
+- Token token-<user.id>, lookup trong cùng state.users; không session map. Các
+  seed IDs customer-linh/admin-thao/staff-mai/staff-tuan/user-superadmin đúng mốc
+  tạm. G11 sẽ dùng cùng mảng khi handler thật được bàn giao, chưa kiểm G11 runtime.
+- Canonical catalogue.packages/shootTypes/extras; API services[].packages chỉ
+  project từ nguồn này. photoQuota Premium 30; internal price = 1800000 cho giá
+  chốt theo booking, giá “Từ”/theo người là null. Không bịa quote/extra price.
+- Chỉ import m02Routes nếu module thật có trong checkout và đủ seed M02; hiện
+  chưa có. Không khai báo registration M03 tưởng tượng. Core có context hook
+  planBookingWork nhưng chưa có callback/source M03 để gắn.
+- API/roles: POST auth/login public, GET auth/me bốn roles, GET catalogue public.
+  Browser routes: chưa có app. Handler thiếu trả 404 normal; error mode vẫn 500
+  theo quy tắc mọi request trừ login. Chưa seed GS-1024 hay entities của owner.
+
+### Quyết định tạm thời, lý do, tác động và việc review sau
+
+| Quyết định P04 | Lý do / tác động | Cần Nguyên/Tân review |
+| --- | --- | --- |
+| Dùng contract commit 091f4a1, chỉ nối Changes | Contract trước mock, không ép spec khớp code. Các câu NOT RUN/P03 phản ánh thời điểm P03; P04 report ghi kiểm mới. | IDs/credentials và schema dùng khi tích hợp. |
+| roles=null public; metadata method/path/roles/handle | M01 chạy độc lập, tương thích cách bàn giao m02Routes đã đọc; không tự import source ngoài checkout. | Registration/export đúng source local sau merge. |
+| users array chung; token tính ổn định từ ID | New RAM user có thể login ngay, restart reset seed nhưng token 5 seed accounts còn hợp lệ. | G11 create/login cùng store và mọi role/ownership handlers khi có. |
+| Catalogue canonical flat, response nested; price nội bộ suy từ dữ liệu | Không hai store; không lấy giá theo người làm tổng quote. Không thay shape public. | Quote/snapshot/extra và loadPackages adapter khi M02 sẵn sàng. |
+| Empty là projection response, không reset RAM | Nested arrays về [] nhưng state và auth object còn nguyên; đổi mode cần restart theo rubric. | M02 conflicts/available và M03 nested lists sau tích hợp. |
+| Không tự chốt mã 503/resource conflict ngoài M01 | Hiện không route đó; giữ blocker contract P03, chỉ serializer hỗ trợ status/fieldErrors/conflicts. | Owner chốt code rồi người dùng commit contract trước thay handler/consumer. |
+| Checker --only M01, strict values, fresh process mỗi file | Index có 21 endpoint nhưng chỉ 3 local. Không sửa index để làm đẹp coverage. | Chạy full checker khi đủ docs/handlers cả ba. |
+
+### Checks đã chạy và bằng chứng
+
+- RED trước code: entry mock/server.mjs chưa có, Node exit 1, p04-red.tap.
+- Lượt sandbox bị EACCES loopback được giữ riêng, không nhận PASS. Rerun cùng
+  code với quyền mạng local cho 12 ca đạt (TAP 13 gồm parent), p04-tests.tap.
+- Normal 154 ms, slow 2017 ms; error/login exception, empty nested không mutate,
+  auth 5 accounts, input errors, shared RAM/reset và token qua process restart
+  đã kiểm. 39 HTTP core + 2 CLI restart requests có log thật.
+- Checker gốc copy nguyên byte, SHA-256
+  d232d042c293bb1c006d005d2bdac6ff32d30c48895128c4ddf6b3e65bb37658.
+  Auth 9/9, catalogue 2/2 strict values, 0 FAIL và exit 0 trên Node v24.22.1
+  có sẵn; process server auth chạy default 3001. 12 checker requests log thật.
+- Node hệ thống v24.14.1 chạy core được nhưng checker catalogue có assertion
+  libuv lúc thoát, exit 3221226505 dù 2/2 response đúng. Lượt đầu và thử stdio-file
+  giữ trong evidence; stdio-file cũng tái hiện. Không sửa tool hay cài runtime;
+  chạy lại tool gốc bằng Node v24.22.1 thành công, command có trong JSON report.
+- Agent review read-only không có Critical/Important trong M01; biến thừa được
+  phát hiện, xác minh, xóa và retest. Đây là review nội bộ, không approval nhóm.
+- Kiểm tĩnh cuối đã chạy đạt 11 nhóm: Git/scope, contract chỉ nối Changes,
+  lịch sử giữ nguyên, prompt đúng nguyên văn/timestamp, checker nguyên byte,
+  seed khớp contract, 3 ảnh đúng kích thước, node --check/imports,
+  kết quả/logs đã ghi, local links/7 mục FRONTEND, git diff --check exit 0.
+  Hash 12 file và chi tiết trong [manifest](../../checks/pa3/vinh/p04-manifest.json).
+
+### Chưa làm và bàn giao sau P04
+
+**NOT RUN:** full API/checker coverage, HTTP chat/proposals/bookings/G11,
+payment/jobs/gallery/work-planner integration, React/router/auth UI/dev/preview/
+proxy/widths/keyboard/rendered HTML. M02/M03 chưa checkout, không giả có.
+
+Không cài dependency hoặc tạo client; target assets /shared chưa bundle, nguồn
+ảnh trong repo giữ nguyên. Không sửa contract/schema để chạy mock; không viết
+backend giả thay Nguyên/Tân. FRONTEND đóng góp kết quả M01, chưa có điểm self-score.
+
+Người dùng tự đọc diff và commit bằng GitHub Desktop, đề nghị:
+`feat(mock): add shared core auth and catalogue handlers`.
+Sau đó có thể tiếp tục bước độc lập theo ủy quyền; gửi interface/state/token/error
+cho Nguyên/Tân review sau. Review/sửa/retest trước nghiệm thu/merge/Done vẫn cần.
+Chưa commit/push/merge/đổi nhánh hoặc gửi comment; dừng ở P04.
+
+[Prompt P04](../../brief.md#pa3-m01-p04) · [AI-LOG](../../AI-LOG.md#pa3-m01-p04) ·
+[Báo cáo kiểm](../../checks/pa3/vinh/p04-report.md) · [Hướng dẫn mock](../../mock/README.md).
+
+
+<a id="pa3-m01-p05"></a>
+
+## P05 — React scaffold và G2
+
+- Vinh /24120157/M01, prompt 2026-12-02T11:30:47.243+07:00. Trước sửa: nhánh Vinh_issue,
+  HEAD `4f35d1eea1c21f5c4f076b72c895dca4e4175df7`, status/diff/index sạch. Không commit/push/merge/đổi nhánh/config Git.
+- Vinh đồng ý CSS thuần + BrowserRouter và 5 direct dependencies lúc 2026-12-02T11:33:00.495+07:00;
+  [bản ghi thật](../../brief.md#pa3-m01-p05). Tạm chốt route/storage/interfaces trong
+  phạm vi nền chung, Nguyên/Tân review sau; không nhận đồng đội đã duyệt.
+- Không sửa docs/api/ hoặc mock/, không lấy source PR ngoài checkout, không tự
+  làm feature của peer. Chỉ catalogueRoutes có export frontend thực để tích hợp.
+
+### Files thêm/sửa và trách nhiệm
+
+Files source/config/assets thực sự tạo:
+
+- `client/index.html`
+- `client/package-lock.json`
+- `client/package.json`
+- `client/public/shared/ASSET-SOURCES.md`
+- `client/public/shared/catalogue/pexels-12794087.webp`
+- `client/public/shared/fonts/BeVietnamPro-OFL.txt`
+- `client/public/shared/fonts/Merriweather-OFL.txt`
+- `client/src/api/client.js`
+- `client/src/app/App.jsx`
+- `client/src/app/layouts/AppLayout.jsx`
+- `client/src/app/navigation.js`
+- `client/src/app/pages/RoleHome.jsx`
+- `client/src/app/pages/StatusPages.jsx`
+- `client/src/app/router.jsx`
+- `client/src/assets/fonts/shared/BeVietnamPro-OFL.txt`
+- `client/src/assets/fonts/shared/BeVietnamPro-Regular.ttf`
+- `client/src/assets/fonts/shared/BeVietnamPro-SemiBold.ttf`
+- `client/src/assets/fonts/shared/Merriweather-OFL.txt`
+- `client/src/assets/fonts/shared/Merriweather-Variable.ttf`
+- `client/src/auth/AuthContext.jsx`
+- `client/src/auth/LoginPage.jsx`
+- `client/src/auth/RequireAuth.jsx`
+- `client/src/auth/session.js`
+- `client/src/auth/validation.js`
+- `client/src/components/DataState.jsx`
+- `client/src/features/catalogue/CataloguePage.jsx`
+- `client/src/features/catalogue/api.js`
+- `client/src/features/catalogue/routes.jsx`
+- `client/src/main.jsx`
+- `client/src/styles/app.css`
+- `client/src/styles/foundation.css`
+- `client/vite.config.js`
+
+- package/lock/Vite/index/main: duy nhất một client chung; không bootstrap dự án khác.
+- api/client.js: singleton api, createApiClient, ApiError; relative /api, Bearer,
+  AbortSignal, unwrap error.fieldErrors/conflicts và .body tương thích feature.
+- auth/session.js: createSession(api,storage), tokenKey; AuthContext.jsx export
+  AuthProvider/useAuth, snapshot status/token/user/error/notice + login/logout/retry.
+- RequireAuth.jsx: roles prop, Outlet cho route hợp lệ, /sign-in returnTo,
+  Forbidden sai role; 500/network Retry không xóa token.
+- LoginPage/validation: validateLogin, giữ draft, field errors400, in-flight lock.
+- navigation/router/App/layout/pages: roleHomes/roleHome/safeReturnTo, registration,
+  header/footer/focus, bốn home G2 và status pages; chưa links feature không tồn tại.
+- components/DataState.jsx: LoadingState(children), ErrorState(error,onRetry),
+  EmptyState(children), FieldError(id,children); JSX props bình thường, không peer API.
+- catalogue api/getCatalogue(signal), routes/catalogueRoutes và page nền services/
+  packages lấy dữ liệu API, không claim hoàn tất G1; shared CSS/fonts/hero local.
+- dist/ là output build cuối từ chính source này, không ghép từ nhánh peer.
+
+Sửa root README.md (run app), FRONTEND.md (7mục/routes/libs/checks/Notdone),
+DESIGN.md (lựa chọn P05 của Vinh, PA02 giữ nguyên), handoff này, root brief và AI-LOG
+(append entries). Checks mới: p05-plan.md, p05-core.test.mjs, p05-browser.mjs,
+p05-validate.py, p05-verify.mjs, p05-report.md, p05-review.md; TAP/build/dependency/browser/HTTP/
+validator/HTML/screenshots/manifest cùng thư mục checks/pa3/vinh.
+
+### Quyết định tạm và tác động / review sau
+
+| Quyết định | Lý do và tác động | Cần review |
+| --- | --- | --- |
+| CSS thuần, BrowserRouter và 5 deps đã chọn | Vinh phê duyệt thật; giữ tokens/font PA02, URL trực tiếp và Vite fallback. Không thêm form/icon/CSS libs. | Peer gói styles/route export/dependency nhu cầu thực. |
+| localStorage chỉ token; restore /me | Không tin role cache/URL; F5 từ API, 500/network giữ token. Token là opaque. | Peers dùng useAuth/api chung, logout xóa state feature trước khi giao. |
+| Generation + token chống late401 | Token mock ổn định; chỉ so chuỗi không đủ phân biệt phiên cũ/mới. | Request feature dùng singleton/AbortSignal, không tạo client khác. |
+| Route home /customer,/admin,/staff,/superadmin | G2 hoạt động độc lập, chưa feature thì chỉ thông tin account và link thật. | Owner giao source routes.jsx thực; Vinh nhập guard/router và returnTo registry. |
+| safeReturnTo allowlist route thực | Chặn external/scheme/\/encoded slash/login/unknown, tránh redirect/loop. | Cập nhật allowlist khi tích hợp route thật; không đoán route từ PR cũ. |
+| Không StrictMode replay mount | Một initial request/resource ở dev như preview; không auto retry POST. | Peer effect cleanup/abort và log spam sau tích hợp. |
+
+Route→role→G→endpoints/seed: xem bảng thực trong [FRONTEND](../../FRONTEND.md#4-routes).
+POST /api/auth/login public; GET /api/auth/me bốn roles; GET /api/catalogue public.
+Không endpoint/schema/seed mới, không đụng resource Nguyên/Tân. Dependencies đã cài
+theo phản hồi thật; [package](../../client/package.json)/lock giữ versions.
+
+### Checks, evidence và Not done
+
+- Unit10/10, build exit0, browser10/10, 27 phép đo widths/routes/accounts,
+  39 HTTP mock thật. 400 mapping dùng fixture browser, network dùng abort,
+  được phân biệt rõ trong [report](../../checks/pa3/vinh/p05-report.md).
+- 8 rendered DOM W3C0errors/0warnings, SHA từng HTML ở validator JSON; không dùng
+  evidence PA02/dist shell để thay. Screenshot24 ảnh, xem report/JSON actual paths.
+- Kiểm tĩnh cuối 9 nhóm đạt; hash46 file trong p05-manifest.json; contract/mock,
+  lịch sử và Git HEAD/index không đổi, prompt4991ký tự khớp nguyên văn. Diff check exit0.
+- Reviewer agent nội bộ tìm P2 stable-token401; RED rồi fix/retest và xác nhận.
+  Đây không là review Nguyên/Tân, chưa điểm hoặc PR/baseline approval.
+- NOT RUN: fullG1/G3–G11/ba gói/full checker/nativezoom200/screenreader/otherbrowsers.
+  Source peer chưa checkout. FRONTEND đã đóng góp trạng thái thật; không tự chấm.
+- Người dùng đọc diff, thử UI bằng tài khoản, tự commit GitHub Desktop. Đề nghị
+  `feat(client): scaffold React app and role-based sign-in`.
+  Gửi Nguyên/Tân exports/auth/API/route registry/styles để review sau; không cần
+  chờ review từng bước độc lập nhưng review/sửa/retest trước merge/Done vẫn cần.
+
+[Prompt](../../brief.md#pa3-m01-p05) · [AI-LOG](../../AI-LOG.md#pa3-m01-p05) ·
+[Report](../../checks/pa3/vinh/p05-report.md). Dừng P05.
+
+
+<a id="pa3-m01-p06"></a>
+
+## P06 — G1 catalogue công khai
+
+Vinh/24120157/M01, prompt 2026-12-02T12:00:36.019+07:00. Trước sửa HEAD `590a36dda159b1d044461b479c3dafdae84c6f8e`, Vinh_issue,
+status/diff/index sạch. Không thao tác Git, contract/mock/deps/shared code không sửa.
+
+### File và interface thực tế
+
+- `client/src/features/catalogue/CatalogueDetails.jsx`
+- `client/src/features/catalogue/CataloguePage.jsx`
+- `client/src/features/catalogue/CatalogueSection.jsx`
+- `client/src/features/catalogue/ReferencePhoto.jsx`
+- `client/src/features/catalogue/ServiceCards.jsx`
+- `client/src/features/catalogue/api.js`
+- `client/src/features/catalogue/catalogue.css`
+- `client/src/features/catalogue/model.js`
+- `client/src/features/catalogue/routes.jsx`
+
+- CataloguePage/api.js sửa để đọc aggregate một lần, abort khi unmount, Retry
+  coalesce; getCatalogue(signal) → validateCatalogue từ model.js. Export routes.jsx
+  catalogueRoutes root / giữ nguyên, không đăng ký trang giả.
+- model.js mới: validateCatalogue(data), localPhotoPath, formatPrice,
+  photosForService(photos,serviceId), includedExtras(package,extras). Không dữ liệu seed.
+- CatalogueSection(id,title,result,onRetry,children) dùng states chung P05;
+  ServiceCards(data), CatalogueDetails exports ProcessSteps/Extras/PhotoGallery/Reviews;
+  ReferencePhoto(photo,credits,eager) có loading/error/image Retry. CSS scope catalogue-g1.
+- Copy nguyên byte assets/images/pexels-5905436.webp và pexels-16495457.webp tới
+  client/public/shared/catalogue/, cập nhật shared/ASSET-SOURCES.md, build dist mới.
+- README/FRONTEND hiện hành, handoff này và brief/AI-LOG append entry. Không sửa
+  AGENTS/DESIGN/PA02, package/lock, shared auth/router/API client/CSS hoặc resource peer.
+- Checks mới p06-plan/core.test/browser/validate/report/review và outputs thật
+  (TAP, stdout, JSON, log, HTML, PNG, manifest/verify). Xem report để tái hiện.
+
+### Route / role / G / endpoint / seed
+
+| Route | Role/G | API | Data / after-step |
+| --- | --- | --- | --- |
+| / | Public/mọi role, G1 | GET /api/catalogue | studio/services/packages/extras/photos/reviews/process từ response; không cần login |
+| /customer (CTA) | customer, G2 bridge trước G3 | Login /auth/login, restore /auth/me ở guard P05 | customer-linh qua API; chưa chat/request source |
+
+Không payload/body/query API mới. Giá/IDs/photoQuota/null và fieldErrors theo
+contract commit trước consumer. API helper chỉ relative /api, không sửa contract/mock.
+Shared request state nuôi từng section, không mỗi section thêm một fetch/poll.
+
+### Quyết định tạm / tác động / cần review sau
+
+- Một aggregate request và Retry chung: mọi section dùng loading/error/empty
+  riêng, không spam; peer UI không tạo API client thứ hai.
+- Ảnh package dùng relation photos.serviceId với nhãn đúng dịch vụ; contract
+  không có package.photos. Muốn bộ ảnh riêng gói/video/album nhiều trang thì owner
+  cần đặc tả/commit API trong lượt riêng trước consumer; không nhập data PA02 vào JSX.
+- CTA /customer là route thật, guard hiện có bảo vệ/returnTo/Forbidden; chat chưa
+  sẵn sàng được ghi rõ trên màn. P07 mới nối G3 khi có source/contract owner thật.
+- Extra đã gồm resolve IDs từ API, không tính lại tiền; price/duration/quota null
+  ghi chưa có, không hiểu0/vô hạn. Reviews isDemo được ghi minh họa.
+- Hai ảnh thêm là bản local PA02 cùng credit/API, ba trang nguồn/Pexels License
+  đã đọc; không ảnh người. Vinh quyết trước theo ủy quyền, Nguyên/Tân review mapping/
+  metadata/CTA sau; không ghi đã đồng ý hoặc baseline ba gói.
+
+### Checks và bàn giao
+
+Unit5/5, G2 regression10/10, build exit0, browser8nhóm/12 phép đo modes/widths,
+27 mockrequests; 4rendered states W3C0errors/0warnings. Nested-empty/imageerror/
+malformed fixture tách rõ; xem [report](../../checks/pa3/vinh/p06-report.md) và hashes.
+Static8nhóm đạt; p06-manifest.json hash56file source/build/tool. Prompt4399ký tự
+nguyên văn, lịch sử/HEAD/index/contract/mock/deps/shared source giữ nguyên; diff check exit0.
+Reviewer nội bộ không finding actionable; Nu có1error ARIA đã sửa/retest; giữ cả
+evidence lỗi thật. Không tự chấm hoặc lấy review agent làm review Nguyên/Tân.
+
+NOT RUN: G3/CustomerG6/M02/M03/fullchecker/nativezoom200/AT/otherbrowsers. Giữ
+scope thiếu source; không nhận task #25 Done hoặc ba gói tích hợp. Người dùng tự
+đọc diff/thử UI và gửi Nguyên/Tân review các điểm trên; không phải chờ từng bước độc lập.
+Commit đề nghị `feat(catalogue): implement public studio and service catalogue`.
+Dừng P06, không commit/push/merge/đổi nhánh/config Git.
+
+[Prompt](../../brief.md#pa3-m01-p06) · [AI-LOG](../../AI-LOG.md#pa3-m01-p06).
+
+
+<a id="pa3-m01-p07"></a>
+
+## P07 — frontend Customer chat/request, API integration blocked
+
+Vinh/24120157/M01; prompt 2026-12-02T12:25:09.193+07:00. Git trước sửa: `f884221677093c8ac28cdb1e60185ef680956a91`, Vinh_issue sạch.
+Không commit/push/merge/đổi nhánh/config; không sửa contract/mock/dependency/peer source.
+Contract thật: [docs/api/03-chat.md tại ad1405a4](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md),
+HTTP đọc/cùng PRhead trong p07-contract-source.json; PR28 open/unmerged, mốc tạm
+chưa review nhóm. Chưa có contract03/handler/seed M02 trong checkout.
+
+### Files và exports thực tế
+
+- `client/src/features/customer-chat/ChatPage.jsx`
+- `client/src/features/customer-chat/MessageComposer.jsx`
+- `client/src/features/customer-chat/OpeningForms.jsx`
+- `client/src/features/customer-chat/ResourceState.jsx`
+- `client/src/features/customer-chat/Transcript.jsx`
+- `client/src/features/customer-chat/api.js`
+- `client/src/features/customer-chat/customer-chat.css`
+- `client/src/features/customer-chat/paths.js`
+- `client/src/features/customer-chat/routes.jsx`
+- `client/src/features/customer-chat/useResource.js`
+- `client/src/features/customer-chat/validation.js`
+
+- api.js createChatApi(client)/chatApi singleton wrapper/list/create/detail/send,
+  statusLabels; validation.js validDate/validateText/validateOpening/openingBody/
+  preselectedPackage; paths.js chatPath/conversationPath. Không hardcode accounts/chat.
+- useResource(loader): snapshotstatus/data/error/reload, abort/epoch/no polling;
+  forced refresh sau POST bỏ GET cũ. ResourceState dùng loading/errorRetry/empty caller.
+- OpeningForms(catalogue): hai form dùng một mutationlock; packagequeryprefill
+  sau API resolve, giữ user edit; MessageComposer(id,disabled,onPosted) text-only,
+  clear201/refetch, draft400/500 giữ; Transcript(messages,catalogue) đọc text/request/
+  proposal lịch sử, không decisionG6/localflag/Admin unlock.
+- ChatPage exports ChatHomePage/ConversationPage; routes.jsx customerChatRoutes;
+  CSS customer-chat scoped, không font/asset/dependency mới.
+- Shared edit tối thiểu theo Vinh ownership: app/router.jsx register customer
+  routes dưới RequireAuth; app/navigation.js returnTo whitelist chat paths;
+  app/pages/RoleHome.jsx thêm link khách; catalogue/ServiceCards.jsx và CataloguePage.jsx
+  nối CTA tới chat, packageId query từ API. Không đổi AuthContext/API client/shared CSS.
+- dist build lại; FRONTEND/README cập nhật trạng thái thật; handoff/log append.
+  Checks mới p07-plan/core.test/ui-fixtures/browser/preview/validate/review/report/
+  contract-source/verify/manifest và outputs TAP/JSON/live log/HTML/PNG.
+
+### Route → role → G → API → seed/after-step
+
+| Route | Role/G | Methods/endpoints thật trong contract | Seed/điều kiện |
+| --- | --- | --- | --- |
+| /customer/chat | customer/G3 frontend | GET+POST /api/conversations; GET /api/catalogue | List chỉ own; create text/request lấy user từ Bearer, không customerId tự khai |
+| /customer/chat/conv-linh-01 | customer sở hữu/G3 | GET /api/conversations/conv-linh-01; POST .../messages; catalogue | Seed PR28 có conv-linh-01/msg-linh-01; chưa local, live404 |
+| /customer/chat/{conversationId} | customer sở hữu/G3 | GET detail, POST messages | Sau POSTconversations201, dùng ID response. Mở sớm404+Retry, không blank |
+
+Body create {packageId:null|API-ID,message:{type:text,text}} hoặc
+message.type booking_request + request{shootTypeId,preferredDate,preferredTime,extraIds}.
+Follow-up messages chỉ{text}. Danh mục từ API; dateYYYY-MM-DD hợp lệ/HH:mm;
+text3000 UTF16 theo handler đã đọc; fieldErrors map key dot đúng contract.
+Mọi request relative/api, Bearer/AuthContext chung, AbortSignal, không retryPOST.
+
+### Quyết định tạm và giới hạn
+
+- UI độc lập theo commitremote đã đọc; thiếu handler không dừng phần form/router
+  nhưng không giả backend: liveAPIchat404, HTTP/ownership/sharedAdmin NOT RUN.
+- Booking request luôn tạo conversation mới, không gửi payload vào messages
+  chưa hỗ trợ. Packagequery là convention UI Vinh, resolve API ID trước gửi;
+  giữ query qua sign-in, unknown không gửi raw và không fallback gói khác.
+- Không polling; Làm mới thủ công, POST201 mới clear, server response/refetch mới
+  hiển thị. Không flaglocal nhận proposal/G6 hoặc mở khóa Admin; G6 chờ bước sau.
+- UI fixture checks không phải mock Nguyên hoặc proof hai phía. Không lấy fixture
+  IDs làm seed production hoặc đánh dấu G3 Done/nhóm đã duyệt.
+
+### Gửi Nguyên — dependency cần bàn giao
+
+Cần đưa contract03/handler chat/dependencies/seed conversations và registration
+m02Routes/state thực tế của commit đã chốt vào checkout, dùng shared users/auth/
+catalogue. Xác nhận fieldErrors/error mappings, UTF16 text3000, create/request mới
+vs message text-only và seedIDs. Vinh không copy/merge/patch thay owner. Sau khi
+người dùng tích hợp bằng Desktop mới kiểm HTTP thật + Admin cùng hội thoại.
+Thông điệp này được chuẩn bị trong handoff, chưa gửi bình luận/message GitHub.
+
+### Checks / kết quả / phần chưa chạy
+
+Unit7/7, regression chung22/22, buildexit0; browser9nhóm/24UIfixture widths checks;
+54 live M01/404 requests và33 fixture requests được tách. Nu10DOM0errors/
+0warnings; reviewer xác nhận fixP2/P3/slow package. [Report](../../checks/pa3/vinh/p07-report.md).
+Back/F5 cả hai route mới đã kiểm bằng M01 thật dù chat404. Static8nhóm đạt,
+hash70file source/build/tool; prompt4720ký tự nguyên văn, history/HEAD/index/
+contract/mock/deps giữ nguyên và diff check exit0. p07-manifest.json ghi scope rõ.
+**NOT RUN:** HTTP chat thành công, Admin sharedconversation/ownership, fullG3/ba
+gói/CustomerG6/nativezoom200/AT/otherbrowsers. Không tự chấm hoặc nhận peerapproval.
+Người dùng đọc diff, gửi dependency request trên, tự Git. Commit đề nghị
+`feat(customer-chat): add customer chat and booking request frontend`.
+Dừng P07; chưa nhận phần tích hợp đã hoàn tất.
+
+[Prompt](../../brief.md#pa3-m01-p07) · [AI-LOG](../../AI-LOG.md#pa3-m01-p07).
+
+
+<a id="pa3-m01-p08"></a>
+
+## P08 — Customer phản hồi proposal; chờ handler M02 và metadata
+
+Lê Thái Vinh — 24120157 — M01/#25, ngày02/12/2026. HEAD trước/sau vẫn
+`f884221677093c8ac28cdb1e60185ef680956a91`, Vinh_issue, staging sạch. P07 còn88
+paths chưa commit; snapshot p08-initial-state.json/hash và bản sao ngoài repo phân
+biệt thay đổi mới P08. Không dựng lại thứ tự commit hoặc nhận P07 đã commit.
+
+### Nguồn và findings cần owner xử lý
+
+PR28 thực sự đọc ở `ad1405a4a3bd8a994aa6198415a6468e9e88a2da`, open/unmerged khi
+kiểm2026-12-02T05:59:28Z. Mốc tạm theo quyền Vinh cho phép tiến hành, không ghi
+Nguyên/Tân đã review. [Source hashes](../../checks/pa3/vinh/p08-contract-source.json).
+
+| Ảnh hưởng | Nguồn đã đọc / khác biệt | Người xử lý / đề nghị |
+| --- | --- | --- |
+| Blocker HTTP G6 hai phía | Checkout chỉ M01, mock/server.mjs:5–7,28,43; thiếu docs03/handlers/seed M02. Live GET detail và POST decision404. | Nguyên bàn giao source/interface/state/registration thật, Vinh/người dùng tích hợp qua GitHub Desktop rồi kiểm lại. Không viết/copy handler thay. |
+| Blocker tên Mai/Tuấn/Phòng B cho Customer | [03-chat:45–50](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md#L45) chỉ schedule.staffId/roomId. [04-schedule:7–21](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/04-schedule.md#L7) có name nhưng Admin-only. | Nguyên chốt response/endpoint metadata mà Customer được đọc, ghi Changes và commit contract trước consumer. UI hiện ID thật + thông báo thiếu tên, không hardcode hoặc lấy quyền Admin. |
+| Giá proposal chưa có quote | 03:packageId; 02-catalogue:packages.priceVnd. | Vinh tạm resolve packageId từ catalogue, ghi rõ Giá danh mục; không nhận đây là tổng booking. Nếu cần quote/extras snapshot, Nguyên chốt contract trước. |
+| Kiểm HTML chưa có kết quả | W3C Nu trả429 cho10DOM đã render, p08-validator.json. | Vinh gửi lại HTML khi dịch vụ cho phép; không nhận0errors hoặc mượn kết quả P07. |
+| Review/tích hợp chưa đủ | Tân chưa có source/contract trong checkout; PR28 chưa merge. | Nguyên/Tân review quyết định tạm và retest trước merge/Done; không nhận baseline ba gói. |
+
+### Files / exports / trách nhiệm
+
+- Thêm `client/src/features/customer-chat/proposals.js`: validateProposal,
+  canRespond, proposalLabels, historyProposalLabel, scheduleParts, proposalPackage;
+  chỉ đọc trạng thái API, không store nghiệp vụ thứ hai.
+- Thêm `ProposalDecision.jsx` default({conversationId,resource,catalogue}): active
+  proposal panel, sync lock/abort/focus, POST và refetch; `ProposalSummary.jsx`
+  default({conversation,catalogue}) và ScheduleSummary({schedule}): ngày/giờ/ID/gói/giá.
+- Sửa `api.js` thêm chatApi.decide(id,proposalId,decision,signal), validate active
+  proposal; `ChatPage.jsx` gắn panel; `Transcript.jsx` history read-only; CSS feature
+  thêm proposal layout. Giữ code P07 khác, không sửa shared API/auth/router/config.
+- Cập nhật README/FRONTEND/trang handoff này, append brief/AI-LOG; thêm evidence
+  `checks/pa3/vinh/p08-*`. Rebuild dist từ source P07+P08 chưa commit, không ghép dist.
+  Không sửa docs/api/mock/dependency/asset; source names thiếu vẫn là blocker.
+
+### Route / API / quyết định tạm
+
+Không thêm browser route: `/customer/chat/{conversationId}` → customer sở hữu
+→ G3 + CustomerG6 → GET conversation/detail, GET catalogue, POST messages và
+POST `/api/conversations/{conversationId}/proposals/{proposalId}/decision`.
+Body chỉ `{decision:"accept"}` hoặc `{decision:"decline"}`, Bearer client chung.
+200 trả proposal; UI refetch GET để lấy cả trạng thái hội thoại. Contract03:16,
+50,63–66,539–543 là nguồn xử lý400/401/403/404/409 và status.
+
+Seed remote `conv-linh-01`, customer-linh, graduation-premium, staff-mai,
+staff-tuan, room-b. Chưa có seed đó local. Sau Nguyên tích hợp: Admin đăng nhập
+Thảo, mở hội thoại Linh và gửi proposal hợp lệ ngày24/10/2026/makeup13–14/chụp14–16;
+Customer mở route trực tiếp, đọc activeProposal.id do API trả. Tách lượt decline
+và accept: đề xuất đầu từ chối, Admin tạo đề xuất mới rồi mới đồng ý; hoặc reset
+mock rồi chạy đúng lại các bước tạo đề xuất. Không tái dùng proposal đã kết thúc.
+Không dùng IDs fixture-proposal-* trong demo/contract/checker thật.
+
+Vinh tạm hiển thị activeProposal riêng khỏi messages để empty mode vẫn giữ object;
+history chỉ đọc và ghi Đề xuất cũ nếu ID khác. Chỉ current pending chưa có booking
+có nút; lỗi không ghi nhận giả,409/404 tải lại,500/network không autoPOST. Lock qua
+cả POST+GET chỉ là trạng thái chờ UI, không flag nhận lời/mở khóa Admin. Chỉ API
+accepted/declined quyết định trạng thái; accept không tạo booking hay giữ slot.
+Giữ style PA02/CSS thuần đã chọn P05, không thêm thư viện/tài nguyên.
+
+### Checks thật và giới hạn
+
+RED missing module trước source, unit P08 6/6; regression28/28, buildexit0.
+Browser9nhóm,12measurements360/768/1280;68 live M01/missing-handler calls và45
+UI fixture calls, tách rõ trong p08-browser-results.json. Hai nhánh dùng pending
+fixture mới riêng, exactPOST/body, doubleclick, statuses refetch,400/401/403/404/
+409/500/network/malformed, no optimistic/autoPOST/poll, oldproposal/messages[],
+Retry, keyboard focus/direct/F5/Back/route logout pending và4mode UI. Chưa kiểm
+refresh đồng thời với POST. Agent review source/unit6/6 không finding cần sửa,
+không thay review Nguyên. Harness sửa selector không tồn tại và chờ React mount;
+giữ hai lượt lỗi, không đổi sản phẩm để ép test. Không external/pageerrors.
+Nu10renderedDOM NOT RUN do429; không có kết quả0errors được xác nhận.
+Static6nhóm đạt,82file hash trong p08-manifest.json; prompt4282ký tự giữ nguyên,
+logs/handoff prefix PA02–P07/HEAD/index/P07 ngoài scope giữ nguyên, diffcheck exit0.
+
+**NOT RUN:** HTTP accept/decline/ownership thật, Admin nhận cùng phản hồi, shared
+booking/payment/deposit/resource transitions, tên tài nguyên Customer, checker
+toàn ba gói; nativezoom200/AT/browser khác. [Report](../../checks/pa3/vinh/p08-report.md).
+Các yêu cầu gửi owner ở đây chỉ là bàn giao, chưa gửi message/bình luận GitHub.
+Người dùng tự xem diff P07+P08, kiểm riêng request Nguyên/metadata và GitDesktop.
+Commit đề nghị `feat(customer-chat): add customer proposal decisions`.
+Dừng P08, chưa nhận fullG6/issueDone/peer approval.
+
+[Prompt](../../brief.md#pa3-m01-p08) · [AI-LOG](../../AI-LOG.md#pa3-m01-p08).
+
+
+<a id="pa3-m01-index-pa02-c1"></a>
+
+## INDEX-PA02-C1 — giữ toàn bộ thiết kế index PA02, checkpoint contract
+
+Lê Thái Vinh —24120157—M01/#25,02/12/2026. HEAD
+`2fdd9f63d97dffef3c7d9d1b58b08afbc2d1a993`, Vinh_issue, working tree/staging
+sạch trước lượt này. Không Git mutation hoặc dựng lại lịch sử. Đây là yêu cầu
+trực tiếp của Vinh; không ghi Nguyên/Tân/PO đã duyệt. Message “Tiếp tục công việc”
+tiếp tục checkpoint hiện tại, không coi là đã commit hoặc cho phép bỏ checkpoint.
+
+### File thực sự sửa/thêm và phạm vi
+
+- `docs/api/02-catalogue.md`: mở rộng GET catalogue bằng presentation.heroVideo,
+  slides/albums/spreads/pages, metadata27ảnh và Package.coverPhotoId/eyebrow/
+  description; schema đầy đủ, full HTTP normal200/query400, Changes. Không thêm
+  endpoint/role/error hay đổi IDs/gía/quota; các field mới chưa có trong mock.
+- `docs/api/README.md`: trạng thái/schema checkpoint và Changes, giữ endpoint
+  index và resource peer. `DESIGN.md`: thêm phần PA03 yêu cầu toàn bộ thiết kế/
+  tương tác index, quy tắc focus có chủ đích; giữ phần lịch sử PA02.
+- Thêm `docs/design/services-pa03.md`: bảng UI PA02→PA03→chuyển→API→file→check,
+  ảnh đối chiếu, dữ liệu đủ/thiếu, filemap/kế hoạch/focus, khác mô tả/code/render.
+  Không sửa đặc tả PA02 cũ `docs/design/services.md`.
+- `FRONTEND.md`: Not done/checkpoint đúng tình trạng; handoff này và append
+  rootbrief/AI-LOG. `checks/pa3/vinh/index-pa02-contract/`:39PNG trước sửa,
+  baselinebrowser/DOMstructure, assetinventory/hash, snapshot407trackedfiles,
+  runner audit/verify và kết quả thật. Hai audit harness failures được giữ lại.
+- **Không sửa** index/css/js/assets/PROTOTYPE PA02, bất cứ client/source/dist,
+  mock/seed, shared focus implementation, package/lockfile hoặc resource Nguyên/Tân.
+  Chưa chuyển UI nào vào React. Đọc tài liệu không phải nghiệm thu code mới.
+
+### Quyết định Vinh tạm thời / tác động
+
+Giữ toàn bộ header/hero/video hai mép/slideshow Polaroid/flipnote/kệ sách/mở
+bìa/lật trang/dialog/tư vấn/footer/chat cuối trang, đồng thời giữ extras/reviews
+G1 và auth/route/P07/P08. Chuỗi nhóm/ghi chú/caption/ảnh/thứ tự làAPI; albumopen/
+spread/dialog/userpause là ReactUIstate; chat/request/proposal làAPIstate.
+
+Một GETcatalogue hiện có đủ giá/quyền lợi/extras/reviews/processSteps/auth/chat
+interface. Thiếu video/poster, cặpảnh/ghi chú/liên kếtalbum, cover/thứ tự/trang.
+Bổ sung presentation aggregate thay endpoint rời hoặc mảng hardcode JSX:
+3slides gắn3album/3gói;3album×3spread×2page,9ảnh riêng/album;27ảnh thật từPA02.
+Mỗi Package thêm coverPhotoId/eyebrow/description để giữ thẻ4:3; preserveIDs
+graduation-premium,package-yearbook,package-portrait/makeup/extra-costume.
+Normal/source references resolve; empty làm mọi array[], không xóa state hay
+lấy3ảnh lấp27trang. Videoobject/nullable/poster vẫn rõ khi thiếu metadata.
+Không đổi sharedstate schema booking/transitions hoặc GalleryG9 củaTân.
+
+Tác động ở lượt sau: mock normalizedpackages projection phải xuấtfields mới;
+P06/P07/P08consumer hiện có vẫn source cũ. Source mới chỉ được viết sau contract
+vàmock đãcommit; không chỉnh ngược docs/mock để UI chạy. New-schemaHTTP/checker
+NOT RUN vì mock hiện không trả presentation. Dữ liệu nguồn trong contract không
+có nghĩa assettarget đã copy/bundle. Không thêm dependency ngoài bộP05 đãduyệt.
+
+### Nguồn và findings thật
+
+Render PA02/PA03 trước sửa ở360/768/1280×850: hero PA02center+video, PA03two
+columns+singlephoto; slideshow/kệ sách chưa tồn tại PA03. Ảnh chụp cùng vùng
+ngữ nghĩa/viewport, ghi rõ tọa độ cuộn khác, không pixelparity. PA03initial/F5
+focusH1/khungđen tái hiện cả3widths. AppLayout:10–17 chạy focus theo pathname/
+auth.status; để sửa ở lượtfrontend, không chỉ CSSgiấuoutline.
+
+PA02video thực1280×720/10s, poster1280×720. Source PROTOTYPE có27ảnh và nguồn/
+license; đã mở27trangnguồn +PexelsLicense. Không tự nhận ảnh kháchStudio hoặc
+endorsement/modelrelease đã được kiểm riêng. Video7ảnh ghép, creator chưa có
+tên nguồn nênnull. Các WebPdimensions/hash trong assetinventory khớp filelocal;
+font/OFL giữ nguyên. Không có asset mới/hotlink trong lượt này.
+
+Sách khảo sát chỉ mở/lật albumTốtnghiệp với reducedmotion để chụp trạng thái
+ổn định; hai album còn lại đọc DOM/source. Không nhận đã kiểm animation/quick
+switch/tabdialogerror/mọi album. PA02caption sát/chồng nhãn tại768 được ghi để
+chỉnh spacing tốithiểu khi chuyển, không thay bố cục chính. Source PA02 nguyên.
+
+### Checks / chưa chạy / việc Vinh cần làm
+
+Browseraudit:3widths,39PNG,0pageerrors, khôngoverflow ban đầu; initialscreens
+trước input/click, F5/H1issue tái hiện. Verify tài liệu: JSONHTTP đầy đủ;
+IDs/gía/quota cũ,27ảnh khác nhau/9spread/18page/cặp ảnh/notes/references hợp lệ,
+nguồnfile/dimensions/hash và video metadata thật; HEAD/index/407file ngoài
+phạmvi, logs trước và lịch sửPA02 giữ nguyên; gitdiffcheck. Không dùng kiểm
+tài liệu làm PASS cho UI mới. Kết quả lệnh cuối ở verification.json/static.txt.
+
+**NOT RUN:** HTTP schema mới/contract-check trên mock tích hợp; frontend/motion/
+focusfix và G2/P07/P08 regression sau sửa, W3CrenderedHTML mới; chat thật/owner
+Admin do thiếuhandler M02. Giới hạn P08 tênnhânsự/phòng vẫn còn, không tự thêm
+API tài nguyên vào catalogue. Chưa có source/route appointments/payment củaTân;
+menu sẽ ghi chưa cófeature, không fake link chính hoặc đổi vai demo.
+
+Vinh xem contract ví dụ, bảng mapping và39ảnh baseline, tự commit bằngDesktop:
+`docs(api): define PA02 service presentation metadata`. Sau xácnhậnSHA và yêu
+cầu tiếp tục mới sửa seed/mock M01, kiểm/Changes rồi dừng commitmock. Chỉ sau
+mốccontract/mock mới chuyển frontend và sửafocus; giữ đầy đủ checklist A–F.
+Nguyên/Tân review tương thích IDs/state/interface sau, không đợi duyệt từng
+bước theo ủy quyền Vinh nhưng vẫn review/retest trước merge/Done. Không đã gửi
+comment hoặc messageGitHub. Dừng C1; không nhận đã giữ giống PA02 trên React.
+
+[Đặc tả/bảng đối chiếu](../design/services-pa03.md) ·
+[Prompt](../../brief.md#pa3-m01-index-pa02-c1) ·
+[AI-LOG](../../AI-LOG.md#pa3-m01-index-pa02-c1).
+
+
+<a id="pa3-m01-index-pa02-m2"></a>
+
+## INDEX-PA02-M2 — mock/seed theo contract đã commit, chờ commit mock
+
+Lê Thái Vinh —24120157—M01/#25,02/12/2026. HEAD và contract commit thật:
+`61b508617b5d5102b662293050bfb77acaad2657` (`docs(api): define PA02 service
+presentation metadata`), Vinh_issue. Status/diff/staging sạch trước sửa.
+Đã kiểm normalexample/ChangesC1 nằm trong commit đó trước mock; không dựng lại
+lịch sử. Snapshot459trackedfiles trong checks/pa3/vinh/index-pa02-mock/.
+
+### Files thực sự đổi / interface
+
+- `mock/data/catalogue.json`: thêm24Photo thành27tổng, presentation.heroVideo/
+  slides/albums/spreads/pages cùng cover/eyebrow/description của3Package và
+  studio description đúng committedexample. Không bịa/nhân bảnảnh hoặc dựng
+  nội dung khác để UI chạy. Packages vẫn một mảngnormalized; services không
+  giữ bảnpackages thứhai; state loader tính internalprice như cũ.
+- `mock/handlers/catalogue.mjs`: thêm presentation vào projectionGETcatalogue;
+  giữ export catalogueRoutes/handle({state,query,rawBody})→{status,body}, public,
+  query/bodyerrors và bỏ internalprice khỏiJSON. Không đọc docs/HTML runtime.
+- `mock/README.md`: cáchchạy/checks/phạmvi/Changes. `docs/api/02-catalogue.md`
+  và `docs/api/README.md` chỉ appendrowChanges ghi mock; endpoint/schema/example
+  không đổi một field nào so với commit. FRONTEND cập nhật Notdone đúngphase.
+- Handoff này, appendbrief/AI-LOG; thêm checks/pa3/vinh/index-pa02-mock/ gồm
+  plan,initialstate,http.test/checker/verify,RED/GREEN,fullnormal/emptyJSON,
+  HTTP/checkerlogs,regression,asset/scopeverification,review/report/prompt hash.
+
+Giữ nguyên mock/server.mjs/lib/state/auth/modes và users.json. Một RAMstate/
+usersstore/catalogue chung; không sửa resource/handler/seed Nguyên/Tân. Không
+frontend/sharedlayout/focus/dist/assetcopy/deps/route mới hoặc Git mutation.
+
+### Dữ liệu và điểm nối
+
+GET `/api/catalogue` publicG1 → studio/services.packages/shootTypes/extras/
+photos/reviews/presentation. Metadata27ảnh,3cặp Polaroid cónote/link3album,
+9spread/18page;9ảnhkhácnhau/album; videoMP4/poster1280×720/10s,7sourcePhotoIds.
+Thứtự/alt/caption/credit liênkếtservice/package bằng đúngnormalexample61b5086.
+Photo/service/package IDs cũ giữ nguyên; graduation-premium priceVnd1800000,
+photoQuota30,makeup included; giá “Từ”/theongười vẫn internalprice=null, không
+ghi thànhbookingquote. Không đổi booking-transitions, galleryG9 hoặc proposal.
+
+Normal HTTP khớp toàn bộ example; slow vẫn nguyênresponse sau≈2s. Error500
+MOCK_ERROR theo shape chung trừlogin; empty projectarray[] kể cảsourcePhotoIds,
+slides/albums/spreads/pages/photoIds, giữvideoobject/scalars/creatornull.
+Nested arrays bên trong array đã bị cắt không có trongJSONempty; unit dùng
+node album/spread/page từ seed thật để kiểm riêng từnglist, **không gọi đó là
+HTTPfixture**. Không sửa state/JSONseed để tạoempty. Cùngstate được normalserver
+đọc lại sau empty vẫn đầyđủ; createState mới reset thay đổiRAM thửnghiệm.
+
+### Kiểm thật / giới hạn / bước tiếp
+
+RED trước source:8ca,6fail do thiếupresentation/24ảnh/fieldsmới; giữ red.tap và
+http-red*. GREEN8/8 =7HTTP +1unitnestedprojection,30HTTPcalls/logs; normal/slow/
+error/empty,5accounts/4roles,token dùng sau restartprocessCLI thật,sharedusers,
+401/400/405/queryerrors. Không dùng fixture-response cho mock mới. Regression
+P05/P06/P07/P08 unit28/28. Checker nguyên bản đối chiếuchecksum đề:9/9auth +
+2/2catalogue,strictvalues,exit0, cùngfreshnormalPORT0 qua2resourcekhôngrestart.
+README không có HTTPexample; --only bỏ globalcoverage21endpoints.
+
+Assetcheck đốichiếuhash vàkíchthước27WebP/video/poster gốc C1, thứtựtrang/cặpảnh/
+notes/credit khớp. Chưa copy26file /shared/ mới vào clientpublic (24ảnh+MP4+
+poster); đây là việc giai đoạn frontend, không phải media đã được phục vụ bởi
+frontend hiện tại. Agentreview readonly không finding; khôngpeerapproval.
+Static6nhóm:scope/contractChanges-only/seedexact/assets/evidence/loghistory.
+[Report](../../checks/pa3/vinh/index-pa02-mock/report.md),lệnh/log trong đó.
+
+**NOT RUN:** Browser/UI/focusfix/video/slideshow/album/dialog/directroute/HTML/
+W3C/build mới; sourcefrontend không đổi. G11/sharedAdminchat/booking/payment/
+jobs/gallery/checkerfullindex M02/M03 chưa cósource, không nhận hai/ba gói đã
+tích hợp. Khôngchấmđiểm/ghiDone/bịaPO/quyếtđịnhđồngđội. Ba chức năng độc lập
+auth/catalogue/modeAPI đã kiểm; chưa nhận toàn ứng dụng khôngregressionUI.
+
+Vinh tựxemdiff2filemock/normalresponse/mapping, xácnhận không sửa schema và
+tựcommit Desktop: `feat(mock): serve PA02 catalogue presentation metadata`.
+Sau khi Vinh xác nhận SHA củamock và giao lượtfrontend mới chuyểnUI/focus,
+copyassettheocontract/credits và retest A–F; không sửa contract/mock để UI chạy.
+Giữ blockerCustomerG6 tênnhânsự/phòng/handlerM02. Dừng M2, không tự bướcfrontend.
+
+[Prompt](../../brief.md#pa3-m01-index-pa02-m2) ·
+[AI-LOG](../../AI-LOG.md#pa3-m01-index-pa02-m2).
+
+
+<a id="pa3-m01-index-pa02-f3"></a>
+
+## INDEX-PA02-F3 — frontend dịch vụ PA02 trong React — 02/12/2026
+
+Vinh —24120157—M01/#25. Message thật 2026-12-02T14:02:21.786+07:00. Clean HEAD `10a6f1af5e79d01c890f8782712edb3fdb495dc6` trước sửa; contract metadata `61b508617b5d5102b662293050bfb77acaad2657`, mock `10a6f1af5e79d01c890f8782712edb3fdb495dc6` đã commit riêng. Không thay Git, docs/api/, mock/, dependency hoặc PA02 gốc. Các đoạn C1/M2/P01–P08 bên trên là lịch sử từng checkpoint; trạng thái hiện tại nằm ở mục này.
+
+### File và interface bàn giao thật
+
+Danh sách từng file thêm/sửa/xóa và hash cuối ở [manifest](../../checks/pa3/vinh/index-pa02-frontend/manifest.json); [report](../../checks/pa3/vinh/index-pa02-frontend/report.md) chứa lệnh/evidence và giới hạn. Không bàn giao bằng copy project.
+
+| File thực tế | Trách nhiệm / exports, props |
+| --- | --- |
+| client/src/app/layouts/AppLayout.jsx | Shell chung; pathname / dùng Outlet để CataloguePage sở hữu landmarks PA02. Các route khác giữ shell hiện có. |
+| client/src/app/useRouteFocus.js | Default hook: title riêng; initial/F5 no hash không focus; chỉ route/hash thật mới chuyển focus. Không phụ thuộc auth/data; cleanup observer/frame. |
+| client/src/features/catalogue/CataloguePage.jsx | Một GET catalogue resource; header/main/footer/chat/dialog. |
+| client/src/features/catalogue/model.js | validateCatalogue thêm presentation đã contract, không tự thêm schema vào component. |
+| client/src/features/catalogue/ServiceCards.jsx | API package/card/photo, props data/onOpen; Router CTA giữ packageId. |
+| client/src/features/catalogue/services/Symbols.jsx | BrandMark và Icon, SVG gốc PA02. |
+| client/src/features/catalogue/services/ServicesHeader.jsx | Brand/header/menu AuthContext, ResizeObserver; chỉ link route thật, lịch chụp có nhãn chưa tích hợp. |
+| client/src/features/catalogue/services/Hero.jsx | resource/dialogOpen, copy API, hero 2 CTA và video. |
+| client/src/features/catalogue/services/HeroVideo.jsx | media/dialogOpen; intersection/visibility/dialog/user pause/reduced/error cleanup. |
+| client/src/features/catalogue/services/useReducedMotion.js | Media-query hook dùng chung trong feature. |
+| client/src/features/catalogue/services/Photo.jsx | photo/onOpen/className/captions/eager; local image loading/error Retry. |
+| client/src/features/catalogue/services/PhotoDialog.jsx | selection/onClose; native dialog và focus return, credit từ API. |
+| client/src/features/catalogue/services/StyleSlideshow.jsx | slides/photos/onOpen; topic/thumb/arrow/note, đúng album hash. |
+| client/src/features/catalogue/services/AlbumShelf.jsx | albums/photos/onOpen; cover lift, last-selection-wins, hash/Back/close focus. |
+| client/src/features/catalogue/services/AlbumBook.jsx | album/photos/onOpen/onClose/reduced/focusOnOpen/volume; stable spreads, pagination, empty-safe. |
+| client/src/features/catalogue/services/AlbumPage.jsx | page/photos/onOpen/mirror/volume; layout từ API, không lặp ảnh để lấp trang. |
+| client/src/features/catalogue/services/TurningLeaf.jsx | spread/direction/opening/front/back/revealed/onFinished; React hai mặt, WAAPI rotateX/Y, cancel/resize cleanup. |
+| client/src/features/catalogue/services/ServicesFooter.jsx | Footer PA02, link thật/chưa tích hợp. |
+| client/src/features/catalogue/services/pa02-services.css | Copy byte CSS gốc; không sửa css/services.css PA02. |
+| client/src/features/catalogue/services/services.css | Scope PA03: media states, face wrappers, account reserve, cards/inline chat và responsive. |
+| client/src/features/customer-chat/ChatPage.jsx | Thêm exports ChatHomeContent(catalogue,onSelect,headingLevel), ConversationContent(id,catalogue,embedded); direct pages vẫn dùng chung nội dung/API. |
+| client/src/features/customer-chat/OpeningForms.jsx | onCreated/headingLevel tùy chọn; giữ package intent, bản nháp, validation và API P07. |
+| client/src/features/customer-chat/InlineCustomerChat.jsx | Props catalogue; AuthContext role gate, query conversationId, reuse content; visitor login state.from giữ gói/#chat. |
+| client/src/features/customer-chat/MessageComposer.jsx | headingLevel tùy chọn cho semantic inline; hành vi P07 giữ nguyên. |
+| client/src/features/customer-chat/ProposalDecision.jsx | headingLevel tùy chọn, phản hồi API P08 giữ nguyên. |
+| client/src/features/customer-chat/ProposalSummary.jsx | headingLevel tùy chọn; không invent tên nhân viên/phòng. |
+| client/public/shared/ASSET-SOURCES.md | Append nguồn27ảnh và nguồn dựng video/poster; không coi license là model release. |
+| client/public/shared/catalogue/* (26 file mới) | Tên từng file trong asset-copies.json/manifest; 24WebP + MP4 + poster byte-identical PA02. Ba ảnh đã có không đổi. |
+| client/dist/index.html, assets/index-*.js/css, shared/* | Build lại source hiện tại; tên bundle cũ bị thay bởi Vite, không ghép dist các nhánh. |
+| DESIGN.md, docs/design/services-pa03.md, FRONTEND.md, README.md | Cập nhật hiện trạng frontend và giới hạn, giữ nội dung lịch sử PA02. |
+| brief.md, AI-LOG.md | Append đúng một prompt toàn văn/entry thật, giữ prefix cũ. |
+| checks/pa3/vinh/index-pa02-frontend/* | Từng file kiểm/evidence trong manifest, không thay evidence P04–P08/C1/M2. |
+
+### Routes, endpoints, dữ liệu và điều kiện
+
+- `/` public → G1, GET `/api/catalogue`; auth `/api/auth/me` khi có token. Hero/video/slides3/albums3/spreads9/pages18/photos27 từ API. Album IDs gallery-graduation/gallery-class/gallery-portrait; package graduation-premium/package-yearbook/package-portrait theo seed đã commit, không business arrays trong JSX.
+- `/#gallery-…` mở trực tiếp album; UI hash/Back, không endpoint album mới. `/?packageId=graduation-premium#chat` giữ lựa chọn qua login. `/?packageId=graduation-premium&conversationId=conv-linh-01#chat` chỉ Customer thấy nội dung; visitor được mời login, role khác về home thật. Lấy conversationId/proposalId từ API sau bước tạo/gửi proposal, không dùng ID fixture làm seed.
+- `/customer/chat` và `/customer/chat/:conversationId` vẫn là routes độc lập direct/F5. Embedded dùng cùng chatApi/useResource/forms/Transcript/ProposalDecision; không hội thoại/store/client thứ hai. Theo contract M02 đã đọc tại PR28 `ad1405a4a3bd8a994aa6198415a6468e9e88a2da`: GET/POST `/api/conversations`, GET detail, POST messages, POST proposals/id/decision. Checkout vẫn thiếu M02 contract/handler/seed, HTTP thật hiện404. Không tự viết resource Nguyên.
+- `/sign-in`, `/customer`, `/admin`, `/staff`, `/superadmin`, `/forbidden`, wildcard giữ role/API cũ. Không API/exports/dependency mới cần peer implement để G1 chạy; không sửa central registry. Request relative /api, Bearer/error do client cũ. HTTP four modes ở mock M01 thực, error không buộc logout vì500.
+
+### Kết quả kiểm, quyết định tạm và phần chờ review
+
+Unit30/30/build exit0, browser9 nhóm/76measurements4widths và36book states; extended6 nhóm, empty-spread regression RED→GREEN, sampled12WAAPIframes. Không pageerror/external request ở suite cuối. Kiểm initial/F5 trước input, auth restore giữ focus và scroll200, delayed catalogue giữ textarea/draft trong viewport (native anchoring có thể đổi scrollY); không có handler tự focus theo auth/data. Mọi lệnh/evidence ở report; fixture chat/nested/browser media faults được phân biệt với API thật.
+
+W3C rendered HTML **NOT RUN** do429 request đầu, native tab hidden headless **NOT RUN** (visibility event fixture có chạy); native zoom200%, screen reader/browser khácChrome **NOT RUN**. G3/G6 hai phía, booking/payment/jobs/gallery/G11/full API checker **NOT RUN** vì thiếu gói; staff/room display names G6 còn chờ Nguyên. Không nhận ba gói tích hợp/Done/peer approval.
+
+Quyết định tạm Vinh điều phối: shell `/` riêng để đúng vị trí header/footer/chat; route khác giữ shell. CSS thuần và bản CSS PA02 copy, override scope rõ. Reserve account88px cho hai hành động44px, tránh auth restore làm cao header; mobile Polaroid thêm khoảng trống tránh caption đè; các quyền lợi thiếu trả empty-state, không giữ danh sách PA02 hardcode. API package name chưa có đánh dấu chữ Premium nên hiển thị đúng chuỗi API; không tự đổi contract. Tác động/layout khác PA02 được nêu trong report, không tuyên bố pixel-perfect.
+
+Vinh cần xem ảnh/animation/keyboards trực tiếp, tự upload DOM W3C và kiểm tab thật/zoom200%; gửi Nguyên review layout/focus và exports chat, nhờ bổ sung handler/metadata G6, Tân review tác động shell/route integration sau. Agent review chỉ là công cụ,2P2 đã sửa và retest. Tên commit đề nghị `feat(catalogue): preserve PA02 service layout and interactions`. Không tự commit/push/merge/đổi nhánh; dừng sau F3.
+
+[Prompt](../../brief.md#pa3-m01-index-pa02-f3) · [AI-LOG](../../AI-LOG.md#pa3-m01-index-pa02-f3).
+
+
+<a id="pa3-m01-personal-qa"></a>
+
+## M01-PERSONAL-QA — tự kiểm và hồ sơ cá nhân — 02/12/2026
+
+Lê Thái Vinh —24120157—M01/#25. Message thật 2026-12-02T15:08:36.757+07:00. HEAD ban đầu
+`9d032158310f2dbe1c7c8e3d3cc3647f0b47ce19`; working tree/staging sạch. Đây là
+commit chuyển UI đã có sau contract61b5086/mock10a6f1a; checkpoint F3 bên trên
+là lịch sử trước khi Vinh commit. Không Git ghi/review chéo/làm resource peer.
+
+### File và điểm nối thay đổi thực tế
+
+| File | Nội dung / trách nhiệm |
+| --- | --- |
+| FRONTEND.md | Cập nhật commit UI đã có, checkpoint tự kiểm và NOT RUN hiện tại; giữ7mục và tài khoản/route/schema cũ. |
+| docs/handoffs/vinh.md | Append lượt này, blockerG6, self-assessment contributions và manual steps; giữ mọi nội dung cũ. |
+| brief.md | Append đúng một message6075ký tự nguyên văn, timestamp session thật. |
+| AI-LOG.md | Entry dưới PA#3 theo Asked/Kept/Changed/Rejected/Checks thật. |
+| checks/pa3/vinh/personal-qa/initial-state.json | Snapshot897file, HEAD/branch/status và staged/unstaged diff sạch. |
+| checks/pa3/vinh/personal-qa/plan.md | Checklist thực hiện tự kiểm, không kế hoạch review chéo. |
+| checks/pa3/vinh/personal-qa/browser-utils.mjs | Owned mock/preview PORT0, Chrome ngoài repo, thu request/errors; không thay tool cũ. |
+| checks/pa3/vinh/personal-qa/browser.mjs, extended.mjs | Tự kiểm current build: browser/API thật và các fixtures được đánh dấu. |
+| checks/pa3/vinh/personal-qa/capture-dom.mjs | Capture19màn/trạng thái; tên file/route/role/mode/scope/hash/DOM cũ trong dom-index.json. |
+| checks/pa3/vinh/personal-qa/validate.py | Gửi rendered DOM tới W3C; lỗi dịch vụ dừng tiếp và giữ errors/warnings chưa xác định. |
+| checks/pa3/vinh/personal-qa/native-browser-probe.mjs, native-controls-probe.mjs | Thử native tab/zoom, ghi số đo/lỗi thật; chưa coi là đạt. |
+| checks/pa3/vinh/personal-qa/media-check.mjs | Kiểm currentTime thật/pause/viewport/dialog/reduced/video-errorRetry. |
+| checks/pa3/vinh/personal-qa/write-docs.py, static-check.py | Ghi một entry thật và kiểm scope/hash/log history/Git chỉ đọc. |
+| checks/pa3/vinh/personal-qa/report.md, checklist.md | Báo cáo, commands, từng DOM errors/warnings/status và cách tự kiểm còn lại. |
+| checks/pa3/vinh/personal-qa/*.json/*.tap/*.txt/*.log/*.html/*.png | Từng tên/action/hash trong manifest.json; evidence hiện tại, không thay evidence cũ. |
+
+Không sửa frontend source/dist/deps/config, docs/api/, mock/, source PA02 hoặc
+SELF_ASSESSMENT_REPORT.md. Không exports/props/endpoints/dependency mới. Routes
+và API M01 giữ như F3: `/`G1 public, `/sign-in`G2, role homes, Forbidden/NotFound,
+`/customer/chat` và detail; inline package/conversation query/#chat vẫn giữ.
+
+### Customer G6 và nguồn thực tế
+
+Checkout hiện chỉ docs/api/01-auth.md/02-catalogue.md/README và mock handler
+auth/catalogue. Gitref có sẵn `origin/feature/Nguyen_Issue` tại
+`ad1405a4a3bd8a994aa6198415a6468e9e88a2da` được đọc riêng interface Customer:
+docs/api/03-chat.md:46 có schedule.makeup.staffId và schedule.shoot.staffId/
+roomId/startsAt/endsAt, chưa field tên hiển thị. mock/handlers/chat.mjs trả
+activeProposal/messages chứa schedule, không enrich tên. File/dòng/hash đã đọc
+trong [g6-source-check.json](../../checks/pa3/vinh/personal-qa/g6-source-check.json).
+Không fetch/merge/review toàn gói Nguyên hoặc đọc/chấm phần Tân.
+
+Thiếu local03-chat/handler/seed khiến GET `/api/conversations/conv-linh-01`
+trả404 thật. POST `/api/conversations/conv-linh-01/proposals/{proposalId}/decision`
+chưa có handler tương ứng local; nhận xét APIownership/accept/decline thật
+**NOT RUN**. Không suy tên từ userstore/IDs hoặc dùng local cờ mở booking.
+Nguyên cần bổ sung tên hiển thị staff/phòng vào contract Customer (tên trường
+do owner chốt), commit rồi bàn giao handler/seed và hướng dẫn proposal hợp lệ;
+Vinh mới viết consumer/retest. UI hiện tại giữ hiển thị ID trung thực và lời
+giải thích thiếu tên.19DOM bao gồm3proposal UI fixtures, không nghiệm thu HTTP.
+
+### Kết quả và phần đóng góp self-assessment để Tân tổng hợp
+
+Build exit0, unit30/30, browser9nhóm/76measurements tại4widths và36bookstates;
+extended6nhóm; media6ca.19DOM capture mới =16trạng thái API hiện có +3fixture;
+W3C19mục NOT RUN do429 request đầu, counts chưa xác định. Native tab/zoom200%
+NOT RUN vì phép thử không chứng minh được thay đổi thật; manual steps ở report.
+Không có lỗi source M01 mới tái hiện cần sửa trong phạm vi các check đã chạy.
+
+| Tiêu chí liên quan | File / route thực tế | Evidence thật và giới hạn |
+| --- | --- | --- |
+| G1 catalogue công khai, business data API | CataloguePage/ServiceCards/catalogue services; `/` | browser-results9nhóm/4mode, http-browser.log, 4widthscreens; unit validation. Không dùng empty fallback. |
+| G2/auth/role/router | AuthContext/session/API client/RequireAuth/useRouteFocus; signin/5account4role homes/Forbidden/NotFound | BrowserG2/F5/Back/logout/returnTo, DOM từnghome/signin/guards; unit auth/API. |
+| G3 frontend forms/chat | ChatPage/OpeningForms/MessageComposer/InlineCustomerChat; customer/chat và #chat | API thật404+draft; UI fixture tạo/message dùng source chung. Backend/two-sided NOT RUN. |
+| CustomerG6 | ProposalDecision/ProposalSummary/proposals.js; detail hội thoại |3DOM fixture pending/accepted/declined, extended fixture response. Names/ownership/accept-decline HTTP thật NOT RUN; không nhận hoàn thành G6 từ fixture. |
+| Semantic/rendered HTML | main screens ở dom-index19docs | BasicDOM1h1/main/langvi/no duplicateID/overflow; Nu NOT RUN429, không nhận0errors. |
+| Responsive/keyboard/states |4width360/768/1024/1280, sharedfocus/album/dialog/video |76measurements, keyboard/skip/hash/formerror/dialog/Escape; media6ca. Native zoom/tab vẫn NOT RUN. |
+| Contract trước consumer, mock M01/state | docs/api01/02, mockauth/catalogue/core; commit61b5086→10a6f1a→9d03215 | Commit/initial-state và các reportM2/F3; lượt này không sửa contract/mock hoặc nhận fullAPI tích hợp. |
+| Process/log/evidence | brief/AI-LOG/handoff/checks | Một prompt6075ký tự thật/timestampVN/prefix giữ nguyên, manifest/checklist/report. Không điểm/PO/peerapproval tự tạo. |
+
+Đây là nội dung đóng góp có evidence, không điểm tự chấm. Không sửa báo cáo
+tổng hợp của Tân. Người tổng hợp chỉ nhận các tiêu chí đủ bằng chứng và đối
+chiếu rubric; phần NOT RUN/blocker giữ nguyên tình trạng.
+
+### Quyết định tạm, việc Vinh tự kiểm và kết thúc
+
+Vinh tiếp tục dùng current source đã commit; không thay thiết kế/schema chỉ vì
+checker429 hoặc native control không đo được. Tác động lượt này là hồ sơ và
+evidence mới, không thay feature/interface chung. Mọi kiểm qua Playwright ghi
+automation; xem ảnh ghi đọc ảnh, không gọi là Vinh đã kiểm thủ công.
+
+Vinh cần chạy native200%/tab thật và Nu theo [report/checklist](../../checks/pa3/vinh/personal-qa/report.md),
+bổ sung kết quả thật khi có. Review/integration của nhóm ở lượt riêng, không
+thực hiện trong lượt này; không nhận issueDone/baseline3gói/peerapproval.
+Commit đề nghị: `test(m01): record personal QA and rendered HTML evidence`.
+Dừng sau công việc khả thi; không Git mutation.
+
+[Prompt](../../brief.md#pa3-m01-personal-qa) · [AI-LOG](../../AI-LOG.md#pa3-m01-personal-qa).

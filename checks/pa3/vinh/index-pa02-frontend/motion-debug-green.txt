@@ -1,0 +1,20 @@
+{
+  "url": "http://127.0.0.1:63341/#gallery-portrait",
+  "body": "Bỏ qua đến nội dung chính\nGradStudio\nDịch vụ\nẢnh tham khảo\nLịch chụp của tôi\nChưa tích hợp\nChat với studio\nĐăng nhập\nPhát video nền\n\n Một cuốn nhật ký bằng ảnh\n\nGiữ một thời,\nnhớ một đời.\n\nTừ ngày nhận bằng đến những buổi gặp gỡ bạn bè. Cùng GradStudio giữ lại một phiên bản thật đẹp của bạn.\n\nXem gói chụp\nChat với studio\n\nChọn một buổi chụp. Kể câu chuyện của riêng mình.\n\nMỗi kỷ niệm, một cách giữ.\nNhững ngày đáng nhớ / GradStudio\nBó hoa ngày nhận bằng\nBước đi ngày nhận bằng\n↻\nGRADSTUDIO\nGiữ lại\nthanh xuân\nPHOTO JOURNAL\n\nẢnh tham khảo phong cách\n\nTốt nghiệp\n\nXem bộ ảnh\n\n01 / Ngày mình trưởng thành\n\nTốt nghiệp Premium\n\nMột dấu mốc, một bộ ảnh để sau này nhìn lại vẫn thấy mình của ngày hôm ấy.\n\n2 giờ chụp\n30 ảnh chỉnh\nBao gồm makeup\n\n1.800.000 ₫/gói\n\nTư vấn gói này\n: Tốt nghiệp Premium\n\n02 / Những năm tháng bên nhau\n\nKỷ yếu lớp\n\nGiữ những gương mặt thân quen trong cùng một khung hình.\n\nChưa có chi tiết quyền lợi gói.\n\nTừ 350.000 ₫/người\n\nTư vấn gói này\n: Kỷ yếu lớp\n\n03 / Một góc nhìn mới\n\nChân dung/CV\n\nMột bức ảnh gọn gàng để bắt đầu chương tiếp theo của bạn.\n\nChưa có chi tiết quyền lợi gói.\n\nTừ 690.000 ₫/gói\n\nTư vấn gói này\n: Chân dung/CV\nChuyện kể qua khung hình.\nAlbum 01\nTốt nghiệp\nAlbum 02\nKỷ yếu lớp\nBộ ảnh Chân dung\nĐóng album\n\nChân dung\n\n9 ảnh tham khảo\n\nChỉnh cà vạt trước khi chụp\n← Trang trước\n\nTrang 1–2 / 6\n\nTrang sau →\nTư vấn gói này\nDịch vụ thêm\nMakeup\n\nThống nhất thời gian makeup cùng studio.\n\nLiên hệ báo giá\n\nBáo giá khi tư vấn; đã bao gồm trong Gói Tốt nghiệp Premium.\n\nThuê trang phục\n\nTrao đổi loại trang phục cần dùng khi gửi yêu cầu.\n\nLiên hệ báo giá\n\nChưa có giá mẫu, cần studio báo giá.\n\nĐánh giá\n\nĐánh giá minh họa\n\nĐiểm 5 / 5 ★\n\nĐây là nội dung đánh giá mẫu dùng để kiểm thử giao diện.\n\nKhách mẫu 01\n\nTốt nghiệp Premium\n\nBạn kể một chút,\nstudio cùng chuẩn bị.\n\nChia sẻ ngày dự định, kiểu ảnh bạn thích và gói đang quan tâm.\n\nChat với studio\n01\nGửi yêu cầu\n\nChọn dịch vụ và trao đổi với studio qua chat.\n\n02\nThống nhất lịch\n\nStudio kiểm tra tài nguyên và đề xuất lịch để bạn đồng ý hoặc từ chối.\n\n03\nCọc để đặt lịch\n\nChỉ giữ lịch sau khi cọc thành công và tài nguyên được kiểm tra lại.\n\nLịch chỉ được giữ sau khi cọc thành công và tài nguyên được kiểm tra lại.\n\nGradStudio\n\nNhững ngày đáng nhớ, được giữ lại.\n\nGói chụp\nChat với studio\nLịch chụp của tôi\nChưa tích hợp\nG\nChat với studio\n\nTrao đổi về buổi chụp của bạn\n\nĐăng nhập bằng tài khoản khách để gửi tin nhắn hoặc yêu cầu đặt chụp.\n\nĐăng nhập để tư vấn",
+  "events": [
+    {
+      "button": 0,
+      "prevented": false
+    },
+    {
+      "button": 0,
+      "prevented": false
+    },
+    {
+      "button": 0,
+      "prevented": false
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

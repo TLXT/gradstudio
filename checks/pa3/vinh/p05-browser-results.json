@@ -1,0 +1,618 @@
+{
+  "recordedAtUtc": "2026-12-02T04:47:02.846Z",
+  "baseCommit": "4f35d1eea1c21f5c4f076b72c895dca4e4175df7",
+  "node": "v24.22.1",
+  "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "cases": [
+    {
+      "name": "Dev và preview đều proxy /api thật; public catalogue không cần login",
+      "result": "PASS",
+      "ms": 1050
+    },
+    {
+      "name": "5 accounts / 4 roles: login UI, direct route, F5, logout và Back",
+      "result": "PASS",
+      "ms": 5648
+    },
+    {
+      "name": "Signed-out protected returnTo, query/hash, wrong role Forbidden; unknown route",
+      "result": "PASS",
+      "ms": 1191
+    },
+    {
+      "name": "Login validation, wrong credentials giữ draft; keyboard/labels/focus và 3 widths",
+      "result": "PASS",
+      "ms": 626
+    },
+    {
+      "name": "400 field errors thật từ API client tới field (browser fault fixture, không sửa mock)",
+      "result": "PASS",
+      "ms": 299
+    },
+    {
+      "name": "Catalogue, Forbidden, NotFound semantic/rendered HTML và 360/768/1280",
+      "result": "PASS",
+      "ms": 1037
+    },
+    {
+      "name": "Slow 2s: loading hiện, không request spam và không submit đôi",
+      "result": "PASS",
+      "ms": 7120
+    },
+    {
+      "name": "Error: /me 500 giữ token, Retry sau restart normal không reload",
+      "result": "PASS",
+      "ms": 1967
+    },
+    {
+      "name": "Network restore giữ phiên; token sai 401 xóa phiên và yêu cầu login",
+      "result": "PASS",
+      "ms": 930
+    },
+    {
+      "name": "Empty: service list rỗng, object/auth vẫn hoạt động, không fallback business data",
+      "result": "PASS",
+      "ms": 969
+    }
+  ],
+  "matrix": [
+    {
+      "account": "customer-linh",
+      "path": "/customer",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "customer-linh",
+      "path": "/customer",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "customer-linh",
+      "path": "/customer",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "admin-thao",
+      "path": "/admin",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "admin-thao",
+      "path": "/admin",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "admin-thao",
+      "path": "/admin",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "staff-mai",
+      "path": "/staff",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "staff-mai",
+      "path": "/staff",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "staff-mai",
+      "path": "/staff",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "staff-tuan",
+      "path": "/staff",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "staff-tuan",
+      "path": "/staff",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "staff-tuan",
+      "path": "/staff",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "user-superadmin",
+      "path": "/superadmin",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "user-superadmin",
+      "path": "/superadmin",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "account": "user-superadmin",
+      "path": "/superadmin",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "path": "/sign-in",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "P"
+    },
+    {
+      "path": "/sign-in",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "P"
+    },
+    {
+      "path": "/sign-in",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "P"
+    },
+    {
+      "path": "/",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "path": "/",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "path": "/forbidden",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "path": "/forbidden",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "path": "/forbidden",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "path": "/missing",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "path": "/missing",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "path": "/missing",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    }
+  ],
+  "pageErrors": [],
+  "external": [],
+  "requests": [
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 401"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "slow",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "slow",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "slow",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "error",
+      "line": "GET /api/auth/me 500"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "error",
+      "line": "GET /api/catalogue 500"
+    },
+    {
+      "mode": "error",
+      "line": "GET /api/auth/me 500"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 401"
+    },
+    {
+      "mode": "empty",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "empty",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "empty",
+      "line": "GET /api/auth/me 200"
+    }
+  ],
+  "notRun": [
+    "M02/M03 integration",
+    "Full G1 extras/photos/reviews",
+    "G3-G11"
+  ]
+}

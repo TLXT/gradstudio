@@ -1,0 +1,344 @@
+{
+  "recordedAtUtc": "2026-12-02T05:20:59.096Z",
+  "baseCommit": "590a36dda159b1d044461b479c3dafdae84c6f8e",
+  "implementation": "UNCOMMITTED; actual working-tree source/build hashes",
+  "checks": [
+    {
+      "name": "Git/scope",
+      "result": "PASS",
+      "detail": "HEAD/branch/index unchanged; no API/mock/dependency/shared auth/router/CSS changes; source limited to catalogue/local assets/build/docs/P06 checks."
+    },
+    {
+      "name": "History/prompt",
+      "result": "PASS",
+      "detail": "Previous root logs/handoff/PA02 README preserved; one P06 message entry,4399 chars exactly matches original-message hash and VN timestamp."
+    },
+    {
+      "name": "Runtime evidence",
+      "result": "PASS",
+      "detail": {
+        "catalogueUnit": 5,
+        "G2Unit": 10,
+        "browserGroups": 8,
+        "modeWidthMeasurements": 12,
+        "mockRequests": 27,
+        "fixtures": [
+          "nested arrays emptied via route.fulfill",
+          "image network abort + retry",
+          "malformed response via route.fulfill"
+        ]
+      }
+    },
+    {
+      "name": "Rendered HTML",
+      "result": "PASS",
+      "detail": "Four current normal/error/empty/nested-empty Nu reports0errors/0warnings, content hashes and dist assets match."
+    },
+    {
+      "name": "Asset provenance",
+      "result": "PASS",
+      "detail": "Three photo copies match PA02 originals and final dist byte-for-byte; API carries metadata, credit links/Pexels license documented."
+    },
+    {
+      "name": "Source/contrast",
+      "result": "PASS",
+      "detail": "JS syntax valid; no business seed imports/HTML wrapper/remote CSS asset; actual computed price/credit/label contrast>=4.5."
+    },
+    {
+      "name": "Screenshots",
+      "result": "PASS",
+      "detail": "13 actual captures; all width-labelled PNG dimensions agree with names."
+    },
+    {
+      "name": "Docs/diff",
+      "result": "PASS",
+      "detail": {
+        "localLinks": 58,
+        "FRONTENDSections": 7,
+        "diffCheck": "exit0"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "checks/pa3/vinh/p06-browser.mjs",
+      "bytes": 15942,
+      "sha256": "a5ad641aad8349419828359c6b4c03affbece3e0f09ec73b5bbc461548c729b8"
+    },
+    {
+      "path": "checks/pa3/vinh/p06-core.test.mjs",
+      "bytes": 2811,
+      "sha256": "0faedd734626303c3e6d95768079401aa428c2d89190f0b7217d90d8c7d5bd13"
+    },
+    {
+      "path": "checks/pa3/vinh/p06-validate.py",
+      "bytes": 1644,
+      "sha256": "ffc7f55a49e463660681d9ee002aadc400eb79efa2e2517a4801676a61609003"
+    },
+    {
+      "path": "checks/pa3/vinh/p06-verify.mjs",
+      "bytes": 8261,
+      "sha256": "70c72a38a207bab911501488262bea4bf7775b3db781076d8b101163120e4a8b"
+    },
+    {
+      "path": "client/dist/assets/BeVietnamPro-Regular-DxE1rDs9.ttf",
+      "bytes": 132948,
+      "sha256": "cd1ef6e9d7db28ad5cdb88a65ccbe693870e60d340b791f349d248342b4fe4c3"
+    },
+    {
+      "path": "client/dist/assets/BeVietnamPro-SemiBold-DEWu8_st.ttf",
+      "bytes": 136736,
+      "sha256": "bd8e27eb02720b9d91e59e4f10a90878643219f25ce6a8d9a4f06a8a88d3bb71"
+    },
+    {
+      "path": "client/dist/assets/Merriweather-Variable-DEkX4lp-.ttf",
+      "bytes": 4628080,
+      "sha256": "d0ed0e359e396af7ad05e73dffd11a3a4c326ea0d0283c56bd9361cb2cc86a96"
+    },
+    {
+      "path": "client/dist/assets/index-B7sQ_ShC.js",
+      "bytes": 337475,
+      "sha256": "cc505e3f3aba9482522b9d52aa7d378268da7badfda92df022817eb2d6651960"
+    },
+    {
+      "path": "client/dist/assets/index-BYdq9539.css",
+      "bytes": 14644,
+      "sha256": "0357a647c0d9b85085beb3ecb38415a7f99210d70d9a4137aa4292ff2ccf58af"
+    },
+    {
+      "path": "client/dist/index.html",
+      "bytes": 467,
+      "sha256": "856db93580855ead4005ced32321476a0c50d94a57de6055dd720b9d8a074d91"
+    },
+    {
+      "path": "client/dist/shared/ASSET-SOURCES.md",
+      "bytes": 1837,
+      "sha256": "1739cb7c5a33e90332f1c93370a7b848e64120cff35c6a9cf45752401053f4cd"
+    },
+    {
+      "path": "client/dist/shared/catalogue/pexels-12794087.webp",
+      "bytes": 36706,
+      "sha256": "537b0cfad1d93af08b9db84d7c29db8550c8bb2d6df5193ef4d7bc193ddc770a"
+    },
+    {
+      "path": "client/dist/shared/catalogue/pexels-16495457.webp",
+      "bytes": 46650,
+      "sha256": "74eee8da4744260b332ec47db7f6c2ca2cf289eed287bb387b2ec5d993b94f5b"
+    },
+    {
+      "path": "client/dist/shared/catalogue/pexels-5905436.webp",
+      "bytes": 97220,
+      "sha256": "3ffcb200511c67c5f465cf347805c2fb8eed7e74ce2b80ddf469d777de51ddcc"
+    },
+    {
+      "path": "client/dist/shared/fonts/BeVietnamPro-OFL.txt",
+      "bytes": 4490,
+      "sha256": "adba7f9c81d62e8b3c6c2ebfd24b1e86b162fcba89995497ec0bf32108ca95e5"
+    },
+    {
+      "path": "client/dist/shared/fonts/Merriweather-OFL.txt",
+      "bytes": 4531,
+      "sha256": "b4363fa08567b8c83d244e2a1f0a1fa1d25f75916e78865d0ee1dd03d05880e0"
+    },
+    {
+      "path": "client/index.html",
+      "bytes": 369,
+      "sha256": "7414853da1c0e0ddf83710ee78b94d96da6a096c791a68d6fe7d3b4b6bc389e8"
+    },
+    {
+      "path": "client/package-lock.json",
+      "bytes": 30792,
+      "sha256": "39809b874f358ae0bec4d17f0241cb8fe86c06a07cacaa9e6783130d67de6403"
+    },
+    {
+      "path": "client/package.json",
+      "bytes": 518,
+      "sha256": "a46cec7bb85393b7e7b582d1a48845d7cad7b7cc1ccaa5b0cb4fe7e378c404ae"
+    },
+    {
+      "path": "client/public/shared/ASSET-SOURCES.md",
+      "bytes": 1837,
+      "sha256": "1739cb7c5a33e90332f1c93370a7b848e64120cff35c6a9cf45752401053f4cd"
+    },
+    {
+      "path": "client/public/shared/catalogue/pexels-12794087.webp",
+      "bytes": 36706,
+      "sha256": "537b0cfad1d93af08b9db84d7c29db8550c8bb2d6df5193ef4d7bc193ddc770a"
+    },
+    {
+      "path": "client/public/shared/catalogue/pexels-16495457.webp",
+      "bytes": 46650,
+      "sha256": "74eee8da4744260b332ec47db7f6c2ca2cf289eed287bb387b2ec5d993b94f5b"
+    },
+    {
+      "path": "client/public/shared/catalogue/pexels-5905436.webp",
+      "bytes": 97220,
+      "sha256": "3ffcb200511c67c5f465cf347805c2fb8eed7e74ce2b80ddf469d777de51ddcc"
+    },
+    {
+      "path": "client/public/shared/fonts/BeVietnamPro-OFL.txt",
+      "bytes": 4490,
+      "sha256": "adba7f9c81d62e8b3c6c2ebfd24b1e86b162fcba89995497ec0bf32108ca95e5"
+    },
+    {
+      "path": "client/public/shared/fonts/Merriweather-OFL.txt",
+      "bytes": 4531,
+      "sha256": "b4363fa08567b8c83d244e2a1f0a1fa1d25f75916e78865d0ee1dd03d05880e0"
+    },
+    {
+      "path": "client/src/api/client.js",
+      "bytes": 3048,
+      "sha256": "60dd5f6163cdf4b1adc81fbe0fd81eafe305f70907c2f8d3bb84f9d4881a0b09"
+    },
+    {
+      "path": "client/src/app/App.jsx",
+      "bytes": 254,
+      "sha256": "b48e46484b6d82fddb9bcc16d9e335c96196cfab8cd4d37c8b8aa01a7a556d98"
+    },
+    {
+      "path": "client/src/app/layouts/AppLayout.jsx",
+      "bytes": 2299,
+      "sha256": "5221bd670443c1a65b920ca63272141de7d08b5e928629af2e39d4b6a4aa9112"
+    },
+    {
+      "path": "client/src/app/navigation.js",
+      "bytes": 805,
+      "sha256": "be93c637776f7d1fbe64f813e62a34a0b1d12e66c8e2b4144bc32691c0808b21"
+    },
+    {
+      "path": "client/src/app/pages/RoleHome.jsx",
+      "bytes": 1192,
+      "sha256": "ce694488f7fae73182ad0f875cc341b6d4700ddb5f8f9935b60800856785863b"
+    },
+    {
+      "path": "client/src/app/pages/StatusPages.jsx",
+      "bytes": 911,
+      "sha256": "6e7d876459b5e83b316b8e031b184b43385a2585940d7d8aa6619c49a1be8d63"
+    },
+    {
+      "path": "client/src/app/router.jsx",
+      "bytes": 976,
+      "sha256": "99897f25d5c4d38fdef32ff57c53e0c704af1ce0cb66d62d25cfaedf2c176f0e"
+    },
+    {
+      "path": "client/src/assets/fonts/shared/BeVietnamPro-OFL.txt",
+      "bytes": 4490,
+      "sha256": "adba7f9c81d62e8b3c6c2ebfd24b1e86b162fcba89995497ec0bf32108ca95e5"
+    },
+    {
+      "path": "client/src/assets/fonts/shared/BeVietnamPro-Regular.ttf",
+      "bytes": 132948,
+      "sha256": "cd1ef6e9d7db28ad5cdb88a65ccbe693870e60d340b791f349d248342b4fe4c3"
+    },
+    {
+      "path": "client/src/assets/fonts/shared/BeVietnamPro-SemiBold.ttf",
+      "bytes": 136736,
+      "sha256": "bd8e27eb02720b9d91e59e4f10a90878643219f25ce6a8d9a4f06a8a88d3bb71"
+    },
+    {
+      "path": "client/src/assets/fonts/shared/Merriweather-OFL.txt",
+      "bytes": 4531,
+      "sha256": "b4363fa08567b8c83d244e2a1f0a1fa1d25f75916e78865d0ee1dd03d05880e0"
+    },
+    {
+      "path": "client/src/assets/fonts/shared/Merriweather-Variable.ttf",
+      "bytes": 4628080,
+      "sha256": "d0ed0e359e396af7ad05e73dffd11a3a4c326ea0d0283c56bd9361cb2cc86a96"
+    },
+    {
+      "path": "client/src/auth/AuthContext.jsx",
+      "bytes": 1044,
+      "sha256": "b0b827898a69ef15c0f17cf8112e672973027aad7fe2a9cf7f5ebcfb592ca487"
+    },
+    {
+      "path": "client/src/auth/LoginPage.jsx",
+      "bytes": 5193,
+      "sha256": "f4eeb93f4ccdcf3c3088b6ac96f6a2d2513cb5037ac0818abc54ca8a9c540c44"
+    },
+    {
+      "path": "client/src/auth/RequireAuth.jsx",
+      "bytes": 1123,
+      "sha256": "b5a1f214916326b673cf22ddd46143a4662928a419bbcf4284cb19fb6fe3b5c1"
+    },
+    {
+      "path": "client/src/auth/session.js",
+      "bytes": 3358,
+      "sha256": "1218c55a4c298bcdfa99e21a58c59f63304679b26a287ce39b080999f5a5486b"
+    },
+    {
+      "path": "client/src/auth/validation.js",
+      "bytes": 606,
+      "sha256": "22cff23ab29d2360ee07e1f4766535b9cd0c0a70d775fe0c4c8dee1203201715"
+    },
+    {
+      "path": "client/src/components/DataState.jsx",
+      "bytes": 774,
+      "sha256": "411cb2f62e70052a02a6263b7e51a19de2a355b37cb7b6f0f14f493fb3b9eac2"
+    },
+    {
+      "path": "client/src/features/catalogue/CatalogueDetails.jsx",
+      "bytes": 1895,
+      "sha256": "ce6a941f34991d0a58d3be0b2d7fd2e8791fcfb376fa5d68e8b1bba7eac132f1"
+    },
+    {
+      "path": "client/src/features/catalogue/CataloguePage.jsx",
+      "bytes": 4050,
+      "sha256": "a4db21c8fe19922f1cd71e591ec82f97176fe75b7787b34a47952a63bfccdac4"
+    },
+    {
+      "path": "client/src/features/catalogue/CatalogueSection.jsx",
+      "bytes": 575,
+      "sha256": "5d4afd0f71c5cbc8e30daab7bb81f66578a6c254ce1d68a75f7e15e7e2456e48"
+    },
+    {
+      "path": "client/src/features/catalogue/ReferencePhoto.jsx",
+      "bytes": 1483,
+      "sha256": "c23ea6c576df4e2e28a5e0eacd387e011f8759c9fa28863a4198211e92bd0748"
+    },
+    {
+      "path": "client/src/features/catalogue/ServiceCards.jsx",
+      "bytes": 2526,
+      "sha256": "19d328a3fb49896060c882e0a47ef831a9ded2938069f865dcfae53bb7c753b2"
+    },
+    {
+      "path": "client/src/features/catalogue/api.js",
+      "bytes": 236,
+      "sha256": "084dfc4cece6d4a53d308f33a8232748e2a247f2ddccf5c27b8d120997a2c16a"
+    },
+    {
+      "path": "client/src/features/catalogue/catalogue.css",
+      "bytes": 4369,
+      "sha256": "6507accea4a8c7fd793cf91c15c3e333be39a63cdae5bd38cf76804ba5ef4183"
+    },
+    {
+      "path": "client/src/features/catalogue/model.js",
+      "bytes": 3511,
+      "sha256": "64d4a44beaed41c98c450d9964432346674b849b1e771f41384246ef37a62b18"
+    },
+    {
+      "path": "client/src/features/catalogue/routes.jsx",
+      "bytes": 125,
+      "sha256": "b9c9e80c385838fc54dc7f888e5c3b2b5d37739f76a975dc4b8a389941d9bdff"
+    },
+    {
+      "path": "client/src/main.jsx",
+      "bytes": 287,
+      "sha256": "8f3c6b6bde5f3a5cb3b59119de76cdbbd202711cd5861d254dd5417ef539159f"
+    },
+    {
+      "path": "client/src/styles/app.css",
+      "bytes": 7000,
+      "sha256": "8ec717c0edf6dfe33ae01de01809080bb4557ea568006e45922bb5f0308c562b"
+    },
+    {
+      "path": "client/src/styles/foundation.css",
+      "bytes": 6633,
+      "sha256": "9fcf017ef1ea707bcd6dca14782c8b7d304ccb109c5857902c43047c0750d840"
+    },
+    {
+      "path": "client/vite.config.js",
+      "bytes": 262,
+      "sha256": "f5c05faf4b768aa90b1a2cd21d2d6f125674296444d123c191641c254c5ef2cd"
+    }
+  ]
+}

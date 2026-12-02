@@ -1,0 +1,57 @@
+{
+  "recordedAtUtc": "2026-12-02T05:14:07.242491+00:00",
+  "scope": "Rendered DOM from built preview, not merely dist/index.html",
+  "reports": [
+    {
+      "file": "p06-catalogue.rendered.html",
+      "sha256": "50a52d701b6af2a1a0130eb70d48e52451c717ec83ceed129618f939a16baee0",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [
+        {
+          "type": "error",
+          "lastLine": 10,
+          "lastColumn": 8763,
+          "firstColumn": 8734,
+          "message": "The “aria-label” attribute must not be specified on any “p” element unless the element has a “role” value other than “caption”, “code”, “deletion”, “emphasis”, “generic”, “insertion”, “paragraph”, “presentation”, “strong”, “subscript”, or “superscript”.",
+          "extract": "nh họa</p><p aria-label=\"Điểm 5 trên 5\">5 / 5 ",
+          "hiliteStart": 10,
+          "hiliteLength": 30
+        }
+      ],
+      "errors": 1,
+      "warnings": 0,
+      "result": "FAIL"
+    },
+    {
+      "file": "p06-empty.rendered.html",
+      "sha256": "c049fb8187e015b588bc412bd91b5becd740c4910441b92768f3e30ebac9e9e9",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p06-error.rendered.html",
+      "sha256": "882009c10776a43130adde5d055108b4afe02373e9ce7e8baa729d9fb96169d7",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    {
+      "file": "p06-nested-empty.rendered.html",
+      "sha256": "8d84523267e90f360ae7cb823e5ebdcd1097af0209383ea84828966d1ade7dba",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "httpStatus": 200,
+      "messages": [],
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    }
+  ]
+}

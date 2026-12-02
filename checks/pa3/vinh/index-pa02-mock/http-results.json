@@ -1,0 +1,347 @@
+{
+  "recordedAtUtc": "2026-12-02T06:56:11.544Z",
+  "contractCommit": "61b508617b5d5102b662293050bfb77acaad2657",
+  "scope": "Real M01 HTTP plus explicitly labelled pure nested-projection unit; no UI/peer fixtures",
+  "results": [
+    {
+      "name": "normal HTTP catalogue equals complete committed contract; public/bad Bearer; error envelope/method/query unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "one normalized shared catalogue RAM source, internal price excluded; restart state reads unchanged seed",
+      "result": "PASS"
+    },
+    {
+      "name": "empty HTTP recursively empties lists and retains video object/scalars; auth unchanged; shared state never mutated",
+      "result": "PASS"
+    },
+    {
+      "name": "nested empty projection separately covers album.spreads / spread.pages / page.photoIds and nullable video, without mutating originals (unit)",
+      "result": "PASS"
+    },
+    {
+      "name": "slow HTTP holds full catalogue response for approximately2seconds; auth token still accepted",
+      "result": "PASS"
+    },
+    {
+      "name": "error HTTP returns common500 envelope for catalogue/me; login keeps correct200/400/401 semantics",
+      "result": "PASS"
+    },
+    {
+      "name": "real CLI restart preserves5demo tokens/4roles; no new source/backend or default-port interference",
+      "result": "PASS"
+    },
+    {
+      "name": "normal auth still rejects missing/forged tokens and client-supplied roles; uses shared users store",
+      "result": "PASS"
+    }
+  ],
+  "responses": [
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 171.2356
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue?q=tot-nghiep",
+      "status": 400,
+      "ms": 154.793
+    },
+    {
+      "method": "POST",
+      "path": "/api/catalogue",
+      "status": 405,
+      "ms": 153.8682
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 165.0956
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 151.9457
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "ms": 156.3660000000001
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 155.80220000000008
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 153.44000000000005
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 2009.7419
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 2003.7747999999997
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 500,
+      "ms": 164.76779999999962
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 500,
+      "ms": 155.66520000000037
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "ms": 158.09100000000035
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 400,
+      "ms": 156.86759999999958
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 401,
+      "ms": 156.9479999999994
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "ms": 167.16489999999976
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "ms": 152.1947
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "ms": 155.27570000000014
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "ms": 156.2407000000003
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "ms": 156.34410000000025
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 168.0664000000006
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 154.9484999999995
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 156.7470999999996
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 157.35809999999947
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 156.16760000000068
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 156.96289999999954
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 401,
+      "ms": 163.69510000000082
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 401,
+      "ms": 154.84180000000015
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 400,
+      "ms": 157.4912000000004
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 155.45720000000074
+    }
+  ],
+  "logs": [
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue?q=tot-nghiep 400"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/catalogue 405"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "empty",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "empty",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "empty",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "slow",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "slow",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "error",
+      "line": "GET /api/catalogue 500"
+    },
+    {
+      "mode": "error",
+      "line": "GET /api/auth/me 500"
+    },
+    {
+      "mode": "error",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "error",
+      "line": "POST /api/auth/login 400"
+    },
+    {
+      "mode": "error",
+      "line": "POST /api/auth/login 401"
+    },
+    {
+      "mode": "normal-cli",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal-cli",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal-cli",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal-cli",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal-cli",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal-cli",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal-cli",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal-cli",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal-cli",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal-cli",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal-cli",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 401"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 401"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 400"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    }
+  ],
+  "notRun": [
+    "M02/M03/full API/peer state integration",
+    "Frontend UI/focus/media playback"
+  ]
+}

@@ -1,0 +1,32 @@
+.customer-chat { max-inline-size: 62rem; }
+.customer-chat > section { margin-block: var(--space-6); }
+.customer-chat-heading { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; margin-block: var(--space-5); }
+.customer-chat-heading h2 { margin: 0; }
+.customer-chat-list, .customer-chat-messages { list-style: none; padding: 0; margin: var(--space-5) 0; display: grid; gap: var(--space-4); }
+.customer-chat-list a { display: inline-flex; align-items: center; min-block-size: 44px; }
+.customer-chat-list li, .customer-chat-messages li { min-inline-size: 0; }
+.customer-chat-opening-forms { display: grid; align-items: start; gap: var(--space-5); }
+.customer-chat-form { min-inline-size: 0; }
+.customer-chat select, .customer-chat textarea { inline-size: 100%; max-inline-size: 100%; border: 1px solid var(--color-control-border); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-text); padding: var(--space-3); min-block-size: 48px; font: inherit; }
+.customer-chat textarea { resize: vertical; }
+.customer-chat input[type=date], .customer-chat input[type=time] { min-inline-size: 0; appearance: auto; }
+.customer-chat [aria-invalid=true] { border-color: var(--color-danger); }
+.customer-chat-extras { margin-block: var(--space-5); }
+.customer-chat-extras legend { font-weight: 600; margin-block-end: var(--space-2); }
+.customer-chat-extras label { display: flex; align-items: center; gap: var(--space-3); min-block-size: 44px; }
+.customer-chat-extras input { inline-size: 1.2rem; block-size: 1.2rem; flex-shrink: 0; accent-color: var(--color-brand); }
+.customer-chat-sender { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); font-weight: 600; }
+.customer-chat-sender time { font-size: .8rem; color: var(--color-text-muted); font-weight: 400; }
+.customer-chat-message-text { white-space: pre-wrap; }
+.customer-chat-request dl, .customer-chat-messages dl { margin: 0; }
+.customer-chat-request dd, .customer-chat-messages dd { margin: 0; }
+.customer-chat-request dt, .customer-chat-messages dt { color: var(--color-text-muted); font-size: .85rem; }
+.customer-chat-catalogue { padding-block: var(--space-4); border-block: 1px solid var(--color-border); }
+.customer-chat-proposal { margin-block: var(--space-6); }
+.customer-chat-proposal article { border-color: var(--color-brand); }
+.customer-chat-proposal-status { color: var(--color-wine); font-weight: 600; }
+.customer-chat-schedule { display: grid; gap: var(--space-4); }
+.customer-chat-schedule dd { margin: 0; }
+.customer-chat-proposal-package { margin-block: var(--space-5); }
+.customer-chat-proposal-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-block: var(--space-3); }
+@media (min-width: 48rem) { .customer-chat-opening-forms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

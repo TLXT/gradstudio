@@ -1,0 +1,1 @@
+{"staticGroups":9,"result":"PASS","filesHashed":46,"manifest":"checks/pa3/vinh/p05-manifest.json"}

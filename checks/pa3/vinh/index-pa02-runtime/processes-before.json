@@ -1,0 +1,30 @@
+[
+  {
+    "ProcessId": 28808,
+    "ParentProcessId": 22760,
+    "CreationDate": "2026-12-02T10:09:09.313751+07:00",
+    "ExecutablePath": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-1169-0_26.1130.1169.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+    "CommandLine": "\"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-1169-0_26.1130.1169.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe\" \"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-1169-0_26.1130.1169.0_x64__3k8sg7r9htsxt\\dependencies\\node\\node_modules\\@oai\\artifact-tool\\dist\\artifact-session\\host-daemon.mjs\""
+  },
+  {
+    "ProcessId": 40952,
+    "ParentProcessId": 39812,
+    "CreationDate": "2026-12-02T12:22:26.638764+07:00",
+    "ExecutablePath": "D:\\DownloadsApps\\NodeJs\\node.exe",
+    "CommandLine": "\"D:\\DownloadsApps\\NodeJs\\node.exe\" mock/server.mjs"
+  },
+  {
+    "ProcessId": 1724,
+    "ParentProcessId": 34252,
+    "CreationDate": "2026-12-02T12:22:36.463591+07:00",
+    "ExecutablePath": "D:\\DownloadsApps\\NodeJs\\node.exe",
+    "CommandLine": "\"D:\\DownloadsApps\\NodeJs\\node.exe\" D:\\DownloadsApps\\NodeJs/node_modules/npm/bin/npm-cli.js run dev"
+  },
+  {
+    "ProcessId": 31284,
+    "ParentProcessId": 27744,
+    "CreationDate": "2026-12-02T12:22:36.618434+07:00",
+    "ExecutablePath": "D:\\DownloadsApps\\NodeJs\\node.exe",
+    "CommandLine": "\"node\"   \"D:\\Downloads\\pa\\gradstudio\\client\\node_modules\\.bin\\\\..\\vite\\bin\\vite.js\" --host 127.0.0.1"
+  }
+]
