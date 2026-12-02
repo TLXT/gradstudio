@@ -41,7 +41,7 @@ export function parseJson(rawBody) {
 const statusCodes = {
   400: 'VALIDATION_ERROR', 401: 'UNAUTHENTICATED', 403: 'FORBIDDEN',
   404: 'NOT_FOUND', 405: 'METHOD_NOT_ALLOWED', 409: 'CONFLICT',
-  415: 'UNSUPPORTED_MEDIA_TYPE',
+  413: 'PAYLOAD_TOO_LARGE', 415: 'UNSUPPORTED_MEDIA_TYPE', 503: 'BOOKING_WORK_UNAVAILABLE',
 };
 
 export function serializeError(error) {
@@ -49,12 +49,14 @@ export function serializeError(error) {
   const expose = status !== 500 || error instanceof MockError;
   const fields = error?.fieldErrors && typeof error.fieldErrors === 'object' && !Array.isArray(error.fieldErrors)
     ? Object.fromEntries(Object.entries(error.fieldErrors).filter(([, value]) => typeof value === 'string')) : {};
+  const conflicts = Array.isArray(error?.conflicts) ? structuredClone(error.conflicts) : undefined;
+  const defaultCode = status === 409 && conflicts ? 'RESOURCE_CONFLICT' : statusCodes[status] ?? 'INTERNAL_ERROR';
   const body = {
     error: {
-      code: expose && typeof error?.code === 'string' ? error.code : statusCodes[status] ?? 'INTERNAL_ERROR',
+      code: expose && typeof error?.code === 'string' ? error.code : defaultCode,
       message: expose && typeof error?.message === 'string' ? error.message : 'Không thể xử lý yêu cầu. Vui lòng thử lại.',
       fieldErrors: fields,
-      ...(Array.isArray(error?.conflicts) ? { conflicts: structuredClone(error.conflicts) } : {}),
+      ...(conflicts ? { conflicts } : {}),
     },
   };
   return { status, body };

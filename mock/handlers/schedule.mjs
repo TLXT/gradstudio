@@ -144,9 +144,9 @@ export function requireAvailableSchedule(state, schedule, excludeBookingId) {
 export function scheduleLabels(state, schedule) {
   const { makeupStaff, photographers, rooms } = state.availability;
   return {
-    makeupStaff: schedule.makeup === null ? null : makeupStaff.find(item => item.id === schedule.makeup.staffId).name,
-    photographer: photographers.find(item => item.id === schedule.shoot.staffId).name,
-    room: rooms.find(item => item.id === schedule.shoot.roomId).name,
+    makeupStaff: makeupStaff.find(item => item.id === schedule.makeup?.staffId)?.name ?? null,
+    photographer: photographers.find(item => item.id === schedule.shoot.staffId)?.name ?? null,
+    room: rooms.find(item => item.id === schedule.shoot.roomId)?.name ?? null,
   };
 }
 

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { M02Error, m02Route, rejectFields, requireObject, statusFilter } from '../lib/m02-request.mjs';
-import { requireAvailableSchedule, validDate, validateSchedule } from './schedule.mjs';
+import { requireAvailableSchedule, scheduleLabels, validDate, validateSchedule } from './schedule.mjs';
 
 const statuses = ['unanswered', 'advising', 'confirmed', 'completed'];
 const chatRoles = ['admin', 'customer'];
@@ -10,11 +10,14 @@ const senderView = ({ id, name, role }) => ({ id, name, role });
 const summary = ({ id, customer, packageId, status, bookingId, updatedAt }) =>
   ({ id, customer, packageId, status, bookingId, updatedAt });
 
-function detail(conversation) {
+const withResourceLabels = (state, item) => ({ ...item, resourceLabels: scheduleLabels(state, item.schedule) });
+
+function detail(state, conversation) {
+  const proposal = conversation.proposals.find(item => item.id === conversation.activeProposalId);
   return {
     ...summary(conversation),
-    activeProposal: conversation.proposals.find(item => item.id === conversation.activeProposalId) ?? null,
-    messages: conversation.messages,
+    activeProposal: proposal ? withResourceLabels(state, proposal) : null,
+    messages: conversation.messages.map(item => item.type === 'proposal' ? withResourceLabels(state, item) : item),
   };
 }
 
@@ -95,7 +98,7 @@ function createConversation({ state, user, body }) {
   };
   appendMessage(conversation, user, firstMessage);
   state.conversations.push(conversation);
-  return { status: 201, body: detail(conversation) };
+  return { status: 201, body: detail(state, conversation) };
 }
 
 function sendMessage({ state, user, params, body }) {
@@ -127,7 +130,7 @@ function sendProposal({ state, user, params, body }) {
   conversation.proposals.push(proposal);
   conversation.status = 'advising';
   appendMessage(conversation, user, { type: 'proposal', proposalId: proposal.id, schedule }, proposal.createdAt);
-  return { status: 201, body: proposal };
+  return { status: 201, body: withResourceLabels(state, proposal) };
 }
 
 function decideProposal({ state, user, params, body }) {
@@ -140,14 +143,14 @@ function decideProposal({ state, user, params, body }) {
     throw new M02Error(409, 'Đề xuất đã được thay bằng lịch khác.');
   }
   const next = decision === 'accept' ? 'accepted' : 'declined';
-  if (proposal.status === next) return { status: 200, body: proposal };
+  if (proposal.status === next) return { status: 200, body: withResourceLabels(state, proposal) };
   if (proposal.status !== 'pending') throw new M02Error(409, 'Đề xuất đã có phản hồi.');
 
   proposal.status = next;
   proposal.decidedAt = now();
   conversation.status = next === 'accepted' ? 'confirmed' : 'advising';
   conversation.updatedAt = proposal.decidedAt;
-  return { status: 200, body: proposal };
+  return { status: 200, body: withResourceLabels(state, proposal) };
 }
 
 export const chatRoutes = [
@@ -155,7 +158,7 @@ export const chatRoutes = [
   m02Route('POST', '/api/conversations', ['customer'], createConversation),
   m02Route('GET', '/api/conversations/{conversationId}', chatRoles, ({ state, user, params }) => ({
     status: 200,
-    body: detail(getConversation(state, params.conversationId, user)),
+    body: detail(state, getConversation(state, params.conversationId, user)),
   })),
   m02Route('POST', '/api/conversations/{conversationId}/messages', chatRoles, sendMessage),
   m02Route('POST', '/api/conversations/{conversationId}/proposals', ['admin'], sendProposal),

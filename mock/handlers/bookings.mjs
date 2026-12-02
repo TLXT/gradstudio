@@ -5,9 +5,9 @@ import { validateSchedule } from './schedule.mjs';
 const readerRoles = ['admin', 'customer'];
 const statuses = ['pending_deposit', 'booked', 'completed', 'cancelled'];
 
-function summary({ id, customer, package: selectedPackage, status, schedule, resourceLabels, payment }) {
+function summary({ id, customer, package: selectedPackage, status, schedule, resourceLabels, payment, updatedAt }) {
   return {
-    id, customer, package: selectedPackage, status, schedule, resourceLabels,
+    id, customer, package: selectedPackage, status, schedule, resourceLabels, updatedAt,
     payment: {
       currency: payment.currency,
       totalAmount: payment.totalAmount,
@@ -25,7 +25,6 @@ function detail(booking, user) {
     conversationId: booking.conversationId,
     proposalId: booking.proposalId,
     createdAt: booking.createdAt,
-    updatedAt: booking.updatedAt,
     ...(user.role === 'admin' ? { finalFileUrl: booking.finalFileUrl } : {}),
   };
 }

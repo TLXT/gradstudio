@@ -435,6 +435,11 @@
     }
   ],
   "presentation": {
+    "styleFrames": [
+      { "photoId": "photo-16479971", "title": "Ngày nhận bằng" },
+      { "photoId": "photo-19501563", "title": "Cùng nhau lớn lên" },
+      { "photoId": "photo-9258380", "title": "Những ngày bên nhau" }
+    ],
     "heroVideo": {
       "id": "hero-film-journal",
       "src": "/shared/catalogue/video/gradstudio-video-nen.mp4",

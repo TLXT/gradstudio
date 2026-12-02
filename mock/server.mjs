@@ -9,24 +9,12 @@ import { MockError, readBody, requireRole, sendJson, serializeError } from './li
 import { applyMode, modes, waitForMode } from './lib/modes.mjs';
 import { createState } from './lib/state.mjs';
 
-import { HttpError, readBody as readFeatureBody } from './lib/http-body.mjs';
-import { M03Error } from './lib/m03-request.mjs';
+import { readBody as readFeatureBody } from './lib/http-body.mjs';
 import { m03Routes, planBookingWork as defaultBookingWork } from './lib/m03-routes.mjs';
 import { confirmDeposit, receiveFinalFiles } from './lib/booking-transitions.mjs';
 
 const previewPath = '/demo/gs-1027-final.webp';
 const preview = await readFile(new URL('../client/public' + previewPath, import.meta.url));
-
-function serializeFeatureError(error) {
-  if (error instanceof M03Error || error instanceof HttpError) {
-    const details = error instanceof HttpError ? error.details : { fields: error.fieldErrors, conflicts: error.conflicts };
-    return { status: error.status, body: { error: { code: error.code, message: error.message, ...details } } };
-  }
-  const result = serializeError(error);
-  if (error?.conflicts) result.body.error.code = 'RESOURCE_CONFLICT';
-  if (error?.status === 503) result.body.error.code = 'BOOKING_WORK_UNAVAILABLE';
-  return result;
-}
 
 export function readConfig(env = process.env) {
   const value = env.PORT ?? '3001';
@@ -103,7 +91,7 @@ export async function createMockServer({ state, mode = 'normal', log = console.l
       if (!result || !Number.isInteger(result.status) || result.body === undefined) throw new Error('Handler phải trả status/body.');
     } catch (error) {
       req.resume();
-      result = serializeFeatureError(error);
+      result = serializeError(error);
     }
     sendJson(res, result.status, applyMode(result.body, mode), headers);
   });
