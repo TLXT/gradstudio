@@ -261,3 +261,37 @@ Từ gốc repo, `node --test checks/pa3/tan/m03-mock.test.mjs` với Node v24.2
 
 - **PASS ở handler:** Chạy lại `node --test checks/pa3/tan/m03-mock.test.mjs` đạt 51 pass, gồm 40 ví dụ replay chung state và 10 ca hành vi. Các ID test dùng thật là `customer-linh`, `staff-mai`, `staff-tuan` và `admin-thao`. Tên trong ví dụ vẫn lấy token từ auth chung khi có core.
 - **NOT RUN qua HTTP tích hợp:** Lần chẩn đoán không có listener báo 0 phản hồi HTTP. Sau khi ghép core, bật `MOCK_MODE=normal` với state mới, xác nhận cổng 3001 đang lắng nghe, rồi chạy `node docs/pa3/requirements/contract-check.mjs --base http://localhost:3001`. Lưu số ví dụ nhận được status/body và các lệch contract riêng với lỗi kết nối/đăng nhập. Checker thực hiện mutation. Restart mock hoặc nạp seed mới trước khi kiểm browser để giữ hai lượt tách biệt.
+
+## Bàn giao tích hợp Bước 7 · 02/12/2026
+
+Worktree `test/pa3-integration` bắt đầu ở `be64f48`. Bản preview dùng router,
+auth, API client và mock chung khi các file đó còn ở working tree. Build lại
+vào thư mục tạm cho cùng SHA-256 với cả 7 file của bản đang phục vụ, gồm
+`assets/index-DDLUu2-m.js`. Lịch sử G7 `105150d`, G8 `6f79443` và G9 `0396564`
+đã nằm trong lịch sử nhánh tích hợp.
+
+### Kết quả theo cách kiểm
+
+| Cách kiểm | Kết quả | Quan sát |
+| --- | --- | --- |
+| Handler M03 | **PASS 51/51** | `node --test checks/pa3/tan/m03-mock.test.mjs`. Có 40 ví dụ chạy trực tiếp trên handler, không qua HTTP. |
+| Checker HTTP toàn repo | **FAIL** | `contract-check.mjs` gửi trọn 81 ví dụ từ 12 file và nhận 81 phản hồi. Kết quả 43/81, 38 dòng FAIL, exit 1. Có 36 ví dụ chỉ thiếu hàng endpoint M03 trong `docs/api/README.md`; 2 ví dụ catalogue nhận 404. |
+| Trình duyệt Bước 6 | **PASS** các mốc M03 đã nêu | GS-1024 được tạo trong lượt kiểm. Quan sát Chờ cọc → thất bại vẫn Chờ cọc → thành công có nhắc lịch, job Mai/Tuấn, Tuấn hoàn thành và upload `201`, Linh thấy bản ghi `preview-GS-1024-1`. |
+| Phản hồi đề xuất qua UI khách | **FAIL** | Menu khách thiếu lối vào hội thoại. Linh đồng ý qua API (`200`), Thảo đọc lại rồi tạo GS-1024 từ UI (`201`). |
+| Phạm vi chưa chạy qua UI tích hợp | **NOT RUN** | Luồng đầy đủ G1–G11, chọn ảnh và thanh toán 70% đến Nhận ảnh trên GS-1024, W3C Nu. Mock trả ảnh WebP minh họa cho bản ghi preview mới; không có ca đối chiếu byte ảnh gốc. |
+
+Checker được chạy trên bản sao mock `normal` với seed mới và cổng loopback
+riêng. Bản sao chỉ đổi địa chỉ và cổng lắng nghe để cách ly các ví dụ ghi dữ
+liệu. Mock phục vụ preview giữ nguyên tiến trình và state Bước 6.
+
+[Hướng dẫn chạy và tài khoản demo](../../FRONTEND.md) ·
+[Biên bản Bước 6, route và HTTP](../../checks/pa3/tan/step6-integration.md) ·
+[12 ảnh trình duyệt](../../checks/pa3/tan/screens/)
+
+- Cọc: [Chờ cọc](../../checks/pa3/tan/screens/step6-01-gs-1024-cho-coc.jpg), [thất bại](../../checks/pa3/tan/screens/step6-02-coc-that-bai-van-cho-coc.jpg), [thành công](../../checks/pa3/tan/screens/step6-03a-coc-thanh-cong-da-dat-lich.jpg), [nhắc lịch](../../checks/pa3/tan/screens/step6-03b-nhac-lich-gs-1024.jpg).
+- Nhân sự: [Makeup của Mai](../../checks/pa3/tan/screens/step6-04a-mai-viec-makeup.jpg), [việc chụp của Tuấn](../../checks/pa3/tan/screens/step6-04b-tuan-viec-chup.jpg), [hoàn tất và upload](../../checks/pa3/tan/screens/step6-05-tuan-hoan-tat-va-upload.jpg).
+- Gallery Linh: [trước upload](../../checks/pa3/tan/screens/step6-06a-gallery-truoc-upload.jpg) và [sau upload](../../checks/pa3/tan/screens/step6-06b-linh-thay-preview-moi.jpg).
+
+Trước khi merge cần hoàn tất G1 catalogue, UI Customer G3/G6 và bổ sung
+các endpoint M03 vào index. Sau đó chạy lại checker trên mock mới và luồng
+trình duyệt từ Customer đến lúc nhận ảnh.

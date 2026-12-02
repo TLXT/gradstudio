@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import { customerGalleryPath } from '../customer-gallery/api.js';
 import { PaymentStart } from '../payments/payment-start.jsx';
 import {
   bookingApiPath, bookingRoute, bookingsApiPath, bookingsRoute, formatDay, formatMoney, formatTime,
@@ -98,6 +99,7 @@ function BookingDetail({ request }) {
                 <div className="g7-card g7-card-heading">
                   <h2>{booking.package.name}</h2>
                   <BookingStatus status={booking.status} />
+                  <Link className="g7-button g7-button--secondary" to={customerGalleryPath(booking.id)}>Thư viện ảnh</Link>
                 </div>
                 <div className="g7-details-grid">
                   <section className="g7-card">

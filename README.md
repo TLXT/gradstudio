@@ -1,16 +1,11 @@
 # GradStudio — PA03 và bản PA02
 
-## PA03 — đang chuẩn bị tài liệu
+## PA03 — bản tích hợp để kiểm thử
 
-PA03 được giao viết mới bằng React, Vite và React Router trong `client/`.
-Tại bước P01 ngày 02/12/2026, repo chưa có `client/`, `mock/`, `docs/api/`,
-package/lockfile hay bản build PA03. Lượt này chỉ sửa tài liệu; chưa tạo ứng dụng,
-server giả hoặc cài thư viện. Chưa có kết quả chạy/build/test PA03.
-
-PA03 cần chạy ứng dụng bằng công cụ dự án và server giả theo contract,
-không mở source React bằng `file://`. Hướng dẫn lệnh cụ thể sẽ được bổ sung
-sau khi source, dependencies và scripts thực sự tồn tại và đã kiểm tra.
-Trạng thái dev/preview/build/mock/contract checker: **NOT RUN**.
+Ứng dụng React/Vite nằm trong `client/`. Chạy mock và Vite theo
+[hướng dẫn và tài khoản demo](FRONTEND.md). Xem [biên bản Bước 6](checks/pa3/tan/step6-integration.md)
+để đối chiếu luồng GS-1024 và [bàn giao M03](docs/handoffs/tan.md) để xem
+kết quả handler, checker HTTP và các phần đang chờ.
 
 Thứ tự triển khai: thống nhất và commit/review contract → viết/commit mock
 → frontend gọi API. Frontend chỉ gọi relative `/api`; không tự sửa contract
@@ -29,9 +24,6 @@ hoặc mock để UI chạy. Mỗi người làm contract/mock/frontend/checks p
   thiết kế PA02 và các nội dung kỹ thuật chờ Nguyên/Tân xác nhận.
 - [brief.md](brief.md#pa3-m01-p01): nguyên văn message P01, giữ prompt PA02.
 - [AI-LOG.md](AI-LOG.md#pa3-m01-p01): log P01 dưới `## PA#3`, giữ entries PA02.
-
-`FRONTEND.md`, resource contracts và hướng dẫn chạy PA03 sẽ được chuẩn bị
-ở các bước sau; P01 không tạo file rỗng để lấp cấu trúc.
 
 ## PA02 — bản HTML/CSS đã có, giữ để tham khảo lịch sử
 

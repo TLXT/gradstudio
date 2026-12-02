@@ -1,0 +1,65 @@
+.pa3-header {
+  border-block-end: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.pa3-header-inner,
+.pa3-header-account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.pa3-header-inner {
+  justify-content: space-between;
+  padding-block: var(--space-2);
+}
+
+.pa3-wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-min-size);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pa3-entry {
+  margin: clamp(var(--space-5), 7vw, var(--space-8)) var(--space-4);
+}
+
+.pa3-panel {
+  max-inline-size: 39rem;
+  margin-inline: auto;
+  padding: clamp(var(--space-4), 5vw, var(--space-6));
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.pa3-entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.pa3-sign-in {
+  display: grid;
+  max-inline-size: 28rem;
+  justify-items: stretch;
+  gap: var(--space-4);
+}
+
+.pa3-sign-in .button {
+  justify-self: start;
+}
+
+.pa3-error {
+  color: var(--color-danger);
+}
+
+.pa3-panel [aria-invalid="true"] {
+  border-color: var(--color-danger);
+}

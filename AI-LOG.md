@@ -1166,3 +1166,33 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Checked** HEAD `6f79443`, index ban đầu rỗng và chưa có commit frontend gallery. Đối chiếu gallery, PUT lưu lựa chọn, khoản 70% qua luồng payment chung và POST Nhận ảnh với contract đã commit. Diff trong các tệp dùng chung chỉ gồm phần liên quan G9.
 - **Build** `npm.cmd run build` tại `client/` exit 0 với Vite 7.3.8. Build này chạy entry hiện tại của app.
 - **NOT RUN** Kiểm thử HTTP/browser trên app tích hợp vì checkout chưa có `mock/server.mjs` và chưa đăng ký route G9 trong app chính. Lượt này chưa chạy lại harness, kết quả harness ở mục Frontend G9 thuộc lượt triển khai trước.
+
+### 2026-12-02 · PA03 · Nối frontend tại test/pa3-integration
+
+- **Yêu cầu** Nối các màn PA3 hiện có vào app chung. Prompt ở [brief.md](brief.md).
+- **Thực hiện** Mở worktree riêng cho `test/pa3-integration` tại `be64f48`. Giữ BrowserRouter và proxy Vite. Nối bảy route M02, tám route M03 qua AuthContext và API client chung. Dùng `sessionStorage` giữ token theo tab và xác minh bằng `/api/auth/me` khi reload. Thêm menu theo vai trò, trang đăng nhập, xử lý sai quyền và link từ booking đến gallery. Tái sử dụng CSS/font chung PA02.
+- **Kiểm** `npm.cmd ci`, `npm.cmd run build` và `npm.cmd run preview` chạy được. Edge headless kiểm cả 15 route bảo vệ khi mở trực tiếp và F5, năm tài khoản, Bearer, JSON, upload multipart, logout/Back và bốn mode. Mock test riêng lấy từ checkout gốc, giữ server IPv6 đang chạy. Một lượt kiểm phát hiện điều hướng khi logout tranh với route guard. Bỏ điều hướng riêng ở nút logout và chạy lại đạt. [Biên bản preview](checks/pa3/integration/preview.md).
+- **Phạm vi còn thiếu** G1 thiếu trang và API catalogue, mock kiểm thử trả 404. UI Customer G3/G6 còn thiếu. **NOT RUN** W3C Nu và luồng toàn UI G1–G11. Contract, checker và mock giữ theo mốc checkout.
+
+### 2026-12-02 · PA03 · Chạy mock tại worktree tích hợp
+
+- **Yêu cầu** Khởi động mock normal trong worktree test và kiểm đăng nhập Linh qua API. Prompt nguyên văn ở [brief.md](brief.md).
+- **Thực hiện** Tại `test/pa3-integration` (`be64f48`), tích hợp `mock/server.mjs`, `mock/lib/auth.mjs`, `mock/lib/state.mjs`, `mock/lib/http-body.mjs` và `mock/data/users.json` từ checkout gốc. Giữ các handler và registry M02/M03 đã có. Cập nhật hướng dẫn chạy trong [FRONTEND.md](FRONTEND.md).
+- **Kiểm** PowerShell, Node.js và Git. `node --check` thành công với bốn file `.mjs` mới. API login của Linh, `auth/me` và danh sách 4 lịch đều trả 200 qua cổng 3001 và proxy Vite 4173. Preview `/sign-in` trả 200. Giữ hai tiến trình chạy. Kết quả ở [biên bản preview](checks/pa3/integration/preview.md).
+- **NOT RUN trong lượt này** Đăng nhập qua UI, các chế độ khác và toàn bộ contract checker.
+
+### 2026-12-02 · M03 · Tự kiểm Bước 6 trên mock đang chạy
+
+- **Công cụ** Trình duyệt tích hợp ChatGPT trên Windows, PowerShell, Git chỉ đọc và Node.js.
+- **Yêu cầu** Kiểm vòng đời GS-1024 trên mock/preview hiện có và chụp ảnh từng mốc. Prompt gốc ở [brief.md](brief.md).
+- **Thực hiện** GS-1024 ban đầu chưa có. Thảo gửi đề xuất từ UI, Linh đồng ý qua API vì chưa có UI phản hồi, Thảo tạo booking từ UI. Linh đi qua hai phiên cọc thử. Mai và Tuấn mở việc được giao. Tuấn hoàn tất việc chụp, upload PNG, sau đó Linh làm mới gallery.
+- **Kiểm** Đã lưu 12 JPEG từ trình duyệt. Các mốc M03 quan sát được đều đạt. UI khách thiếu lối phản hồi. Preview và mock giữ nguyên PID. Không rebuild hoặc restart. Trạng thái cuối là `booked`, cọc `paid` và có `preview-GS-1024-1`. Route, mã HTTP và ảnh nằm trong [biên bản Bước 6](checks/pa3/tan/step6-integration.md).
+
+### 2026-12-02 · M03 · Bàn giao tích hợp Bước 7
+
+- **Yêu cầu** Đối chiếu bản preview, chốt commit tích hợp, push nhánh test và mở PR để người dùng tự merge. Prompt ở [brief.md](brief.md).
+- **Công cụ** Git, PowerShell, Node.js, Vite và `contract-check.mjs`.
+- **Phạm vi** Tại `be64f48`, giữ lịch sử G7 `105150d`, G8 `6f79443`, G9 `0396564`. Rà router/auth/API client, mock dùng chung, tài liệu chạy và 12 ảnh Bước 6. Mock chỉ có tài khoản demo. `origin/main` ở `cc6b027` khi fetch.
+- **Build và handler PASS** Cả 7 file build đối chiếu SHA-256 trùng bản preview. Handler M03 51/51, gồm 40 ví dụ không qua HTTP.
+- **Checker HTTP FAIL** Mock normal cách ly nhận 81/81 request. 43 ví dụ đạt, 36 chỉ thiếu hàng endpoint M03 trong index và 2 catalogue trả 404. Giữ state mock đang phục vụ preview.
+- **Browser** Bước 6 quan sát đủ các mốc M03 từ Chờ cọc đến gallery. UI phản hồi của Linh **FAIL**, API quyết định trả 200. **NOT RUN** luồng UI đầy đủ G1–G11, W3C Nu và đối chiếu byte ảnh upload. [Biên bản và ảnh](checks/pa3/tan/step6-integration.md) · [Bàn giao](docs/handoffs/tan.md#bàn-giao-tích-hợp-bước-7--02122026).

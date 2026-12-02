@@ -1824,3 +1824,67 @@ M03: complete gallery selection balance payment and receipt\
 \
 Báo SHA, file đã commit và kết quả build. Nếu G9 đã có commit, báo SHA hiện tại. Giữ nguyên các thay đổi ngoài G9. Không push hay merge.
 ```
+
+### 2026-12-02 · PA03 · Nối frontend tại test/pa3-integration
+
+```text
+Nối các màn PA3 đã có vào app chung trên nhánh test/pa3-integration. Hiện npm.cmd run build và npm.cmd run preview đều thành công, nhưng trang / chỉ hiện “GradStudio PA3”. Ở commit be64f48, client/src/App.jsx chỉ đăng ký / và route 404.\
+\
+1\. Kiểm tra checkout và dùng lại nền chung\
+\- Kiểm tra git status, nhánh hiện tại, các ref mới nhất và AGENTS.md. Giữ thay đổi đang làm.\
+\- Đọc client/src/App.jsx, client/src/main.jsx, client/vite.config.js, docs/api/01-auth.md, docs/handoffs/nguyen.md, docs/handoffs/tan.md và route factories thực tế.\
+\- Nếu đã có app shell, auth, API client hoặc trang M01 của Vinh, tái sử dụng chúng. Nếu checkout chưa có, tạo phần nối frontend tối thiểu theo contract đã commit. Giữ một BrowserRouter, một AuthContext và một API client dùng chung.\
+\
+2\. Đăng ký route và làm điều hướng thật\
+\- M02: nối createM02Routes({ request, loadPackages }) cho các màn Admin/Superadmin đã có.\
+\- M03: nối createCustomerBookingRoutes, createCustomerReminderRoutes, createPaymentRoutes, createStaffJobRoutes và createCustomerGalleryRoutes. Kiểm chữ ký trong source và truyền đúng request, useAuth, signInPath và homePath ở nơi cần.\
+\- Thay trang / giữ chỗ bằng trang chủ M01 nếu đã có. Nếu chưa có, dùng một trang vào tối thiểu có nút Đăng nhập và lối vào chức năng theo vai trò sau khi đăng nhập. Ghi rõ G1 còn thiếu nếu catalogue chưa có.\
+\- Customer vào lịch chụp, nhắc lịch và gallery qua booking. Staff vào công việc. Admin vào hội thoại và quản lý lịch. Superadmin vào tài khoản Admin và cài đặt.\
+\- Kiểm cả truy cập URL trực tiếp. Khi chưa đăng nhập, chuyển sang đăng nhập rồi quay lại URL ban đầu nếu đúng quyền. Giữ trang 404 và xử lý rõ khi người dùng mở route sai vai trò.\
+\
+3\. Nối API theo contract\
+\- Gọi /api tương đối qua client chung. Gửi Bearer token ở route cần auth, hỗ trợ JSON và FormData cho upload. Dùng proxy Vite hiện có cho dev và preview.\
+\- Dùng trạng thái thực từ API. Khi mock chưa chạy, hiển thị lỗi và Retry ở nơi tải dữ liệu.\
+\- Giữ nguyên contract, checker và mock trong lượt nối frontend này. Nếu mock/server.mjs vẫn chưa có, hoàn thành phần router và UI làm được, rồi ghi đúng ca cần HTTP là NOT RUN.\
+\
+4\. Kiểm kết quả trên bản build\
+\- Trong client/, chạy npm.cmd ci nếu chưa cài dependencies, rồi npm.cmd run build và npm.cmd run preview.\
+\- Mở URL preview thật. Kiểm trang / có điều hướng, mở được trang đăng nhập, và route đã đăng ký không rơi vào 404 khi mở trực tiếp hoặc F5. Nếu mock tích hợp chạy, đăng nhập từng vai trò và kiểm menu, quyền truy cập cùng ít nhất một request thật của mỗi nhóm màn.\
+\- Báo file thay đổi, bảng URL → role → màn hình, kết quả build/preview và các ca PASS/FAIL/NOT RUN. Giữ diff để tôi review. Không merge vào main, không push và không xóa nhánh nguồn.
+```
+
+### 2026-12-02 · PA03 · Chạy mock tại worktree tích hợp
+
+```text
+**Preview 4173 mở được nhưng đăng nhập báo lỗi máy chủ, port 3001 chưa nghe. Hãy khởi động mock `normal` từ đúng worktree `test/pa3-integration`, kiểm đăng nhập Linh qua API, rồi giữ cả mock và preview chạy để tôi tự test. Nếu còn thiếu `mock/server.mjs`, tiếp tục phần tích hợp mock đã giao.**
+```
+
+### 2026-12-02 · M03 · Tự kiểm Bước 6 trên mock đang chạy
+
+```text
+Tự kiểm Bước 6 trên worktree test/pa3-integration đang chạy trên máy Windows. Tôi muốn nhận ảnh chụp trình duyệt làm bằng chứng, kèm PASS/FAIL/NOT RUN cho từng ca. Dùng preview và mock đang chạy. Giữ nguyên state hiện tại, không restart mock giữa các bước hoặc khi chưa lưu bằng chứng.\
+\
+1\. Kiểm tra preview, mock, nhánh và SHA thực tế. Nếu worktree có thay đổi chưa commit, ghi rõ bản test có dùng các thay đổi đó.\
+2\. Dùng tài khoản demo từ FRONTEND.md. Nếu GS-1024 chưa có, đi qua hội thoại để Linh đồng ý đề xuất và Thảo tạo booking. Nếu booking đã đi qua một trạng thái, ghi rõ những bước nào thực sự được quan sát trong lượt này.\
+3\. Chụp ảnh tại các mốc:\
+   \- GS-1024 ở Chờ cọc 30%.\
+   \- Cọc thất bại, booking vẫn Chờ cọc 30%.\
+   \- Cọc thành công, booking Đã đặt lịch và có nhắc lịch.\
+   \- Mai thấy việc makeup, Tuấn thấy việc chụp của GS-1024.\
+   \- Tuấn hoàn tất việc chụp và upload preview thành công.\
+   \- Linh mở gallery GS-1024 và thấy preview vừa upload.\
+4\. Nếu vướng ở bước nào, chụp đúng màn lỗi, ghi route và mã HTTP nếu có. Tiếp tục các ca độc lập thực hiện được. Chỉ ghi PASS cho hành vi đã quan sát.\
+5\. Lưu ảnh có tên theo từng mốc vào checks/pa3/tan/screens/ và trả link tới từng ảnh, kèm chú thích ảnh chứng minh điều gì. Giữ preview và mock chạy để tôi mở kiểm lại. Không push hay merge.
+```
+
+### 2026-12-02 · M03 · Bàn giao tích hợp Bước 7
+
+```text
+Hoàn tất Bước 7 của GradStudio trên worktree test/pa3-integration. Tôi cho phép commit, push nhánh test và mở PR vào main. Tôi sẽ tự merge. Giữ tất cả nhánh nguồn.\
+\
+1\. Kiểm tra git status, nhánh, SHA và diff. Đối chiếu với bản vừa chạy preview. Giữ mọi thay đổi ngoài phạm vi tích hợp.\
+2\. Cập nhật docs/handoffs/tan.md và AI-LOG.md bằng kết quả thực tế. Đưa ảnh đã chụp vào checks/pa3/tan/screens/ và dẫn link. Ghi rõ ca nào PASS, FAIL hoặc NOT RUN. Phân biệt test handler, checker HTTP và test trình duyệt. Chỉ ghi PASS khi có kết quả quan sát được.\
+3\. Rà các file router, auth, mock chung và tài liệu dùng để tái tạo bản đã test. Stage đúng phần liên quan, bỏ node_modules, file tạm và thông tin đăng nhập thật. Chạy git diff --cached --check rồi commit phần tích hợp còn thiếu. Giữ lịch sử commit G7, G8, G9 hiện có.\
+4\. Fetch origin/main và xem diff của nhánh test với main. Nếu đã có PR đúng nhánh này thì cập nhật PR đó. Nếu chưa, push test/pa3-integration và mở PR vào main. Trong PR ghi Refs #27, phần M01/M02/M03 đã ghép, cách chạy lại, kết quả test và các ca còn thiếu. Nếu còn lỗi chặn luồng chính, để PR ở dạng draft và ghi rõ lỗi.\
+5\. Trả link PR, SHA đã push và các mục tôi cần xem trước khi bấm Merge. Không merge, không bật auto-merge và không xóa nhánh nào.
+```
