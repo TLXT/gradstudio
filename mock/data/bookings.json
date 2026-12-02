@@ -1,0 +1,62 @@
+[
+  {
+    "id": "GS-1026",
+    "conversationId": "conv-check-reschedule",
+    "proposalId": "proposal-check-reschedule",
+    "customer": {"id": "customer-check", "name": "Khách kiểm thử"},
+    "package": {"id": "graduation-premium", "name": "Tốt nghiệp Premium"},
+    "status": "booked",
+    "schedule": {
+      "makeup": {
+        "staffId": "staff-mai",
+        "startsAt": "2026-10-25T13:00:00+07:00",
+        "endsAt": "2026-10-25T14:00:00+07:00"
+      },
+      "shoot": {
+        "staffId": "staff-tuan",
+        "roomId": "room-b",
+        "startsAt": "2026-10-25T14:00:00+07:00",
+        "endsAt": "2026-10-25T16:00:00+07:00"
+      }
+    },
+    "resourceLabels": {"makeupStaff": "Mai", "photographer": "Tuấn", "room": "Phòng B"},
+    "payment": {
+      "currency": "VND", "totalAmount": 1800000, "depositAmount": 540000, "balanceAmount": 1260000,
+      "depositStatus": "paid", "balanceStatus": "pending"
+    },
+    "finalFileUrl": null,
+    "photosReady": false,
+    "createdAt": "2026-10-20T10:00:00+07:00",
+    "updatedAt": "2026-10-20T10:10:00+07:00"
+  },
+  {
+    "id": "GS-1027",
+    "conversationId": "conv-check-delivery",
+    "proposalId": "proposal-check-delivery",
+    "customer": {"id": "customer-check", "name": "Khách kiểm thử"},
+    "package": {"id": "graduation-premium", "name": "Tốt nghiệp Premium"},
+    "status": "booked",
+    "schedule": {
+      "makeup": {
+        "staffId": "staff-mai",
+        "startsAt": "2026-10-23T13:00:00+07:00",
+        "endsAt": "2026-10-23T14:00:00+07:00"
+      },
+      "shoot": {
+        "staffId": "staff-tuan",
+        "roomId": "room-b",
+        "startsAt": "2026-10-23T14:00:00+07:00",
+        "endsAt": "2026-10-23T16:00:00+07:00"
+      }
+    },
+    "resourceLabels": {"makeupStaff": "Mai", "photographer": "Tuấn", "room": "Phòng B"},
+    "payment": {
+      "currency": "VND", "totalAmount": 1800000, "depositAmount": 540000, "balanceAmount": 1260000,
+      "depositStatus": "paid", "balanceStatus": "paid"
+    },
+    "finalFileUrl": null,
+    "photosReady": true,
+    "createdAt": "2026-10-20T11:00:00+07:00",
+    "updatedAt": "2026-10-23T16:00:00+07:00"
+  }
+]

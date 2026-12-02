@@ -938,3 +938,83 @@ Bỏ qua vấn đề 3
 ```text
 Là sao
 ```
+
+## PA#3
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:17 ICT (UTC+7)
+
+```text
+Hãy lên plan chi tiết những việc, những yêu cầu cần thực hiện để hoàn thành issue này của tôi. Hãy bắt đầu ghi brief.md cho phiên làm việc của tôi bắt đầu từ prompt này.
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:20 ICT (UTC+7)
+
+```text
+Xuất plan này ra một file .md cùng checklist chi tiết
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:33 ICT (UTC+7)
+
+```text
+Hãy thực hiện điều đó và nếu có việc cần tôi chốt, hãy phải hồi lại
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:43 ICT (UTC+7)
+
+```text
+Note vào trong [03-chat.md](docs/api/03-chat.md) những yêu cầu cần Vinh xem lại và chốt. Sau đó, tiến hành việc kế tiếp
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 22:49 ICT (UTC+7)
+
+```text
+Tương tự thêm checklist cho Tân và Vinh cần chốt trong [04-schedule.md](docs/api/04-schedule.md). Rồi tiến hành việc kế tiếp 
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:02 ICT (UTC+7)
+
+```text
+Hãy để lại checklist việc cần check trong [05-bookings.md](docs/api/05-bookings.md) để Tân và Vinh check. Sau đó hoàn thiện 10-admins.md và 11-settings.md. Nếu có vấn đề cần tôi quyết, report lại. Tôi đã cập nhật yêu cầu của pa3 trong [requirements](docs/pa3/requirements/) 
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:15 ICT (UTC+7)
+
+```text
+Tôi sẽ sử dụng giờ mở cửa mặc định là 8:00-19:00 hàng ngày. Với superadmin khi đổi thời gian nhắc, các lịch đã lập sẽ được giữ nguyên. Khi lịch đó được điều chỉnh thì sẽ được cập nhật theo setting mới nhất
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:17 ICT (UTC+7)
+
+```text
+Commit lại các file docs hiện tại. Tiến hành triển khai các phần việc kế tiếp theo plan
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:18 ICT (UTC+7)
+
+```text
+Hãy tạo PR để Vinh và Tân check lun nhé 
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:28 ICT (UTC+7)
+
+```text
+Tiếp tục các công việc kế 
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:36 ICT (UTC+7)
+
+```text
+Lên plan và thực hiện các task còn lại trong plan 
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 30/11/2026 23:51 ICT (UTC+7)
+
+```text
+Hoàn thiện các task còn lại
+```
+
+### M02 · Nguyễn Đặng Khôi Nguyên (24120394) · 01/12/2026 00:34 ICT (UTC+7)
+
+```text
+Commit push tạo PR cho tôi 
+```

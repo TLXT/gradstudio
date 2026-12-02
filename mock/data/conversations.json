@@ -1,0 +1,48 @@
+[
+  {
+    "id": "conv-linh-01",
+    "customer": {"id": "customer-linh", "name": "Nguyễn Thùy Linh"},
+    "packageId": "graduation-premium",
+    "status": "unanswered",
+    "bookingId": null,
+    "activeProposalId": null,
+    "updatedAt": "2026-10-23T14:55:00+07:00",
+    "proposals": [],
+    "messages": [
+      {
+        "id": "msg-linh-01",
+        "type": "text",
+        "sender": {"id": "customer-linh", "role": "customer", "name": "Linh"},
+        "text": "Dạ gói tốt nghiệp có makeup còn lịch lúc 09:00 ngày 24/10 không ạ?",
+        "createdAt": "2026-10-23T14:55:00+07:00"
+      }
+    ]
+  },
+  {
+    "id": "conv-check-pending",
+    "customer": {"id": "customer-check", "name": "Khách kiểm thử"},
+    "packageId": "graduation-premium",
+    "status": "advising",
+    "bookingId": null,
+    "activeProposalId": "proposal-check-pending",
+    "updatedAt": "2026-10-23T14:00:00+07:00",
+    "proposals": [
+      {
+        "id": "proposal-check-pending",
+        "status": "pending",
+        "schedule": {
+          "makeup": null,
+          "shoot": {
+            "staffId": "staff-tuan",
+            "roomId": "room-b",
+            "startsAt": "2026-10-25T10:00:00+07:00",
+            "endsAt": "2026-10-25T12:00:00+07:00"
+          }
+        },
+        "createdAt": "2026-10-23T14:00:00+07:00",
+        "decidedAt": null
+      }
+    ],
+    "messages": []
+  }
+]
