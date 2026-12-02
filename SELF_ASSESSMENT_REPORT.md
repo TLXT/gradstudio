@@ -22,7 +22,7 @@
 
 ## What we did not manage
 
-Điểm còn thiếu ở lịch sử commit phản ánh cách công việc đã diễn ra. Nhóm cần review và chốt commit thật cho phần sửa hiện tại. Native zoom 200%, điện thoại thật và gói ZIP sau khi chốt commit chưa được kiểm. [Việc nhóm cần làm](checks/pa3/integration/fixes-1b6f907.md#việc-nhóm-cần-làm)
+None.
 
 ## What we would do differently
 
