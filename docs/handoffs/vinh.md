@@ -771,3 +771,186 @@ Commit đề nghị `feat(catalogue): implement public studio and service catalo
 Dừng P06, không commit/push/merge/đổi nhánh/config Git.
 
 [Prompt](../../brief.md#pa3-m01-p06) · [AI-LOG](../../AI-LOG.md#pa3-m01-p06).
+
+
+<a id="pa3-m01-p07"></a>
+
+## P07 — frontend Customer chat/request, API integration blocked
+
+Vinh/24120157/M01; prompt 2026-12-02T12:25:09.193+07:00. Git trước sửa: `f884221677093c8ac28cdb1e60185ef680956a91`, Vinh_issue sạch.
+Không commit/push/merge/đổi nhánh/config; không sửa contract/mock/dependency/peer source.
+Contract thật: [docs/api/03-chat.md tại ad1405a4](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md),
+HTTP đọc/cùng PRhead trong p07-contract-source.json; PR28 open/unmerged, mốc tạm
+chưa review nhóm. Chưa có contract03/handler/seed M02 trong checkout.
+
+### Files và exports thực tế
+
+- `client/src/features/customer-chat/ChatPage.jsx`
+- `client/src/features/customer-chat/MessageComposer.jsx`
+- `client/src/features/customer-chat/OpeningForms.jsx`
+- `client/src/features/customer-chat/ResourceState.jsx`
+- `client/src/features/customer-chat/Transcript.jsx`
+- `client/src/features/customer-chat/api.js`
+- `client/src/features/customer-chat/customer-chat.css`
+- `client/src/features/customer-chat/paths.js`
+- `client/src/features/customer-chat/routes.jsx`
+- `client/src/features/customer-chat/useResource.js`
+- `client/src/features/customer-chat/validation.js`
+
+- api.js createChatApi(client)/chatApi singleton wrapper/list/create/detail/send,
+  statusLabels; validation.js validDate/validateText/validateOpening/openingBody/
+  preselectedPackage; paths.js chatPath/conversationPath. Không hardcode accounts/chat.
+- useResource(loader): snapshotstatus/data/error/reload, abort/epoch/no polling;
+  forced refresh sau POST bỏ GET cũ. ResourceState dùng loading/errorRetry/empty caller.
+- OpeningForms(catalogue): hai form dùng một mutationlock; packagequeryprefill
+  sau API resolve, giữ user edit; MessageComposer(id,disabled,onPosted) text-only,
+  clear201/refetch, draft400/500 giữ; Transcript(messages,catalogue) đọc text/request/
+  proposal lịch sử, không decisionG6/localflag/Admin unlock.
+- ChatPage exports ChatHomePage/ConversationPage; routes.jsx customerChatRoutes;
+  CSS customer-chat scoped, không font/asset/dependency mới.
+- Shared edit tối thiểu theo Vinh ownership: app/router.jsx register customer
+  routes dưới RequireAuth; app/navigation.js returnTo whitelist chat paths;
+  app/pages/RoleHome.jsx thêm link khách; catalogue/ServiceCards.jsx và CataloguePage.jsx
+  nối CTA tới chat, packageId query từ API. Không đổi AuthContext/API client/shared CSS.
+- dist build lại; FRONTEND/README cập nhật trạng thái thật; handoff/log append.
+  Checks mới p07-plan/core.test/ui-fixtures/browser/preview/validate/review/report/
+  contract-source/verify/manifest và outputs TAP/JSON/live log/HTML/PNG.
+
+### Route → role → G → API → seed/after-step
+
+| Route | Role/G | Methods/endpoints thật trong contract | Seed/điều kiện |
+| --- | --- | --- | --- |
+| /customer/chat | customer/G3 frontend | GET+POST /api/conversations; GET /api/catalogue | List chỉ own; create text/request lấy user từ Bearer, không customerId tự khai |
+| /customer/chat/conv-linh-01 | customer sở hữu/G3 | GET /api/conversations/conv-linh-01; POST .../messages; catalogue | Seed PR28 có conv-linh-01/msg-linh-01; chưa local, live404 |
+| /customer/chat/{conversationId} | customer sở hữu/G3 | GET detail, POST messages | Sau POSTconversations201, dùng ID response. Mở sớm404+Retry, không blank |
+
+Body create {packageId:null|API-ID,message:{type:text,text}} hoặc
+message.type booking_request + request{shootTypeId,preferredDate,preferredTime,extraIds}.
+Follow-up messages chỉ{text}. Danh mục từ API; dateYYYY-MM-DD hợp lệ/HH:mm;
+text3000 UTF16 theo handler đã đọc; fieldErrors map key dot đúng contract.
+Mọi request relative/api, Bearer/AuthContext chung, AbortSignal, không retryPOST.
+
+### Quyết định tạm và giới hạn
+
+- UI độc lập theo commitremote đã đọc; thiếu handler không dừng phần form/router
+  nhưng không giả backend: liveAPIchat404, HTTP/ownership/sharedAdmin NOT RUN.
+- Booking request luôn tạo conversation mới, không gửi payload vào messages
+  chưa hỗ trợ. Packagequery là convention UI Vinh, resolve API ID trước gửi;
+  giữ query qua sign-in, unknown không gửi raw và không fallback gói khác.
+- Không polling; Làm mới thủ công, POST201 mới clear, server response/refetch mới
+  hiển thị. Không flaglocal nhận proposal/G6 hoặc mở khóa Admin; G6 chờ bước sau.
+- UI fixture checks không phải mock Nguyên hoặc proof hai phía. Không lấy fixture
+  IDs làm seed production hoặc đánh dấu G3 Done/nhóm đã duyệt.
+
+### Gửi Nguyên — dependency cần bàn giao
+
+Cần đưa contract03/handler chat/dependencies/seed conversations và registration
+m02Routes/state thực tế của commit đã chốt vào checkout, dùng shared users/auth/
+catalogue. Xác nhận fieldErrors/error mappings, UTF16 text3000, create/request mới
+vs message text-only và seedIDs. Vinh không copy/merge/patch thay owner. Sau khi
+người dùng tích hợp bằng Desktop mới kiểm HTTP thật + Admin cùng hội thoại.
+Thông điệp này được chuẩn bị trong handoff, chưa gửi bình luận/message GitHub.
+
+### Checks / kết quả / phần chưa chạy
+
+Unit7/7, regression chung22/22, buildexit0; browser9nhóm/24UIfixture widths checks;
+54 live M01/404 requests và33 fixture requests được tách. Nu10DOM0errors/
+0warnings; reviewer xác nhận fixP2/P3/slow package. [Report](../../checks/pa3/vinh/p07-report.md).
+Back/F5 cả hai route mới đã kiểm bằng M01 thật dù chat404. Static8nhóm đạt,
+hash70file source/build/tool; prompt4720ký tự nguyên văn, history/HEAD/index/
+contract/mock/deps giữ nguyên và diff check exit0. p07-manifest.json ghi scope rõ.
+**NOT RUN:** HTTP chat thành công, Admin sharedconversation/ownership, fullG3/ba
+gói/CustomerG6/nativezoom200/AT/otherbrowsers. Không tự chấm hoặc nhận peerapproval.
+Người dùng đọc diff, gửi dependency request trên, tự Git. Commit đề nghị
+`feat(customer-chat): add customer chat and booking request frontend`.
+Dừng P07; chưa nhận phần tích hợp đã hoàn tất.
+
+[Prompt](../../brief.md#pa3-m01-p07) · [AI-LOG](../../AI-LOG.md#pa3-m01-p07).
+
+
+<a id="pa3-m01-p08"></a>
+
+## P08 — Customer phản hồi proposal; chờ handler M02 và metadata
+
+Lê Thái Vinh — 24120157 — M01/#25, ngày02/12/2026. HEAD trước/sau vẫn
+`f884221677093c8ac28cdb1e60185ef680956a91`, Vinh_issue, staging sạch. P07 còn88
+paths chưa commit; snapshot p08-initial-state.json/hash và bản sao ngoài repo phân
+biệt thay đổi mới P08. Không dựng lại thứ tự commit hoặc nhận P07 đã commit.
+
+### Nguồn và findings cần owner xử lý
+
+PR28 thực sự đọc ở `ad1405a4a3bd8a994aa6198415a6468e9e88a2da`, open/unmerged khi
+kiểm2026-12-02T05:59:28Z. Mốc tạm theo quyền Vinh cho phép tiến hành, không ghi
+Nguyên/Tân đã review. [Source hashes](../../checks/pa3/vinh/p08-contract-source.json).
+
+| Ảnh hưởng | Nguồn đã đọc / khác biệt | Người xử lý / đề nghị |
+| --- | --- | --- |
+| Blocker HTTP G6 hai phía | Checkout chỉ M01, mock/server.mjs:5–7,28,43; thiếu docs03/handlers/seed M02. Live GET detail và POST decision404. | Nguyên bàn giao source/interface/state/registration thật, Vinh/người dùng tích hợp qua GitHub Desktop rồi kiểm lại. Không viết/copy handler thay. |
+| Blocker tên Mai/Tuấn/Phòng B cho Customer | [03-chat:45–50](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md#L45) chỉ schedule.staffId/roomId. [04-schedule:7–21](https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/04-schedule.md#L7) có name nhưng Admin-only. | Nguyên chốt response/endpoint metadata mà Customer được đọc, ghi Changes và commit contract trước consumer. UI hiện ID thật + thông báo thiếu tên, không hardcode hoặc lấy quyền Admin. |
+| Giá proposal chưa có quote | 03:packageId; 02-catalogue:packages.priceVnd. | Vinh tạm resolve packageId từ catalogue, ghi rõ Giá danh mục; không nhận đây là tổng booking. Nếu cần quote/extras snapshot, Nguyên chốt contract trước. |
+| Kiểm HTML chưa có kết quả | W3C Nu trả429 cho10DOM đã render, p08-validator.json. | Vinh gửi lại HTML khi dịch vụ cho phép; không nhận0errors hoặc mượn kết quả P07. |
+| Review/tích hợp chưa đủ | Tân chưa có source/contract trong checkout; PR28 chưa merge. | Nguyên/Tân review quyết định tạm và retest trước merge/Done; không nhận baseline ba gói. |
+
+### Files / exports / trách nhiệm
+
+- Thêm `client/src/features/customer-chat/proposals.js`: validateProposal,
+  canRespond, proposalLabels, historyProposalLabel, scheduleParts, proposalPackage;
+  chỉ đọc trạng thái API, không store nghiệp vụ thứ hai.
+- Thêm `ProposalDecision.jsx` default({conversationId,resource,catalogue}): active
+  proposal panel, sync lock/abort/focus, POST và refetch; `ProposalSummary.jsx`
+  default({conversation,catalogue}) và ScheduleSummary({schedule}): ngày/giờ/ID/gói/giá.
+- Sửa `api.js` thêm chatApi.decide(id,proposalId,decision,signal), validate active
+  proposal; `ChatPage.jsx` gắn panel; `Transcript.jsx` history read-only; CSS feature
+  thêm proposal layout. Giữ code P07 khác, không sửa shared API/auth/router/config.
+- Cập nhật README/FRONTEND/trang handoff này, append brief/AI-LOG; thêm evidence
+  `checks/pa3/vinh/p08-*`. Rebuild dist từ source P07+P08 chưa commit, không ghép dist.
+  Không sửa docs/api/mock/dependency/asset; source names thiếu vẫn là blocker.
+
+### Route / API / quyết định tạm
+
+Không thêm browser route: `/customer/chat/{conversationId}` → customer sở hữu
+→ G3 + CustomerG6 → GET conversation/detail, GET catalogue, POST messages và
+POST `/api/conversations/{conversationId}/proposals/{proposalId}/decision`.
+Body chỉ `{decision:"accept"}` hoặc `{decision:"decline"}`, Bearer client chung.
+200 trả proposal; UI refetch GET để lấy cả trạng thái hội thoại. Contract03:16,
+50,63–66,539–543 là nguồn xử lý400/401/403/404/409 và status.
+
+Seed remote `conv-linh-01`, customer-linh, graduation-premium, staff-mai,
+staff-tuan, room-b. Chưa có seed đó local. Sau Nguyên tích hợp: Admin đăng nhập
+Thảo, mở hội thoại Linh và gửi proposal hợp lệ ngày24/10/2026/makeup13–14/chụp14–16;
+Customer mở route trực tiếp, đọc activeProposal.id do API trả. Tách lượt decline
+và accept: đề xuất đầu từ chối, Admin tạo đề xuất mới rồi mới đồng ý; hoặc reset
+mock rồi chạy đúng lại các bước tạo đề xuất. Không tái dùng proposal đã kết thúc.
+Không dùng IDs fixture-proposal-* trong demo/contract/checker thật.
+
+Vinh tạm hiển thị activeProposal riêng khỏi messages để empty mode vẫn giữ object;
+history chỉ đọc và ghi Đề xuất cũ nếu ID khác. Chỉ current pending chưa có booking
+có nút; lỗi không ghi nhận giả,409/404 tải lại,500/network không autoPOST. Lock qua
+cả POST+GET chỉ là trạng thái chờ UI, không flag nhận lời/mở khóa Admin. Chỉ API
+accepted/declined quyết định trạng thái; accept không tạo booking hay giữ slot.
+Giữ style PA02/CSS thuần đã chọn P05, không thêm thư viện/tài nguyên.
+
+### Checks thật và giới hạn
+
+RED missing module trước source, unit P08 6/6; regression28/28, buildexit0.
+Browser9nhóm,12measurements360/768/1280;68 live M01/missing-handler calls và45
+UI fixture calls, tách rõ trong p08-browser-results.json. Hai nhánh dùng pending
+fixture mới riêng, exactPOST/body, doubleclick, statuses refetch,400/401/403/404/
+409/500/network/malformed, no optimistic/autoPOST/poll, oldproposal/messages[],
+Retry, keyboard focus/direct/F5/Back/route logout pending và4mode UI. Chưa kiểm
+refresh đồng thời với POST. Agent review source/unit6/6 không finding cần sửa,
+không thay review Nguyên. Harness sửa selector không tồn tại và chờ React mount;
+giữ hai lượt lỗi, không đổi sản phẩm để ép test. Không external/pageerrors.
+Nu10renderedDOM NOT RUN do429; không có kết quả0errors được xác nhận.
+Static6nhóm đạt,82file hash trong p08-manifest.json; prompt4282ký tự giữ nguyên,
+logs/handoff prefix PA02–P07/HEAD/index/P07 ngoài scope giữ nguyên, diffcheck exit0.
+
+**NOT RUN:** HTTP accept/decline/ownership thật, Admin nhận cùng phản hồi, shared
+booking/payment/deposit/resource transitions, tên tài nguyên Customer, checker
+toàn ba gói; nativezoom200/AT/browser khác. [Report](../../checks/pa3/vinh/p08-report.md).
+Các yêu cầu gửi owner ở đây chỉ là bàn giao, chưa gửi message/bình luận GitHub.
+Người dùng tự xem diff P07+P08, kiểm riêng request Nguyên/metadata và GitDesktop.
+Commit đề nghị `feat(customer-chat): add customer proposal decisions`.
+Dừng P08, chưa nhận fullG6/issueDone/peer approval.
+
+[Prompt](../../brief.md#pa3-m01-p08) · [AI-LOG](../../AI-LOG.md#pa3-m01-p08).

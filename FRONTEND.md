@@ -1,9 +1,12 @@
 # FRONTEND — GradStudio PA03
 
-P06 ngày 02/12/2026: catalogue G1 công khai đã có đủ các phần dữ liệu API;
-G2 đã kiểm lại với 5 demo accounts/4 roles. Mốc trước P06: 590a36dd; source P06 chưa commit.
-M02 ở PR #28 đã đọc trong P03, chưa có ở checkout; chưa có contract/PR Tân.
-**Baseline/tích hợp ba gói CHƯA ĐỦ DỮ LIỆU**; không ghi đã được đồng đội duyệt.
+P08 ngày02/12/2026: frontend Customer chat/request và phản hồi proposal đã có source theo contract Nguyên
+`ad1405a4a3bd8a994aa6198415a6468e9e88a2da` (remote, PR28 open/unmerged). Đây là mốc tạm, không approval nhóm.
+**G3 HTTP thật/two-sided Admin: NOT RUN** — checkout chưa có contract03/handler/seed
+M02; mock hiện trả404 chat. UI fixture checks không thay nghiệm thu backend tích hợp.
+Mốc trước P07/P08 `f884221677093c8ac28cdb1e60185ef680956a91`; P07 còn chưa commit khi bắt đầu P08. G1/G2 giữ source. Ba gói chưa baseline/tích hợp.
+P08 chỉ hiện staffId/roomId vì API Customer chưa có tên; Mai/Tuấn/Phòng B cần owner bổ sung contract.
+G6 HTTP thật/Admin/metadata hoàn chỉnh: NOT RUN/chưa đủ dữ liệu; không coi UI fixture là tích hợp.
 
 ## 1. Team
 
@@ -69,7 +72,10 @@ client nhận user/role từ API, không từ URL hoặc token đã tách chuỗ
 | --- | --- | --- | --- | --- |
 | / | Public, mọi role | G1/P06 | GET /api/catalogue; /auth/me nếu có token lưu | catalogue seed; đủ studio/services/packages/extras/photos/reviews/process |
 | /sign-in | Public | G2 | POST /api/auth/login; GET /api/auth/me khi khôi phục | 5 demo accounts; đã login thì về role home hoặc returnTo nội bộ |
-| /customer | customer | G2 home | GET /api/auth/me khi restore | customer-linh; sau login, chưa chat/booking |
+| /customer | customer | G2 home | GET /api/auth/me khi restore | customer-linh; link tới /customer/chat; backend chat còn thiếu |
+| /customer/chat | customer | G3 frontend | GET/POST /api/conversations; GET /api/catalogue | Có UI/source; chat API404 hiện tại. Mở mới bằng text hoặc booking_request, danh mục API. |
+| /customer/chat/conv-linh-01 | customer sở hữu | G3 + Customer G6 frontend | GET /api/conversations/conv-linh-01; POST /api/conversations/conv-linh-01/messages; POST /api/conversations/conv-linh-01/proposals/{proposalId}/decision; GET /api/catalogue | Seed conv-linh-01 có trong PR28, chưa local; G6 chỉ có sau Admin gửi proposal hợp lệ. Lấy proposalId từ activeProposal, không cố định ID. Hiện tại404+Retry. |
+| /customer/chat/{conversationId} | customer sở hữu | G3 sau mở mới | POST conversations201 → GET detail; POST messages | Thay bằng ID API trả sau mở chat/yêu cầu; mở quá sớm404+Retry. Không dùng ID UI fixture làm seed demo. |
 | /admin | admin | G2 home | GET /api/auth/me khi restore | admin-thao; chưa gắn feature M02 |
 | /staff | staff | G2 home | GET /api/auth/me khi restore | staff-mai/staff-tuan; chưa gắn feature M03 |
 | /superadmin | superadmin | G2 home | GET /api/auth/me khi restore | user-superadmin; chưa gắn G11 |
@@ -81,8 +87,8 @@ giữ returnTo. ReturnTo chỉ thuộc danh sách route đã đăng ký, cùng a
 API/sign-in/unknown URL; target sai role hiện Forbidden. Guard chờ /me; network
 hoặc 500 giữ token + Retry, chỉ 401 mới xóa phiên. Logout không gọi API chưa có.
 
-Chỉ catalogueRoutes được bàn giao trong checkout; chưa đăng ký đường dẫn/chat/
-booking/accounts/settings của Nguyên hoặc payment/jobs/gallery của Tân.
+Checkout có catalogueRoutes và customerChatRoutes của Vinh; chưa đăng ký các
+route Admin booking/accounts/settings của Nguyên hoặc payment/jobs/gallery của Tân.
 Inventory PR #28 trước đây ở [handoff P03](docs/handoffs/vinh.md#pa3-m01-p03),
 không coi đó là browser routes đã hoạt động. Handoff source/route exports thật
 cần tới Vinh để nhập router, role guard và returnTo registry trước kiểm tích hợp.
@@ -116,7 +122,8 @@ license; [asset sources](client/public/shared/ASSET-SOURCES.md). Mock vẫn buil
 ## 7. Not done
 
 - G1 public catalogue đã đọc đủ studio/services/packages/extras/photos/reviews/process
-  từ API. CTA /customer qua sign-in/returnTo hoạt động; Customer G3/G6 chưa có.
+  từ API. CTA tư vấn nay tới /customer/chat, giữ packageId qua sign-in/returnTo;
+  CustomerG3/G6 đã viết frontend nhưng thiếu API handler M02; G6 còn thiếu API tên nhân sự/phòng cho Customer.
   Không tự dựng video/album nhiều trang PA02 vì contract chưa có metadata đó.
 - Home G2 của admin/staff/superadmin chỉ có thông tin user + navigation thật;
   các feature M02/M03/G4–G11 chưa source local, không dựng thay đồng đội.
@@ -129,8 +136,14 @@ license; [asset sources](client/public/shared/ASSET-SOURCES.md). Mock vẫn buil
 - P06: unit5/5, G2 regression10/10, build exit0, browser8nhóm đạt, 12 phép đo
   normal/slow/error/empty tại360/768/1280; nested-empty/image-error fixture được tách rõ;
   W3C4rendered states0errors/0warnings. [Report P06](checks/pa3/vinh/p06-report.md).
+- P07 unit7/7; G1/G2/P07 chung22/22, build exit0. Browser9nhóm UI checks/24width
+  measurements và W3C10DOM0errors/0warnings; functional chat là response fixtures.
+  Live chỉ xác nhận thiếu handler404, không phải G3 PASS. [Report P07](checks/pa3/vinh/p07-report.md).
+- P08 unit6/6, regression chung28/28, build exit0; browser9nhóm/12widths UI_FIXTURE.
+  HTTP live chỉ xác nhận GET/decision404 vì handler thiếu. W3C10DOM: NOT RUN do429,
+  cần gửi lại rendered HTML khi dịch vụ cho phép. [Report P08](checks/pa3/vinh/p08-report.md).
 - Native browser zoom 200%, screen reader, browser khác Chrome: NOT RUN.
   Chưa xác nhận review Nguyên/Tân, chưa merge hoặc chốt điểm/Done issue.
 
 Tài liệu hiện hành: [API index](docs/api/README.md), [auth](docs/api/01-auth.md),
-[catalogue](docs/api/02-catalogue.md), [handoff P05](docs/handoffs/vinh.md#pa3-m01-p05).
+[catalogue](docs/api/02-catalogue.md), [handoff P08/blocker](docs/handoffs/vinh.md#pa3-m01-p08).

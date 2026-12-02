@@ -46,7 +46,7 @@ export default function CataloguePage() {
     <CatalogueSection id="reviews" title="Đánh giá" result={result} onRetry={retry}>{value => <Reviews reviews={value.reviews} services={value.services} />}</CatalogueSection>
     <CatalogueSection id="process" title="Chuẩn bị cho buổi chụp" result={result} onRetry={retry}>{value => <ProcessSteps steps={value.studio.processSteps} />}</CatalogueSection>
     <section id="consultation" className="catalogue-section catalogue-consultation" aria-labelledby="consultation-title"><h2 id="consultation-title" tabIndex={-1}>Cùng bắt đầu câu chuyện của bạn</h2>
-      <p>Mở trang khách hàng để tiếp tục. Chat và gửi yêu cầu hiện chưa sẵn sàng.</p><Link className="button" to="/customer">Tư vấn với studio</Link>
+      <p>Đăng nhập bằng tài khoản khách để trao đổi với studio hoặc gửi yêu cầu đặt chụp.</p><Link className="button" to="/customer/chat">Tư vấn với studio</Link>
     </section>
   </div>;
 }

@@ -1,0 +1,40 @@
+{
+  "pr": {
+    "PR": 28,
+    "State": "open",
+    "Merged": false,
+    "Head": "ad1405a4a3bd8a994aa6198415a6468e9e88a2da",
+    "CheckedAtUTC": "2026-12-02T05:59:28.2192458Z"
+  },
+  "sources": [
+    {
+      "path": "docs/api/03-chat.md",
+      "commit": "ad1405a4a3bd8a994aa6198415a6468e9e88a2da",
+      "url": "https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/03-chat.md",
+      "bytes": 26226,
+      "sha256": "da73b183d80d1a379d76c9a67a5ca9ef9acd989538a8213cbe9ad855eb65e382"
+    },
+    {
+      "path": "docs/api/04-schedule.md",
+      "commit": "ad1405a4a3bd8a994aa6198415a6468e9e88a2da",
+      "url": "https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/docs/api/04-schedule.md",
+      "bytes": 13395,
+      "sha256": "2e6907ca9a18e603c1e855e972155d7d09a5f9931b3617048c0ed55181fbbbeb"
+    },
+    {
+      "path": "mock/handlers/chat.mjs",
+      "commit": "ad1405a4a3bd8a994aa6198415a6468e9e88a2da",
+      "url": "https://github.com/TLXT/gradstudio/blob/ad1405a4a3bd8a994aa6198415a6468e9e88a2da/mock/handlers/chat.mjs",
+      "bytes": 7608,
+      "sha256": "655991c98b44b1814944752cae3dda32eab3d464a6b31d3a30dd290cc5144af4"
+    }
+  ],
+  "localM02ContractHandlerSeed": "MISSING; not copied into checkout",
+  "temporaryReferenceNotGroupApproval": true,
+  "customerMetadataBlocker": "03 proposal has IDs only;04 resources names endpoint is Admin-only; do not call it as customer",
+  "message": {
+    "recordedAtVietnam": "2026-12-02T12:56:59.754+07:00",
+    "characters": 4282,
+    "sha256": "78e88432ac2177fea64fc2c73ed067ee93c29d87294e1dab61913e6a04d93890"
+  }
+}

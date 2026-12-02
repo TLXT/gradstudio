@@ -1074,3 +1074,75 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
   nativezoom200/AT/otherbrowsers.
 - **Review:** Agent đọc source/chạy unit5/5 không finding actionable, không chạy
   browser/Nu hay duyệt thay đồng đội. Người dùng tự Git; dừng P06.
+
+
+<a id="pa3-m01-p07"></a>
+
+### 2026-12-02T12:25:09.193+07:00 — M01/P07 — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex/PowerShell/read-only Git, Node/Vite/React, Python stdlib,
+  Playwright/Chrome có sẵn và W3CNu; HTTP đọc PR28/contract/handler/seed cùng SHA.
+  Skills brainstorming/writing-plans/executing-plans/TDD/requesting-code-review/
+  receiving-code-review/systematic-debugging/verification-before-completion;
+  reviewer agent read-only, không cài dependency hoặc gửi GitHub comment.
+- **Asked:** [Message P07 nguyên văn](brief.md#pa3-m01-p07), chat/request/form/states/
+  route/checks trong scope Vinh, thiếu API báo owner và tiếp tục phần độc lập.
+- **Kept:** HEAD f884221677093c8ac28cdb1e60185ef680956a91, contract/mock/package/lock/shared auth/API/CSS giữ nguyên;
+  PA02 và entries cũ. Contractremote ad1405a4a3bd8a994aa6198415a6468e9e88a2da đã đọc, không bịa local baseline.
+- **Changed:** customer-chat source/modules/forms/transcript/resource/routes/CSS;
+  Vinh route+returnTo registration/home/CTA/packagequery tối thiểu, dist, docs/logs/
+  evidence. Hai formcreate và followuptext, API IDs/Bearer/abort/clear201/refetch,
+  drafts/errors/double lock/manualrefresh. Quyết định tạm và ownerblocker trong handoff.
+- **Rejected:** Không có yêu cầu bị đồng đội từ chối được ghi nhận. Không copy
+  handler/cache vào mock, tự đoán endpoint, giả Admin/sharedstate hoặc ghi fixtures
+  thành HTTPG3 PASS. Không ghi placeholder đã được người dùng thay khi bản gốc chưa thay.
+- **Checks:** REDmissingmodule; unit7/7, common22/22, buildexit0, browser9nhóm/
+  24UIfixture mode/widths. 54 live M01/404requests và33 fixture calls tách rõ.
+  Port3001bận giữ nguyên process, test-only ephemeral mock/proxy. Review tìmP2
+  package context/P3 falseempty; sửa + browserRED slow package rồiGREEN và reviewer
+  xác nhận. Harness optionvisible/transcripttextarea match sửa, giữ failure evidence.
+  Nu10renderedDOM0errors/0warnings. Back/F5 hai route mới với M01 thật, chat404.
+  Static8nhóm đạt, hash70file source/build/tool; prompt4720ký tự nguyên văn,
+  history/HEAD/index/contract/mock/deps/shared source ngoài scope giữ nguyên;
+  git diff --check exit0, chi tiết p07-manifest.json.
+  HTTP chat/Admin/ownership/shared M02/fullG3: NOT RUN do sourcehandler chưa checkout;
+  G6/nativezoom200/AT/otherbrowsers NOT RUN. Không tự chấm/peerapproval/Done issue.
+- **Review:** Agent7/7/read-only xác nhậnfix, không chạy browser/backend thay owner.
+  [Bàn giao/gửi Nguyên](docs/handoffs/vinh.md#pa3-m01-p07); chưa gửi ra GitHub.
+  Người dùng tự commit/push/merge; dừng P07, phần tích hợp vẫn chưa hoàn tất.
+
+
+<a id="pa3-m01-p08"></a>
+
+### 2026-12-02T12:56:59.754+07:00 — M01/P08 — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex/PowerShell/Git chỉ đọc, React/Vite/Node, Python stdlib,
+  Playwright/Chrome có sẵn; đọc HTTP PR28/03/04/handler pinned SHA, W3C Nu.
+  Skills theo kế hoạch/triển khai/TDD/debugging/requesting-code-review/
+  receiving-code-review/verification-before-completion; agent reviewer read-only.
+- **Asked:** [Message P08 nguyên văn](brief.md#pa3-m01-p08), Customer accept/decline
+  proposal G6, không docs/api/mock/deps/Git mutation. Timestamp session thật,
+  không tự thay placeholder trong prompt đã gửi.
+- **Kept:** HEAD f884221677093c8ac28cdb1e60185ef680956a91, Vinh_issue/staging sạch;
+ 88path P07dirty ban đầu có snapshot/hash; giữ artifacts/logPA02/P01–P07.
+  Contract/mock/deps/shared auth/API/router/catalogue giữ nguyên so với đầu P08.
+- **Changed:** customer-chat proposals/Summary/Decision, APIdecide, ChatPage/
+  Transcript/CSS; dist rebuild, README/FRONTEND/handoff, append logs/evidence.
+  Quyết định tạm panelactive riêng, catalogueprice nhãn rõ, IDs thay tên bị thiếu;
+  owner phải bổ sung metadata Customer trước khi đủ yêu cầu tên Mai/Tuấn/Phòng B.
+- **Rejected:** Không có yêu cầu bị đồng đội từ chối được ghi nhận. Không fake
+  tên từ ID, gọi endpoint Admin, copy peer handler, localaccepted flag/booking/
+  slot lock hoặc nhận UI fixtures thành HTTPG6 PASS/nhóm đã duyệt.
+- **Checks:** RED missing module→unit6/6, regression28/28, buildexit0. Browser9nhóm/
+  12width mode checks,68 live M01/404 và45UI fixture calls, no pageerrors/external.
+  Hai nhánh pending riêng; doubleclick/400/401/403/404/409/500/network/malformed/
+  oldproposal/messages[]/Retry/focus/direct/F5/Back/abort. Sửa2harness failures
+  (selector sai và chưa chờ mount), giữ evidence; không đổi sản phẩm. W3C Nu
+  10renderedDOM NOT RUN do HTTP429; không bịa errors/warnings. G6 HTTP thật/Admin/
+  ownership/sharedM02/metadata/ba gói/nativezoom200/AT/otherbrowsers NOT RUN.
+- **Review:** Agent read-only/unit6/6 không finding actionable; giới hạn browser
+  tự kiểm sau, không peer approval. [Handoff/blocker](docs/handoffs/vinh.md#pa3-m01-p08).
+  Static6nhóm đạt, hash82file; prompt4282ký tự/hash/timestamp đúng bản gửi,
+  entries cũ giữ byte-prefix, HEAD/index/contract/mock/deps và P07 ngoài scope
+  không đổi. git diff --check exit0; p08-manifest.json/p08-static.txt ghi chi tiết.
+  Chưa gửi GitHub comments hoặc thao tác Git. Dừng P08, user tự review/commit.

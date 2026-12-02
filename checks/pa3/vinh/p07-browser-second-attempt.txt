@@ -1,0 +1,15 @@
+PASS Regression: package intent cannot submit text before catalogue resolves (UI fixture)
+PASS Live checkout: chat404, drafts preserved/no optimistic message/no automatic POST retry
+PASS Package CTA through sign-in; unknown package query never prefills (UI fixtures)
+PASS Both forms create only after201; double submit one POST, response/refetch displayed (UI fixtures)
+PASS 400/500 preserve opening drafts and field error association (UI fixtures)
+PASS Booking and reply400/500 field errors preserve drafts (UI fixtures)
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'Tin nhắn API fixture.'
+- ''
+
+    at file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p07-browser.mjs:167:12
+    at async check (file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p07-browser.mjs:24:9)
+    at async file:///D:/Downloads/pa/gradstudio/checks/pa3/vinh/p07-browser.mjs:163:3

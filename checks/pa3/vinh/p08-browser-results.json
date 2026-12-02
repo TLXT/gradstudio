@@ -1,0 +1,1313 @@
+{
+  "recordedAtUtc": "2026-12-02T06:12:47.726Z",
+  "scope": "UI_FIXTURE ONLY for proposal functionality; real M01 login/catalogue, missing M02404 observed",
+  "cases": [
+    {
+      "name": "LIVE checkout: direct detail and decision both404; M02 is missing, not full G6",
+      "result": "PASS",
+      "ms": 1698
+    },
+    {
+      "name": "UI_FIXTURE fresh accept: exact POST, double-click lock through refetch, API statuses only",
+      "result": "PASS",
+      "ms": 2396
+    },
+    {
+      "name": "UI_FIXTURE fresh decline: exact POST, double-click lock through refetch, API statuses only",
+      "result": "PASS",
+      "ms": 2420
+    },
+    {
+      "name": "UI_FIXTURE no active proposal / answered / messages=[]: only valid current proposal actionable",
+      "result": "PASS",
+      "ms": 3161
+    },
+    {
+      "name": "UI_FIXTURE 400/403/500/network/malformed: errors visible, no optimistic confirmation/no automatic retry",
+      "result": "PASS",
+      "ms": 5274
+    },
+    {
+      "name": "UI_FIXTURE 409/404 refresh API state; never pretend conflicting decision succeeded",
+      "result": "PASS",
+      "ms": 1927
+    },
+    {
+      "name": "UI_FIXTURE 401 clears session; route/logout during pending abort safely",
+      "result": "PASS",
+      "ms": 4671
+    },
+    {
+      "name": "UI_FIXTURE refetch500 after successful POST hides stale actions, Retry reads API status",
+      "result": "PASS",
+      "ms": 1075
+    },
+    {
+      "name": "UI_FIXTURE normal/slow/error/empty at360/768/1280, nested metadata, keyboard/direct/F5/Back",
+      "result": "PASS",
+      "ms": 7088
+    }
+  ],
+  "matrix": [
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "normal",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "normal",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "normal",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "slow",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "slow",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "slow",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "error",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "error",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "error",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "empty",
+      "width": 360,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "empty",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    },
+    {
+      "scope": "UI_FIXTURE",
+      "mode": "empty",
+      "width": 1280,
+      "overflow": false,
+      "h1": 1,
+      "main": 1,
+      "nav": 1,
+      "lang": "vi",
+      "brandHeight": 44,
+      "badInputs": [],
+      "smallTargets": [],
+      "brokenImages": [],
+      "focus": "H1"
+    }
+  ],
+  "pageErrors": [],
+  "external": [],
+  "requests": [
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/conversations/conv-linh-01 404"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/conversations/conv-linh-01/proposals/proposal-linh-02/decision 404"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "POST /api/auth/login 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/auth/me 200"
+    },
+    {
+      "mode": "normal",
+      "line": "GET /api/catalogue 200"
+    }
+  ],
+  "fixtureRequests": [
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "accept"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "decline"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "accept"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "accept"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "accept"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "accept"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "accept"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "accept"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "accept"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "accept"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "accept"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "accept"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision",
+      "method": "POST",
+      "body": {
+        "decision": "accept"
+      },
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    },
+    {
+      "path": "/api/conversations/conv-linh-01",
+      "method": "GET",
+      "body": null,
+      "hasBearer": true,
+      "scope": "UI_FIXTURE"
+    }
+  ],
+  "observed": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/conv-linh-01/proposals/fixture-proposal-02/decision"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-01"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue"
+    }
+  ],
+  "notRun": [
+    "Real HTTP accept/decline and ownership",
+    "Admin reads shared customer decision",
+    "Deposit/resource/booking integration",
+    "Customer resource names not supplied by contract",
+    "Native zoom200/screen reader/other browsers"
+  ]
+}

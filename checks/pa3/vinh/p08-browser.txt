@@ -1,0 +1,9 @@
+PASS LIVE checkout: direct detail and decision both404; M02 is missing, not full G6
+PASS UI_FIXTURE fresh accept: exact POST, double-click lock through refetch, API statuses only
+PASS UI_FIXTURE fresh decline: exact POST, double-click lock through refetch, API statuses only
+PASS UI_FIXTURE no active proposal / answered / messages=[]: only valid current proposal actionable
+PASS UI_FIXTURE 400/403/500/network/malformed: errors visible, no optimistic confirmation/no automatic retry
+PASS UI_FIXTURE 409/404 refresh API state; never pretend conflicting decision succeeded
+PASS UI_FIXTURE 401 clears session; route/logout during pending abort safely
+PASS UI_FIXTURE refetch500 after successful POST hides stale actions, Retry reads API status
+PASS UI_FIXTURE normal/slow/error/empty at360/768/1280, nested metadata, keyboard/direct/F5/Back

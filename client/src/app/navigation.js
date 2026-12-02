@@ -8,7 +8,8 @@ export function safeReturnTo(value) {
   try {
     const parsed = new URL(value, 'http://gradstudio.invalid');
     const originalPath = value.split(/[?#]/u)[0];
-    if (parsed.origin !== 'http://gradstudio.invalid' || parsed.pathname !== originalPath || !paths.has(parsed.pathname)) return null;
+    const customerChat = /^\/customer\/chat(?:\/[^/]+)?$/.test(parsed.pathname);
+    if (parsed.origin !== 'http://gradstudio.invalid' || parsed.pathname !== originalPath || !(paths.has(parsed.pathname) || customerChat)) return null;
     return parsed.pathname + parsed.search + parsed.hash;
   } catch { return null; }
 }

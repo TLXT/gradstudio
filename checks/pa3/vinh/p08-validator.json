@@ -1,0 +1,76 @@
+{
+  "recordedAtUtc": "2026-12-02T06:13:06.110453+00:00",
+  "scope": "Rendered DOM from built preview, not merely dist/index.html",
+  "reports": [
+    {
+      "file": "p08-400.rendered.html",
+      "sha256": "94903eadcca60a8093f5022c2b0dd62c010f6bba4fed64563530e5680fdf550c",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "result": "NOT RUN",
+      "reason": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "file": "p08-404.rendered.html",
+      "sha256": "bd66c3c5cd3d9688fec2189e6313cce5e4af6076021885ed677ed1606c35a2da",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "result": "NOT RUN",
+      "reason": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "file": "p08-409.rendered.html",
+      "sha256": "9efc37e297a2b697e7b2bc8773e03dd1b4a600fb351503164ddb4fd0dd91d4ae",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "result": "NOT RUN",
+      "reason": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "file": "p08-accept.rendered.html",
+      "sha256": "d81f3d8a7804955e945f804775c82128bf06849f756d5ffcbd8446c9fc638c35",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "result": "NOT RUN",
+      "reason": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "file": "p08-decline.rendered.html",
+      "sha256": "18ec6305db55e26b67590db4b14a80a55252950a74b1e0b8186052d9550e747d",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "result": "NOT RUN",
+      "reason": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "file": "p08-empty.rendered.html",
+      "sha256": "b65ef64b099a19265084c0d199f629bd84600c8f0df93f5f3e915aabef8e27bd",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "result": "NOT RUN",
+      "reason": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "file": "p08-error.rendered.html",
+      "sha256": "b3e7324f0d8ffc63dc9322d13735f8262872f584b463fdf72a625042e4741d3b",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "result": "NOT RUN",
+      "reason": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "file": "p08-live-missing-handler.rendered.html",
+      "sha256": "ff65abc1183466e3345f121a531a57f4449f8c875bf52f620955f51d5273879a",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "result": "NOT RUN",
+      "reason": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "file": "p08-normal.rendered.html",
+      "sha256": "fb9d879038900dda5777679429d41d22f93d0cd6d55bfe7221012eb209d858cf",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "result": "NOT RUN",
+      "reason": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "file": "p08-slow.rendered.html",
+      "sha256": "fb9d879038900dda5777679429d41d22f93d0cd6d55bfe7221012eb209d858cf",
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "result": "NOT RUN",
+      "reason": "HTTP Error 429: Too Many Requests"
+    }
+  ]
+}

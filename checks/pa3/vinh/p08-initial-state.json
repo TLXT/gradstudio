@@ -1,0 +1,533 @@
+{
+  "recordedAtUtc": "2026-12-02T05:59:22.156610+00:00",
+  "HEAD": "f884221677093c8ac28cdb1e60185ef680956a91",
+  "branch": "Vinh_issue",
+  "status": "M AI-LOG.md\n M FRONTEND.md\n M README.md\n M brief.md\n D client/dist/assets/index-B7sQ_ShC.js\n D client/dist/assets/index-BYdq9539.css\n M client/dist/index.html\n M client/src/app/navigation.js\n M client/src/app/pages/RoleHome.jsx\n M client/src/app/router.jsx\n M client/src/features/catalogue/CataloguePage.jsx\n M client/src/features/catalogue/ServiceCards.jsx\n M docs/handoffs/vinh.md\n?? checks/pa3/vinh/p07-browser-first-attempt.json\n?? checks/pa3/vinh/p07-browser-first-attempt.txt\n?? checks/pa3/vinh/p07-browser-results.json\n?? checks/pa3/vinh/p07-browser-second-attempt.json\n?? checks/pa3/vinh/p07-browser-second-attempt.txt\n?? checks/pa3/vinh/p07-browser.mjs\n?? checks/pa3/vinh/p07-browser.txt\n?? checks/pa3/vinh/p07-build.txt\n?? checks/pa3/vinh/p07-contract-source.json\n?? checks/pa3/vinh/p07-core.tap\n?? checks/pa3/vinh/p07-core.test.mjs\n?? checks/pa3/vinh/p07-empty-detail-1280.png\n?? checks/pa3/vinh/p07-empty-detail-360.png\n?? checks/pa3/vinh/p07-empty-detail-768.png\n?? checks/pa3/vinh/p07-empty-detail.rendered.html\n?? checks/pa3/vinh/p07-empty-list-1280.png\n?? checks/pa3/vinh/p07-empty-list-360.png\n?? checks/pa3/vinh/p07-empty-list-768.png\n?? checks/pa3/vinh/p07-empty-list.rendered.html\n?? checks/pa3/vinh/p07-error-detail-1280.png\n?? checks/pa3/vinh/p07-error-detail-360.png\n?? checks/pa3/vinh/p07-error-detail-768.png\n?? checks/pa3/vinh/p07-error-detail.rendered.html\n?? checks/pa3/vinh/p07-error-list-1280.png\n?? checks/pa3/vinh/p07-error-list-360.png\n?? checks/pa3/vinh/p07-error-list-768.png\n?? checks/pa3/vinh/p07-error-list.rendered.html\n?? checks/pa3/vinh/p07-http-live.log\n?? checks/pa3/vinh/p07-live-missing-handler.rendered.html\n?? checks/pa3/vinh/p07-manifest.json\n?? checks/pa3/vinh/p07-normal-detail-1280.png\n?? checks/pa3/vinh/p07-normal-detail-360.png\n?? checks/pa3/vinh/p07-normal-detail-768.png\n?? checks/pa3/vinh/p07-normal-detail.rendered.html\n?? checks/pa3/vinh/p07-normal-list-1280.png\n?? checks/pa3/vinh/p07-normal-list-360.png\n?? checks/pa3/vinh/p07-normal-list-768.png\n?? checks/pa3/vinh/p07-normal-list.rendered.html\n?? checks/pa3/vinh/p07-package-regression-red.txt\n?? checks/pa3/vinh/p07-plan.md\n?? checks/pa3/vinh/p07-port-busy.txt\n?? checks/pa3/vinh/p07-preview.mjs\n?? checks/pa3/vinh/p07-red.tap\n?? checks/pa3/vinh/p07-regression-red.tap\n?? checks/pa3/vinh/p07-report.md\n?? checks/pa3/vinh/p07-request.rendered.html\n?? checks/pa3/vinh/p07-review.md\n?? checks/pa3/vinh/p07-slow-detail-1280.png\n?? checks/pa3/vinh/p07-slow-detail-360.png\n?? checks/pa3/vinh/p07-slow-detail-768.png\n?? checks/pa3/vinh/p07-slow-detail.rendered.html\n?? checks/pa3/vinh/p07-slow-list-1280.png\n?? checks/pa3/vinh/p07-slow-list-360.png\n?? checks/pa3/vinh/p07-slow-list-768.png\n?? checks/pa3/vinh/p07-slow-list.rendered.html\n?? checks/pa3/vinh/p07-static.txt\n?? checks/pa3/vinh/p07-ui-fixtures.json\n?? checks/pa3/vinh/p07-unit-final.tap\n?? checks/pa3/vinh/p07-validate.py\n?? checks/pa3/vinh/p07-validator.json\n?? checks/pa3/vinh/p07-validator.txt\n?? checks/pa3/vinh/p07-verify.mjs\n?? client/dist/assets/index-CVVCLokP.css\n?? client/dist/assets/index-Da_eL2WT.js\n?? client/src/features/customer-chat/",
+  "staged": "",
+  "files": [
+    {
+      "path": "AI-LOG.md",
+      "exists": true,
+      "bytes": 92583,
+      "sha256": "9b725a4055217224c8a3ed4f78d5635668604d4c16660daf6ce035225b5e9e5e"
+    },
+    {
+      "path": "FRONTEND.md",
+      "exists": true,
+      "bytes": 9804,
+      "sha256": "1d43ea9253d254bf91c1e423c58c7ad5cbe0a8c8b27364cfddd1e2e6933abe9c"
+    },
+    {
+      "path": "README.md",
+      "exists": true,
+      "bytes": 6203,
+      "sha256": "e6e839cd60cc1e3a88489f7e3d9465abd20eadd7c6ced698d6d95e6c990dc8ed"
+    },
+    {
+      "path": "brief.md",
+      "exists": true,
+      "bytes": 95142,
+      "sha256": "92de2a8c1da513eabfbbfc2d5656fda17ffd910bf0d05eb88caa34a730483682"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-browser-first-attempt.json",
+      "exists": true,
+      "bytes": 1856,
+      "sha256": "402ce65e01bfb4debbb7ed8e9e9ff258ea374d60f3b8a5eebdb2ea21ba6a39ec"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-browser-first-attempt.txt",
+      "exists": true,
+      "bytes": 700,
+      "sha256": "412a14d23b5ba39533a0ffbff196321005d904f8b6693fe0d3b498a261ca98b7"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-browser-results.json",
+      "exists": true,
+      "bytes": 20616,
+      "sha256": "d6fdcee09b6d6214c3b89ba266f6db4fe71819879356c1737340671d7cb2badf"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-browser-second-attempt.json",
+      "exists": true,
+      "bytes": 9058,
+      "sha256": "6fc25b946d0804cb0fdb7629b8ae31ca6530a393a8070a5ab26aa002cd1c0540"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-browser-second-attempt.txt",
+      "exists": true,
+      "bytes": 922,
+      "sha256": "ab4e6168461c326fe7e044c12845f1824763ad482306b639a96335c92ee13169"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-browser.mjs",
+      "exists": true,
+      "bytes": 21737,
+      "sha256": "421829870d7c0d6606b4bd2d7b0170b210c4a6b9d7bdfb10b66a551611d641fc"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-browser.txt",
+      "exists": true,
+      "bytes": 757,
+      "sha256": "c1b1fd54b647e9fd78150d2561ca701bc3722410cca117366a7b446458b03a9c"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-build.txt",
+      "exists": true,
+      "bytes": 647,
+      "sha256": "2059f5e679c031061a9d5263f24c5bb4c1b9c7aaf74787f25670f7c7857afcf2"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-contract-source.json",
+      "exists": true,
+      "bytes": 1177,
+      "sha256": "236a0a837fa8a3d9550aa0edb13d7e0c66a652b8cd42df2c5c537a7cb5c92896"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-core.tap",
+      "exists": true,
+      "bytes": 1705,
+      "sha256": "8905a66b5a8cbbf5be6bfed38fc139906f219d2d7a28585295ce8cf3c41f538b"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-core.test.mjs",
+      "exists": true,
+      "bytes": 4638,
+      "sha256": "b21701b214084f4bb11b1da5d0ec4bc2f40285054aa27b82beedc4194890b45c"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-empty-detail-1280.png",
+      "exists": true,
+      "bytes": 93637,
+      "sha256": "14e2ad14f40dd3b98b661918ce65f6bc69f216d3423ab299668c6760dda646e6"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-empty-detail-360.png",
+      "exists": true,
+      "bytes": 78149,
+      "sha256": "bfdebc36f3c26f5769f1f84041adffbf7d00ba9579be85a20bf651836cb3d662"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-empty-detail-768.png",
+      "exists": true,
+      "bytes": 83302,
+      "sha256": "e2b80d16af29f480f48fb934231660786e163bc0d00ac7f7f073bed90a8f19a3"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-empty-detail.rendered.html",
+      "exists": true,
+      "bytes": 3127,
+      "sha256": "0b344b7c418755fc011e2ac1efd99fda3108427c445c484a3cb54a6c88644491"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-empty-list-1280.png",
+      "exists": true,
+      "bytes": 142145,
+      "sha256": "33f99c0b82405170944c4aebd1605cde2660c5ff811b5f9f33e0eb9aa3962e4c"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-empty-list-360.png",
+      "exists": true,
+      "bytes": 134475,
+      "sha256": "c94aa20f6aee7ede5adb1308abe0adf7026415b58258911f5b48c703eb7ef43b"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-empty-list-768.png",
+      "exists": true,
+      "bytes": 129180,
+      "sha256": "ecb49113b7c9a759a273a1e32b6b72072f8e3259970f81632bcaf611f21e2d27"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-empty-list.rendered.html",
+      "exists": true,
+      "bytes": 5125,
+      "sha256": "84d1fe57dda65efeb4ea0432e39c82bc3d8307e265de6784a62935f715c01aec"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-error-detail-1280.png",
+      "exists": true,
+      "bytes": 78015,
+      "sha256": "ebd424f7bac1b8186bda43b339762ef2d7ac5460293ff516f884988533baef0a"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-error-detail-360.png",
+      "exists": true,
+      "bytes": 64831,
+      "sha256": "0076d99420dec6a83b17171bf13fc354b7e60db31edbb4d832c73a5799ec8309"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-error-detail-768.png",
+      "exists": true,
+      "bytes": 69200,
+      "sha256": "a5d6785d981cd1d00c6f91fe4721ebc06320020621913bb3b50d233ec0cfc0e1"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-error-detail.rendered.html",
+      "exists": true,
+      "bytes": 2803,
+      "sha256": "6b962c5d3f30f16f7c916341ccd8aeb331842fcf6520555908ed2db6c7ec88e2"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-error-list-1280.png",
+      "exists": true,
+      "bytes": 131126,
+      "sha256": "139ed0ef9d7b737b808de560df5c5a5a6cc34fce565c5379dfc551bd6d4645cf"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-error-list-360.png",
+      "exists": true,
+      "bytes": 118692,
+      "sha256": "fa8d3b151a02c9e6156d0667a0fc8f9c64d9661868ce816a5921ab7fb6acceea"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-error-list-768.png",
+      "exists": true,
+      "bytes": 118397,
+      "sha256": "7166b4d61ffc5551089634d4f29cfa434f7bb45ba392fc2afe470064cf2a65b5"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-error-list.rendered.html",
+      "exists": true,
+      "bytes": 5137,
+      "sha256": "ae35d517e53f25351a1ef1d27797e881c289a2d6acc7a46b86182e0207ca67eb"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-http-live.log",
+      "exists": true,
+      "bytes": 1255,
+      "sha256": "73b37cf4fceede15177b2c047cc9ed4b3f119a4aebbad05e79836fd8f21a9bdc"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-live-missing-handler.rendered.html",
+      "exists": true,
+      "bytes": 5489,
+      "sha256": "81a47aa125e27802767d9fc79815cb3ea97390d23c3c908f749dc1f0649eed86"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-manifest.json",
+      "exists": true,
+      "bytes": 14319,
+      "sha256": "504f2d7fd4ee241e2970bd6d422e9aa98a1454ce4d686aea76267d0a0e4786c4"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-normal-detail-1280.png",
+      "exists": true,
+      "bytes": 101728,
+      "sha256": "a78d63d2c3112f95789eed98279fbe0b15c21d92eec916c3235c52ba62485523"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-normal-detail-360.png",
+      "exists": true,
+      "bytes": 86275,
+      "sha256": "5c37e9d38f41668b85103433b48214ff23f86626ba10fb1c541734cc42f1f93e"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-normal-detail-768.png",
+      "exists": true,
+      "bytes": 91234,
+      "sha256": "356ea5bd54dcaa84807b06e4411d502349966f2139adb0661b56a700472c6776"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-normal-detail.rendered.html",
+      "exists": true,
+      "bytes": 3349,
+      "sha256": "04441b125bb37677401941673fd5843f56135ecd445fdb891f6f92dd8e17b50a"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-normal-list-1280.png",
+      "exists": true,
+      "bytes": 134552,
+      "sha256": "70086585c5134df057f2db22f98eaf7f2cb55096de7260a7f73804af39c218a0"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-normal-list-360.png",
+      "exists": true,
+      "bytes": 122559,
+      "sha256": "f0c3ac59886a81c6f9e8ebbf78dd2de621669352de06f5b921bc6750abf470f8"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-normal-list-768.png",
+      "exists": true,
+      "bytes": 122162,
+      "sha256": "ba417e50acafc7063d394be14ac6d3ac88a1fb90aa5e3a66ba7f5a2ed496a72d"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-normal-list.rendered.html",
+      "exists": true,
+      "bytes": 5457,
+      "sha256": "d83267445ca784075f2369e01226f57b158b7d7ceeb3fbffc4f366c0f9e6c7d5"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-package-regression-red.txt",
+      "exists": true,
+      "bytes": 389,
+      "sha256": "fcc47cdc57a8e6fcc9124d8a45609ac489aa725042a764dc3cd551a6e88cd23c"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-plan.md",
+      "exists": true,
+      "bytes": 3493,
+      "sha256": "0b3a06548d1d985fa2b479bf4cc9e3fa0aac6b1acd76e148b21cd8908ea66b54"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-port-busy.txt",
+      "exists": true,
+      "bytes": 381,
+      "sha256": "12c96c8fd28720a692420175199352d364b18abb0eaa09580d5cc93873ad8d21"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-preview.mjs",
+      "exists": true,
+      "bytes": 694,
+      "sha256": "221de2e5cc399ecd5312237ce0f8d7e52c2d01e2088ce38c9981c9525c5fc43b"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-red.tap",
+      "exists": true,
+      "bytes": 1692,
+      "sha256": "fb3962117ae35f3f07b8679b56fdb02a33c79e6a3a659ecbe46b2309f3eb206c"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-regression-red.tap",
+      "exists": true,
+      "bytes": 1289,
+      "sha256": "e8d0201960f64e1b2773edd5c877f13567b7e87d032f0ed9d0e0e2bd1d2090d8"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-report.md",
+      "exists": true,
+      "bytes": 6100,
+      "sha256": "0428e7b6eced127e54008f93648b74ddc2683cce4874f24e94af08b61489c2ba"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-request.rendered.html",
+      "exists": true,
+      "bytes": 3570,
+      "sha256": "7b031dd6e7a3213e4a81116306afde086d0b3b142fc833841cba4823302ea75b"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-review.md",
+      "exists": true,
+      "bytes": 674,
+      "sha256": "6661c00c7d5291ce2baece91c17d732f8bd1a508488b0a4614d60f197ce2f120"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-slow-detail-1280.png",
+      "exists": true,
+      "bytes": 101728,
+      "sha256": "a78d63d2c3112f95789eed98279fbe0b15c21d92eec916c3235c52ba62485523"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-slow-detail-360.png",
+      "exists": true,
+      "bytes": 86275,
+      "sha256": "5c37e9d38f41668b85103433b48214ff23f86626ba10fb1c541734cc42f1f93e"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-slow-detail-768.png",
+      "exists": true,
+      "bytes": 91234,
+      "sha256": "356ea5bd54dcaa84807b06e4411d502349966f2139adb0661b56a700472c6776"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-slow-detail.rendered.html",
+      "exists": true,
+      "bytes": 3349,
+      "sha256": "04441b125bb37677401941673fd5843f56135ecd445fdb891f6f92dd8e17b50a"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-slow-list-1280.png",
+      "exists": true,
+      "bytes": 134552,
+      "sha256": "70086585c5134df057f2db22f98eaf7f2cb55096de7260a7f73804af39c218a0"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-slow-list-360.png",
+      "exists": true,
+      "bytes": 122559,
+      "sha256": "f0c3ac59886a81c6f9e8ebbf78dd2de621669352de06f5b921bc6750abf470f8"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-slow-list-768.png",
+      "exists": true,
+      "bytes": 122162,
+      "sha256": "ba417e50acafc7063d394be14ac6d3ac88a1fb90aa5e3a66ba7f5a2ed496a72d"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-slow-list.rendered.html",
+      "exists": true,
+      "bytes": 5457,
+      "sha256": "d83267445ca784075f2369e01226f57b158b7d7ceeb3fbffc4f366c0f9e6c7d5"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-static.txt",
+      "exists": true,
+      "bytes": 116,
+      "sha256": "a10f29a4f17858d2b3d75e7b7ced185079929c32d705f6046b64f848562ac99d"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-ui-fixtures.json",
+      "exists": true,
+      "bytes": 3638,
+      "sha256": "09e03096560d5031a47243e2c1ae347723d1cd03f5f27c4568703ecd41e96639"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-unit-final.tap",
+      "exists": true,
+      "bytes": 5038,
+      "sha256": "a1e5e15c91529182ae87f27dc6003448bd9b6ca49d9c8ede4199fec139e779fa"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-validate.py",
+      "exists": true,
+      "bytes": 1644,
+      "sha256": "d3fcae1477bcc12b31036d4d31ed1fbc2dfd80e24442ec3835185fba29b24a9d"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-validator.json",
+      "exists": true,
+      "bytes": 3392,
+      "sha256": "8c8958a30b6977e2230600490f40860a336d6aa2e3de9fb63596735b9e108e0c"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-validator.txt",
+      "exists": true,
+      "bytes": 405,
+      "sha256": "1c65a221c829ca285953b955e0146c312e350751fb1e4f4267f6b996d4569ff5"
+    },
+    {
+      "path": "checks/pa3/vinh/p07-verify.mjs",
+      "exists": true,
+      "bytes": 9300,
+      "sha256": "9079bba8b86f60c3c2331ba38500fb069c655fbb576306777eb451c77a3ce96c"
+    },
+    {
+      "path": "client/dist/assets/index-B7sQ_ShC.js",
+      "exists": false
+    },
+    {
+      "path": "client/dist/assets/index-BYdq9539.css",
+      "exists": false
+    },
+    {
+      "path": "client/dist/assets/index-CVVCLokP.css",
+      "exists": true,
+      "bytes": 16789,
+      "sha256": "f7b8f80937e70ef7ba5a9f3394581b9f669a129e2a7c10c4863c35b9b69053d3"
+    },
+    {
+      "path": "client/dist/assets/index-Da_eL2WT.js",
+      "exists": true,
+      "bytes": 356309,
+      "sha256": "6e834e85092ae1142b356be31b018af198fbf9f50277a314f8bc31a1c3fbd2d1"
+    },
+    {
+      "path": "client/dist/index.html",
+      "exists": true,
+      "bytes": 467,
+      "sha256": "c50a7e0790fbc086d4a4174cc270971ca65fdf2942874e31303338a02ec4b87e"
+    },
+    {
+      "path": "client/src/app/navigation.js",
+      "exists": true,
+      "bytes": 904,
+      "sha256": "dad65f9d5b9a99c1d467eeb4131e7e4f6ae5abdfe3c5ffa7dd8d494c890f7cef"
+    },
+    {
+      "path": "client/src/app/pages/RoleHome.jsx",
+      "exists": true,
+      "bytes": 1354,
+      "sha256": "47ce016af16fb5baeb48b34839dad7c772172260baa0c20dba0044e040f2fb9e"
+    },
+    {
+      "path": "client/src/app/router.jsx",
+      "exists": true,
+      "bytes": 1136,
+      "sha256": "c1697e81ae66512adf013de66f9cb3f9b0fa08876ef04f8170ef9794415bda7c"
+    },
+    {
+      "path": "client/src/features/catalogue/CataloguePage.jsx",
+      "exists": true,
+      "bytes": 4070,
+      "sha256": "647eb4ecf9d491f39fbdc848a5dee49358d399cffbdcf030613dfed0f5c1a856"
+    },
+    {
+      "path": "client/src/features/catalogue/ServiceCards.jsx",
+      "exists": true,
+      "bytes": 2574,
+      "sha256": "ad003843666c9cd1d0e7597e42150b22d3c214c12e23740dcb96fedd0b48ec8e"
+    },
+    {
+      "path": "client/src/features/customer-chat/ChatPage.jsx",
+      "exists": true,
+      "bytes": 4107,
+      "sha256": "b840e2f28da0ffcb5b80bf60e327c633a7425836d28a54f1ab598494b7fb89e7"
+    },
+    {
+      "path": "client/src/features/customer-chat/MessageComposer.jsx",
+      "exists": true,
+      "bytes": 2623,
+      "sha256": "45b46daa3e8271e158d77195ca1ca505f20ab282fb5bd0745a97f9ef3ec678ce"
+    },
+    {
+      "path": "client/src/features/customer-chat/OpeningForms.jsx",
+      "exists": true,
+      "bytes": 8450,
+      "sha256": "22f67d7fa6e5d66b673f56a8bfc6ad3cfa5634fb22696c2156ed85ea662aa48a"
+    },
+    {
+      "path": "client/src/features/customer-chat/ResourceState.jsx",
+      "exists": true,
+      "bytes": 383,
+      "sha256": "350572e5fded1def6a1e1d53005a9ad6ffb503c6f4d01c294409b5d4b72b35dd"
+    },
+    {
+      "path": "client/src/features/customer-chat/Transcript.jsx",
+      "exists": true,
+      "bytes": 2111,
+      "sha256": "5d0fcc01f8c129d120f07e3c312ace45429cecbb864352257b4965dcb3f17867"
+    },
+    {
+      "path": "client/src/features/customer-chat/api.js",
+      "exists": true,
+      "bytes": 1937,
+      "sha256": "1d712d7d919a3086f492de33d0bf8b0ced510652762c224a7bfc2affa1eabc08"
+    },
+    {
+      "path": "client/src/features/customer-chat/customer-chat.css",
+      "exists": true,
+      "bytes": 2396,
+      "sha256": "6da913b7c1dce8db04427a6dd760edf9982797752b3b53f0c72a2b3557620bd7"
+    },
+    {
+      "path": "client/src/features/customer-chat/paths.js",
+      "exists": true,
+      "bytes": 121,
+      "sha256": "66749016b2fd64a5de8effeb883d885f6726d960de235cdb180b8e8656202315"
+    },
+    {
+      "path": "client/src/features/customer-chat/routes.jsx",
+      "exists": true,
+      "bytes": 238,
+      "sha256": "203cde5ec6d229c0920f648d9246a5caad2673287ec303b9d85a850617ea01ea"
+    },
+    {
+      "path": "client/src/features/customer-chat/useResource.js",
+      "exists": true,
+      "bytes": 1219,
+      "sha256": "35404bc1b2eccc3a6cc90297cc93cfba0e8e94645743231d0eb725737cb79fed"
+    },
+    {
+      "path": "client/src/features/customer-chat/validation.js",
+      "exists": true,
+      "bytes": 2092,
+      "sha256": "c2d3fe8a29efde9c330cd5ee8757b068ca50c35ed8862efe6a7130de5fad74fc"
+    },
+    {
+      "path": "docs/handoffs/vinh.md",
+      "exists": true,
+      "bytes": 70665,
+      "sha256": "923afdb6af9ee0ee512a08bad00a59a79ae13f27f382d73a66c403e5f09396b1"
+    }
+  ]
+}

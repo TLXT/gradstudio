@@ -1,10 +1,11 @@
 # GradStudio — PA03 và bản PA02
 
-## PA03 — G1 catalogue P06, G2 và mock M01
+## PA03 — G1/G2, frontend Customer chat/proposal P07–P08 và mock M01
 
 P06 đã có G1 công khai: studio/services/packages/extras/photos/reviews từ API,
 loading/error Retry/empty cả nested lists. P05 G2/login/home bốn roles được giữ;
-chat G3/CustomerG6 và feature Nguyên/Tân chưa tích hợp. Node >=22.12 (đã dùng 24.14.1/24.22.1); không mở client bằng file://.
+frontend chat/request P07 đã có nhưng handler Nguyên chưa checkout nên HTTP chat404,
+CustomerG6 đã có frontend phản hồi qua API, còn thiếu contract tên nhân sự/phòng cho Customer; G3/G6 hai phía và feature Nguyên/Tân chưa nghiệm thu. Node >=22.12 (đã dùng 24.14.1/24.22.1); không mở client bằng file://.
 
 Terminal 1, từ repo root:
 
@@ -35,14 +36,17 @@ Tài khoản/route thực và giới hạn: [FRONTEND](FRONTEND.md). Check G2:
 `npm --prefix client test`; [báo cáo P05](checks/pa3/vinh/p05-report.md) ghi commands,
 runtime, 4 modes, browser/widths, W3C rendered HTML và phần NOT RUN.
 G1 checks/evidence: [báo cáo P06](checks/pa3/vinh/p06-report.md),
-[handoff P06](docs/handoffs/vinh.md#pa3-m01-p06). CTA tư vấn hiện mở /customer thật,
-qua đăng nhập rồi quay lại; chat/gửi request chưa sẵn sàng.
+[handoff P06](docs/handoffs/vinh.md#pa3-m01-p06). CTA tư vấn mở /customer/chat,
+giữ gói qua đăng nhập rồi quay lại. [P07 report](checks/pa3/vinh/p07-report.md)
+tách UI fixture checks và HTTP thật; cần Nguyên bàn giao handler/seed trước chạy G3.
+[P08 report](checks/pa3/vinh/p08-report.md): proposal decision UI có accept/decline,
+không tự tạo booking/giữ lịch. HTTP G6/Admin NOT RUN, W3C bị429; cần retest sau tích hợp.
 Dependencies Vinh đã cho phép được khóa trong client/package.json/package-lock.json;
 không cài thêm framework/form/icon library.
 
 - [AGENTS](AGENTS.md), [DESIGN](DESIGN.md): giữ lịch sử/diện mạo PA02.
-- [API index](docs/api/README.md): contract đã commit; P05 không sửa docs/api/ hoặc mock/.
-- [Handoff P05](docs/handoffs/vinh.md#pa3-m01-p05), [prompt](brief.md#pa3-m01-p05), [AI-LOG](AI-LOG.md#pa3-m01-p05).
+- [API index](docs/api/README.md): contract đã commit; P05–P07 không sửa docs/api/ hoặc mock/.
+- [Handoff P07 và blocker](docs/handoffs/vinh.md#pa3-m01-p07), [prompt](brief.md#pa3-m01-p07), [AI-LOG](AI-LOG.md#pa3-m01-p07).
 - M02/M03 chưa có source local. Baseline ba gói chưa đủ dữ liệu; review/sửa/retest trước merge/Done vẫn cần.
 
 ## PA02 — bản HTML/CSS đã có, giữ để tham khảo lịch sử

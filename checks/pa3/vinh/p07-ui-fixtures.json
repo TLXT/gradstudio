@@ -1,0 +1,133 @@
+{
+  "scope": "UI response fixtures only, not a shared mock or Admin integration",
+  "source": "03-chat.md / published seed at ad1405a4a3bd8a994aa6198415a6468e9e88a2da",
+  "conversation": {
+    "id": "conv-linh-01",
+    "customer": {
+      "id": "customer-linh",
+      "name": "Nguyễn Thùy Linh"
+    },
+    "packageId": "graduation-premium",
+    "status": "unanswered",
+    "bookingId": null,
+    "updatedAt": "2026-10-23T14:55:00+07:00",
+    "activeProposal": null,
+    "messages": [
+      {
+        "id": "msg-linh-01",
+        "type": "text",
+        "sender": {
+          "id": "customer-linh",
+          "role": "customer",
+          "name": "Linh"
+        },
+        "text": "Dạ gói tốt nghiệp có makeup còn lịch lúc 09:00 ngày 24/10 không ạ?",
+        "createdAt": "2026-10-23T14:55:00+07:00"
+      }
+    ]
+  },
+  "createdText": {
+    "id": "fixture-conv-text",
+    "customer": {
+      "id": "customer-linh",
+      "name": "Nguyễn Thùy Linh"
+    },
+    "packageId": null,
+    "status": "unanswered",
+    "bookingId": null,
+    "updatedAt": "2026-10-23T14:55:00+07:00",
+    "activeProposal": null,
+    "messages": [
+      {
+        "id": "fixture-opening",
+        "type": "text",
+        "sender": {
+          "id": "customer-linh",
+          "name": "Nguyễn Thùy Linh",
+          "role": "customer"
+        },
+        "createdAt": "2026-10-24T09:00:00+07:00",
+        "text": "Xin tư vấn UI fixture."
+      }
+    ]
+  },
+  "createdRequest": {
+    "id": "fixture-conv-request",
+    "customer": {
+      "id": "customer-linh",
+      "name": "Nguyễn Thùy Linh"
+    },
+    "packageId": "graduation-premium",
+    "status": "unanswered",
+    "bookingId": null,
+    "updatedAt": "2026-10-23T14:55:00+07:00",
+    "activeProposal": null,
+    "messages": [
+      {
+        "id": "fixture-request",
+        "type": "booking_request",
+        "sender": {
+          "id": "customer-linh",
+          "name": "Nguyễn Thùy Linh",
+          "role": "customer"
+        },
+        "createdAt": "2026-10-24T09:00:00+07:00",
+        "request": {
+          "shootTypeId": "graduation-individual",
+          "preferredDate": "2026-10-24",
+          "preferredTime": "09:00",
+          "extraIds": [
+            "makeup"
+          ]
+        }
+      }
+    ]
+  },
+  "reply": {
+    "id": "fixture-reply",
+    "type": "text",
+    "sender": {
+      "id": "customer-linh",
+      "name": "Nguyễn Thùy Linh",
+      "role": "customer"
+    },
+    "createdAt": "2026-10-24T09:00:00+07:00",
+    "text": "Tin nhắn API fixture."
+  },
+  "afterReply": {
+    "id": "conv-linh-01",
+    "customer": {
+      "id": "customer-linh",
+      "name": "Nguyễn Thùy Linh"
+    },
+    "packageId": "graduation-premium",
+    "status": "unanswered",
+    "bookingId": null,
+    "updatedAt": "2026-10-23T14:55:00+07:00",
+    "activeProposal": null,
+    "messages": [
+      {
+        "id": "msg-linh-01",
+        "type": "text",
+        "sender": {
+          "id": "customer-linh",
+          "role": "customer",
+          "name": "Linh"
+        },
+        "text": "Dạ gói tốt nghiệp có makeup còn lịch lúc 09:00 ngày 24/10 không ạ?",
+        "createdAt": "2026-10-23T14:55:00+07:00"
+      },
+      {
+        "id": "fixture-reply",
+        "type": "text",
+        "sender": {
+          "id": "customer-linh",
+          "name": "Nguyễn Thùy Linh",
+          "role": "customer"
+        },
+        "createdAt": "2026-10-24T09:00:00+07:00",
+        "text": "Tin nhắn API fixture."
+      }
+    ]
+  }
+}

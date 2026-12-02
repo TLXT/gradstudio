@@ -1,0 +1,368 @@
+{
+  "scope": "UI_FIXTURE ONLY, not seed/shared state/Admin integration",
+  "contract": "03-chat.md @ ad1405a4a3bd8a994aa6198415a6468e9e88a2da",
+  "pending": {
+    "id": "conv-linh-01",
+    "customer": {
+      "id": "customer-linh",
+      "name": "Nguyễn Thùy Linh"
+    },
+    "packageId": "graduation-premium",
+    "status": "advising",
+    "bookingId": null,
+    "updatedAt": "2026-10-23T14:55:00+07:00",
+    "activeProposal": {
+      "id": "fixture-proposal-02",
+      "status": "pending",
+      "schedule": {
+        "makeup": {
+          "staffId": "staff-mai",
+          "startsAt": "2026-10-24T13:00:00+07:00",
+          "endsAt": "2026-10-24T14:00:00+07:00"
+        },
+        "shoot": {
+          "staffId": "staff-tuan",
+          "roomId": "room-b",
+          "startsAt": "2026-10-24T14:00:00+07:00",
+          "endsAt": "2026-10-24T16:00:00+07:00"
+        }
+      },
+      "createdAt": "2026-10-23T15:00:00+07:00",
+      "decidedAt": null
+    },
+    "messages": [
+      {
+        "id": "msg-linh-01",
+        "type": "text",
+        "sender": {
+          "id": "customer-linh",
+          "role": "customer",
+          "name": "Linh"
+        },
+        "text": "Dạ gói tốt nghiệp có makeup còn lịch lúc 09:00 ngày 24/10 không ạ?",
+        "createdAt": "2026-10-23T14:55:00+07:00"
+      },
+      {
+        "id": "fixture-msg-fixture-proposal-01",
+        "type": "proposal",
+        "sender": {
+          "id": "admin-thao",
+          "role": "admin",
+          "name": "Thảo"
+        },
+        "proposalId": "fixture-proposal-01",
+        "schedule": {
+          "makeup": {
+            "staffId": "staff-mai",
+            "startsAt": "2026-10-24T13:00:00+07:00",
+            "endsAt": "2026-10-24T14:00:00+07:00"
+          },
+          "shoot": {
+            "staffId": "staff-tuan",
+            "roomId": "room-b",
+            "startsAt": "2026-10-24T14:00:00+07:00",
+            "endsAt": "2026-10-24T16:00:00+07:00"
+          }
+        },
+        "createdAt": "2026-10-23T15:00:00+07:00"
+      },
+      {
+        "id": "fixture-msg-fixture-proposal-02",
+        "type": "proposal",
+        "sender": {
+          "id": "admin-thao",
+          "role": "admin",
+          "name": "Thảo"
+        },
+        "proposalId": "fixture-proposal-02",
+        "schedule": {
+          "makeup": {
+            "staffId": "staff-mai",
+            "startsAt": "2026-10-24T13:00:00+07:00",
+            "endsAt": "2026-10-24T14:00:00+07:00"
+          },
+          "shoot": {
+            "staffId": "staff-tuan",
+            "roomId": "room-b",
+            "startsAt": "2026-10-24T14:00:00+07:00",
+            "endsAt": "2026-10-24T16:00:00+07:00"
+          }
+        },
+        "createdAt": "2026-10-23T15:00:00+07:00"
+      }
+    ]
+  },
+  "accepted": {
+    "id": "conv-linh-01",
+    "customer": {
+      "id": "customer-linh",
+      "name": "Nguyễn Thùy Linh"
+    },
+    "packageId": "graduation-premium",
+    "status": "confirmed",
+    "bookingId": null,
+    "updatedAt": "2026-10-23T14:55:00+07:00",
+    "activeProposal": {
+      "id": "fixture-proposal-02",
+      "status": "accepted",
+      "schedule": {
+        "makeup": {
+          "staffId": "staff-mai",
+          "startsAt": "2026-10-24T13:00:00+07:00",
+          "endsAt": "2026-10-24T14:00:00+07:00"
+        },
+        "shoot": {
+          "staffId": "staff-tuan",
+          "roomId": "room-b",
+          "startsAt": "2026-10-24T14:00:00+07:00",
+          "endsAt": "2026-10-24T16:00:00+07:00"
+        }
+      },
+      "createdAt": "2026-10-23T15:00:00+07:00",
+      "decidedAt": "2026-10-23T15:02:00+07:00"
+    },
+    "messages": [
+      {
+        "id": "msg-linh-01",
+        "type": "text",
+        "sender": {
+          "id": "customer-linh",
+          "role": "customer",
+          "name": "Linh"
+        },
+        "text": "Dạ gói tốt nghiệp có makeup còn lịch lúc 09:00 ngày 24/10 không ạ?",
+        "createdAt": "2026-10-23T14:55:00+07:00"
+      },
+      {
+        "id": "fixture-msg-fixture-proposal-01",
+        "type": "proposal",
+        "sender": {
+          "id": "admin-thao",
+          "role": "admin",
+          "name": "Thảo"
+        },
+        "proposalId": "fixture-proposal-01",
+        "schedule": {
+          "makeup": {
+            "staffId": "staff-mai",
+            "startsAt": "2026-10-24T13:00:00+07:00",
+            "endsAt": "2026-10-24T14:00:00+07:00"
+          },
+          "shoot": {
+            "staffId": "staff-tuan",
+            "roomId": "room-b",
+            "startsAt": "2026-10-24T14:00:00+07:00",
+            "endsAt": "2026-10-24T16:00:00+07:00"
+          }
+        },
+        "createdAt": "2026-10-23T15:00:00+07:00"
+      },
+      {
+        "id": "fixture-msg-fixture-proposal-02",
+        "type": "proposal",
+        "sender": {
+          "id": "admin-thao",
+          "role": "admin",
+          "name": "Thảo"
+        },
+        "proposalId": "fixture-proposal-02",
+        "schedule": {
+          "makeup": {
+            "staffId": "staff-mai",
+            "startsAt": "2026-10-24T13:00:00+07:00",
+            "endsAt": "2026-10-24T14:00:00+07:00"
+          },
+          "shoot": {
+            "staffId": "staff-tuan",
+            "roomId": "room-b",
+            "startsAt": "2026-10-24T14:00:00+07:00",
+            "endsAt": "2026-10-24T16:00:00+07:00"
+          }
+        },
+        "createdAt": "2026-10-23T15:00:00+07:00"
+      }
+    ]
+  },
+  "declined": {
+    "id": "conv-linh-01",
+    "customer": {
+      "id": "customer-linh",
+      "name": "Nguyễn Thùy Linh"
+    },
+    "packageId": "graduation-premium",
+    "status": "advising",
+    "bookingId": null,
+    "updatedAt": "2026-10-23T14:55:00+07:00",
+    "activeProposal": {
+      "id": "fixture-proposal-02",
+      "status": "declined",
+      "schedule": {
+        "makeup": {
+          "staffId": "staff-mai",
+          "startsAt": "2026-10-24T13:00:00+07:00",
+          "endsAt": "2026-10-24T14:00:00+07:00"
+        },
+        "shoot": {
+          "staffId": "staff-tuan",
+          "roomId": "room-b",
+          "startsAt": "2026-10-24T14:00:00+07:00",
+          "endsAt": "2026-10-24T16:00:00+07:00"
+        }
+      },
+      "createdAt": "2026-10-23T15:00:00+07:00",
+      "decidedAt": "2026-10-23T15:02:00+07:00"
+    },
+    "messages": [
+      {
+        "id": "msg-linh-01",
+        "type": "text",
+        "sender": {
+          "id": "customer-linh",
+          "role": "customer",
+          "name": "Linh"
+        },
+        "text": "Dạ gói tốt nghiệp có makeup còn lịch lúc 09:00 ngày 24/10 không ạ?",
+        "createdAt": "2026-10-23T14:55:00+07:00"
+      },
+      {
+        "id": "fixture-msg-fixture-proposal-01",
+        "type": "proposal",
+        "sender": {
+          "id": "admin-thao",
+          "role": "admin",
+          "name": "Thảo"
+        },
+        "proposalId": "fixture-proposal-01",
+        "schedule": {
+          "makeup": {
+            "staffId": "staff-mai",
+            "startsAt": "2026-10-24T13:00:00+07:00",
+            "endsAt": "2026-10-24T14:00:00+07:00"
+          },
+          "shoot": {
+            "staffId": "staff-tuan",
+            "roomId": "room-b",
+            "startsAt": "2026-10-24T14:00:00+07:00",
+            "endsAt": "2026-10-24T16:00:00+07:00"
+          }
+        },
+        "createdAt": "2026-10-23T15:00:00+07:00"
+      },
+      {
+        "id": "fixture-msg-fixture-proposal-02",
+        "type": "proposal",
+        "sender": {
+          "id": "admin-thao",
+          "role": "admin",
+          "name": "Thảo"
+        },
+        "proposalId": "fixture-proposal-02",
+        "schedule": {
+          "makeup": {
+            "staffId": "staff-mai",
+            "startsAt": "2026-10-24T13:00:00+07:00",
+            "endsAt": "2026-10-24T14:00:00+07:00"
+          },
+          "shoot": {
+            "staffId": "staff-tuan",
+            "roomId": "room-b",
+            "startsAt": "2026-10-24T14:00:00+07:00",
+            "endsAt": "2026-10-24T16:00:00+07:00"
+          }
+        },
+        "createdAt": "2026-10-23T15:00:00+07:00"
+      }
+    ]
+  },
+  "replacement": {
+    "id": "conv-linh-01",
+    "customer": {
+      "id": "customer-linh",
+      "name": "Nguyễn Thùy Linh"
+    },
+    "packageId": "graduation-premium",
+    "status": "advising",
+    "bookingId": null,
+    "updatedAt": "2026-10-23T14:55:00+07:00",
+    "activeProposal": {
+      "id": "fixture-proposal-03",
+      "status": "pending",
+      "schedule": {
+        "makeup": {
+          "staffId": "staff-mai",
+          "startsAt": "2026-10-24T13:00:00+07:00",
+          "endsAt": "2026-10-24T14:00:00+07:00"
+        },
+        "shoot": {
+          "staffId": "staff-tuan",
+          "roomId": "room-b",
+          "startsAt": "2026-10-24T14:00:00+07:00",
+          "endsAt": "2026-10-24T16:00:00+07:00"
+        }
+      },
+      "createdAt": "2026-10-23T15:00:00+07:00",
+      "decidedAt": null
+    },
+    "messages": [
+      {
+        "id": "msg-linh-01",
+        "type": "text",
+        "sender": {
+          "id": "customer-linh",
+          "role": "customer",
+          "name": "Linh"
+        },
+        "text": "Dạ gói tốt nghiệp có makeup còn lịch lúc 09:00 ngày 24/10 không ạ?",
+        "createdAt": "2026-10-23T14:55:00+07:00"
+      },
+      {
+        "id": "fixture-msg-fixture-proposal-01",
+        "type": "proposal",
+        "sender": {
+          "id": "admin-thao",
+          "role": "admin",
+          "name": "Thảo"
+        },
+        "proposalId": "fixture-proposal-01",
+        "schedule": {
+          "makeup": {
+            "staffId": "staff-mai",
+            "startsAt": "2026-10-24T13:00:00+07:00",
+            "endsAt": "2026-10-24T14:00:00+07:00"
+          },
+          "shoot": {
+            "staffId": "staff-tuan",
+            "roomId": "room-b",
+            "startsAt": "2026-10-24T14:00:00+07:00",
+            "endsAt": "2026-10-24T16:00:00+07:00"
+          }
+        },
+        "createdAt": "2026-10-23T15:00:00+07:00"
+      },
+      {
+        "id": "fixture-msg-fixture-proposal-02",
+        "type": "proposal",
+        "sender": {
+          "id": "admin-thao",
+          "role": "admin",
+          "name": "Thảo"
+        },
+        "proposalId": "fixture-proposal-02",
+        "schedule": {
+          "makeup": {
+            "staffId": "staff-mai",
+            "startsAt": "2026-10-24T13:00:00+07:00",
+            "endsAt": "2026-10-24T14:00:00+07:00"
+          },
+          "shoot": {
+            "staffId": "staff-tuan",
+            "roomId": "room-b",
+            "startsAt": "2026-10-24T14:00:00+07:00",
+            "endsAt": "2026-10-24T16:00:00+07:00"
+          }
+        },
+        "createdAt": "2026-10-23T15:00:00+07:00"
+      }
+    ]
+  }
+}

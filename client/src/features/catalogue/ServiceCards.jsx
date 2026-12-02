@@ -14,7 +14,7 @@ function PackageCard({ item, extras, photos }) {
     {included.length ? <ul>{included.map(extra => <li key={extra.id}>{extra.name}</li>)}</ul> : <EmptyState>Chưa có dịch vụ đi kèm được cung cấp.</EmptyState>}
     <h5>Ảnh tham khảo của dịch vụ</h5>
     {photos.length ? <div className="catalogue-package-photos">{photos.map(photo => <ReferencePhoto key={photo.id} photo={photo} />)}</div> : <EmptyState>Chưa có ảnh tham khảo cho gói này.</EmptyState>}
-    <Link className="button catalogue-consult-link" to="/customer">Tư vấn gói này<span className="visually-hidden">: {item.name}</span></Link>
+    <Link className="button catalogue-consult-link" to={`/customer/chat?packageId=${encodeURIComponent(item.id)}`}>Tư vấn gói này<span className="visually-hidden">: {item.name}</span></Link>
   </article>;
 }
 export default function ServiceCards({ data }) {

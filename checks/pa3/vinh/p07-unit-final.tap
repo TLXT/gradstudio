@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: API: Bearer, one request, error metadata and AbortSignal
+ok 1 - API: Bearer, one request, error metadata and AbortSignal
+  ---
+  duration_ms: 15.0746
+  type: 'test'
+  ...
+# Subtest: API: 401 authenticated invalidates, public login does not; network and abort differ
+ok 2 - API: 401 authenticated invalidates, public login does not; network and abort differ
+  ---
+  duration_ms: 0.6879
+  type: 'test'
+  ...
+# Subtest: API refuses external/escaped paths and never sends request
+ok 3 - API refuses external/escaped paths and never sends request
+  ---
+  duration_ms: 0.1925
+  type: 'test'
+  ...
+# Subtest: session restores through /me; 500/network retains token and Retry succeeds
+ok 4 - session restores through /me; 500/network retains token and Retry succeeds
+  ---
+  duration_ms: 1.0607
+  type: 'test'
+  ...
+# Subtest: session 401 clears token, logout clears context and draft user data
+ok 5 - session 401 clears token, logout clears context and draft user data
+  ---
+  duration_ms: 0.3441
+  type: 'test'
+  ...
+# Subtest: session ignores stale restore response after logout
+ok 6 - session ignores stale restore response after logout
+  ---
+  duration_ms: 0.2656
+  type: 'test'
+  ...
+# Subtest: session login uses API role; late old-token 401 cannot clear new token
+ok 7 - session login uses API role; late old-token 401 cannot clear new token
+  ---
+  duration_ms: 0.7852
+  type: 'test'
+  ...
+# Subtest: validation matches contract, Unicode count, normalized email and exact password
+ok 8 - validation matches contract, Unicode count, normalized email and exact password
+  ---
+  duration_ms: 0.193
+  type: 'test'
+  ...
+# Subtest: late 401 from previous session cannot clear same-account stable token after relogin
+ok 9 - late 401 from previous session cannot clear same-account stable token after relogin
+  ---
+  duration_ms: 0.4748
+  type: 'test'
+  ...
+# Subtest: safe returnTo only registered internal route; role guard decides Forbidden
+ok 10 - safe returnTo only registered internal route; role guard decides Forbidden
+  ---
+  duration_ms: 0.294
+  type: 'test'
+  ...
+# Subtest: accept committed catalogue, empty top/nested lists and nullable package fields
+ok 11 - accept committed catalogue, empty top/nested lists and nullable package fields
+  ---
+  duration_ms: 4.195
+  type: 'test'
+  ...
+# Subtest: reject malformed required lists, unsafe photo URL and invalid review rating
+ok 12 - reject malformed required lists, unsafe photo URL and invalid review rating
+  ---
+  duration_ms: 3.9813
+  type: 'test'
+  ...
+# Subtest: price keeps null distinct from zero, starting prices and per-person units
+ok 13 - price keeps null distinct from zero, starting prices and per-person units
+  ---
+  duration_ms: 0.4214
+  type: 'test'
+  ...
+# Subtest: photo and included-extra references use API IDs only; missing reference has no fallback
+ok 14 - photo and included-extra references use API IDs only; missing reference has no fallback
+  ---
+  duration_ms: 1.3149
+  type: 'test'
+  ...
+# Subtest: image paths accept only local shared paths, reject traversal/encoded separators/protocol
+ok 15 - image paths accept only local shared paths, reject traversal/encoded separators/protocol
+  ---
+  duration_ms: 0.254
+  type: 'test'
+  ...
+# Subtest: opening text payload uses contract, optional package null and trimmed text
+ok 16 - opening text payload uses contract, optional package null and trimmed text
+  ---
+  duration_ms: 0.956
+  type: 'test'
+  ...
+# Subtest: booking request payload has exactly committed fields and selected API IDs
+ok 17 - booking request payload has exactly committed fields and selected API IDs
+  ---
+  duration_ms: 1.1854
+  type: 'test'
+  ...
+# Subtest: date/time validation checks calendar, does not compare fixed story to today
+ok 18 - date/time validation checks calendar, does not compare fixed story to today
+  ---
+  duration_ms: 0.1656
+  type: 'test'
+  ...
+# Subtest: text3000 uses owner UTF16 limit; follow-up field is text, not message.text
+ok 19 - text3000 uses owner UTF16 limit; follow-up field is text, not message.text
+  ---
+  duration_ms: 0.0768
+  type: 'test'
+  ...
+# Subtest: API paths/method/body/signal exactly contract; empty list valid and malformed data fails
+ok 20 - API paths/method/body/signal exactly contract; empty list valid and malformed data fails
+  ---
+  duration_ms: 0.5826
+  type: 'test'
+  ...
+# Subtest: new routes stay inside app, encode IDs and survive sign-in returnTo
+ok 21 - new routes stay inside app, encode IDs and survive sign-in returnTo
+  ---
+  duration_ms: 0.2514
+  type: 'test'
+  ...
+# Subtest: package query is preserved through sign-in but only a catalogue ID can prefill
+ok 22 - package query is preserved through sign-in but only a catalogue ID can prefill
+  ---
+  duration_ms: 0.1379
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 89.2523
