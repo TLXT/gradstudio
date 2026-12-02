@@ -85,6 +85,9 @@ Content-Type: application/json
 
 ```http
 HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error":{"code":"VALIDATION_ERROR","message":"Dữ liệu chưa hợp lệ.","fieldErrors":{"openingHours.closesAt":"…","reminderOffsetHours":"…"}}}
 ```
 
 ### Đọc lại sau yêu cầu lỗi
@@ -123,3 +126,5 @@ Các ví dụ đã chạy qua checker M02. Preview đã kiểm tra form G11. Ki�
 | --- | --- |
 | 30/11/2026 | Soạn contract đọc/lưu settings, quy tắc giờ mở cửa và reminder; thêm ví dụ `http` theo trình tự checker. |
 | 30/11/2026 | Áp dụng mặc định 08:00–19:00 hằng ngày. Giữ nhắc lịch khi đổi offset và tính lại theo offset mới nhất khi đổi booking. |
+
+- 02/12/2026 · Lượt sửa sau audit PA3. Bổ sung body 400 gắn lỗi giờ đóng cửa và số giờ nhắc với đúng field.

@@ -44,10 +44,11 @@ Khi khởi tạo từ gói hoặc form, Vinh cần chốt ID dùng chung trong c
 | `messages` | Mảng theo thứ tự gửi. Mỗi mục có `id`, `type`, `sender` ({ `id`, `role`, `name` }) và `createdAt`. `type: "text"` có `text`. `type: "booking_request"` có `request` với dữ liệu form G3 đã lưu. `type: "proposal"` có `proposalId` để đối chiếu với `activeProposal.id`, cùng `schedule` đọc từ đề xuất gốc để hiển thị lại giờ trong lịch sử chat. Mảng trống dùng `[]`. |
 | Tin nhắn `text` | Chuỗi bắt buộc, 1–3.000 ký tự sau khi bỏ khoảng trắng đầu/cuối. Giới hạn 3.000 lấy từ form PA2 làm đề xuất. |
 | `schedule` | Object bắt buộc có cả `makeup` và `shoot`. `makeup` là object với `staffId`, `startsAt`, `endsAt` khi có makeup, hoặc `null`. `shoot` là object có `staffId`, `roomId`, `startsAt`, `endsAt`. Các ID tài nguyên phải tồn tại. |
+| `resourceLabels` | Chỉ trong response đề xuất và tin loại `proposal`, gồm `makeupStaff`, `photographer` và `room`. Tên đến từ kho tài nguyên. Giá trị có thể là null nếu không có tài nguyên hoặc tên đã mất. |
 | `startsAt`, `endsAt` | Chuỗi ISO 8601 có độ lệch múi giờ. Mỗi khoảng có giờ bắt đầu trước giờ kết thúc. Bản nháp dùng `+07:00` cho dữ liệu lịch của studio. |
 | `decision` | Bắt buộc. Chấp nhận `accept` hoặc `decline`. |
 
-`activeProposal` gồm `id`, `status`, `schedule`, `createdAt` và `decidedAt`. `createdAt`, `updatedAt` và `decidedAt` dùng ISO 8601. `decidedAt` là `null` khi còn chờ.
+`activeProposal` gồm `id`, `status`, `schedule`, `resourceLabels`, `createdAt` và `decidedAt`. `createdAt`, `updatedAt` và `decidedAt` dùng ISO 8601. `decidedAt` là `null` khi còn chờ.
 
 ### Trạng thái hội thoại
 
@@ -84,7 +85,7 @@ Contract booking nhận `conversationId` và `proposalId`, kiểm tra lại quy�
 
 ## Ví dụ HTTP cho checker
 
-Chuỗi ví dụ bắt đầu từ `conv-linh-01`, có tin nhắn hỏi 09:00 của Linh và gói `graduation-premium`. Hội thoại bắt đầu ở `unanswered` với `activeProposal: null` và `bookingId: null`. Để các ca chạy nối tiếp, seed hoặc cách cấp ID phải cho hai đề xuất của hội thoại này lần lượt là `proposal-01` và `proposal-02`. Dùng tài khoản demo `thao` và `linh` trong `FRONTEND.md`. Các ca chỉ có mã HTTP xác minh trạng thái. Định dạng lỗi cần theo index API chung.
+Chuỗi ví dụ bắt đầu từ `conv-linh-01`, có tin nhắn hỏi 09:00 của Linh và gói `graduation-premium`. Hội thoại bắt đầu ở `unanswered` với `activeProposal: null` và `bookingId: null`. Để các ca chạy nối tiếp, seed hoặc cách cấp ID phải cho hai đề xuất của hội thoại này lần lượt là `proposal-01` và `proposal-02`. Dùng tài khoản demo `thao` và `linh` trong `FRONTEND.md`. Các ca lỗi xác minh trạng thái và body theo index API chung.
 
 ### Đọc danh sách chưa trả lời
 
@@ -175,6 +176,7 @@ Content-Type: application/json
   "status": "pending",
   "createdAt": "…",
   "decidedAt": null,
+  "resourceLabels": { "makeupStaff": "Mai", "photographer": "Tuấn", "room": "Phòng B" },
   "schedule": {
     "makeup": {
       "staffId": "staff-mai",
@@ -212,6 +214,7 @@ Content-Type: application/json
   "status": "declined",
   "createdAt": "…",
   "decidedAt": "…",
+  "resourceLabels": { "makeupStaff": "Mai", "photographer": "Tuấn", "room": "Phòng B" },
   "schedule": {
     "makeup": {
       "staffId": "staff-mai",
@@ -261,6 +264,7 @@ Content-Type: application/json
   "status": "pending",
   "createdAt": "…",
   "decidedAt": null,
+  "resourceLabels": { "makeupStaff": "Mai", "photographer": "Tuấn", "room": "Phòng B" },
   "schedule": {
     "makeup": {
       "staffId": "staff-mai",
@@ -291,6 +295,9 @@ Content-Type: application/json
 
 ```http
 HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{"error":{"code":"CONFLICT","message":"Đề xuất đã được thay bằng lịch khác.","fieldErrors":{}}}
 ```
 
 ### Linh đồng ý đề xuất hiện tại
@@ -314,6 +321,7 @@ Content-Type: application/json
   "status": "accepted",
   "createdAt": "…",
   "decidedAt": "…",
+  "resourceLabels": { "makeupStaff": "Mai", "photographer": "Tuấn", "room": "Phòng B" },
   "schedule": {
     "makeup": {
       "staffId": "staff-mai",
@@ -356,6 +364,7 @@ Content-Type: application/json
     "status": "accepted",
     "createdAt": "…",
     "decidedAt": "…",
+    "resourceLabels": { "makeupStaff": "Mai", "photographer": "Tuấn", "room": "Phòng B" },
     "schedule": {
       "makeup": {
         "staffId": "staff-mai",
@@ -403,6 +412,7 @@ Content-Type: application/json
       },
       "proposalId": "proposal-01",
       "createdAt": "…",
+      "resourceLabels": { "makeupStaff": "Mai", "photographer": "Tuấn", "room": "Phòng B" },
       "schedule": {
         "makeup": {
           "staffId": "staff-mai",
@@ -427,6 +437,7 @@ Content-Type: application/json
       },
       "proposalId": "proposal-02",
       "createdAt": "…",
+      "resourceLabels": { "makeupStaff": "Mai", "photographer": "Tuấn", "room": "Phòng B" },
       "schedule": {
         "makeup": {
           "staffId": "staff-mai",
@@ -580,3 +591,5 @@ Các cặp HTTP phía trên đã chạy qua bộ kiểm thử M02. Bảng này h
 | 30/11/2026 | Thêm cặp HTTP cho danh sách, tin nhắn, đề xuất, phản hồi và chi tiết theo trình tự checker. |
 | 30/11/2026 | Bổ sung đề xuất endpoint G3 và hai ví dụ HTTP cho tin nhắn mở đầu và form yêu cầu. |
 | 30/11/2026 | Ghi cách Admin gắn gói cho hội thoại G3 khi gửi đề xuất đầu tiên. |
+
+- 02/12/2026 · Lượt sửa sau audit PA3. Trả tên tài nguyên trong activeProposal, lịch sử tin đề xuất và phản hồi gửi/quyết định. Thêm body cho đề xuất đã bị thay.

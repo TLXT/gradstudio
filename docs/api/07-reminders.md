@@ -15,7 +15,7 @@ Tạo một lời nhắc sau khi booking được cọc và recheck thành công
 
 Tân cung cấp callback đồng bộ `planBookingWork({ state, previous, next, reminderAt })` trả hai mảng đầy đủ `{ jobs, reminders }`, giữ bản ghi của booking khác. Tân truyền callback khi gọi `confirmDeposit`. Vinh cần nối callback qua core cho đổi/hủy M02. Với booking hủy, helper truyền `reminderAt: null`.
 
-Lỗi `401` nếu thiếu/sai token, `403` nếu role khác Khách, `500` ở mode lỗi chung. Dùng [envelope lỗi chung M03](../handoffs/tan.md#envelope-lỗi).
+Lỗi `401` nếu thiếu/sai token, `403` nếu role khác Khách, `500` ở mode lỗi chung. Dùng [envelope lỗi chung](README.md#định-dạng-lỗi).
 
 ## Ví dụ cho checker
 
@@ -41,7 +41,7 @@ GET /api/me/reminders
 HTTP/1.1 401 Unauthorized
 Content-Type: application/json
 
-{"error":{"code":"UNAUTHENTICATED","message":"…"}}
+{"error":{"code":"UNAUTHENTICATED","message":"…","fieldErrors":{}}}
 ```
 
 ```http
@@ -53,7 +53,7 @@ Authorization: Bearer {{token:mai}}
 HTTP/1.1 403 Forbidden
 Content-Type: application/json
 
-{"error":{"code":"FORBIDDEN","message":"…"}}
+{"error":{"code":"FORBIDDEN","message":"…","fieldErrors":{}}}
 ```
 
 ## Changes
@@ -63,3 +63,5 @@ Content-Type: application/json
 | 01/12/2026 | Soạn API đọc nhắc lịch, kênh và trạng thái email theo vòng đời booking. |
 | 01/12/2026 | Chuyển sang /api/me/reminders. Thêm hai mốc thời gian, nội dung, trạng thái email và callback tích hợp. |
 | 01/12/2026 | Áp dụng envelope lỗi M03 và giữ lời nhắc đã hủy trong danh sách khách. |
+
+- 02/12/2026 · Lượt sửa sau audit PA3. Dùng error.fieldErrors bắt buộc trong ví dụ lỗi và áp dụng index API chung.

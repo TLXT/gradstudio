@@ -2,7 +2,7 @@
 
 Owner: Vinh — 24120157. Ngày 02/12/2026. **Draft chờ review; chưa baseline.**
 Theo [quy ước chung](README.md). Mốc trước lượt này: `2fdd9f63d97dffef3c7d9d1b58b08afbc2d1a993`.
-Auth/catalogue mock và client G1/G2/P07/P08 đã có. **Phần presentation dưới đây mới là contract; chưa được mock/client hiện tại hỗ trợ.**
+Auth/catalogue mock và client G1/G2/P07/P08 đã có. Phần presentation dùng trên mock và frontend tích hợp. Các ghi chú theo mốc cũ được giữ để đối chiếu lịch sử.
 Dừng để Vinh commit contract, rồi mới có lượt mock/seed và commit riêng trước consumer.
 Đề xuất một endpoint aggregate cho G1 để visitor đọc toàn bộ catalogue; không
 thêm endpoint riêng cho reviews/ảnh/extras khi chưa có nhu cầu được chốt.
@@ -37,7 +37,7 @@ resource trong normal seed. Đây là đề xuất ID/schema để hai gói revi
 | `shootTypes` | array object | Item id/name; IDs để G3 gửi shootTypeId, không gửi nhãn thay ID. Hiện chỉ graduation-individual có nguồn M02, loại khác chờ owner chốt. |
 | `extras` | array Extra | Dịch vụ thêm dùng trong G3; IDs sẽ được Nguyên thống nhất với booking request/proposal. |
 | `photos` | array Photo | Metadata ảnh mẫu; không hotlink src từ internet. |
-| `presentation` | object | Video/slides/albums theo phần Presentation; object luôn có cả khi empty. |
+| `presentation` | object | Video/slides/albums/styleFrames theo phần Presentation; object luôn có cả khi empty. |
 | `reviews` | array Review | Đánh giá từ API; dữ liệu mẫu ghi isDemo để không trình bày như lời khách thật. |
 
 ### Service và Package
@@ -167,6 +167,10 @@ Không tạo3slide mặc định khi API trả ít hoặc rỗng;1slide vẫn xe
 
 Chọn slide mới đưa card về mặt ảnh. Tư vấn giữ packageId; Xem bộ ảnh mở albumId
 tương ứng rồi cuộn đúng đích. Không đoán album theo index/package name.
+
+### presentation.styleFrames
+
+Mảng theo thứ tự trưng bày. Mỗi phần tử gồm `photoId` tham chiếu `photos[].id` và `title` là tiêu đề hiển thị. Ảnh, alt và nguồn lấy từ bản ghi photo tương ứng. Mode empty trả `[]`.
 
 ### presentation.albums
 
@@ -718,6 +722,11 @@ Content-Type: application/json; charset=utf-8
     }
   ],
   "presentation": {
+    "styleFrames": [
+      {"photoId": "photo-16479971", "title": "Ngày nhận bằng"},
+      {"photoId": "photo-19501563", "title": "Cùng nhau lớn lên"},
+      {"photoId": "photo-9258380", "title": "Những ngày bên nhau"}
+    ],
     "heroVideo": {
       "id": "hero-film-journal",
       "src": "/shared/catalogue/video/gradstudio-video-nen.mp4",
@@ -1071,7 +1080,7 @@ nhưng `studio.processSteps`, `services`, `shootTypes`, `extras`, `photos`, `rev
 Nếu một nested packages/features/includedExtraIds rỗng ở response hợp lệ thì
 UI cũng xử lý tại khối tương ứng. heroPhotoId/covers có thể không resolve trong
 empty mode: không crash hoặc tự hardcode ảnh dự phòng. Empty array không lỗi quyền.
-Cả presentation.slides,albums,heroVideo.sourcePhotoIds và mọi nested spreads/pages/photoIds
+Cả presentation.slides,albums,styleFrames,heroVideo.sourcePhotoIds và mọi nested spreads/pages/photoIds
 đều[] khi modeempty; presentation và heroVideo object nếu có vẫn giữ object, heroVideo=null vẫnnull.
 Không xóa seed/state để tạo empty. Lỗi không bị biến thành catalogue rỗng.
 
@@ -1151,3 +1160,5 @@ endpoint chỉ nhận text; có gửi booking_request tiếp vào hội thoại 
 | 02/12/2026 | Vinh — M01/P04 | Triển khai normalized catalogue projection theo contract mốc 091f4a131e5c0ecb0a31db51659adb8c327fd0d6; chỉ ghi dấu vết mock/checks, không đổi endpoint/schema/example. Dùng mốc tạm theo ủy quyền tự quyết trước, chưa ghi nhận đồng đội duyệt; M02/M03 chưa checkout. Xem checks/pa3/vinh/p04-report.md và handoff P04. |
 | 02/12/2026 | Vinh — M01/INDEX-PA02-C1 | Theo yêu cầu trực tiếp giữ toàn bộ index PA02: thêm presentation.heroVideo/slides/albums/spreads/pages và Package.coverPhotoId/eyebrow/description; normal example27ảnh,3album,3cặp ảnh,video/poster nguồn local. Giữ IDs/gía/quota/auth/error; không mock/consumer. Nguồn index/css/js/PROTOTYPE@2fdd9f63d97dffef3c7d9d1b58b08afbc2d1a993, bản render360/768/1280 trong docs/design/services-pa03.md; chờ Vinh commit trước giai đoạn mock. |
 | 02/12/2026 | Vinh — M01/INDEX-PA02-M2 | Triển khai seed/projection catalogue presentation đúng contract đã commit61b508617b5d5102b662293050bfb77acaad2657;27ảnh tổng(24thêm),video/slides/albums. Chỉ dấu vết mock, không đổi endpoint/schema/example/IDs/gía/quota. HTTP7ca+unitnested1ca,checker9auth/2catalogue đạt; core/auth/users/modes giữ nguyên, frontend/peer NOT RUN. Xem checks/pa3/vinh/index-pa02-mock/report.md và handoff M2. |
+
+- 02/12/2026 · Lượt sửa sau audit PA3. Thêm danh sách styleFrames lấy ba ảnh tham khảo từ catalogue và có trạng thái empty.

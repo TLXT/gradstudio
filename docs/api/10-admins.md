@@ -82,6 +82,9 @@ Content-Type: application/json
 
 ```http
 HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{"error":{"code":"CONFLICT","message":"Email đã được sử dụng.","fieldErrors":{"email":"…"}}}
 ```
 
 ### Admin thường thử đọc danh sách
@@ -93,6 +96,9 @@ Authorization: Bearer {{token:thao}}
 
 ```http
 HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{"error":{"code":"FORBIDDEN","message":"Tài khoản không có quyền thực hiện thao tác.","fieldErrors":{}}}
 ```
 
 ## Cần Vinh xem lại và chốt
@@ -108,3 +114,5 @@ Các ví dụ đã chạy qua checker M02. G11 đã thử trên preview, còn ch
 | Ngày | Thay đổi |
 | --- | --- |
 | 30/11/2026 | Soạn contract list/create Admin, yêu cầu role Superadmin và ví dụ `http` cho checker. |
+
+- 02/12/2026 · Lượt sửa sau audit PA3. Bổ sung body 409 email trùng và 403 sai quyền để checker kiểm cả schema.

@@ -43,6 +43,8 @@ Dùng đường dẫn tương đối `/api` và `Authorization: Bearer <token>`.
 3. API lấy lịch, người và phòng từ proposal đã lưu, tạo booking từ gói trên hội thoại, cập nhật `conversation.bookingId` và trả `201`. Booking mới hiện cho khách ở **Chờ cọc 30%**. Slot và công việc phân công được tạo khi cọc thành công và recheck thành công.
 4. Proposal đang chờ, đã từ chối hoặc đã bị thay làm request trả `409`. Gửi tạo lặp cũng trả `409` và giữ nguyên booking đã tạo. Frontend đọc lại chi tiết để hiện lối vào booking nếu request trước đã thành công.
 
+Mỗi booking trong danh sách cũng có `updatedAt`, chuỗi ISO 8601. Lịch của Khách dùng trường này để ưu tiên cuộc hẹn được cập nhật gần nhất.
+
 ## Ví dụ HTTP cho checker
 
 Chạy sau `03-chat.md` và `04-schedule.md`. Chuỗi chat để lại `conv-linh-01` đã đồng ý `proposal-02`. Seed dành riêng `conv-check-pending` có gói hợp lệ và proposal `proposal-check-pending` chưa quyết định. Hai booking seed `GS-1026` và `GS-1027` dùng cho G10 để giữ nguyên GS-1024 cho G7–G9.
@@ -62,6 +64,9 @@ Content-Type: application/json
 
 ```http
 HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{"error":{"code":"CONFLICT","message":"Cần Khách đồng ý với đề xuất hiện tại.","fieldErrors":{}}}
 ```
 
 ### Tạo GS-1024 sau agreement
@@ -141,6 +146,9 @@ Content-Type: application/json
 
 ```http
 HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{"error":{"code":"CONFLICT","message":"Hội thoại đã có booking.","fieldErrors":{}}}
 ```
 
 ### Admin đọc các booking Chờ cọc 30%
@@ -157,6 +165,7 @@ Content-Type: application/json
 [
   {
     "id": "…",
+    "updatedAt": "…",
     "customer": {
       "id": "…",
       "name": "…"
@@ -283,6 +292,9 @@ Content-Type: application/json
 
 ```http
 HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{"error":{"code":"RESOURCE_CONFLICT","message":"…","fieldErrors":{},"conflicts":[{"resourceType":"staff","resourceId":"staff-mai","startsAt":"…","endsAt":"…","reason":"…"}]}}
 ```
 
 ### Đổi lịch sang khung trống 15:00
@@ -427,3 +439,5 @@ Rubric yêu cầu mỗi endpoint có ít nhất một cặp ví dụ `http`. B�
 | 30/11/2026 | Đồng bộ việc tính lại nhắc lịch khi đổi lịch thành công với contract settings. |
 | 30/11/2026 | Thêm cặp HTTP cho sáu endpoint và dùng seed G10 riêng để GS-1024 còn nguyên cho G7–G9. |
 | 30/11/2026 | Nối ví dụ link ảnh GS-1027 tới file WebP cục bộ để kiểm thử mà không cần mạng. |
+
+- 02/12/2026 · Lượt sửa sau audit PA3. Thêm updatedAt vào response danh sách. Bổ sung ba ví dụ body lỗi tạo và đổi lịch.

@@ -1,6 +1,6 @@
 # API công việc nhân viên · M03 G8
 
-Contract M03. Tất cả yêu cầu Bearer role Staff, chỉ thấy việc được giao cho chính tài khoản. Dùng `jobId` do API cấp, chuỗi không rỗng, tối đa 128 ký tự. Các endpoint không có query API. Dùng [envelope lỗi chung M03](../handoffs/tan.md#envelope-lỗi).
+Contract M03. Tất cả yêu cầu Bearer role Staff, chỉ thấy việc được giao cho chính tài khoản. Dùng `jobId` do API cấp, chuỗi không rỗng, tối đa 128 ký tự. Các endpoint không có query API. Dùng [envelope lỗi chung](README.md#định-dạng-lỗi).
 
 | Method và path | Body | Thành công |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Công việc có `id`, `bookingId`, `assigneeId` (string ID của Staff trong au
 
 ## Ví dụ cho checker
 
-G7 đã cọc GS-1024. Mock cấp ID việc chụp `job-GS-1024-shoot` và ảnh đầu `preview-GS-1024-1` để checker có thể chạy liên tiếp. Cặp upload thành công gửi một PNG có sẵn trong repo để thử transport. Mock gắn URL ảnh preview cục bộ có nguồn rõ ràng theo quy ước của nhóm.
+G7 đã cọc GS-1024. Trong mock tích hợp, việc có lịch sớm hơn của Tuấn có thể đứng trước GS-1024. Mock cấp ID việc chụp `job-GS-1024-shoot` và ảnh đầu `preview-GS-1024-1` để checker có thể chạy liên tiếp. Cặp upload thành công gửi một PNG có sẵn trong repo để thử transport. Mock gắn URL ảnh preview cục bộ có nguồn rõ ràng theo quy ước của nhóm.
 
 ```http
 GET /api/me/jobs
@@ -39,7 +39,7 @@ Authorization: Bearer {{token:tuan}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-[{"id":"job-GS-1024-shoot","bookingId":"GS-1024","assigneeId":"staff-tuan","taskType":"shoot","status":"pending","location":"Phòng B",…},…]
+[{"id":"…","bookingId":"…","assigneeId":"staff-tuan","taskType":"shoot","status":"…","location":"Phòng B",…},…]
 ```
 
 ```http
@@ -63,7 +63,7 @@ Authorization: Bearer {{token:mai}}
 HTTP/1.1 404 Not Found
 Content-Type: application/json
 
-{"error":{"code":"NOT_FOUND","message":"…"}}
+{"error":{"code":"NOT_FOUND","message":"…","fieldErrors":{}}}
 ```
 
 ```http
@@ -104,7 +104,7 @@ curl -i http://localhost:3001/api/jobs/job-GS-1024-shoot/previews -H "Authorizat
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
 
-{"error":{"code":"VALIDATION_ERROR","message":"…","fields":{"file":"…"}}}
+{"error":{"code":"VALIDATION_ERROR","message":"…","fieldErrors":{"file":"…"}}}
 ```
 
 ```sh
@@ -125,3 +125,5 @@ Content-Type: application/json
 | 01/12/2026 | Soạn contract việc Staff, tiến độ, phân quyền và upload preview. |
 | 01/12/2026 | Chốt tên nháp /api/me/jobs, taskType/assigneeId, tiến độ pending và điều kiện upload JPEG/PNG. |
 | 01/12/2026 | Chốt giao edit cho photographer, so sánh năm trường khi đổi lịch, xử lý job khi hủy và giới hạn upload M03. |
+
+- 02/12/2026 · Lượt sửa sau audit PA3. Dùng error.fieldErrors bắt buộc trong ví dụ lỗi và áp dụng index API chung. Dùng wildcard cho ID, booking và trạng thái của job đứng đầu danh sách có fixture tích hợp.

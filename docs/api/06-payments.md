@@ -1,6 +1,6 @@
 # API thanh toán thử · M03 G7, G9
 
-Contract M03. Cả ba endpoint yêu cầu `Authorization: Bearer <token>` của Khách sở hữu booking. Dùng đường dẫn tương đối `/api` và [envelope lỗi chung M03](../handoffs/tan.md#envelope-lỗi). Body JSON từ chối trường ngoài đặc tả. Không có query API. `bookingId` là mã booking theo API M02. `paymentId` là ID phiên do API cấp, chuỗi không rỗng, tối đa 128 ký tự, phân biệt hoa thường. `amount` là số nguyên VND, `currency` là `VND`, lấy từ booking.
+Contract M03. Cả ba endpoint yêu cầu `Authorization: Bearer <token>` của Khách sở hữu booking. Dùng đường dẫn tương đối `/api` và [envelope lỗi chung](README.md#định-dạng-lỗi). Body JSON từ chối trường ngoài đặc tả. Không có query API. `bookingId` là mã booking theo API M02. `paymentId` là ID phiên do API cấp, chuỗi không rỗng, tối đa 128 ký tự, phân biệt hoa thường. `amount` là số nguyên VND, `currency` là `VND`, lấy từ booking.
 
 | Method và path | Body | Thành công |
 | --- | --- | --- |
@@ -153,7 +153,7 @@ Content-Type: application/json
 HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{"error":{"code":"PAYMENT_ALREADY_FINALIZED","message":"…"}}
+{"error":{"code":"PAYMENT_ALREADY_FINALIZED","message":"…","fieldErrors":{}}}
 ```
 
 
@@ -189,7 +189,7 @@ Content-Type: application/json
 HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{"error":{"code":"RESOURCE_CONFLICT","message":"…","conflicts":[{"resourceId":"staff-mai","resourceType":"…","startsAt":"…","endsAt":"…","reason":"…"}]}}
+{"error":{"code":"RESOURCE_CONFLICT","message":"…","conflicts":[{"resourceId":"staff-mai","resourceType":"…","startsAt":"…","endsAt":"…","reason":"…"}],"fieldErrors":{}}}
 ```
 
 
@@ -274,3 +274,5 @@ Content-Type: application/json
 | 01/12/2026 | Soạn contract phiên thanh toán thử, recheck cọc, kết quả thất bại và điều kiện trả 70%. |
 | 01/12/2026 | Đổi targetUrl theo yêu cầu M03. Bổ sung replay, mã lỗi clash và fixture trả 70% chạy trong 06. |
 | 01/12/2026 | Chốt trang kết quả riêng theo ID phiên và mã 503 khi thiếu callback công việc/nhắc lịch. |
+
+- 02/12/2026 · Lượt sửa sau audit PA3. Dùng error.fieldErrors bắt buộc trong ví dụ lỗi và áp dụng index API chung.

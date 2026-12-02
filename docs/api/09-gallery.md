@@ -1,6 +1,6 @@
 # API gallery và nhận ảnh · M03 G9
 
-Contract M03. Các endpoint yêu cầu Bearer của Khách sở hữu booking. `bookingId` theo M02. Không có query API. ID ảnh do API cấp, chuỗi không rỗng, tối đa 128 ký tự, phân biệt hoa thường. Dùng [envelope lỗi chung M03](../handoffs/tan.md#envelope-lỗi).
+Contract M03. Các endpoint yêu cầu Bearer của Khách sở hữu booking. `bookingId` theo M02. Không có query API. ID ảnh do API cấp, chuỗi không rỗng, tối đa 128 ký tự, phân biệt hoa thường. Dùng [envelope lỗi chung](README.md#định-dạng-lỗi).
 
 | Method và path | Body | Thành công |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{"error":{"code":"DELIVERY_NOT_READY","message":"…"}}
+{"error":{"code":"DELIVERY_NOT_READY","message":"…","fieldErrors":{}}}
 ```
 
 ```http
@@ -73,7 +73,7 @@ Content-Type: application/json
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
 
-{"error":{"code":"VALIDATION_ERROR","message":"…","fields":{"photoIds":"…"}}}
+{"error":{"code":"VALIDATION_ERROR","message":"…","fieldErrors":{"photoIds":"…"}}}
 ```
 
 ```http
@@ -214,7 +214,7 @@ Content-Type: application/json
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
 
-{"error":{"code":"VALIDATION_ERROR","message":"…","fields":{"photoIds":"…"}}}
+{"error":{"code":"VALIDATION_ERROR","message":"…","fieldErrors":{"photoIds":"…"}}}
 ```
 
 
@@ -256,3 +256,5 @@ Content-Type: application/json
 | 01/12/2026 | Soạn contract gallery, quota, lưu lựa chọn, thanh toán phần còn lại và nhận ảnh qua transition chung. |
 | 01/12/2026 | Chuyển receive về booking. Thêm lý do khóa thao tác, fixture nhận ảnh và ví dụ biên quota. |
 | 01/12/2026 | Chốt quota từ catalogue theo booking.package.id, xử lý trạng thái job chỉnh bị đặt lại và mã lỗi cho lựa chọn/nhận ảnh. |
+
+- 02/12/2026 · Lượt sửa sau audit PA3. Dùng error.fieldErrors bắt buộc trong ví dụ lỗi và áp dụng index API chung.
