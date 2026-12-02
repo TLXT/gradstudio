@@ -4,7 +4,7 @@ export const catalogueRoutes = [{
   method: 'GET', path: '/api/catalogue', roles: null,
   handle({ state, query, rawBody }) {
     rejectQueryAndGetBody(query, rawBody);
-    const { studio, services, packages, shootTypes, extras, photos, reviews } = state.catalogue;
+    const { studio, services, packages, shootTypes, extras, photos, reviews, presentation } = state.catalogue;
     return {
       status: 200,
       body: {
@@ -14,7 +14,7 @@ export const catalogueRoutes = [{
           packages: packages.filter(item => item.serviceId === service.id)
             .map(({ price, ...selectedPackage }) => selectedPackage),
         })),
-        shootTypes, extras, photos, reviews,
+        shootTypes, extras, photos, reviews, presentation,
       },
     };
   },

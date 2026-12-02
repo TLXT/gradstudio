@@ -108,8 +108,40 @@ Không đổi PATH, cài runtime hoặc sửa tool. Đường dẫn runtime đã
 21 endpoint hoặc cả ba gói đã PASS. Full API/G11/booking/M03/browser: **NOT RUN**.
 Evidence và giới hạn: [báo cáo P04](../checks/pa3/vinh/p04-report.md).
 
+## Catalogue presentation — INDEX-PA02-M2 (02/12/2026)
+
+Metadata video/slideshow/album dùng contract đã commit tại
+`61b508617b5d5102b662293050bfb77acaad2657`. Seed catalogue chuẩn hóa có27ảnh
+tổng cộng (thêm24),3cặpPolaroid/ghi chú,3album/9lượt/18trang,video/poster và
+metadata thẻgói. Handler GET catalogue project presentation từ cùng state;
+không đọc docs/HTML lúc chạy, không thêm store/resource/endpoint của đồng đội.
+Auth/users/core/modes giữ nguyên. Giá/quota/IDs cũ không đổi.
+
+Empty mode sẵn có làm slides/albums/sourcePhotoIds và mọi nested lists thành[]
+trong response, không sửa seed/RAM. Videoobject/scalars/creatornull được giữ.
+Auth/login/me không có list nên successshape không đổi; error mode vẫn cho
+login hoạt động, cácAPI khác500. Token5demoaccounts đã kiểm qua restart thật.
+
+Chỉ metadata được phục vụ bởi mock. 27ảnh/MP4/poster nguồn PA02 còn nguyên;
+26bảncopy /shared/ mới (24ảnh+video+poster) chưa đưa vào client/public ở lượt
+mock. Phần đó cùng playback/layout/focus sẽ làm ở giai đoạn frontend sau khi
+người dùng commitmock. Không tuyên bố UI/media đã hoàn thành.
+
+```powershell
+node --test --test-reporter=tap checks/pa3/vinh/index-pa02-mock/http.test.mjs
+node checks/pa3/vinh/index-pa02-mock/checker.mjs
+```
+
+Đã chạy HTTPtests với Node24.14.1:8/8 gồm7HTTP +1unit nestedprojection;
+checker dùng Node24.22.1 đã có sẵn: auth9/9,catalogue2/2,strictvalues. Runner
+checker giữ cùng một freshnormal mockPORT0 qua hai resourcefiles; --only bỏ
+coverage toànindex, không chứng minh M02/M03 đã tích hợp. Không chạy lại writer
+P04 cũ để tránh ghi đè evidence hoặc chiếm port3001. Log/report tại
+[INDEX-PA02-M2](../checks/pa3/vinh/index-pa02-mock/report.md).
+
 ## Changes
 
 | Ngày Việt Nam | Người | Nội dung và lý do |
 | --- | --- | --- |
 | 02/12/2026 | Vinh — M01/P04 | Tạo core/config/state/auth/catalogue/modes và seed đúng contract đã commit; thêm kiểm tra/evidence. Chỉ đăng ký peer handler có thật, giữ thiếu M02/M03 là NOT RUN; không sửa endpoint/schema. |
+| 02/12/2026 | Vinh — M01/INDEX-PA02-M2 | Cập nhật seed/projection catalogue theo contract61b508617b5d5102b662293050bfb77acaad2657; kiểm7HTTP+1unit,checker auth9/catalogue2; giữ core/auth/users/modes, không frontend hoặc resourcepeer. |

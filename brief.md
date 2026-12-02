@@ -2100,3 +2100,52 @@ không viết consumer trước commit contract tương ứng.
 Tiếp tục công việc
 
 ```
+
+
+<a id="pa3-m01-index-pa02-m2"></a>
+
+### 2026-12-02T13:52:52.192+07:00 — Lê Thái Vinh — 24120157 — M01 / issue #25 — INDEX-PA02-M2
+
+Message thực tế nguyên văn; timestamp session quy đổi UTC+07:00.
+
+```text
+Tôi là Lê Thái Vinh — 24120157 — M01 / issue #25.\
+Repo: D:\Downloads\pa\gradstudio.\
+\
+Tiếp tục công việc chuyển UI trang dịch vụ PA02 sang PA03.\
+Lượt này chỉ thực hiện giai đoạn mock/seed theo contract đã commit.\
+Chưa sửa frontend hoặc bắt đầu chuyển UI.\
+\
+Trước khi sửa:\
+\- Đọc AGENTS.md, git status/diff và ghi HEAD hiện tại.\
+\- Kiểm tra contract catalogue bổ sung metadata video, slideshow và album\
+&#x20; đã nằm trong commit thật trước lượt này. Báo SHA và kiểm tra Changes.\
+\- Không ghi đè thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh\
+&#x20; hoặc cấu hình Git; tôi thực hiện Git bằng GitHub Desktop.\
+\
+Đọc contract catalogue đã commit, docs/design/services-pa03.md,\
+handoff và báo cáo checkpoint trước. Đối chiếu metadata video/poster,\
+ba cặp Polaroid, album/ảnh/trang, thứ tự, alt/caption/credit và liên kết\
+service/package với asset thật được phép dùng.\
+\
+Thực hiện:\
+1\. Cập nhật seed catalogue và handler/mock M01 thuộc Vinh để response\
+&#x20;  đúng contract đã commit. Không đổi contract để khớp code.\
+2\. Dùng một shared state như hiện tại; giữ auth, catalogue và dữ liệu\
+&#x20;  liên quan đang hoạt động. Không sửa resource Nguyên/Tân.\
+3\. Kiểm normal/slow/error/empty, kể cả các danh sách lồng mới; empty\
+&#x20;  không sửa state gốc. Kiểm token và auth không bị ảnh hưởng.\
+4\. Chạy ví dụ HTTP/checker liên quan khi có đủ điều kiện; giữ log và\
+&#x20;  evidence thật trong checks/pa3/vinh/. Báo rõ phần nào NOT RUN.\
+5\. Ghi Changes trong tài liệu liên quan để lưu dấu thay đổi mock; không\
+&#x20;  đổi endpoint/schema/examples trong lượt này. Cập nhật handoff,\
+&#x20;  FRONTEND nếu cần, brief.md và AI-LOG.md theo nội dung thật.\
+\
+Nếu phát hiện contract thiếu hoặc sai khiến không thể triển khai đúng,\
+dừng phần phụ thuộc và báo cụ thể; không tự sửa schema để mock chạy.\
+Không tự tạo dữ liệu/asset thiếu hoặc nhận kiểm thử fixture là HTTP thật.\
+\
+Cuối lượt báo file thay đổi, HEAD, checks và kết quả, phần còn thiếu,\
+việc tôi cần kiểm và tên commit đề nghị. Dừng để tôi tự commit mock.
+
+```

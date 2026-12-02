@@ -1183,3 +1183,37 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Handoff:** [C1/checkpoint](docs/handoffs/vinh.md#pa3-m01-index-pa02-c1).
   Người dùng tự đọc diff/ảnh/contract, commit trước khi giao lượt mock; chưa
   sourceconsumer/merge/Done. Dừng đúng giai đoạn contract, không tự làm bước sau.
+
+
+<a id="pa3-m01-index-pa02-m2"></a>
+
+### 2026-12-02T13:52:52.192+07:00 — M01/INDEX-PA02-M2 — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex/PowerShell/Git chỉ đọc, Nodebuilt-ins24.14.1; checker nguyên
+  đề bằng Node24.22.1 cósẵn; Python/Pillow để đốichiếuasset vàscope. Skills
+  executing-plans/test-driven-development/verification-before-completion;
+  agentreadonlyreview. Không install/commit/push/merge/đổinhánh/Gitconfig.
+- **Asked:** [Toànmessage thực tế](brief.md#pa3-m01-index-pa02-m2), chỉmock/seed
+  theo contractcommit,4mode/auth/checker/evidence/Changes rồi dừngcommitmock.
+- **Kept:** Contract thật61b508617b5d5102b662293050bfb77acaad2657 cóC1Changes,
+  status sạch trước sửa; giữ mọi entryPA02/P01–P08/C1. Frontend/dist/assets/
+  auth/users/core/state/modes/peer resources không đổi; một nguồnRAMcatalogue.
+- **Changed:** mockdata catalogue +handler projectionpresentation, mockREADME,
+  appendChanges-only2contractdocs; FRONTEND/handoff/rootlogs/evidence.27ảnh
+  tổng(24thêm),3slides/3albums9spreads18pages/video+poster,normalexample đúngcommit.
+- **Rejected:** Không có yêu cầu bị đồng đội từ chối được ghi nhận. Không đổi
+  contractschema/example để khớpcode, tạoasset/data thiếu, fixturethayHTTP thật,
+  source/storepeer hoặc frontend/focus/assetcopy trướccheckpoint. Không claim
+  agentreview=peerapproval,fullAPI/UI/PO/điểm/Done.
+- **Checks:** RED6fail/8ca trướcsource do thiếumetadata, GREEN8/8(7HTTP+1unit
+  nestedprojection),30HTTPcalls/logs; normal/slow2s/error/empty/nonmutation,
+ 5accounts/4roles/token quaCLIrestart thật và sharedusers. Originalchecker
+  checksumđề giữ nguyên,strictvalues9/9auth+2/2catalogue trên cùngfreshmock,
+  --only khôngglobalcoverage. Regressionunit28/28. Assethash/dimensions/ordered
+  pagepairs/notes/credits khớpC1;26publiccopies cònchờfrontend. Static6nhóm,
+  Changes-only/prompt2035ký tự nguyênvăn/timestamp VN thật vàlogprefix giữnguyên;
+  gitdiffcheck exit0. FullM02/M03/HTTPtwo-sided/frontend/focus/playback/build/
+  W3C mới NOT RUN. Không ghi PASS dựa source hoặc fixture.
+- **Review:** Agentread-only assertions/projectedJSON/hash/ref không finding,
+  đọc suiteoutputs không rerun. [Handoff](docs/handoffs/vinh.md#pa3-m01-index-pa02-m2).
+  Dừng để Vinh tự kiểm/commitmock; không bắt đầu frontend hoặc tự thao tácGit.

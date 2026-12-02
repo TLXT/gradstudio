@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: API: Bearer, one request, error metadata and AbortSignal
+ok 1 - API: Bearer, one request, error metadata and AbortSignal
+  ---
+  duration_ms: 16.151
+  type: 'test'
+  ...
+# Subtest: API: 401 authenticated invalidates, public login does not; network and abort differ
+ok 2 - API: 401 authenticated invalidates, public login does not; network and abort differ
+  ---
+  duration_ms: 0.8154
+  type: 'test'
+  ...
+# Subtest: API refuses external/escaped paths and never sends request
+ok 3 - API refuses external/escaped paths and never sends request
+  ---
+  duration_ms: 0.2089
+  type: 'test'
+  ...
+# Subtest: session restores through /me; 500/network retains token and Retry succeeds
+ok 4 - session restores through /me; 500/network retains token and Retry succeeds
+  ---
+  duration_ms: 1.2608
+  type: 'test'
+  ...
+# Subtest: session 401 clears token, logout clears context and draft user data
+ok 5 - session 401 clears token, logout clears context and draft user data
+  ---
+  duration_ms: 0.4272
+  type: 'test'
+  ...
+# Subtest: session ignores stale restore response after logout
+ok 6 - session ignores stale restore response after logout
+  ---
+  duration_ms: 0.5944
+  type: 'test'
+  ...
+# Subtest: session login uses API role; late old-token 401 cannot clear new token
+ok 7 - session login uses API role; late old-token 401 cannot clear new token
+  ---
+  duration_ms: 1.1169
+  type: 'test'
+  ...
+# Subtest: validation matches contract, Unicode count, normalized email and exact password
+ok 8 - validation matches contract, Unicode count, normalized email and exact password
+  ---
+  duration_ms: 0.2533
+  type: 'test'
+  ...
+# Subtest: late 401 from previous session cannot clear same-account stable token after relogin
+ok 9 - late 401 from previous session cannot clear same-account stable token after relogin
+  ---
+  duration_ms: 0.7038
+  type: 'test'
+  ...
+# Subtest: safe returnTo only registered internal route; role guard decides Forbidden
+ok 10 - safe returnTo only registered internal route; role guard decides Forbidden
+  ---
+  duration_ms: 1.0355
+  type: 'test'
+  ...
+# Subtest: accept committed catalogue, empty top/nested lists and nullable package fields
+ok 11 - accept committed catalogue, empty top/nested lists and nullable package fields
+  ---
+  duration_ms: 5.5088
+  type: 'test'
+  ...
+# Subtest: reject malformed required lists, unsafe photo URL and invalid review rating
+ok 12 - reject malformed required lists, unsafe photo URL and invalid review rating
+  ---
+  duration_ms: 5.611
+  type: 'test'
+  ...
+# Subtest: price keeps null distinct from zero, starting prices and per-person units
+ok 13 - price keeps null distinct from zero, starting prices and per-person units
+  ---
+  duration_ms: 0.5351
+  type: 'test'
+  ...
+# Subtest: photo and included-extra references use API IDs only; missing reference has no fallback
+ok 14 - photo and included-extra references use API IDs only; missing reference has no fallback
+  ---
+  duration_ms: 1.8434
+  type: 'test'
+  ...
+# Subtest: image paths accept only local shared paths, reject traversal/encoded separators/protocol
+ok 15 - image paths accept only local shared paths, reject traversal/encoded separators/protocol
+  ---
+  duration_ms: 0.2948
+  type: 'test'
+  ...
+# Subtest: opening text payload uses contract, optional package null and trimmed text
+ok 16 - opening text payload uses contract, optional package null and trimmed text
+  ---
+  duration_ms: 1.0369
+  type: 'test'
+  ...
+# Subtest: booking request payload has exactly committed fields and selected API IDs
+ok 17 - booking request payload has exactly committed fields and selected API IDs
+  ---
+  duration_ms: 0.4299
+  type: 'test'
+  ...
+# Subtest: date/time validation checks calendar, does not compare fixed story to today
+ok 18 - date/time validation checks calendar, does not compare fixed story to today
+  ---
+  duration_ms: 0.1731
+  type: 'test'
+  ...
+# Subtest: text3000 uses owner UTF16 limit; follow-up field is text, not message.text
+ok 19 - text3000 uses owner UTF16 limit; follow-up field is text, not message.text
+  ---
+  duration_ms: 0.0893
+  type: 'test'
+  ...
+# Subtest: API paths/method/body/signal exactly contract; empty list valid and malformed data fails
+ok 20 - API paths/method/body/signal exactly contract; empty list valid and malformed data fails
+  ---
+  duration_ms: 0.5831
+  type: 'test'
+  ...
+# Subtest: new routes stay inside app, encode IDs and survive sign-in returnTo
+ok 21 - new routes stay inside app, encode IDs and survive sign-in returnTo
+  ---
+  duration_ms: 0.2848
+  type: 'test'
+  ...
+# Subtest: package query is preserved through sign-in but only a catalogue ID can prefill
+ok 22 - package query is preserved through sign-in but only a catalogue ID can prefill
+  ---
+  duration_ms: 0.1347
+  type: 'test'
+  ...
+# Subtest: only current pending proposal can respond, including empty messages object
+ok 23 - only current pending proposal can respond, including empty messages object
+  ---
+  duration_ms: 1.5532
+  type: 'test'
+  ...
+# Subtest: history never guesses active state for an old proposal
+ok 24 - history never guesses active state for an old proposal
+  ---
+  duration_ms: 0.1942
+  type: 'test'
+  ...
+# Subtest: schedule date/time rendered from API timestamps; no ID-to-name mapping
+ok 25 - schedule date/time rendered from API timestamps; no ID-to-name mapping
+  ---
+  duration_ms: 0.2593
+  type: 'test'
+  ...
+# Subtest: package/price lookup is API ID-based, no fallback to premium or price0
+ok 26 - package/price lookup is API ID-based, no fallback to premium or price0
+  ---
+  duration_ms: 0.1692
+  type: 'test'
+  ...
+# Subtest: decision endpoint/body use exact conversation/proposal IDs and no local business flags
+ok 27 - decision endpoint/body use exact conversation/proposal IDs and no local business flags
+  ---
+  duration_ms: 1.2071
+  type: 'test'
+  ...
+# Subtest: mismatched response ID/status and malformed proposal cannot fake a successful decision
+ok 28 - mismatched response ID/status and malformed proposal cannot fake a successful decision
+  ---
+  duration_ms: 0.4535
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 123.33

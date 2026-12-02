@@ -1,0 +1,804 @@
+{
+  "studio": {
+    "id": "gradstudio",
+    "name": "GradStudio",
+    "headline": "Giữ một thời, nhớ một đời.",
+    "description": "Từ ngày nhận bằng đến những buổi gặp gỡ bạn bè. Cùng GradStudio giữ lại một phiên bản thật đẹp của bạn.",
+    "heroPhotoId": "photo-graduation",
+    "processSteps": [
+      {
+        "id": "ask",
+        "title": "Gửi yêu cầu",
+        "description": "Chọn dịch vụ và trao đổi với studio qua chat."
+      },
+      {
+        "id": "agree",
+        "title": "Thống nhất lịch",
+        "description": "Studio kiểm tra tài nguyên và đề xuất lịch để bạn đồng ý hoặc từ chối."
+      },
+      {
+        "id": "deposit",
+        "title": "Cọc để đặt lịch",
+        "description": "Chỉ giữ lịch sau khi cọc thành công và tài nguyên được kiểm tra lại."
+      }
+    ]
+  },
+  "services": [
+    {
+      "id": "service-graduation",
+      "name": "Tốt nghiệp",
+      "description": "Chụp tốt nghiệp cá nhân.",
+      "shootType": "Tốt nghiệp cá nhân",
+      "coverPhotoId": "photo-graduation",
+      "shootTypeId": "graduation-individual",
+      "packages": [
+        {
+          "id": "graduation-premium",
+          "serviceId": "service-graduation",
+          "name": "Tốt nghiệp Premium",
+          "priceVnd": 1800000,
+          "priceUnit": "booking",
+          "isStartingPrice": false,
+          "durationMinutes": 120,
+          "photoQuota": 30,
+          "includedExtraIds": [
+            "makeup"
+          ],
+          "features": [
+            "2 giờ chụp",
+            "30 ảnh chỉnh",
+            "Bao gồm makeup"
+          ],
+          "coverPhotoId": "photo-15005450",
+          "eyebrow": "01 / Ngày mình trưởng thành",
+          "description": "Một dấu mốc, một bộ ảnh để sau này nhìn lại vẫn thấy mình của ngày hôm ấy."
+        }
+      ]
+    },
+    {
+      "id": "service-yearbook",
+      "name": "Kỷ yếu lớp",
+      "description": "Chụp kỷ yếu theo lớp.",
+      "shootType": "Kỷ yếu lớp",
+      "coverPhotoId": "photo-yearbook",
+      "shootTypeId": null,
+      "packages": [
+        {
+          "id": "package-yearbook",
+          "serviceId": "service-yearbook",
+          "name": "Kỷ yếu lớp",
+          "priceVnd": 350000,
+          "priceUnit": "person",
+          "isStartingPrice": true,
+          "durationMinutes": null,
+          "photoQuota": null,
+          "includedExtraIds": [],
+          "features": [],
+          "coverPhotoId": "photo-yearbook",
+          "eyebrow": "02 / Những năm tháng bên nhau",
+          "description": "Giữ những gương mặt thân quen trong cùng một khung hình."
+        }
+      ]
+    },
+    {
+      "id": "service-portrait",
+      "name": "Chân dung/CV",
+      "description": "Chụp chân dung hoặc ảnh dùng cho CV.",
+      "shootType": "Chân dung/CV",
+      "coverPhotoId": "photo-portrait",
+      "shootTypeId": null,
+      "packages": [
+        {
+          "id": "package-portrait",
+          "serviceId": "service-portrait",
+          "name": "Chân dung/CV",
+          "priceVnd": 690000,
+          "priceUnit": "booking",
+          "isStartingPrice": true,
+          "durationMinutes": null,
+          "photoQuota": null,
+          "includedExtraIds": [],
+          "features": [],
+          "coverPhotoId": "photo-20239591",
+          "eyebrow": "03 / Một góc nhìn mới",
+          "description": "Một bức ảnh gọn gàng để bắt đầu chương tiếp theo của bạn."
+        }
+      ]
+    }
+  ],
+  "shootTypes": [
+    {
+      "id": "graduation-individual",
+      "name": "Tốt nghiệp cá nhân"
+    }
+  ],
+  "extras": [
+    {
+      "id": "makeup",
+      "name": "Makeup",
+      "description": "Thống nhất thời gian makeup cùng studio.",
+      "priceVnd": null,
+      "pricingNote": "Báo giá khi tư vấn; đã bao gồm trong Gói Tốt nghiệp Premium."
+    },
+    {
+      "id": "extra-costume",
+      "name": "Thuê trang phục",
+      "description": "Trao đổi loại trang phục cần dùng khi gửi yêu cầu.",
+      "priceVnd": null,
+      "pricingNote": "Chưa có giá mẫu, cần studio báo giá."
+    }
+  ],
+  "photos": [
+    {
+      "id": "photo-15005450",
+      "serviceId": "service-graduation",
+      "src": "/shared/catalogue/pexels-15005450.webp",
+      "alt": "Một người mặc áo tốt nghiệp giơ mũ, nhìn từ phía sau.",
+      "caption": "Khoảnh khắc nâng mũ",
+      "width": 853,
+      "height": 1280,
+      "author": "Prabin basnet",
+      "sourceUrl": "https://www.pexels.com/photo/backview-of-a-female-graduate-in-academic-dress-holding-a-graduation-cap-15005450/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-1205651",
+      "serviceId": "service-graduation",
+      "src": "/shared/catalogue/pexels-1205651.webp",
+      "alt": "Các tân cử nhân nhìn từ phía sau cùng tung mũ lên cao.",
+      "caption": "Mũ bay ngày tốt nghiệp",
+      "width": 1280,
+      "height": 854,
+      "author": "Emily Ranquist",
+      "sourceUrl": "https://www.pexels.com/photo/photography-of-people-graduating-1205651/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-19501563",
+      "serviceId": "service-graduation",
+      "src": "/shared/catalogue/pexels-19501563.webp",
+      "alt": "Các tân cử nhân đội mũ trong buổi lễ, nhìn từ phía sau.",
+      "caption": "Cùng dự lễ tốt nghiệp",
+      "width": 1280,
+      "height": 852,
+      "author": "Safari Consoler",
+      "sourceUrl": "https://www.pexels.com/photo/back-view-of-woman-and-people-in-academic-hats-19501563/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-16479971",
+      "serviceId": "service-graduation",
+      "src": "/shared/catalogue/pexels-16479971.webp",
+      "alt": "Một người mặc áo tốt nghiệp cầm bó hoa trước tường gạch, nhìn từ phía sau.",
+      "caption": "Bó hoa ngày nhận bằng",
+      "width": 900,
+      "height": 1200,
+      "author": "krar hb",
+      "sourceUrl": "https://www.pexels.com/photo/back-view-of-graduate-in-gown-and-academic-hat-16479971/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-16132529",
+      "serviceId": "service-graduation",
+      "src": "/shared/catalogue/pexels-16132529.webp",
+      "alt": "Một người mặc lễ phục cầm bằng bước đi, nhìn từ phía sau.",
+      "caption": "Bước đi ngày nhận bằng",
+      "width": 600,
+      "height": 600,
+      "author": "Thayná Barsan",
+      "sourceUrl": "https://www.pexels.com/photo/back-view-of-a-woman-in-a-graduation-gown-16132529/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-7944064",
+      "serviceId": "service-graduation",
+      "src": "/shared/catalogue/pexels-7944064.webp",
+      "alt": "Cận cảnh tay cầm mũ tốt nghiệp và tấm bằng buộc nơ đỏ.",
+      "caption": "Tấm bằng thắt nơ đỏ",
+      "width": 680,
+      "height": 935,
+      "author": "Pavel Danilyuk",
+      "sourceUrl": "https://www.pexels.com/photo/photo-of-person-holding-graduation-cap-and-diploma-7944064/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-graduation",
+      "serviceId": "service-graduation",
+      "src": "/shared/catalogue/pexels-12794087.webp",
+      "alt": "Mũ tốt nghiệp và bằng cuộn đặt trên nền bê tông.",
+      "caption": "Mũ và bằng tốt nghiệp — ảnh tham khảo.",
+      "width": 600,
+      "height": 600,
+      "author": "Feyza Tuğba",
+      "sourceUrl": "https://www.pexels.com/photo/close-up-shot-of-square-academic-cap-and-diploma-on-concrete-surface-12794087/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-26987551",
+      "serviceId": "service-graduation",
+      "src": "/shared/catalogue/pexels-26987551.webp",
+      "alt": "Một người nâng mũ tốt nghiệp trên lối đi có hàng cây, nhìn từ phía sau.",
+      "caption": "Khoảnh khắc ngoài trời",
+      "width": 600,
+      "height": 600,
+      "author": "Berna",
+      "sourceUrl": "https://www.pexels.com/photo/a-woman-in-a-graduation-gown-and-cap-is-holding-her-graduation-hat-26987551/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-7944061",
+      "serviceId": "service-graduation",
+      "src": "/shared/catalogue/pexels-7944061.webp",
+      "alt": "Cận cảnh tay cầm mũ đen và cuộn bằng.",
+      "caption": "Cận cảnh lễ phục",
+      "width": 600,
+      "height": 600,
+      "author": "Pavel Danilyuk",
+      "sourceUrl": "https://www.pexels.com/photo/photo-of-person-holding-black-academic-hat-7944061/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-yearbook",
+      "serviceId": "service-yearbook",
+      "src": "/shared/catalogue/pexels-5905436.webp",
+      "alt": "Sách vở trên bàn học và ba lô treo trên ghế.",
+      "caption": "Bàn học và ba lô — ảnh tham khảo.",
+      "width": 900,
+      "height": 1200,
+      "author": "Katerina Holmes",
+      "sourceUrl": "https://www.pexels.com/photo/school-desk-with-stationery-and-backpacks-on-chairs-5905436/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-30520306",
+      "serviceId": "service-yearbook",
+      "src": "/shared/catalogue/pexels-30520306.webp",
+      "alt": "Hành lang trường vắng với ánh sáng tự nhiên.",
+      "caption": "Hành lang giờ tan lớp",
+      "width": 1280,
+      "height": 854,
+      "author": "Pew Nguyen",
+      "sourceUrl": "https://www.pexels.com/photo/empty-school-corridor-with-natural-light-30520306/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-35656174",
+      "serviceId": "service-yearbook",
+      "src": "/shared/catalogue/pexels-35656174.webp",
+      "alt": "Lớp học vắng với cửa sổ lớn và những dãy bàn.",
+      "caption": "Ánh sáng bên cửa sổ",
+      "width": 1280,
+      "height": 854,
+      "author": "Yeşim Çolak",
+      "sourceUrl": "https://www.pexels.com/photo/empty-classroom-with-large-windows-and-desks-35656174/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-5588404",
+      "serviceId": "service-yearbook",
+      "src": "/shared/catalogue/pexels-5588404.webp",
+      "alt": "Góc nhìn từ trên cao của người đang viết bên bàn học.",
+      "caption": "Một buổi tự học",
+      "width": 600,
+      "height": 600,
+      "author": "Tony Schnagl",
+      "sourceUrl": "https://www.pexels.com/photo/student-studying-on-a-wooden-table-5588404/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-9258380",
+      "serviceId": "service-yearbook",
+      "src": "/shared/catalogue/pexels-9258380.webp",
+      "alt": "Những dãy bàn gỗ có sách trong lớp học vắng.",
+      "caption": "Dãy bàn gỗ",
+      "width": 600,
+      "height": 600,
+      "author": "Erik Mclean",
+      "sourceUrl": "https://www.pexels.com/photo/vintage-classroom-with-rows-of-wooden-desks-and-chairs-9258380/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-5905618",
+      "serviceId": "service-yearbook",
+      "src": "/shared/catalogue/pexels-5905618.webp",
+      "alt": "Bàn học và chiếc ghế có ba lô đặt trước bảng trắng.",
+      "caption": "Góc bàn và bảng trắng",
+      "width": 800,
+      "height": 1100,
+      "author": "Katerina Holmes",
+      "sourceUrl": "https://www.pexels.com/photo/empty-desk-with-supplies-in-classroom-5905618/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-6981007",
+      "serviceId": "service-yearbook",
+      "src": "/shared/catalogue/pexels-6981007.webp",
+      "alt": "Lớp học trống với kệ sách và các cụm bàn.",
+      "caption": "Phòng học và kệ sách",
+      "width": 600,
+      "height": 600,
+      "author": "Mikhail Nilov",
+      "sourceUrl": "https://www.pexels.com/photo/an-empty-classroom-6981007/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-36650153",
+      "serviceId": "service-yearbook",
+      "src": "/shared/catalogue/pexels-36650153.webp",
+      "alt": "Các dãy bàn gỗ hướng về bảng xanh trong lớp học trống.",
+      "caption": "Bảng xanh cuối lớp",
+      "width": 679,
+      "height": 934,
+      "author": "Valentin Ivantsov",
+      "sourceUrl": "https://www.pexels.com/photo/empty-classroom-with-wooden-desks-and-chalkboard-36650153/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-6207367",
+      "serviceId": "service-yearbook",
+      "src": "/shared/catalogue/pexels-6207367.webp",
+      "alt": "Giấy và bút trên bàn học bằng gỗ.",
+      "caption": "Trang vở trên bàn",
+      "width": 674,
+      "height": 927,
+      "author": "Skylar Kang",
+      "sourceUrl": "https://www.pexels.com/photo/papers-with-pen-on-table-in-classroom-6207367/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-20239591",
+      "serviceId": "service-portrait",
+      "src": "/shared/catalogue/pexels-20239591.webp",
+      "alt": "Cận cảnh tay chỉnh cà vạt trên áo sơ mi trắng.",
+      "caption": "Chỉnh cà vạt trước khi chụp",
+      "width": 900,
+      "height": 1200,
+      "author": "alirezamani wedding team",
+      "sourceUrl": "https://www.pexels.com/photo/close-up-of-a-man-fixing-his-tie-20239591/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-portrait",
+      "serviceId": "service-portrait",
+      "src": "/shared/catalogue/pexels-16495457.webp",
+      "alt": "Studio trống với các chân đèn và ánh sáng vàng.",
+      "caption": "Ánh vàng trong studio — ảnh tham khảo.",
+      "width": 854,
+      "height": 1280,
+      "author": "Margarita",
+      "sourceUrl": "https://www.pexels.com/photo/an-empty-photography-studio-16495457/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-33365000",
+      "serviceId": "service-portrait",
+      "src": "/shared/catalogue/pexels-33365000.webp",
+      "alt": "Ghế và đèn chụp ảnh trong studio trống.",
+      "caption": "Chuẩn bị ánh sáng",
+      "width": 854,
+      "height": 1280,
+      "author": "Darcy Lis | Photography & travels",
+      "sourceUrl": "https://www.pexels.com/photo/professional-photography-studio-setup-with-equipment-33365000/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-20479949",
+      "serviceId": "service-portrait",
+      "src": "/shared/catalogue/pexels-20479949.webp",
+      "alt": "Cận cảnh tay chỉnh cà vạt và hoa cài trên vest màu be.",
+      "caption": "Chi tiết vest màu be",
+      "width": 800,
+      "height": 1100,
+      "author": "Alexander Mass",
+      "sourceUrl": "https://www.pexels.com/photo/close-up-of-groom-in-suit-20479949/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-26800055",
+      "serviceId": "service-portrait",
+      "src": "/shared/catalogue/pexels-26800055.webp",
+      "alt": "Một ống kính máy ảnh đặt trên mặt bàn gỗ.",
+      "caption": "Ống kính trên bàn",
+      "width": 600,
+      "height": 600,
+      "author": "Eduardo Gorghetto",
+      "sourceUrl": "https://www.pexels.com/photo/camera-lens-on-table-26800055/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-18981183",
+      "serviceId": "service-portrait",
+      "src": "/shared/catalogue/pexels-18981183.webp",
+      "alt": "Máy ảnh cổ trên bàn gỗ với đèn chân máy phía sau.",
+      "caption": "Máy ảnh dưới đèn vàng",
+      "width": 800,
+      "height": 1100,
+      "author": "Olena Bohovyk",
+      "sourceUrl": "https://www.pexels.com/photo/vintage-camera-on-table-18981183/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-10942081",
+      "serviceId": "service-portrait",
+      "src": "/shared/catalogue/pexels-10942081.webp",
+      "alt": "Máy ảnh phim và hộp phim đặt trên bàn gỗ.",
+      "caption": "Máy ảnh và cuộn phim",
+      "width": 600,
+      "height": 600,
+      "author": "Son Pham",
+      "sourceUrl": "https://www.pexels.com/photo/close-up-shot-of-a-camera-placed-on-a-wooden-table-10942081/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-4771446",
+      "serviceId": "service-portrait",
+      "src": "/shared/catalogue/pexels-4771446.webp",
+      "alt": "Các ống kính đặt trên bàn gỗ có nắng chiếu.",
+      "caption": "Bộ ống kính",
+      "width": 600,
+      "height": 600,
+      "author": "Dương Nhân",
+      "sourceUrl": "https://www.pexels.com/photo/camera-lenses-on-table-4771446/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "photo-30359448",
+      "serviceId": "service-portrait",
+      "src": "/shared/catalogue/pexels-30359448.webp",
+      "alt": "Máy ảnh phim và phụ kiện trên bàn gỗ.",
+      "caption": "Dụng cụ chụp ảnh",
+      "width": 600,
+      "height": 600,
+      "author": "Sema Nur",
+      "sourceUrl": "https://www.pexels.com/photo/vintage-camera-and-accessories-on-wooden-table-30359448/",
+      "licenseName": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-demo-01",
+      "packageId": "graduation-premium",
+      "authorName": "Khách mẫu 01",
+      "rating": 5,
+      "text": "Đây là nội dung đánh giá mẫu dùng để kiểm thử giao diện.",
+      "isDemo": true
+    }
+  ],
+  "presentation": {
+    "heroVideo": {
+      "id": "hero-film-journal",
+      "src": "/shared/catalogue/video/gradstudio-video-nen.mp4",
+      "mimeType": "video/mp4",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 10,
+      "posterSrc": "/shared/catalogue/video/gradstudio-video-nen-poster.jpg",
+      "posterAlt": "Bố cục Polaroid hai mép, vùng giấy sáng ở giữa cho tiêu đề studio.",
+      "posterWidth": 1280,
+      "posterHeight": 720,
+      "sourcePhotoIds": [
+        "photo-1205651",
+        "photo-15005450",
+        "photo-portrait",
+        "photo-5588404",
+        "photo-20239591",
+        "photo-9258380",
+        "photo-yearbook"
+      ],
+      "creator": null,
+      "provenanceUrl": "https://github.com/TLXT/gradstudio/blob/2fdd9f63d97dffef3c7d9d1b58b08afbc2d1a993/PROTOTYPE.md#nguồn-ảnh-và-video",
+      "licenseName": "Pexels License — ảnh thành phần",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    "slides": [
+      {
+        "id": "style-graduation",
+        "title": "Tốt nghiệp",
+        "serviceId": "service-graduation",
+        "packageId": "graduation-premium",
+        "albumId": "gallery-graduation",
+        "mainPhotoId": "photo-16479971",
+        "companionPhotoId": "photo-16132529",
+        "note": {
+          "title": "Tốt nghiệp",
+          "body": "Thử áo tốt nghiệp và bó hoa. Chụp chân dung riêng trước, rồi chụp cùng bạn bè ở sân trường."
+        }
+      },
+      {
+        "id": "style-class",
+        "title": "Kỷ yếu lớp",
+        "serviceId": "service-yearbook",
+        "packageId": "package-yearbook",
+        "albumId": "gallery-class",
+        "mainPhotoId": "photo-yearbook",
+        "companionPhotoId": "photo-5588404",
+        "note": {
+          "title": "Kỷ yếu lớp",
+          "body": "Chụp cả lớp trước, rồi chia nhóm nhỏ. Cầu thang, hành lang và sân trường là những góc dễ tạo dáng."
+        }
+      },
+      {
+        "id": "style-portrait",
+        "title": "Chân dung",
+        "serviceId": "service-portrait",
+        "packageId": "package-portrait",
+        "albumId": "gallery-portrait",
+        "mainPhotoId": "photo-20239591",
+        "companionPhotoId": "photo-20479949",
+        "note": {
+          "title": "Chân dung",
+          "body": "Chọn vest cho ảnh CV hoặc áo dài cho ảnh lưu niệm. Nền gọn và ánh sáng dịu giúp gương mặt nổi bật."
+        }
+      }
+    ],
+    "albums": [
+      {
+        "id": "gallery-graduation",
+        "title": "Tốt nghiệp",
+        "serviceId": "service-graduation",
+        "packageId": "graduation-premium",
+        "coverPhotoId": "photo-15005450",
+        "spreads": [
+          {
+            "id": "graduation-spread-1",
+            "pages": [
+              {
+                "id": "graduation-page-1",
+                "layout": "intro",
+                "title": "Tốt nghiệp",
+                "body": "9 ảnh tham khảo",
+                "photoIds": []
+              },
+              {
+                "id": "graduation-page-2",
+                "layout": "featured",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-15005450"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "graduation-spread-2",
+            "pages": [
+              {
+                "id": "graduation-page-3",
+                "layout": "pair-stacked",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-1205651",
+                  "photo-19501563"
+                ]
+              },
+              {
+                "id": "graduation-page-4",
+                "layout": "pair-side-by-side",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-16479971",
+                  "photo-16132529"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "graduation-spread-3",
+            "pages": [
+              {
+                "id": "graduation-page-5",
+                "layout": "pair-side-by-side",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-7944064",
+                  "photo-graduation"
+                ]
+              },
+              {
+                "id": "graduation-page-6",
+                "layout": "pair-side-by-side",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-26987551",
+                  "photo-7944061"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gallery-class",
+        "title": "Kỷ yếu lớp",
+        "serviceId": "service-yearbook",
+        "packageId": "package-yearbook",
+        "coverPhotoId": "photo-yearbook",
+        "spreads": [
+          {
+            "id": "class-spread-1",
+            "pages": [
+              {
+                "id": "class-page-1",
+                "layout": "intro",
+                "title": "Kỷ yếu lớp",
+                "body": "9 ảnh tham khảo",
+                "photoIds": []
+              },
+              {
+                "id": "class-page-2",
+                "layout": "featured",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-yearbook"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "class-spread-2",
+            "pages": [
+              {
+                "id": "class-page-3",
+                "layout": "pair-stacked",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-30520306",
+                  "photo-35656174"
+                ]
+              },
+              {
+                "id": "class-page-4",
+                "layout": "pair-side-by-side",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-5588404",
+                  "photo-9258380"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "class-spread-3",
+            "pages": [
+              {
+                "id": "class-page-5",
+                "layout": "pair-side-by-side",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-5905618",
+                  "photo-6981007"
+                ]
+              },
+              {
+                "id": "class-page-6",
+                "layout": "pair-side-by-side",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-36650153",
+                  "photo-6207367"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gallery-portrait",
+        "title": "Chân dung",
+        "serviceId": "service-portrait",
+        "packageId": "package-portrait",
+        "coverPhotoId": "photo-20239591",
+        "spreads": [
+          {
+            "id": "portrait-spread-1",
+            "pages": [
+              {
+                "id": "portrait-page-1",
+                "layout": "intro",
+                "title": "Chân dung",
+                "body": "9 ảnh tham khảo",
+                "photoIds": []
+              },
+              {
+                "id": "portrait-page-2",
+                "layout": "featured",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-20239591"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "portrait-spread-2",
+            "pages": [
+              {
+                "id": "portrait-page-3",
+                "layout": "pair-side-by-side",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-portrait",
+                  "photo-33365000"
+                ]
+              },
+              {
+                "id": "portrait-page-4",
+                "layout": "pair-side-by-side",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-20479949",
+                  "photo-26800055"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "portrait-spread-3",
+            "pages": [
+              {
+                "id": "portrait-page-5",
+                "layout": "pair-side-by-side",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-18981183",
+                  "photo-10942081"
+                ]
+              },
+              {
+                "id": "portrait-page-6",
+                "layout": "pair-side-by-side",
+                "title": null,
+                "body": null,
+                "photoIds": [
+                  "photo-4771446",
+                  "photo-30359448"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

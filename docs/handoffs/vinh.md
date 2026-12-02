@@ -1054,3 +1054,85 @@ comment hoặc messageGitHub. Dừng C1; không nhận đã giữ giống PA02 t
 [Đặc tả/bảng đối chiếu](../design/services-pa03.md) ·
 [Prompt](../../brief.md#pa3-m01-index-pa02-c1) ·
 [AI-LOG](../../AI-LOG.md#pa3-m01-index-pa02-c1).
+
+
+<a id="pa3-m01-index-pa02-m2"></a>
+
+## INDEX-PA02-M2 — mock/seed theo contract đã commit, chờ commit mock
+
+Lê Thái Vinh —24120157—M01/#25,02/12/2026. HEAD và contract commit thật:
+`61b508617b5d5102b662293050bfb77acaad2657` (`docs(api): define PA02 service
+presentation metadata`), Vinh_issue. Status/diff/staging sạch trước sửa.
+Đã kiểm normalexample/ChangesC1 nằm trong commit đó trước mock; không dựng lại
+lịch sử. Snapshot459trackedfiles trong checks/pa3/vinh/index-pa02-mock/.
+
+### Files thực sự đổi / interface
+
+- `mock/data/catalogue.json`: thêm24Photo thành27tổng, presentation.heroVideo/
+  slides/albums/spreads/pages cùng cover/eyebrow/description của3Package và
+  studio description đúng committedexample. Không bịa/nhân bảnảnh hoặc dựng
+  nội dung khác để UI chạy. Packages vẫn một mảngnormalized; services không
+  giữ bảnpackages thứhai; state loader tính internalprice như cũ.
+- `mock/handlers/catalogue.mjs`: thêm presentation vào projectionGETcatalogue;
+  giữ export catalogueRoutes/handle({state,query,rawBody})→{status,body}, public,
+  query/bodyerrors và bỏ internalprice khỏiJSON. Không đọc docs/HTML runtime.
+- `mock/README.md`: cáchchạy/checks/phạmvi/Changes. `docs/api/02-catalogue.md`
+  và `docs/api/README.md` chỉ appendrowChanges ghi mock; endpoint/schema/example
+  không đổi một field nào so với commit. FRONTEND cập nhật Notdone đúngphase.
+- Handoff này, appendbrief/AI-LOG; thêm checks/pa3/vinh/index-pa02-mock/ gồm
+  plan,initialstate,http.test/checker/verify,RED/GREEN,fullnormal/emptyJSON,
+  HTTP/checkerlogs,regression,asset/scopeverification,review/report/prompt hash.
+
+Giữ nguyên mock/server.mjs/lib/state/auth/modes và users.json. Một RAMstate/
+usersstore/catalogue chung; không sửa resource/handler/seed Nguyên/Tân. Không
+frontend/sharedlayout/focus/dist/assetcopy/deps/route mới hoặc Git mutation.
+
+### Dữ liệu và điểm nối
+
+GET `/api/catalogue` publicG1 → studio/services.packages/shootTypes/extras/
+photos/reviews/presentation. Metadata27ảnh,3cặp Polaroid cónote/link3album,
+9spread/18page;9ảnhkhácnhau/album; videoMP4/poster1280×720/10s,7sourcePhotoIds.
+Thứtự/alt/caption/credit liênkếtservice/package bằng đúngnormalexample61b5086.
+Photo/service/package IDs cũ giữ nguyên; graduation-premium priceVnd1800000,
+photoQuota30,makeup included; giá “Từ”/theongười vẫn internalprice=null, không
+ghi thànhbookingquote. Không đổi booking-transitions, galleryG9 hoặc proposal.
+
+Normal HTTP khớp toàn bộ example; slow vẫn nguyênresponse sau≈2s. Error500
+MOCK_ERROR theo shape chung trừlogin; empty projectarray[] kể cảsourcePhotoIds,
+slides/albums/spreads/pages/photoIds, giữvideoobject/scalars/creatornull.
+Nested arrays bên trong array đã bị cắt không có trongJSONempty; unit dùng
+node album/spread/page từ seed thật để kiểm riêng từnglist, **không gọi đó là
+HTTPfixture**. Không sửa state/JSONseed để tạoempty. Cùngstate được normalserver
+đọc lại sau empty vẫn đầyđủ; createState mới reset thay đổiRAM thửnghiệm.
+
+### Kiểm thật / giới hạn / bước tiếp
+
+RED trước source:8ca,6fail do thiếupresentation/24ảnh/fieldsmới; giữ red.tap và
+http-red*. GREEN8/8 =7HTTP +1unitnestedprojection,30HTTPcalls/logs; normal/slow/
+error/empty,5accounts/4roles,token dùng sau restartprocessCLI thật,sharedusers,
+401/400/405/queryerrors. Không dùng fixture-response cho mock mới. Regression
+P05/P06/P07/P08 unit28/28. Checker nguyên bản đối chiếuchecksum đề:9/9auth +
+2/2catalogue,strictvalues,exit0, cùngfreshnormalPORT0 qua2resourcekhôngrestart.
+README không có HTTPexample; --only bỏ globalcoverage21endpoints.
+
+Assetcheck đốichiếuhash vàkíchthước27WebP/video/poster gốc C1, thứtựtrang/cặpảnh/
+notes/credit khớp. Chưa copy26file /shared/ mới vào clientpublic (24ảnh+MP4+
+poster); đây là việc giai đoạn frontend, không phải media đã được phục vụ bởi
+frontend hiện tại. Agentreview readonly không finding; khôngpeerapproval.
+Static6nhóm:scope/contractChanges-only/seedexact/assets/evidence/loghistory.
+[Report](../../checks/pa3/vinh/index-pa02-mock/report.md),lệnh/log trong đó.
+
+**NOT RUN:** Browser/UI/focusfix/video/slideshow/album/dialog/directroute/HTML/
+W3C/build mới; sourcefrontend không đổi. G11/sharedAdminchat/booking/payment/
+jobs/gallery/checkerfullindex M02/M03 chưa cósource, không nhận hai/ba gói đã
+tích hợp. Khôngchấmđiểm/ghiDone/bịaPO/quyếtđịnhđồngđội. Ba chức năng độc lập
+auth/catalogue/modeAPI đã kiểm; chưa nhận toàn ứng dụng khôngregressionUI.
+
+Vinh tựxemdiff2filemock/normalresponse/mapping, xácnhận không sửa schema và
+tựcommit Desktop: `feat(mock): serve PA02 catalogue presentation metadata`.
+Sau khi Vinh xác nhận SHA củamock và giao lượtfrontend mới chuyểnUI/focus,
+copyassettheocontract/credits và retest A–F; không sửa contract/mock để UI chạy.
+Giữ blockerCustomerG6 tênnhânsự/phòng/handlerM02. Dừng M2, không tự bướcfrontend.
+
+[Prompt](../../brief.md#pa3-m01-index-pa02-m2) ·
+[AI-LOG](../../AI-LOG.md#pa3-m01-index-pa02-m2).

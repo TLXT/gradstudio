@@ -121,10 +121,12 @@ license; [asset sources](client/public/shared/ASSET-SOURCES.md). Mock vẫn buil
 
 ## 7. Not done
 
-- INDEX-PA02-C1: Vinh yêu cầu giữ toàn bộ bố cục/tương tác indexPA02. Đã khảo
-  sát bản render360/768/1280 và bổ sung contractpresentation27ảnh/video/slides/
-  album; **chưa cập nhật mock/frontend**, vẫn còn initialfocusH1. Chờ commit
-  contract→mock→consumer theo [bảng đối chiếu/kế hoạch](docs/design/services-pa03.md).
+- INDEX-PA02-M2: contractpresentation đã commit tại61b508617b5d5102b662293050bfb77acaad2657.
+  Mock/seed nay trả27ảnh/video/3cặpPolaroid/3album theo đúngcontract; HTTP7ca +
+  unitnested1ca,checker9auth/2catalogue đạt. **Mock chưa commit; frontend chưa
+  chuyển UI**, vẫn còn initialfocusH1 và26assetcopy /shared/ cần làm ở lượtUI.
+  [Report mock](checks/pa3/vinh/index-pa02-mock/report.md). Dừng để Vinh commitmock
+  trướcconsumer theo [bảng đối chiếu/kế hoạch](docs/design/services-pa03.md).
   Ảnh/checks C1 chỉ là baseline trước sửa, không evidence UI đã chuyển xong.
 
 - G1 public catalogue đã đọc đủ studio/services/packages/extras/photos/reviews/process
