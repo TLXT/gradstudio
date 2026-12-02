@@ -1587,3 +1587,89 @@ Phản hồi làm rõ riêng (nguyên văn) lúc 2026-12-02T11:33:00.495+07:00; 
 </send_user_message_question_reply>
 
 ```
+
+
+<a id="pa3-m01-p06"></a>
+
+### 2026-12-02T12:00:36.019+07:00 — M01/P06 — Lê Thái Vinh — 24120157
+
+- HEAD trước sửa 590a36dda159b1d044461b479c3dafdae84c6f8e, Vinh_issue, status/diff/index sạch.
+- Timestamp từ bản ghi user message thật, UTC+7. Prompt nguyên văn toàn message.
+- SHA256 UTF-8 `b3d534d771a97f147614c9868e02244e0bcde835eab5e4af88e8b5c06c9f7ce1`.
+
+```text
+Tôi là Lê Thái Vinh, MSSV 24120157, phụ trách M01 / issue #25 PA03.\
+Repo D:\Downloads\pa\gradstudio. Chỉ thực hiện bước tôi giao trong message này.\
+Đọc AGENTS.md hiện hành và nguồn PA03 liên quan. Yêu cầu PA03 trực tiếp này\
+cho phép chuyển stack khỏi các giới hạn HTML tĩnh PA02; giữ lịch sử PA02.\
+\
+Trước khi sửa: đọc git status/diff và nêu mốc commit hiện tại; không ghi đè\
+thay đổi có sẵn. Không tự commit/push/merge/đổi nhánh/cấu hình Git.\
+Tôi sẽ thực hiện Git bằng GitHub Desktop. Không dựng lại lịch sử.\
+\
+Contract là nguồn duy nhất cho endpoint/schema/error. Ở bước frontend,\
+không sửa docs/api/ hoặc mock/. Thiếu endpoint thì báo rõ cho owner,\
+không tự đoán URL/body hoặc thay mock để UI chạy. Chỉ dùng relative /api.\
+Không hardcode dữ liệu nghiệp vụ trong component. Không thêm dependency\
+ngoài danh sách đã chốt nếu chưa hỏi. Không hotlink asset/CDN.\
+\
+Frontend: React/Vite/React Router, AuthContext + hook, một API client.\
+Mọi data screen và nested list có loading, error + Retry và empty.\
+Forms có label hiện rõ, client validation theo contract, field errors từ 400,\
+giữ nội dung khi lỗi, chống submit đôi. Bảo đảm semantic HTML, keyboard,\
+focus, 360/768/1280, không tràn ngang; kiểm HTML đã render.\
+\
+Không làm thay gói Nguyên/Tân. Source chung chỉ sửa theo ownership đã chốt.\
+Không tự chấm điểm, không bịa PASS/Rejected/ảnh/link review hay quyết định PO.\
+Với message gồm khối chung này và prompt bước P01–P13, tự thêm đúng một entry\
+vào root brief.md: chép nguyên văn toàn bộ message thực sự tôi gửi, gồm khối\
+chung và prompt bước sau khi thay placeholder; không tóm tắt hoặc ghi prompt\
+chưa gửi. Ghi người/MSSV/M01/mã bước/thời gian Việt Nam theo thông tin thật,\
+giữ các entry cũ và thứ tự. Nếu không xác định được nội dung hoặc thời gian thật,\
+báo tôi phần thiếu, không tự đoán. Thêm entry thật dưới ## PA#3\
+trong root AI-LOG.md, giữ PA02. Có người/MSSV/M01/thời gian Việt Nam;\
+Changed/Rejected/Checks phản ánh việc đã làm. Chưa chạy ghi NOT RUN.\
+Cuối lượt báo: file thay đổi, checks/lệnh và kết quả, giới hạn, việc tôi cần\
+tự kiểm/nhờ reviewer, tên commit đề nghị. Dừng ở cuối bước được giao.\
+\
+Nhóm cho phép Vinh tự quyết trước các interface/quy ước chưa được review\
+trong phạm vi mình điều phối, rồi gửi Nguyên/Tân review sau; không cần chờ\
+review từng bước. Ghi quyết định tạm thời, lý do, tác động và phần cần review\
+trong handoff/log; không nói đồng đội đã duyệt khi chưa có xác nhận thật.\
+Dùng contract đã commit làm mốc tạm thời; nếu endpoint/schema cần đổi,\
+ghi Changes và để tôi commit contract trước mock/consumer. Không tự sửa\
+contract/mock để ép frontend chạy, không sửa resource của Nguyên/Tân.\
+Nếu thiếu source/contract/handler của đồng đội, không giả có hoặc tự làm thay;\
+ghi NOT RUN và tiếp tục phần độc lập. Review, sửa lỗi và retest vẫn cần\
+hoàn tất trước nghiệm thu/merge/Done. Không tự commit/push/merge/đổi nhánh.\
+\
+Yêu cầu cụ thể của bước P06:\
+\
+Thực hiện Bước 06 G1: làm trang giới thiệu và danh mục dịch vụ công khai.\
+Làm trong client/src/features/catalogue/; không sửa docs/api/ hoặc mock/.\
+\
+1\. Tạo trang và phần mã cần dùng\
+Tạo routes.jsx để bàn giao các trang, api.js để gọi API, cùng các trang,\
+khối giao diện và CSS cần thiết theo bộ chuyển trang hiện có.\
+Người chưa đăng nhập vẫn xem được giới thiệu studio, dịch vụ, gói/giá,\
+dịch vụ thêm (extras), ảnh mẫu và đánh giá (reviews) từ API.\
+Không viết sẵn những danh sách/giá/đánh giá/ảnh nghiệp vụ trong component.\
+Thông tin ảnh lấy từ API; file ảnh/font nằm trong dự án hoặc bản build,\
+có nguồn và quyền dùng rõ.\
+\
+2\. Hiển thị đầy đủ khi tải, lỗi hoặc không có dữ liệu\
+Mọi phần tải dữ liệu đều có báo đang tải, lỗi kèm nút Thử lại và thông báo\
+khi danh sách rỗng; gồm cả extras, reviews, ảnh nằm trong dữ liệu một gói.\
+API trả rỗng thì không tự điền danh sách dự phòng vào JSX của giao diện.\
+\
+3\. Nối nút tư vấn với luồng khách hàng\
+Nút tư vấn/yêu cầu dùng liên kết của React Router tới trang khách phù hợp;\
+nếu cần đăng nhập thì đăng nhập xong quay lại trang đang muốn mở.\
+Không hứa giữ lịch trước khi cọc thành công và kiểm tra lại tài nguyên.\
+Không có nút đổi vai demo; chat không che nội dung ở 360px.\
+\
+4\. Kiểm và bàn giao\
+Kiểm normal/slow/error/empty và bố cục ở các chiều rộng đã quy định.\
+Xem log server để tránh gọi API lặp liên tục khi người dùng không thao tác.\
+Cập nhật bàn giao, nhật ký, bằng chứng kiểm tra thật rồi dừng.\
+```

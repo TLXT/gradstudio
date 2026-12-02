@@ -1,7 +1,7 @@
 # FRONTEND — GradStudio PA03
 
-P05 ngày 02/12/2026: client React/Vite/Router và mock auth/catalogue M01 đã chạy;
-G2 đã kiểm bằng 5 demo accounts/4 roles. Mốc trước P05: 4f35d1e, source P05 chưa commit.
+P06 ngày 02/12/2026: catalogue G1 công khai đã có đủ các phần dữ liệu API;
+G2 đã kiểm lại với 5 demo accounts/4 roles. Mốc trước P06: 590a36dd; source P06 chưa commit.
 M02 ở PR #28 đã đọc trong P03, chưa có ở checkout; chưa có contract/PR Tân.
 **Baseline/tích hợp ba gói CHƯA ĐỦ DỮ LIỆU**; không ghi đã được đồng đội duyệt.
 
@@ -67,7 +67,7 @@ client nhận user/role từ API, không từ URL hoặc token đã tách chuỗ
 
 | Browser route | Role | G | Endpoints | Seed / điều kiện |
 | --- | --- | --- | --- | --- |
-| / | Public, mọi role | Nền G1/P05 | GET /api/catalogue; /auth/me nếu có token lưu | catalogue seed; chưa full extras/photos/reviews |
+| / | Public, mọi role | G1/P06 | GET /api/catalogue; /auth/me nếu có token lưu | catalogue seed; đủ studio/services/packages/extras/photos/reviews/process |
 | /sign-in | Public | G2 | POST /api/auth/login; GET /api/auth/me khi khôi phục | 5 demo accounts; đã login thì về role home hoặc returnTo nội bộ |
 | /customer | customer | G2 home | GET /api/auth/me khi restore | customer-linh; sau login, chưa chat/booking |
 | /admin | admin | G2 home | GET /api/auth/me khi restore | admin-thao; chưa gắn feature M02 |
@@ -115,8 +115,9 @@ license; [asset sources](client/public/shared/ASSET-SOURCES.md). Mock vẫn buil
 
 ## 7. Not done
 
-- G1 hiện chỉ catalogue nền services/packages/hero; extras/reviews/album/luồng
-  giới thiệu hoàn chỉnh chưa làm trong P05. Customer G3/G6 chưa thực hiện.
+- G1 public catalogue đã đọc đủ studio/services/packages/extras/photos/reviews/process
+  từ API. CTA /customer qua sign-in/returnTo hoạt động; Customer G3/G6 chưa có.
+  Không tự dựng video/album nhiều trang PA02 vì contract chưa có metadata đó.
 - Home G2 của admin/staff/superadmin chỉ có thông tin user + navigation thật;
   các feature M02/M03/G4–G11 chưa source local, không dựng thay đồng đội.
 - Full API/checker toàn index và shared-state xuyên ba gói: NOT RUN. Giữ findings
@@ -125,6 +126,9 @@ license; [asset sources](client/public/shared/ASSET-SOURCES.md). Mock vẫn buil
 - P05 đã kiểm build, unit10/10, browser10/10 gồm modes/restart/Retry, matrix
   360/768/1280, keyboard/labels/no overflow và W3C 8 rendered screens 0 errors/
   0 warnings. Chi tiết và các fixture intercept ở [report](checks/pa3/vinh/p05-report.md).
+- P06: unit5/5, G2 regression10/10, build exit0, browser8nhóm đạt, 12 phép đo
+  normal/slow/error/empty tại360/768/1280; nested-empty/image-error fixture được tách rõ;
+  W3C4rendered states0errors/0warnings. [Report P06](checks/pa3/vinh/p06-report.md).
 - Native browser zoom 200%, screen reader, browser khác Chrome: NOT RUN.
   Chưa xác nhận review Nguyên/Tân, chưa merge hoặc chốt điểm/Done issue.
 

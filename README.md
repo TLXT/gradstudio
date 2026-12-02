@@ -1,10 +1,10 @@
 # GradStudio — PA03 và bản PA02
 
-## PA03 — React app P05 và mock M01
+## PA03 — G1 catalogue P06, G2 và mock M01
 
-P05 đã có client React/Vite/React Router, đăng nhập G2 và home theo bốn role;
-public catalogue mới có nền services/packages, chưa hoàn thành G1/G3/G6 hoặc
-tích hợp Nguyên/Tân. Node >=22.12 (đã dùng 24.14.1/24.22.1); không mở client bằng file://.
+P06 đã có G1 công khai: studio/services/packages/extras/photos/reviews từ API,
+loading/error Retry/empty cả nested lists. P05 G2/login/home bốn roles được giữ;
+chat G3/CustomerG6 và feature Nguyên/Tân chưa tích hợp. Node >=22.12 (đã dùng 24.14.1/24.22.1); không mở client bằng file://.
 
 Terminal 1, từ repo root:
 
@@ -34,6 +34,9 @@ http://localhost:3001. Mock mặc định normal, port 3001; modes/restart theo
 Tài khoản/route thực và giới hạn: [FRONTEND](FRONTEND.md). Check G2:
 `npm --prefix client test`; [báo cáo P05](checks/pa3/vinh/p05-report.md) ghi commands,
 runtime, 4 modes, browser/widths, W3C rendered HTML và phần NOT RUN.
+G1 checks/evidence: [báo cáo P06](checks/pa3/vinh/p06-report.md),
+[handoff P06](docs/handoffs/vinh.md#pa3-m01-p06). CTA tư vấn hiện mở /customer thật,
+qua đăng nhập rồi quay lại; chat/gửi request chưa sẵn sàng.
 Dependencies Vinh đã cho phép được khóa trong client/package.json/package-lock.json;
 không cài thêm framework/form/icon library.
 

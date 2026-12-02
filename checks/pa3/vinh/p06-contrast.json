@@ -1,0 +1,20 @@
+[
+  {
+    "selector": ".catalogue-price",
+    "color": "rgb(122, 55, 52)",
+    "background": "rgb(255, 252, 245)",
+    "contrast": 8.456374877136055
+  },
+  {
+    "selector": ".catalogue-credit",
+    "color": "rgb(98, 101, 91)",
+    "background": "rgb(255, 252, 245)",
+    "contrast": 5.802779211741445
+  },
+  {
+    "selector": ".catalogue-service-type",
+    "color": "rgb(122, 55, 52)",
+    "background": "rgb(255, 252, 245)",
+    "contrast": 8.456374877136055
+  }
+]

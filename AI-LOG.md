@@ -1041,3 +1041,36 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Review:** Reviewer nội bộ xác nhận P2 fixed, không finding hệ quả khác trong
   phần sửa; không phải Nguyên/Tân duyệt. Chưa commit/push/merge/đổi nhánh/config Git.
   [Bàn giao](docs/handoffs/vinh.md#pa3-m01-p05), dừng P05.
+
+
+<a id="pa3-m01-p06"></a>
+
+### 2026-12-02T12:00:36.019+07:00 — M01/P06 — Lê Thái Vinh — 24120157
+
+- **Tool:** Codex/PowerShell/Git chỉ đọc; Node/Vite/React theo deps P05; Python
+  stdlib, Playwright/Chrome có sẵn, W3C Nu và web đọc nguồn ảnh/Pexels License.
+  Skills brainstorming/writing-plans/executing-plans/TDD/systematic-debugging/
+  requesting-code-review/verification-before-completion; reviewer agent read-only.
+- **Asked:** [Toàn message P06 nguyên văn](brief.md#pa3-m01-p06), G1 public trong
+  catalogue feature, states/nested empties/CTA/local assets/checks; không đổi API/mock.
+- **Kept:** HEAD 590a36dda159b1d044461b479c3dafdae84c6f8e, history PA02/P01–P05, contract/mock/package/lock/shared
+  source giữ nguyên; catalogueRoutes / và API client/AuthContext P05 được dùng lại.
+- **Changed:** Catalogue page/API + model/sections/cards/gallery/reviews/process/CSS;
+  một aggregate request, abort/Retry guard; nested empty/image error Retry. Hai ảnh
+  local/credits và dist; README/FRONTEND/handoff/log/evidence. Quyết định tạm relation
+  serviceId→ảnh gói, CTA/customer bridge và tác động được ghi handoff.
+- **Rejected:** Không có thay đổi bị đồng đội từ chối được ghi nhận. Không triển
+  khai video/album có data hardcode, endpoint tự đoán, fake chat/peer feature hoặc
+  tự chấm/ghi baseline được duyệt. Không lấy fixture response làm HTTP mock gốc.
+- **Checks:** RED missing model trước source, unit5/5; G2 regression10/10; build
+  exit0. Browser8nhóm/12 modes/widths checks, 27 mockrequests thật, normal/slow/
+  error/empty, Retry không reload/no spam, nested-empty/imageabort/malformed
+  fixtures tách rõ. CTA sign-in/returnTo/Forbidden/5accounts. Đo contrast computed
+  >=4.5. Matcher exact accessible-name timeout được sửa whitespace regex, giữ lượt
+  lỗi; không đổi UI để ép test. Nu lần đầu1error ARIA trên p review; sửa thành
+  text, build/browser/Nu lại đạt4states0errors/0warnings. Static8nhóm đạt, hash56file
+  trong p06-manifest.json; prompt4399ký tự nguyên văn, history/HEAD/index/contract/
+  mock/deps/shared source không đổi, diff check exit0. Chưa G3/ba gói/fullchecker/
+  nativezoom200/AT/otherbrowsers.
+- **Review:** Agent đọc source/chạy unit5/5 không finding actionable, không chạy
+  browser/Nu hay duyệt thay đồng đội. Người dùng tự Git; dừng P06.

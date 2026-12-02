@@ -1,0 +1,8 @@
+PASS Public normal: đầy đủ G1 từ API, dev/preview, một GET catalogue khi không thao tác
+PASS Normal 360/768/1280: responsive/semantic/keyboard, assets local và ảnh đúng metadata
+PASS CTA consultation signed out → login → customer; wrong-role → Forbidden; G2 năm tài khoản
+PASS Slow: loading từng section, không polling/spam GET
+PASS Error: tất cả sections có Retry; restart normal Retry không reload, double click coalesced
+PASS Empty mode: object studio còn, toàn bộ lists rỗng không fallback; mọi width
+PASS Nested-empty response fixture: packages/features/included extras/photos và các top lists
+PASS Image error + Retry fixture và malformed API fixture không crash/hotlink

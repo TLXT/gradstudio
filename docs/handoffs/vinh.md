@@ -692,3 +692,82 @@ theo phản hồi thật; [package](../../client/package.json)/lock giữ versio
 
 [Prompt](../../brief.md#pa3-m01-p05) · [AI-LOG](../../AI-LOG.md#pa3-m01-p05) ·
 [Report](../../checks/pa3/vinh/p05-report.md). Dừng P05.
+
+
+<a id="pa3-m01-p06"></a>
+
+## P06 — G1 catalogue công khai
+
+Vinh/24120157/M01, prompt 2026-12-02T12:00:36.019+07:00. Trước sửa HEAD `590a36dda159b1d044461b479c3dafdae84c6f8e`, Vinh_issue,
+status/diff/index sạch. Không thao tác Git, contract/mock/deps/shared code không sửa.
+
+### File và interface thực tế
+
+- `client/src/features/catalogue/CatalogueDetails.jsx`
+- `client/src/features/catalogue/CataloguePage.jsx`
+- `client/src/features/catalogue/CatalogueSection.jsx`
+- `client/src/features/catalogue/ReferencePhoto.jsx`
+- `client/src/features/catalogue/ServiceCards.jsx`
+- `client/src/features/catalogue/api.js`
+- `client/src/features/catalogue/catalogue.css`
+- `client/src/features/catalogue/model.js`
+- `client/src/features/catalogue/routes.jsx`
+
+- CataloguePage/api.js sửa để đọc aggregate một lần, abort khi unmount, Retry
+  coalesce; getCatalogue(signal) → validateCatalogue từ model.js. Export routes.jsx
+  catalogueRoutes root / giữ nguyên, không đăng ký trang giả.
+- model.js mới: validateCatalogue(data), localPhotoPath, formatPrice,
+  photosForService(photos,serviceId), includedExtras(package,extras). Không dữ liệu seed.
+- CatalogueSection(id,title,result,onRetry,children) dùng states chung P05;
+  ServiceCards(data), CatalogueDetails exports ProcessSteps/Extras/PhotoGallery/Reviews;
+  ReferencePhoto(photo,credits,eager) có loading/error/image Retry. CSS scope catalogue-g1.
+- Copy nguyên byte assets/images/pexels-5905436.webp và pexels-16495457.webp tới
+  client/public/shared/catalogue/, cập nhật shared/ASSET-SOURCES.md, build dist mới.
+- README/FRONTEND hiện hành, handoff này và brief/AI-LOG append entry. Không sửa
+  AGENTS/DESIGN/PA02, package/lock, shared auth/router/API client/CSS hoặc resource peer.
+- Checks mới p06-plan/core.test/browser/validate/report/review và outputs thật
+  (TAP, stdout, JSON, log, HTML, PNG, manifest/verify). Xem report để tái hiện.
+
+### Route / role / G / endpoint / seed
+
+| Route | Role/G | API | Data / after-step |
+| --- | --- | --- | --- |
+| / | Public/mọi role, G1 | GET /api/catalogue | studio/services/packages/extras/photos/reviews/process từ response; không cần login |
+| /customer (CTA) | customer, G2 bridge trước G3 | Login /auth/login, restore /auth/me ở guard P05 | customer-linh qua API; chưa chat/request source |
+
+Không payload/body/query API mới. Giá/IDs/photoQuota/null và fieldErrors theo
+contract commit trước consumer. API helper chỉ relative /api, không sửa contract/mock.
+Shared request state nuôi từng section, không mỗi section thêm một fetch/poll.
+
+### Quyết định tạm / tác động / cần review sau
+
+- Một aggregate request và Retry chung: mọi section dùng loading/error/empty
+  riêng, không spam; peer UI không tạo API client thứ hai.
+- Ảnh package dùng relation photos.serviceId với nhãn đúng dịch vụ; contract
+  không có package.photos. Muốn bộ ảnh riêng gói/video/album nhiều trang thì owner
+  cần đặc tả/commit API trong lượt riêng trước consumer; không nhập data PA02 vào JSX.
+- CTA /customer là route thật, guard hiện có bảo vệ/returnTo/Forbidden; chat chưa
+  sẵn sàng được ghi rõ trên màn. P07 mới nối G3 khi có source/contract owner thật.
+- Extra đã gồm resolve IDs từ API, không tính lại tiền; price/duration/quota null
+  ghi chưa có, không hiểu0/vô hạn. Reviews isDemo được ghi minh họa.
+- Hai ảnh thêm là bản local PA02 cùng credit/API, ba trang nguồn/Pexels License
+  đã đọc; không ảnh người. Vinh quyết trước theo ủy quyền, Nguyên/Tân review mapping/
+  metadata/CTA sau; không ghi đã đồng ý hoặc baseline ba gói.
+
+### Checks và bàn giao
+
+Unit5/5, G2 regression10/10, build exit0, browser8nhóm/12 phép đo modes/widths,
+27 mockrequests; 4rendered states W3C0errors/0warnings. Nested-empty/imageerror/
+malformed fixture tách rõ; xem [report](../../checks/pa3/vinh/p06-report.md) và hashes.
+Static8nhóm đạt; p06-manifest.json hash56file source/build/tool. Prompt4399ký tự
+nguyên văn, lịch sử/HEAD/index/contract/mock/deps/shared source giữ nguyên; diff check exit0.
+Reviewer nội bộ không finding actionable; Nu có1error ARIA đã sửa/retest; giữ cả
+evidence lỗi thật. Không tự chấm hoặc lấy review agent làm review Nguyên/Tân.
+
+NOT RUN: G3/CustomerG6/M02/M03/fullchecker/nativezoom200/AT/otherbrowsers. Giữ
+scope thiếu source; không nhận task #25 Done hoặc ba gói tích hợp. Người dùng tự
+đọc diff/thử UI và gửi Nguyên/Tân review các điểm trên; không phải chờ từng bước độc lập.
+Commit đề nghị `feat(catalogue): implement public studio and service catalogue`.
+Dừng P06, không commit/push/merge/đổi nhánh/config Git.
+
+[Prompt](../../brief.md#pa3-m01-p06) · [AI-LOG](../../AI-LOG.md#pa3-m01-p06).

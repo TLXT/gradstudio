@@ -1,0 +1,17 @@
+
+> gradstudio-pa03@0.1.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 45 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     0.46 kB │ gzip:   0.32 kB
+dist/assets/BeVietnamPro-Regular-DxE1rDs9.ttf     132.94 kB
+dist/assets/BeVietnamPro-SemiBold-DEWu8_st.ttf    136.73 kB
+dist/assets/Merriweather-Variable-DEkX4lp-.ttf  4,628.08 kB
+dist/assets/index-BYdq9539.css                     14.64 kB │ gzip:   3.55 kB
+dist/assets/index-B7sQ_ShC.js                     337.47 kB │ gzip: 106.17 kB
+
+✓ built in 167ms
