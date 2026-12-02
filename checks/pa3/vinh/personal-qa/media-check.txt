@@ -1,0 +1,6 @@
+PASS LIVE media currentTime advances with visible viewport
+PASS LIVE userpause survives out/in; media time stops
+PASS LIVE existing image-link activation without scroll: dialog pauses video, close resumes
+PASS LIVE viewport out pauses; viewport in resumes when user did not pause
+PASS BROWSER_EMULATED_MEDIA reduced motion uses poster, no video src
+PASS BROWSER_MEDIA_FAULT mp4 aborted then Retry releases fault and real playback recovers

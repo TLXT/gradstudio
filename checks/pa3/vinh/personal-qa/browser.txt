@@ -1,0 +1,9 @@
+PASS LIVE initial/F5 no hero focus; skip link/hash/keyboard route focus
+PASS LIVE PA02/PA03 comparisons360/768/1024/1280, header hero slideshow cards shelf footer chat
+PASS LIVE slideshow pair/thumbnail/keyboard/note flip Escape and correct album link
+PASS LIVE each album/spread at4widths stable dimensions, limits, dialog Escape and cover focus
+PASS LIVE real WAAPI cover/leaf forward/back mobileX desktopY; rapid cover selection ends at last
+PASS LIVE video viewport/user pause/tab/dialog/reduced motion; media blocked/error are isolated browser fault cases
+PASS LIVE normal/slow/error/empty16width measurements; Retry after restart normal has one GET and no polling
+PASS LIVE5accounts/4roles/login/logout/F5/Back/protected-return/Forbidden, shared routes still work
+PASS LIVE guest CTA retains API package through sign-in to inline chat;404 preserves draft and direct routes

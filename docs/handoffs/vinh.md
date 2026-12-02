@@ -1201,3 +1201,96 @@ Quyết định tạm Vinh điều phối: shell `/` riêng để đúng vị tr
 Vinh cần xem ảnh/animation/keyboards trực tiếp, tự upload DOM W3C và kiểm tab thật/zoom200%; gửi Nguyên review layout/focus và exports chat, nhờ bổ sung handler/metadata G6, Tân review tác động shell/route integration sau. Agent review chỉ là công cụ,2P2 đã sửa và retest. Tên commit đề nghị `feat(catalogue): preserve PA02 service layout and interactions`. Không tự commit/push/merge/đổi nhánh; dừng sau F3.
 
 [Prompt](../../brief.md#pa3-m01-index-pa02-f3) · [AI-LOG](../../AI-LOG.md#pa3-m01-index-pa02-f3).
+
+
+<a id="pa3-m01-personal-qa"></a>
+
+## M01-PERSONAL-QA — tự kiểm và hồ sơ cá nhân — 02/12/2026
+
+Lê Thái Vinh —24120157—M01/#25. Message thật 2026-12-02T15:08:36.757+07:00. HEAD ban đầu
+`9d032158310f2dbe1c7c8e3d3cc3647f0b47ce19`; working tree/staging sạch. Đây là
+commit chuyển UI đã có sau contract61b5086/mock10a6f1a; checkpoint F3 bên trên
+là lịch sử trước khi Vinh commit. Không Git ghi/review chéo/làm resource peer.
+
+### File và điểm nối thay đổi thực tế
+
+| File | Nội dung / trách nhiệm |
+| --- | --- |
+| FRONTEND.md | Cập nhật commit UI đã có, checkpoint tự kiểm và NOT RUN hiện tại; giữ7mục và tài khoản/route/schema cũ. |
+| docs/handoffs/vinh.md | Append lượt này, blockerG6, self-assessment contributions và manual steps; giữ mọi nội dung cũ. |
+| brief.md | Append đúng một message6075ký tự nguyên văn, timestamp session thật. |
+| AI-LOG.md | Entry dưới PA#3 theo Asked/Kept/Changed/Rejected/Checks thật. |
+| checks/pa3/vinh/personal-qa/initial-state.json | Snapshot897file, HEAD/branch/status và staged/unstaged diff sạch. |
+| checks/pa3/vinh/personal-qa/plan.md | Checklist thực hiện tự kiểm, không kế hoạch review chéo. |
+| checks/pa3/vinh/personal-qa/browser-utils.mjs | Owned mock/preview PORT0, Chrome ngoài repo, thu request/errors; không thay tool cũ. |
+| checks/pa3/vinh/personal-qa/browser.mjs, extended.mjs | Tự kiểm current build: browser/API thật và các fixtures được đánh dấu. |
+| checks/pa3/vinh/personal-qa/capture-dom.mjs | Capture19màn/trạng thái; tên file/route/role/mode/scope/hash/DOM cũ trong dom-index.json. |
+| checks/pa3/vinh/personal-qa/validate.py | Gửi rendered DOM tới W3C; lỗi dịch vụ dừng tiếp và giữ errors/warnings chưa xác định. |
+| checks/pa3/vinh/personal-qa/native-browser-probe.mjs, native-controls-probe.mjs | Thử native tab/zoom, ghi số đo/lỗi thật; chưa coi là đạt. |
+| checks/pa3/vinh/personal-qa/media-check.mjs | Kiểm currentTime thật/pause/viewport/dialog/reduced/video-errorRetry. |
+| checks/pa3/vinh/personal-qa/write-docs.py, static-check.py | Ghi một entry thật và kiểm scope/hash/log history/Git chỉ đọc. |
+| checks/pa3/vinh/personal-qa/report.md, checklist.md | Báo cáo, commands, từng DOM errors/warnings/status và cách tự kiểm còn lại. |
+| checks/pa3/vinh/personal-qa/*.json/*.tap/*.txt/*.log/*.html/*.png | Từng tên/action/hash trong manifest.json; evidence hiện tại, không thay evidence cũ. |
+
+Không sửa frontend source/dist/deps/config, docs/api/, mock/, source PA02 hoặc
+SELF_ASSESSMENT_REPORT.md. Không exports/props/endpoints/dependency mới. Routes
+và API M01 giữ như F3: `/`G1 public, `/sign-in`G2, role homes, Forbidden/NotFound,
+`/customer/chat` và detail; inline package/conversation query/#chat vẫn giữ.
+
+### Customer G6 và nguồn thực tế
+
+Checkout hiện chỉ docs/api/01-auth.md/02-catalogue.md/README và mock handler
+auth/catalogue. Gitref có sẵn `origin/feature/Nguyen_Issue` tại
+`ad1405a4a3bd8a994aa6198415a6468e9e88a2da` được đọc riêng interface Customer:
+docs/api/03-chat.md:46 có schedule.makeup.staffId và schedule.shoot.staffId/
+roomId/startsAt/endsAt, chưa field tên hiển thị. mock/handlers/chat.mjs trả
+activeProposal/messages chứa schedule, không enrich tên. File/dòng/hash đã đọc
+trong [g6-source-check.json](../../checks/pa3/vinh/personal-qa/g6-source-check.json).
+Không fetch/merge/review toàn gói Nguyên hoặc đọc/chấm phần Tân.
+
+Thiếu local03-chat/handler/seed khiến GET `/api/conversations/conv-linh-01`
+trả404 thật. POST `/api/conversations/conv-linh-01/proposals/{proposalId}/decision`
+chưa có handler tương ứng local; nhận xét APIownership/accept/decline thật
+**NOT RUN**. Không suy tên từ userstore/IDs hoặc dùng local cờ mở booking.
+Nguyên cần bổ sung tên hiển thị staff/phòng vào contract Customer (tên trường
+do owner chốt), commit rồi bàn giao handler/seed và hướng dẫn proposal hợp lệ;
+Vinh mới viết consumer/retest. UI hiện tại giữ hiển thị ID trung thực và lời
+giải thích thiếu tên.19DOM bao gồm3proposal UI fixtures, không nghiệm thu HTTP.
+
+### Kết quả và phần đóng góp self-assessment để Tân tổng hợp
+
+Build exit0, unit30/30, browser9nhóm/76measurements tại4widths và36bookstates;
+extended6nhóm; media6ca.19DOM capture mới =16trạng thái API hiện có +3fixture;
+W3C19mục NOT RUN do429 request đầu, counts chưa xác định. Native tab/zoom200%
+NOT RUN vì phép thử không chứng minh được thay đổi thật; manual steps ở report.
+Không có lỗi source M01 mới tái hiện cần sửa trong phạm vi các check đã chạy.
+
+| Tiêu chí liên quan | File / route thực tế | Evidence thật và giới hạn |
+| --- | --- | --- |
+| G1 catalogue công khai, business data API | CataloguePage/ServiceCards/catalogue services; `/` | browser-results9nhóm/4mode, http-browser.log, 4widthscreens; unit validation. Không dùng empty fallback. |
+| G2/auth/role/router | AuthContext/session/API client/RequireAuth/useRouteFocus; signin/5account4role homes/Forbidden/NotFound | BrowserG2/F5/Back/logout/returnTo, DOM từnghome/signin/guards; unit auth/API. |
+| G3 frontend forms/chat | ChatPage/OpeningForms/MessageComposer/InlineCustomerChat; customer/chat và #chat | API thật404+draft; UI fixture tạo/message dùng source chung. Backend/two-sided NOT RUN. |
+| CustomerG6 | ProposalDecision/ProposalSummary/proposals.js; detail hội thoại |3DOM fixture pending/accepted/declined, extended fixture response. Names/ownership/accept-decline HTTP thật NOT RUN; không nhận hoàn thành G6 từ fixture. |
+| Semantic/rendered HTML | main screens ở dom-index19docs | BasicDOM1h1/main/langvi/no duplicateID/overflow; Nu NOT RUN429, không nhận0errors. |
+| Responsive/keyboard/states |4width360/768/1024/1280, sharedfocus/album/dialog/video |76measurements, keyboard/skip/hash/formerror/dialog/Escape; media6ca. Native zoom/tab vẫn NOT RUN. |
+| Contract trước consumer, mock M01/state | docs/api01/02, mockauth/catalogue/core; commit61b5086→10a6f1a→9d03215 | Commit/initial-state và các reportM2/F3; lượt này không sửa contract/mock hoặc nhận fullAPI tích hợp. |
+| Process/log/evidence | brief/AI-LOG/handoff/checks | Một prompt6075ký tự thật/timestampVN/prefix giữ nguyên, manifest/checklist/report. Không điểm/PO/peerapproval tự tạo. |
+
+Đây là nội dung đóng góp có evidence, không điểm tự chấm. Không sửa báo cáo
+tổng hợp của Tân. Người tổng hợp chỉ nhận các tiêu chí đủ bằng chứng và đối
+chiếu rubric; phần NOT RUN/blocker giữ nguyên tình trạng.
+
+### Quyết định tạm, việc Vinh tự kiểm và kết thúc
+
+Vinh tiếp tục dùng current source đã commit; không thay thiết kế/schema chỉ vì
+checker429 hoặc native control không đo được. Tác động lượt này là hồ sơ và
+evidence mới, không thay feature/interface chung. Mọi kiểm qua Playwright ghi
+automation; xem ảnh ghi đọc ảnh, không gọi là Vinh đã kiểm thủ công.
+
+Vinh cần chạy native200%/tab thật và Nu theo [report/checklist](../../checks/pa3/vinh/personal-qa/report.md),
+bổ sung kết quả thật khi có. Review/integration của nhóm ở lượt riêng, không
+thực hiện trong lượt này; không nhận issueDone/baseline3gói/peerapproval.
+Commit đề nghị: `test(m01): record personal QA and rendered HTML evidence`.
+Dừng sau công việc khả thi; không Git mutation.
+
+[Prompt](../../brief.md#pa3-m01-personal-qa) · [AI-LOG](../../AI-LOG.md#pa3-m01-personal-qa).

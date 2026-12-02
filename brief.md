@@ -2220,3 +2220,145 @@ Cuối lượt báo file thay đổi, checks/kết quả, phần UI đã chuyể
 thiếu, blocker, việc tôi tự kiểm và tên commit đề nghị. Dừng sau frontend.
 
 ```
+
+
+<a id="pa3-m01-personal-qa"></a>
+
+### M01-PERSONAL-QA — Lê Thái Vinh — 24120157 — M01 / #25
+
+Thời gian message thực tế: 2026-12-02T15:08:36.757+07:00 (Việt Nam, UTC+07:00), lấy từ session event.
+HEAD trước sửa `9d032158310f2dbe1c7c8e3d3cc3647f0b47ce19`; status/staged/unstaged sạch.
+
+```text
+Tôi là Lê Thái Vinh — 24120157 — M01 / issue #25 PA03.\
+Repo: D:\Downloads\pa\gradstudio.\
+\
+Hãy hoàn thiện phần công việc cá nhân còn lại của tôi: kiểm HTML đã render,\
+tự kiểm giao diện trên trình duyệt thật, xử lý phần Customer G6 nếu đã đủ\
+contract/API, và cập nhật hồ sơ cá nhân.\
+\
+Không thực hiện review chéo hay làm thay phần của Nguyên/Tân.\
+\
+\## Quy tắc trước khi thực hiện\
+\
+\- Đọc AGENTS.md hiện hành, README.md, FRONTEND.md, docs/handoffs/vinh.md,\
+&#x20; contract liên quan và báo cáo:\
+\
+&#x20; checks/pa3/vinh/index-pa02-frontend/report.md\
+\
+\- Đọc git status, staged/unstaged diff và ghi HEAD trước khi sửa.\
+&#x20; Không ghi đè thay đổi có sẵn. Ghi rõ nếu phát hiện thay đổi chưa commit\
+&#x20; liên quan đến các file cần sửa.\
+\
+\- Không tự commit, push, merge, đổi nhánh hoặc sửa cấu hình Git.\
+&#x20; Tôi sẽ thực hiện Git bằng GitHub Desktop.\
+\
+\- Dùng contract đã commit làm nguồn cho endpoint/schema/error.\
+&#x20; Frontend chỉ gọi relative /api. Không sửa docs/api/ hoặc mock/ để ép\
+&#x20; frontend chạy; không sửa resource của Nguyên/Tân.\
+\
+\- Không thêm dependency khi chưa được tôi đồng ý. Không dùng dữ liệu\
+&#x20; nghiệp vụ hardcode, asset/CDN bên ngoài hoặc tạo bằng chứng giả.\
+\
+\- Nhóm cho phép Vinh tự quyết trước các lựa chọn thuộc phạm vi mình điều phối,\
+&#x20; sau đó gửi nhóm review. Ghi rõ quyết định tạm và tác động trong handoff;\
+&#x20; không ghi đồng đội đã duyệt khi chưa có xác nhận thật.\
+\
+\## 1. Kiểm HTML đã render bằng W3C Nu\
+\
+\- Dùng bản build/preview hiện tại và mock phù hợp để lấy HTML sau khi React\
+&#x20; render. Đối chiếu các DOM đã lưu ở lượt trước; nếu source đã thay đổi thì\
+&#x20; tạo lại DOM từ bản hiện tại.\
+\
+\- Kiểm các màn/trạng thái thuộc phần tôi có thể tái hiện: trang dịch vụ,\
+&#x20; đăng nhập, các trang home theo role, Forbidden/NotFound, album mở, dialog,\
+&#x20; trạng thái lỗi/rỗng và Customer chat nếu có thể mở được.\
+\
+\- Phân biệt rõ DOM dùng API thật và DOM dùng fixture. Không dùng riêng\
+&#x20; client/dist/index.html làm bằng chứng cho HTML của các màn đã render.\
+\
+\- Ghi số errors, warnings, cách tái hiện và đường dẫn evidence cho từng màn.\
+&#x20; Nếu gặp HTTP 429 hoặc không truy cập được W3C, lưu lỗi thật, ghi NOT RUN\
+&#x20; cho phần chưa kiểm và tiếp tục công việc độc lập. Không ghi 0 errors khi\
+&#x20; checker chưa trả kết quả.\
+\
+\- Nếu phát hiện lỗi HTML thuộc phần tôi, sửa đúng phạm vi, build lại và kiểm\
+&#x20; lại các màn bị ảnh hưởng. Không sửa contract/mock để xử lý lỗi giao diện.\
+\
+\## 2. Tự kiểm giao diện trên trình duyệt thật\
+\
+Dùng ứng dụng chạy thật với API/mock hiện có. Lưu checklist, kết quả và\
+ảnh hoặc log thực tế vào checks/pa3/vinh/; phân biệt kiểm thủ công,\
+browser automation và fixture.\
+\
+Kiểm ít nhất:\
+\
+\- Trang dịch vụ tại 360, 768, 1024 và 1280 px; zoom 200%, không tràn ngang\
+&#x20; hoặc che mất nội dung/điều khiển.\
+\- Video: phát/tạm dừng, cuộn ra/vào viewport, chuyển sang tab khác rồi quay\
+&#x20; lại, mở dialog ảnh, reduced motion và lỗi video. Lựa chọn tạm dừng của\
+&#x20; người dùng phải được giữ.\
+\- Bàn phím và focus: mở trang/F5 không tự focus hero; Tab tới skip link,\
+&#x20; menu, CTA, form và điều khiển; chuyển route/hash; dialog/Escape/trả focus;\
+&#x20; lật ghi chú, mở/đóng album; lỗi form đưa focus hợp lý.\
+\- Album: chọn nhanh nhiều bìa, mở/đóng, trang trước/sau, giới hạn đầu/cuối,\
+&#x20; hướng lật mobile/desktop và reduced motion.\
+\- Kiểm lại đăng nhập/đăng xuất, F5/Back và route liên quan nếu sửa layout,\
+&#x20; auth hoặc focus dùng chung.\
+\
+Nếu môi trường không cho kiểm một hành vi thật, ghi NOT RUN và hướng dẫn\
+cụ thể để tôi tự kiểm. Không coi sự kiện giả lập là kiểm tab ẩn thật.\
+Sửa lỗi thuộc phạm vi tôi và chạy lại các kiểm tra liên quan.\
+\
+\## 3. Customer G6: tên nhân viên và phòng từ API\
+\
+\- Kiểm tra checkout hiện tại và nguồn thực tế được cung cấp trong repo để\
+&#x20; xác định Nguyên đã bổ sung contract/API/handler liên quan hay chưa.\
+&#x20; Ghi đường dẫn và SHA commit thực tế đã đọc.\
+\
+\- Nếu contract và dữ liệu API đã có tên nhân viên/phòng, đã commit trước\
+&#x20; consumer và đủ rõ: cập nhật frontend Customer G6 để hiển thị tên từ API;\
+&#x20; kiểm các trạng thái loading/error + Retry/empty phù hợp, quyền truy cập,\
+&#x20; phản hồi đồng ý/từ chối và regression chat liên quan.\
+\
+\- Nếu chưa đủ contract, dữ liệu hoặc handler: ghi rõ trường/endpoint đang\
+&#x20; thiếu, người phụ trách và phần NOT RUN. Không tự suy từ ID thành\
+&#x20; Mai/Tuấn/Phòng B, không tự thêm schema hoặc làm backend thay Nguyên.\
+&#x20; Tiếp tục các phần độc lập còn lại.\
+\
+\- Kiểm bằng fixture chỉ được ghi là kiểm UI bằng fixture. Chỉ nhận luồng API\
+&#x20; thật đã chạy khi thực sự gửi/nhận qua handler tương ứng.\
+\
+\## 4. Hồ sơ và bàn giao cá nhân\
+\
+\- Cập nhật docs/handoffs/vinh.md, FRONTEND.md khi có thay đổi liên quan và\
+&#x20; checks/pa3/vinh/ với file đã sửa, cách chạy, kết quả thật, evidence,\
+&#x20; blocker và phần chưa làm.\
+\
+\- Ghi phần đóng góp của tôi cho self-assessment trong handoff: tiêu chí,\
+&#x20; file/route và evidence thực tế để Tân tổng hợp. Không tự chấm điểm hoặc\
+&#x20; sửa báo cáo tổng hợp thay Tân nếu chưa được giao.\
+\
+\- Thêm đúng một entry vào root brief.md, chép nguyên văn toàn bộ message\
+&#x20; thực sự tôi gửi; ghi người, MSSV, M01, mã bước và thời gian Việt Nam thật.\
+&#x20; Thêm entry tương ứng dưới ## PA#3 trong root AI-LOG.md, gồm công cụ đã dùng,\
+&#x20; Asked/Kept/Changed/Rejected/Checks theo thực tế. Giữ nguyên log PA02 và\
+&#x20; các entry cũ. Nếu không xác định được nguyên văn hoặc thời gian thật,\
+&#x20; báo phần thiếu, không tự đoán.\
+\
+\- Không ghi PASS cho phép thử chưa chạy, không bịa review, quyết định PO,\
+&#x20; ảnh, link hoặc điểm.\
+\
+\## Cuối lượt\
+\
+Báo ngắn gọn:\
+\
+1\. HEAD ban đầu và file thực sự thay đổi.\
+2\. Các kiểm tra đã chạy, kết quả và link evidence.\
+3\. Các mục NOT RUN, lý do và việc tôi cần tự kiểm.\
+4\. Trạng thái Customer G6: đã làm được gì, còn phụ thuộc gì.\
+5\. Tên commit đề nghị cho các thay đổi của lượt này.\
+\
+Dừng sau khi hoàn thành phần có thể thực hiện; không tự thao tác Git.
+
+```

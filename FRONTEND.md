@@ -1,5 +1,7 @@
 # FRONTEND — GradStudio PA03
 
+M01-PERSONAL-QA02/12/2026: UI đã commit tại `9d032158310f2dbe1c7c8e3d3cc3647f0b47ce19`. Tự kiểm build/unit/browser và capture19DOM hiện tại, phân rõ16trạng thái API hiện có/3proposalfixtures. Nu vẫn429; native zoom200%/tab-hidden chưa xác minh. CustomerG6 chưa đủ contract tên/handler local. [Báo cáo cá nhân hiện tại](checks/pa3/vinh/personal-qa/report.md). Không review chéo hoặc tự chấm điểm trong lượt này.
+
 INDEX-PA02-F3 ngày02/12/2026: G1 đã chuyển header/hero/video, Polaroid, kệ album/lật sách/dialog/tư vấn/footer và inline chat theo PA02; metadata từ API đã commit. Initial/F5 không tự focus hero. [Report hiện tại](checks/pa3/vinh/index-pa02-frontend/report.md).
 
 P08 (lịch sử) ngày02/12/2026: frontend Customer chat/request và phản hồi proposal đã có source theo contract Nguyên
@@ -124,7 +126,11 @@ license; [asset sources](client/public/shared/ASSET-SOURCES.md). Mock vẫn buil
 
 ## 7. Not done
 
-- INDEX-PA02-F3: contract61b5086 và mock10a6f1a đã commit trước frontend. Source UI/tương tác PA02 và26asset copies mới đã có; build/preview, unit30/30, browser9 nhóm/76measurements tại360/768/1024/1280, extended6 nhóm và empty-spread regression đạt. Ảnh/evidence ở [report F3](checks/pa3/vinh/index-pa02-frontend/report.md). Chưa có commit frontend: Vinh tự review/commit Desktop.
+- M01-PERSONAL-QA: tự kiểm mới build/unit30/30/browser9+extended6+media6,76measurements/4widths và19DOM.16trạng thái dựa API hiện có gồm chat404;3proposalfixtures tách rõ. W3C19mục NOT RUN do429, errors/warnings chưa có; native tab/zoom200% NOT RUN. [Checklist từng mục và manual steps](checks/pa3/vinh/personal-qa/report.md). Không suy basicDOM checks hoặc fixture thành nghiệm thu W3C/G6 thật.
+- CustomerG6 names: Gitref M02 có sẵn vẫn ad1405a4a3bd8a994aa6198415a6468e9e88a2da,03-chat schedule chỉ staffId/roomId. Checkout chưa có03-chat/handler/seed; owner Nguyên cần bổ sung contract hiển thị tên/commit/bàn giao handler trước consumer. Không map ID→tên hardcode hoặc sửa backend thay owner.
+
+
+- INDEX-PA02-F3: contract61b5086 và mock10a6f1a đã commit trước frontend. Source UI/tương tác PA02 và26asset copies mới đã có; build/preview, unit30/30, browser9 nhóm/76measurements tại360/768/1024/1280, extended6 nhóm và empty-spread regression đạt. Ảnh/evidence ở [report F3](checks/pa3/vinh/index-pa02-frontend/report.md). Frontend đã commit9d032158310f2dbe1c7c8e3d3cc3647f0b47ce19 trước M01-PERSONAL-QA; không thay source trong lượt tự kiểm.
 - W3C Nu cho DOM hiện tại NOT RUN do HTTP429; chưa nhận0errors. Native tab-hidden headless không tạo được document.hidden=true, kiểm event fixture riêng; cần kiểm tab thật. Native zoom200%, screen reader/browser khácChrome NOT RUN.
 - G1 đọc metadata API cho video/27ảnh/3slideshow/3album, extras/reviews/process. CTA tư vấn hiện inline ở /#chat, giữ packageId qua sign-in; routes /customer/chat vẫn hoạt động trực tiếp. G3/G6 frontend dùng chung, nhưng thiếu M02 handler; CustomerG6 vẫn thiếu tên nhân sự/phòng từ API. Không nghiệm thu chat hai phía hoặc ba gói tích hợp từ UI fixtures.
 - Home G2 của admin/staff/superadmin chỉ có thông tin user + navigation thật;

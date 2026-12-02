@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: presentation accepts committed catalogue and recursive empty, null video and nested empty pages
+ok 1 - presentation accepts committed catalogue and recursive empty, null video and nested empty pages
+  ---
+  duration_ms: 1.4441
+  type: 'test'
+  ...
+# Subtest: malformed presentation media URLs/arrays/page layout/IDs fail before render
+ok 2 - malformed presentation media URLs/arrays/page layout/IDs fail before render
+  ---
+  duration_ms: 1.9665
+  type: 'test'
+  ...
+# Subtest: API: Bearer, one request, error metadata and AbortSignal
+ok 3 - API: Bearer, one request, error metadata and AbortSignal
+  ---
+  duration_ms: 16.0585
+  type: 'test'
+  ...
+# Subtest: API: 401 authenticated invalidates, public login does not; network and abort differ
+ok 4 - API: 401 authenticated invalidates, public login does not; network and abort differ
+  ---
+  duration_ms: 0.9413
+  type: 'test'
+  ...
+# Subtest: API refuses external/escaped paths and never sends request
+ok 5 - API refuses external/escaped paths and never sends request
+  ---
+  duration_ms: 0.2573
+  type: 'test'
+  ...
+# Subtest: session restores through /me; 500/network retains token and Retry succeeds
+ok 6 - session restores through /me; 500/network retains token and Retry succeeds
+  ---
+  duration_ms: 2.4161
+  type: 'test'
+  ...
+# Subtest: session 401 clears token, logout clears context and draft user data
+ok 7 - session 401 clears token, logout clears context and draft user data
+  ---
+  duration_ms: 0.5144
+  type: 'test'
+  ...
+# Subtest: session ignores stale restore response after logout
+ok 8 - session ignores stale restore response after logout
+  ---
+  duration_ms: 0.3298
+  type: 'test'
+  ...
+# Subtest: session login uses API role; late old-token 401 cannot clear new token
+ok 9 - session login uses API role; late old-token 401 cannot clear new token
+  ---
+  duration_ms: 0.9242
+  type: 'test'
+  ...
+# Subtest: validation matches contract, Unicode count, normalized email and exact password
+ok 10 - validation matches contract, Unicode count, normalized email and exact password
+  ---
+  duration_ms: 0.2748
+  type: 'test'
+  ...
+# Subtest: late 401 from previous session cannot clear same-account stable token after relogin
+ok 11 - late 401 from previous session cannot clear same-account stable token after relogin
+  ---
+  duration_ms: 0.6289
+  type: 'test'
+  ...
+# Subtest: safe returnTo only registered internal route; role guard decides Forbidden
+ok 12 - safe returnTo only registered internal route; role guard decides Forbidden
+  ---
+  duration_ms: 0.4008
+  type: 'test'
+  ...
+# Subtest: accept committed catalogue, empty top/nested lists and nullable package fields
+ok 13 - accept committed catalogue, empty top/nested lists and nullable package fields
+  ---
+  duration_ms: 5.8705
+  type: 'test'
+  ...
+# Subtest: reject malformed required lists, unsafe photo URL and invalid review rating
+ok 14 - reject malformed required lists, unsafe photo URL and invalid review rating
+  ---
+  duration_ms: 6.1502
+  type: 'test'
+  ...
+# Subtest: price keeps null distinct from zero, starting prices and per-person units
+ok 15 - price keeps null distinct from zero, starting prices and per-person units
+  ---
+  duration_ms: 0.487
+  type: 'test'
+  ...
+# Subtest: photo and included-extra references use API IDs only; missing reference has no fallback
+ok 16 - photo and included-extra references use API IDs only; missing reference has no fallback
+  ---
+  duration_ms: 1.8217
+  type: 'test'
+  ...
+# Subtest: image paths accept only local shared paths, reject traversal/encoded separators/protocol
+ok 17 - image paths accept only local shared paths, reject traversal/encoded separators/protocol
+  ---
+  duration_ms: 0.1917
+  type: 'test'
+  ...
+# Subtest: opening text payload uses contract, optional package null and trimmed text
+ok 18 - opening text payload uses contract, optional package null and trimmed text
+  ---
+  duration_ms: 1.1623
+  type: 'test'
+  ...
+# Subtest: booking request payload has exactly committed fields and selected API IDs
+ok 19 - booking request payload has exactly committed fields and selected API IDs
+  ---
+  duration_ms: 0.4692
+  type: 'test'
+  ...
+# Subtest: date/time validation checks calendar, does not compare fixed story to today
+ok 20 - date/time validation checks calendar, does not compare fixed story to today
+  ---
+  duration_ms: 0.2177
+  type: 'test'
+  ...
+# Subtest: text3000 uses owner UTF16 limit; follow-up field is text, not message.text
+ok 21 - text3000 uses owner UTF16 limit; follow-up field is text, not message.text
+  ---
+  duration_ms: 0.1172
+  type: 'test'
+  ...
+# Subtest: API paths/method/body/signal exactly contract; empty list valid and malformed data fails
+ok 22 - API paths/method/body/signal exactly contract; empty list valid and malformed data fails
+  ---
+  duration_ms: 0.7422
+  type: 'test'
+  ...
+# Subtest: new routes stay inside app, encode IDs and survive sign-in returnTo
+ok 23 - new routes stay inside app, encode IDs and survive sign-in returnTo
+  ---
+  duration_ms: 0.3018
+  type: 'test'
+  ...
+# Subtest: package query is preserved through sign-in but only a catalogue ID can prefill
+ok 24 - package query is preserved through sign-in but only a catalogue ID can prefill
+  ---
+  duration_ms: 0.1487
+  type: 'test'
+  ...
+# Subtest: only current pending proposal can respond, including empty messages object
+ok 25 - only current pending proposal can respond, including empty messages object
+  ---
+  duration_ms: 1.3414
+  type: 'test'
+  ...
+# Subtest: history never guesses active state for an old proposal
+ok 26 - history never guesses active state for an old proposal
+  ---
+  duration_ms: 0.1428
+  type: 'test'
+  ...
+# Subtest: schedule date/time rendered from API timestamps; no ID-to-name mapping
+ok 27 - schedule date/time rendered from API timestamps; no ID-to-name mapping
+  ---
+  duration_ms: 0.201
+  type: 'test'
+  ...
+# Subtest: package/price lookup is API ID-based, no fallback to premium or price0
+ok 28 - package/price lookup is API ID-based, no fallback to premium or price0
+  ---
+  duration_ms: 0.1375
+  type: 'test'
+  ...
+# Subtest: decision endpoint/body use exact conversation/proposal IDs and no local business flags
+ok 29 - decision endpoint/body use exact conversation/proposal IDs and no local business flags
+  ---
+  duration_ms: 1.189
+  type: 'test'
+  ...
+# Subtest: mismatched response ID/status and malformed proposal cannot fake a successful decision
+ok 30 - mismatched response ID/status and malformed proposal cannot fake a successful decision
+  ---
+  duration_ms: 0.3153
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 116.233

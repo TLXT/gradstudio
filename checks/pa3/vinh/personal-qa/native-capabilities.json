@@ -1,0 +1,65 @@
+{
+  "nativeTab": {
+    "result": "NOT RUN",
+    "reason": "No native hidden transition observed after real bringToFront in owned headed Chrome; no fake event accepted",
+    "observations": [
+      {
+        "zoomAttempt": 1,
+        "away": {
+          "hidden": false,
+          "state": "visible",
+          "paused": false
+        },
+        "back": {
+          "hidden": false,
+          "state": "visible",
+          "paused": false
+        },
+        "events": []
+      },
+      {
+        "zoomAttempt": 2,
+        "away": {
+          "hidden": false,
+          "state": "visible",
+          "paused": false
+        },
+        "back": {
+          "hidden": false,
+          "state": "visible",
+          "paused": false
+        },
+        "events": []
+      }
+    ]
+  },
+  "nativeZoom200": {
+    "result": "NOT RUN",
+    "reason": "Preference2x did not change measuredDPR/viewport; settings page target closed. CSS/device/pinch zoom not substituted.",
+    "observations": [
+      {
+        "requested": 1,
+        "measured": {
+          "innerWidth": 1264,
+          "outerWidth": 1280,
+          "dpr": 1,
+          "scale": 1,
+          "hidden": false,
+          "overflow": false
+        }
+      },
+      {
+        "requested": 2,
+        "measured": {
+          "innerWidth": 1264,
+          "outerWidth": 1280,
+          "dpr": 1,
+          "scale": 1,
+          "hidden": false,
+          "overflow": false
+        }
+      }
+    ]
+  },
+  "scope": "Capabilities probe only, no manual PASS; browser automation/fixture evidence separate"
+}
