@@ -22,6 +22,8 @@ demo local PA03, không dùng tài khoản thật hoặc bí mật thật.
 | mai | staff-mai | Mai | staff | mai@gradstudio.test | mai-demo |
 | tuan | staff-tuan | Tuấn | staff | tuan@gradstudio.test | tuan-demo |
 | superadmin | user-superadmin | Superadmin | superadmin | superadmin@gradstudio.test | superadmin-demo |
+| customer2 | customer-2 | Khách hàng 2 | customer | customer2@gradstudio.test | customer2-demo |
+| staff3 | staff-3 | Nhân viên 3 | staff | staff3@gradstudio.test | staff3-demo |
 
 Reviewer cần xác nhận bảng này cùng [Demo accounts ở FRONTEND](../../FRONTEND.md#demo-accounts).
 Mai/Tuấn là hai account staff riêng. G11 của Nguyên dùng cùng users store,
@@ -44,6 +46,11 @@ Token của năm seed accounts vẫn dùng được sau restart, không cần lo
 khởi tạo session RAM. Business state reset về seed; token của account chỉ mới
 tạo trong RAM không còn user sau restart sẽ 401. PA04 có thể thay token thật
 mà frontend vẫn coi token là opaque; cơ chế thực tế PA04 sẽ được đặc tả riêng.
+
+**PA04:** server Express trả JWT ký bằng `JWT_SECRET`, có `exp` không quá 24 giờ,
+role lấy từ token. Chuỗi `token-<user.id>` trong các ví dụ bên dưới chỉ là
+placeholder; client vẫn coi token là opaque. Token sai chữ ký, `alg: none`,
+hết hạn hoặc bị sửa payload nhận 401 `UNAUTHENTICATED`.
 
 <a id="login"></a>
 
@@ -403,3 +410,4 @@ thay cho checks HTTP/restart/Browser G2: **NOT RUN**.
 | 02/12/2026 | Vinh — M01/P02 | Tạo draft login/me, User/token/error/examples và bảng 5 demo accounts theo quyền đề xuất người dùng đã cho. Chưa nhóm chốt; chưa mock/HTTP checks/consumer. |
 | 02/12/2026 | Vinh — M01/P03 | Đổi IDs/tên Linh và mọi auth/token examples theo seed/fixture của ad1405a4a3bd8a994aa6198415a6468e9e88a2da; giữ credentials P02 là đề xuất, phân biệt fixture password/token. Nguồn https://github.com/TLXT/gradstudio/pull/28, https://github.com/TLXT/gradstudio/discussions/29#discussioncomment-20057601. Chưa nhóm chốt/auth runtime. |
 | 02/12/2026 | Vinh — M01/P04 | Triển khai users/auth/Bearer theo contract mốc 091f4a131e5c0ecb0a31db51659adb8c327fd0d6; chỉ ghi dấu vết mock/checks, không đổi endpoint/schema/example. Dùng mốc tạm theo ủy quyền tự quyết trước, chưa ghi nhận đồng đội duyệt; M02/M03 chưa checkout. Xem checks/pa3/vinh/p04-report.md và handoff P04. |
+| 16/12/2026 | Vinh — PA04/#33 | Thêm hai tài khoản demo `customer2` (customer-2) và `staff3` (staff-3) theo rubric PA#4; token PA04 là JWT có `exp` ≤ 24 giờ thay cho `token-<id>` của mock. Không đổi endpoint, body hay mã lỗi. |

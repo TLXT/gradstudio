@@ -37,6 +37,8 @@ npm.cmd run dev
 | mai | staff | mai@gradstudio.test | mai-demo |
 | tuan | staff | tuan@gradstudio.test | tuan-demo |
 | superadmin | superadmin | superadmin@gradstudio.test | superadmin-demo |
+| customer2 | customer | customer2@gradstudio.test | customer2-demo |
+| staff3 | staff | staff3@gradstudio.test | staff3-demo |
 
 Dữ liệu demo từ mock/data/users.json. Đổi vai qua menu Đăng xuất và form Đăng nhập. Token và dữ liệu riêng của người dùng được lấy từ API.
 
