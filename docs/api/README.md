@@ -80,6 +80,16 @@ Mọi lỗi dùng cùng envelope. Tên trường lỗi giữ dạng dot path khi
 | PUT | `/api/bookings/{bookingId}/gallery/selection` | customer | [09-gallery.md](09-gallery.md) | Đã đăng ký trên nhánh test |
 | POST | `/api/bookings/{bookingId}/receive` | customer | [09-gallery.md](09-gallery.md) | Đã đăng ký trên nhánh test |
 
+## CORS (PA#4, server Express)
+
+CORS là quy tắc của trình duyệt về việc trang ở origin nào được gọi API này. Origin là bộ ba giao thức, tên miền và cổng, ví dụ `http://localhost:4173`.
+
+- Server chỉ cho các origin có trong biến môi trường `CORS_ORIGIN` (một hoặc nhiều origin, cách nhau bằng dấu phẩy, so khớp chính xác từng ký tự). Không bao giờ trả `Access-Control-Allow-Origin: *` và không phản chiếu lại giá trị `Origin` của request.
+- Request có `Origin` được phép: response có `Access-Control-Allow-Origin` bằng đúng origin đó và `Vary: Origin`. Không dùng cookie nên không có `Access-Control-Allow-Credentials`.
+- Request có `Origin` khác, `Origin: null`, hoặc `CORS_ORIGIN` để trống: response không có header `Access-Control-*` nào; phần còn lại giữ như cũ (status, body, envelope lỗi).
+- Preflight (`OPTIONS` có `Origin` được phép và `Access-Control-Request-Method`): 204, không body, kèm `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE`, `Access-Control-Allow-Headers: Authorization, Content-Type` và `Access-Control-Max-Age: 600`. Preflight từ origin khác không nhận header `Access-Control-*`.
+- Client trong repo gọi đường dẫn tương đối `/api` qua proxy Vite nên cùng origin và không cần CORS; mục này dành cho trang ở origin khác (ví dụ preview ở cổng 4173).
+
 ## Chạy contract checker
 
 Khởi động một mock normal mới. Chạy `node docs/pa3/requirements/contract-check.mjs --base http://127.0.0.1:3001 --strict-values`. Checker đọc README rồi 01–11 theo thứ tự, giữ state giữa các ví dụ. Tệp ví dụ dùng Bearer placeholder theo bảng tài khoản. Các ca phụ dùng seed riêng để tránh thay trạng thái GS-1024 ngoài luồng chính.
@@ -97,3 +107,5 @@ Các mode và phạm vi mock xem [mock README](../../mock/README.md). Lượt ki
 | 02/12/2026 | Vinh — M01/INDEX-PA02-M2 | Triển khai seed/projection catalogue presentation đúng contract đã commit61b508617b5d5102b662293050bfb77acaad2657;27ảnh tổng(24thêm),video/slides/albums. Chỉ dấu vết mock, không đổi endpoint/schema/example/IDs/gía/quota. HTTP7ca+unitnested1ca,checker9auth/2catalogue đạt; core/auth/users/modes giữ nguyên, frontend/peer NOT RUN. Xem checks/pa3/vinh/index-pa02-mock/report.md và handoff M2. |
 
 - 02/12/2026 · Lượt sửa sau audit PA3. Chuẩn hóa envelope lỗi chung trên mọi endpoint và lỗi đọc body. Bổ sung body M02 ở bảy ca checker, thêm tên tài nguyên đề xuất, updatedAt booking và styleFrames catalogue. Giữ method/path và role.
+
+- 17/12/2026 · Vinh — PA#4/S3. Thêm mục CORS: chỉ origin trong `CORS_ORIGIN`, không `*`, không phản chiếu Origin, preflight 204. Không đổi endpoint, schema hay envelope lỗi; ghi trước code theo quy ước contract trước.
