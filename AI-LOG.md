@@ -1645,3 +1645,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Test đỏ (5 fail, `Cannot find module '../src/seed'`) → xanh (25/25 pass). `git diff -- server/test` rỗng sau khi viết code.
 - **Rejected:** Chưa có lỗi nào của trợ lý ở mục này.
 - **Checks:** `npm test` 25 pass 0 fail; chạy tay `npm run seed` hai lần liên tiếp đều thành công; `node src/seed.js` khi thiếu `DATABASE_URL` thoát với thông báo (xem test). NOT RUN: `npm ci --ignore-scripts` bản sạch, seed trên postgres:17.
+
+### 2026-12-17 · PA#4 · Mục 5: đăng nhập, JWT và phân quyền (#33)
+
+- **Tool:** Claude Code (Sonnet 5.5), Node 24, npm, Bash, curl, PostgreSQL 18.7 (WSL).
+- **Asked:** Chốt định dạng JWT và message 401/403 trong `docs/api/01-auth.md` trước; viết `server/test/auth.test.js` (9 test `AUTH ...`); sau khi Vinh commit contract và test đỏ, viết `src/middleware/auth.js`, `src/modules/auth/routes.js` và đăng ký router trong `src/routes.js`. [Prompt 14–15 trong brief.md](brief.md#pa4)
+- **Kept:** `requireAuth` chỉ chấp nhận `Bearer <JWT>` HS256, kiểm user còn tồn tại, đặt `req.user = {id, role}` với role lấy từ token. `requireRole(...roles)` trả 403 `FORBIDDEN`. Login chuẩn hóa email (trim, chữ thường), so mật khẩu bằng bcryptjs; email không tồn tại vẫn so với một hash giả để cùng thời gian và cùng phản hồi 401 với sai mật khẩu. Token hết hạn sau 8 giờ (≤ 24 giờ). Validate dùng message theo contract.
+- **Changed:** Test đỏ (9 fail, `Cannot find module '../src/middleware/auth'`) → xanh (34/34 pass). `git diff -- server/test` rỗng sau khi viết code.
+- **Rejected:** Chưa có lỗi nào của trợ lý ở mục này; code xanh ngay lần chạy đầu. Hạn chế của test đỏ: cả 9 test cùng đỏ vì thiếu một module, không phân biệt từng hành vi.
+- **Checks:** `npm test` 34 pass 0 fail. Chạy tay server thật cổng 3057: login `thao` → 200 + JWT; `/auth/me` với token → 200; sai mật khẩu → 401 `INVALID_CREDENTIALS`; `/auth/me` không token → 401 `UNAUTHENTICATED`. NOT RUN: `npm ci --ignore-scripts` bản sạch, postgres:17.

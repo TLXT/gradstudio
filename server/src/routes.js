@@ -1,3 +1,5 @@
 'use strict';
 // Routers of every module, mounted on /api by createApp. Each module adds its router here.
-module.exports = [];
+module.exports = [
+  require('./modules/auth/routes'),
+];
