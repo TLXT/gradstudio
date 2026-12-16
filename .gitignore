@@ -19,3 +19,10 @@ Desktop.ini
 
 # Retired evidence remains available in local copies and Git history.
 /docs/history/pre-redesign/
+
+# Server (PA#4): secrets and uploads must never be committed.
+.env
+marking.env
+*.env.local
+uploads/
+server/uploads/
