@@ -1636,3 +1636,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Test đỏ (5 fail, `Cannot find module './helpers'`) → xanh (20/20 pass gồm boot và errors). `git status` chỉ thêm `src/db.js` và `test/helpers.js`; `helpers.test.js` không bị sửa.
 - **Rejected:** Chưa có lỗi nào của trợ lý ở mục này. Lưu ý thiết kế: `resetDb()` mặc định gọi `seedAll` từ `src/seed.js` (chưa tồn tại, làm ở mục 4), nên mọi test gọi `resetDb()` không kèm `{ seed: false }` sẽ lỗi cho đến khi có seed.
 - **Checks:** `npm test` 20 pass 0 fail, không có `.skip/.only/todo`. NOT RUN: `resetDb()` có seed (chưa có seed), `npm ci --ignore-scripts` bản sạch.
+
+### 2026-12-17 · PA#4 · Mục 4: schema và seed 7 tài khoản demo (#33)
+
+- **Tool:** Claude Code (Sonnet 5.5), Node 24, npm, Bash, PostgreSQL 18.7 (WSL).
+- **Asked:** Viết `server/test/seed.test.js` (5 test `SEED ...`) trước; sau khi Vinh commit test đỏ, viết `src/seed.js`, `src/modules/users/schema.sql` và `src/modules/users/seed.js`. [Prompt 12–13 trong brief.md](brief.md#pa4)
+- **Kept:** Mỗi module có `schema.sql` (`create table if not exists`) và `seed(client)`; `seedAll()` chạy theo thứ tự cố định, bỏ qua module chưa có thư mục, gói trong một transaction. Seed dùng upsert nên chạy lại không tạo trùng và đưa dòng về giá trị gốc. Mật khẩu hash bằng bcryptjs; `created_at` lấy từ `APP_NOW`. Schema có `unique(email)` và `check` cho role.
+- **Changed:** Test đỏ (5 fail, `Cannot find module '../src/seed'`) → xanh (25/25 pass). `git diff -- server/test` rỗng sau khi viết code.
+- **Rejected:** Chưa có lỗi nào của trợ lý ở mục này.
+- **Checks:** `npm test` 25 pass 0 fail; chạy tay `npm run seed` hai lần liên tiếp đều thành công; `node src/seed.js` khi thiếu `DATABASE_URL` thoát với thông báo (xem test). NOT RUN: `npm ci --ignore-scripts` bản sạch, seed trên postgres:17.

@@ -3148,3 +3148,15 @@ cập nhật lại các câu này cho tôi, phần brief cập nhật lại theo
 ~~~~text
 Đã xong cả hai
 ~~~~
+
+### 2026-12-17 · PA#4 · Prompt 12 — mục 3 code đã commit, sang mục 4 (test đỏ)
+
+~~~~text
+Đã commit, sang mục 4
+~~~~
+
+### 2026-12-17 · PA#4 · Prompt 13 — mục 4, code sau khi test đỏ đã commit
+
+~~~~text
+Đã commit
+~~~~
