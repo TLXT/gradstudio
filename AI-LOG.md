@@ -1627,3 +1627,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Test đỏ (13 fail, `Cannot find module '../src/errors'`) → xanh (15/15 pass gồm 2 boot test). `git diff -- server/test` rỗng sau khi viết code.
 - **Rejected:** Bản code đầu của trợ lý dùng `express.json()` ở chế độ mặc định (`strict: true`), nên body `null`, `[]`, `42` bị trả `INVALID_JSON` thay vì `VALIDATION_ERROR` ở khóa `body` như contract. Test `VALIDATE body: null, array and scalar bodies fail on the key "body"` bắt được (actual `INVALID_JSON`, expected `VALIDATION_ERROR`). Sửa code bằng `strict: false` trong `src/app.js`; test không bị đổi.
 - **Checks:** `npm test` 15 pass 0 fail; chạy tay `GET /api/nope` → 404 `NOT_FOUND` có `Cache-Control: no-store`; `POST` JSON hỏng → `INVALID_JSON`. NOT RUN: kiểm tải multipart (chưa có upload), `npm ci --ignore-scripts` bản sạch.
+
+### 2026-12-17 · PA#4 · Mục 3: khung test và module db (#33)
+
+- **Tool:** Claude Code (Sonnet 5.5), Node 24, npm, Bash, PostgreSQL 18.7 (WSL).
+- **Asked:** Viết `server/test/helpers.test.js` (5 test `HELPERS ...`) trước; sau khi Vinh commit test đỏ và tạo `server/.env`, viết `server/src/db.js` và `server/test/helpers.js` (`startApp`, `api`, `tokenFor`, `resetDb`). [Prompt 10–11 trong brief.md](brief.md#pa4)
+- **Kept:** Payload JWT `{sub, role}` ký HS256, hết hạn 1 giờ mặc định (≤ 24 giờ), bí mật lấy từ `config`. `db.query(text, params)` chỉ dùng tham số; `db.tx` commit khi thành công, rollback khi lỗi. `resetDb` xóa và tạo lại schema `public`, rồi seed trừ khi `{ seed: false }`. `startApp` nghe `127.0.0.1` cổng trống; `api()` nói chuyện với app mới nhất còn chạy.
+- **Changed:** Test đỏ (5 fail, `Cannot find module './helpers'`) → xanh (20/20 pass gồm boot và errors). `git status` chỉ thêm `src/db.js` và `test/helpers.js`; `helpers.test.js` không bị sửa.
+- **Rejected:** Chưa có lỗi nào của trợ lý ở mục này. Lưu ý thiết kế: `resetDb()` mặc định gọi `seedAll` từ `src/seed.js` (chưa tồn tại, làm ở mục 4), nên mọi test gọi `resetDb()` không kèm `{ seed: false }` sẽ lỗi cho đến khi có seed.
+- **Checks:** `npm test` 20 pass 0 fail, không có `.skip/.only/todo`. NOT RUN: `resetDb()` có seed (chưa có seed), `npm ci --ignore-scripts` bản sạch.
