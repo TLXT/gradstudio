@@ -1,6 +1,8 @@
 'use strict';
 const config = require('./config/env'); // exits with a message when JWT_SECRET is missing
-const app = require('./app');
+const { createApp } = require('./app');
+
+const app = createApp();
 
 // app.listen(PORT) listens on every interface.
 const server = app.listen(config.port, () => {
