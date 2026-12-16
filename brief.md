@@ -3033,3 +3033,94 @@ Chốt bản cuối GradStudio PA3 trong repo D:\2026-2027\PT WEB\PA3\gradstudio
 Cuối lượt trả: SHA commit dọn UI, link PR, SHA main sau merge, kết quả build,
 checker, các màn đã mở kiểm và URL preview tôi có thể mở ngay.
 ~~~~
+
+
+## PA#4
+
+Các prompt dưới đây là nguyên văn những gì Vinh đã gửi cho trợ lý (Claude Code) trong PA#4, theo đúng thứ tự. Khi tổng hợp bản nộp, phần này thay brief PA#3; PA#3 vẫn còn trong lịch sử Git.
+
+### 2026-12-16 · PA#4 · Prompt 1 — mở đầu, quy trình và ràng buộc
+
+~~~~text
+Tôi là Lê Thái Vinh, MSSV 24120157, thành viên của nhóm GradStudio. Repo: TLXT/gradstudio (local: PA04/gradstudio). Hãy hướng dẫn và làm cùng tôi công việc PA#4 (Express back end) của riêng tôi, theo từng bước, dựa trên các issue GitHub đã được phân công cho tôi.
+
+## Nguồn phải đọc trước
+1. `gh issue list --assignee @me --state open` rồi `gh issue view <số> --comments` cho từng issue của tôi và tracking issue tổng. Nếu không đọc được issue thì báo tôi, không đoán nội dung.
+2. `PA4-rubric-express-back-end.pdf`: chỉ các tiêu chí, quy tắc R1–R9 và lá chắn S1–S5 nằm trong issue của tôi.
+3. `AGENTS.md`, `docs/api/README.md` và các file contract liên quan, `docs/handoffs/`, `git status`, `git log -5`, nhánh hiện tại. Ghi mốc commit hiện tại.
+4. Chỉ làm việc thuộc issue của tôi. Việc thuộc người khác thì ghi blocker, không làm thay.
+
+## Bước 0 — Lập kế hoạch (dừng chờ tôi xác nhận)
+Từ issue của tôi, lập bảng thứ tự làm: mục (R/S/endpoint) → file dự kiến → test dự kiến → phụ thuộc → "Quyết định do tôi tự chốt". Ưu tiên module nền trước vì người khác phụ thuộc: khung `server/` (package.json, package-lock.json, `.env.example`, module duy nhất đọc env, DATABASE_URL), schema + `npm run seed` chạy lặp lại được, middleware JWT/vai trò, validate, error handler thống nhất, khung test. Các quyết định thuộc phần tôi thì đề xuất và ghi lý do, không chờ nhóm.
+
+## Vòng lặp cho MỖI mục (một quy tắc hoặc một resource mỗi vòng)
+1. **Contract trước.** Nếu cần đổi `docs/api/`, sửa contract và ghi một dòng vào `## Changes`. Dừng, đưa tôi tên commit đề nghị để tôi commit bằng GitHub Desktop.
+2. **Test trước (đỏ).** Viết test trong `server/test/`, tên bắt đầu bằng id (ví dụ `R3 deposit amount comes from the package`), gửi request HTTP thật vào app. Test phải có request thành công kèm request bị chặn (không dùng test chỉ kiểm 404 hay thiếu header). Chạy `npm test`, xác nhận nó đỏ đúng lý do và dán kết quả. Dừng, đưa tên commit đề nghị (tests-only).
+3. **Code làm xanh.** Chỉ sau khi tôi báo đã commit test. Viết code ít nhất để test xanh. Tuyệt đối không sửa test, contract hoặc seed để cho qua; nếu thấy cần sửa thì dừng và báo tôi lý do.
+4. **Kiểm tra.** Chạy `git diff -- server/test` để chứng minh test không bị đổi; chạy `npm test`; chạy request mẫu bằng curl hoặc cặp `http` từ contract. Báo kết quả thật, mục chưa chạy ghi NOT RUN.
+5. **Ghi nhật ký.** Thêm entry vào `AI-LOG.md` dưới `## PA#4` (Tool/Asked/Kept/Changed/Rejected). Nếu trợ lý làm sai, ghi rõ sai gì, test nào bắt được, tôi đã yêu cầu sửa thế nào. Thêm prompt tôi thực sự gửi vào `brief.md` (nguyên văn, đúng thứ tự).
+6. Dừng, đưa tên commit đề nghị (commit code), rồi mới sang mục tiếp theo.
+
+## Ràng buộc kỹ thuật
+- Express trong `server/`, PostgreSQL chỉ qua `DATABASE_URL`; không file database trong repo.
+- Không package có install script (dùng bcryptjs hoặc crypto.scrypt, không bcrypt/sharp/better-sqlite3); cài bằng `npm ci --ignore-scripts` phải chạy được.
+- Không secret trong code kể cả fallback; thiếu `JWT_SECRET` thì server dừng kèm thông báo; mọi biến có trong `.env.example` với placeholder.
+- Truy vấn dùng tham số, không nối chuỗi; field sort/filter kiểm tra theo danh sách; không `cors()` mặc định (đọc `CORS_ORIGIN`).
+- Mọi body, path, query được validate; sai thì 400 với thông báo theo từng trường đúng error shape; id không tồn tại 404; JSON hỏng 400; không bao giờ trả stack trace hay 500 cho đầu vào xấu.
+- Vai trò lấy từ token, không từ body; sai quyền 403/404, chưa đăng nhập 401.
+- Không `.skip`, `.only`, `todo` trong test. Đọc "today" từ `APP_NOW` trong `.env.example`.
+- Không tự commit, push, merge, đổi nhánh hay sửa cấu hình Git; tôi dùng GitHub Desktop. Không ghi đè thay đổi chưa commit.
+
+## Giữa các mục
+- Khi một mục xong, tick checklist trong issue bằng cách soạn sẵn bình luận để tôi dán (không tự đăng bình luận hay sửa issue nếu tôi chưa bảo).
+- Soạn mô tả PR (`Refs #số`, không `Closes` khi chưa đủ nghiệm thu) và danh sách việc tôi cần nhờ người review.
+- Khi cần thông tin của người khác (tên cột, endpoint họ viết), đọc contract/handoff của họ; thiếu thì ghi blocker vào handoff và tiếp tục việc độc lập.
+- Cập nhật `docs/handoffs/vinh.md`: file thêm/sửa, endpoint, cách chạy, chưa làm.
+
+## Nộp bài (phần của tôi)
+Trước khi dừng: chạy bản sạch `cd server && rm -rf node_modules && npm ci --ignore-scripts && cp .env.example .env` (tôi tự điền DATABASE_URL, JWT_SECRET) rồi `npm run seed`, `npm start`, `npm test`; viết các mục BACKEND.md thuộc phần tôi (Team, How to run it, Demo accounts, Data model, Sign-in và các hàng Rules/checks của mục tôi). Báo những gì đã kiểm và chưa kiểm; không tự chấm điểm.
+
+## Cuối mỗi lượt báo
+File đã đổi, lệnh đã chạy và kết quả thật, test nào đỏ/xanh, việc chờ người khác, tên commit đề nghị, và mục tiếp theo. Dừng ở cuối bước được giao.
+
+Bắt đầu bằng Bước 0: đọc issue và lập bảng kế hoạch, rồi chờ tôi xác nhận.
+~~~~
+
+### 2026-12-16 · PA#4 · Prompt 2
+
+~~~~text
+Dùng WSL Ubuntu
+~~~~
+
+### 2026-12-16 · PA#4 · Prompt 3
+
+~~~~text
+Xong cả hai
+~~~~
+
+### 2026-12-16 · PA#4 · Prompt 4
+
+~~~~text
+Trước khi làm việc tiếp tục, tạo cho tôi 1 file md ghi lại luồng công việc mà tôi và bạn cùng thực hiện cho đến hết, bạn sẽ làm gì, tôi cần làm gì, ý nghĩa của việc bạn/ tôi thực hiện trong từng bước, lý thuyết, giải thích liên quan cho bước đó, lý do là gì [kèm theo lời giải thích cho đứa trẻ 10 tuổi trong ngoặc vuông như thế này], bước nào cần commit, lưu trong folder PA04
+~~~~
+
+### 2026-12-16 · PA#4 · Prompt 5
+
+~~~~text
+tôi đã nhận được file md. Quay lại phần C mục 1 nào
+~~~~
+
+### 2026-12-16 · PA#4 · Prompt 6 — mục 1, sau khi commit test đỏ và sửa mật khẩu PG
+
+~~~~text
+đã commit, đã sửa mật khẩu
+~~~~
+
+### 2026-12-16 · PA#4 · Prompt 7 — chỉnh AI-LOG và brief cho đúng thực tế
+
+~~~~text
+> 1. Entry AI-LOG ghi là bạn "yêu cầu khôi phục" .gitignore. Thực tế tôi tự thấy trong git diff rồi khôi phục. Nếu cần chính xác để chấm tiêu chí 9, nên sửa câu này.
+> 2. Entry vẫn ghi PostgreSQL là "NOT RUN, mật khẩu chưa xác nhận". Bây giờ kết nối đã được, nên nên cập nhật.
+
+cập nhật lại các câu này cho tôi, phần brief cập nhật lại theo thực tế trong đoạn chat này, các phần nào không có, xóa cho tôi. Sau khi xong các bước trên, nếu đã có thể commit, báo cho tôi để tôi commit
+~~~~

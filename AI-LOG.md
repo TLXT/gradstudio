@@ -1606,3 +1606,15 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Dùng một link Xem gói chụp ở mọi chiều rộng, thêm nhãn Chi tiết lịch chụp và Xem thư viện ảnh, gom hai nút làm mới gallery thành một và làm rõ link quay về chi tiết và danh sách hội thoại.
 - **Rejected:** Lượt Playwright đầu tìm Mật khẩu theo tên gần đúng nên khớp cả nút Hiện mật khẩu. Chuyển sang tên chính xác của trường rồi chạy lại. Lỗi ở bộ kiểm.
 - **Checks:** Build thành công. Edge kiểm tương tác ở 360 và 1280 px, đọc response `/api`, không có pageerror. Checker normal riêng đạt 81/81 và 32/32. [Minh chứng](checks/pa3/integration/release/README.md)
+
+
+## PA#4
+
+### 2026-12-16 · PA#4 · Mục 1: khung server và module đọc env (#33)
+
+- **Tool:** Claude Code (Sonnet 5.5), Node 24, npm, PowerShell/Bash.
+- **Asked:** Dựng `server/` (package.json, lockfile, `.env.example`, `src/config/env.js`, `app.js`, `server.js`) sau khi hai test `S2 server refuses to start without JWT_SECRET, and starts with it` và `BOOT server listens on PORT from the environment` đã được commit ở trạng thái đỏ (commit 226ebba). [Prompt 1–6 trong brief.md](brief.md#pa4)
+- **Kept:** Một module duy nhất đọc `process.env` (`src/config/env.js`), thoát với thông báo khi thiếu `JWT_SECRET`, không có giá trị dự phòng. `.env` được nạp bằng cờ `--env-file-if-exists=.env` của Node trong script `start`/`seed`/`test`, nên module không tự đọc file `.env`.
+- **Changed:** Hai test đỏ → xanh (pass 2, fail 0). `git diff -- server/test` rỗng sau khi viết code.
+- **Rejected:** Trợ lý ghi đè nhầm `.gitignore` cũ bằng một bản mới khi tạo file; trợ lý tự phát hiện nhờ `git diff .gitignore` (mất các dòng sẵn có), tự khôi phục bằng `git checkout -- .gitignore` rồi chỉ thêm dòng mới; Vinh không phải nhắc. Một phương án đã cân nhắc nhưng không chọn: để `env.js` tự nạp `.env`, vì khi đó file `.env` có `JWT_SECRET` của máy Vinh làm test S2 thất bại.
+- **Checks:** `npm test` (2 pass); chạy tay không `JWT_SECRET` → thoát mã 1 kèm thông báo; có `JWT_SECRET` → nghe cổng 3055, `curl /` trả 404. PostgreSQL 18.7 trong WSL: `psql -h localhost -U gradstudio -d gradstudio_test -c "select 1"` trả `1` sau khi Vinh đặt lại mật khẩu (trước đó báo `password authentication failed`); server chưa dùng DB ở mục này. NOT RUN: `npm ci --ignore-scripts` bản sạch, `npm run seed` (chưa có seed).
