@@ -1294,3 +1294,45 @@ Commit đề nghị: `test(m01): record personal QA and rendered HTML evidence`.
 Dừng sau công việc khả thi; không Git mutation.
 
 [Prompt](../../brief.md#pa3-m01-personal-qa) · [AI-LOG](../../AI-LOG.md#pa3-m01-personal-qa).
+
+---
+
+## PA#4 — #33 (PA4-V0): nền server, đăng nhập, khung test
+
+Cập nhật 17/12/2026. Tracking: #38. PR dùng `Refs #33` (chưa `Closes` cho đến khi Nguyên/Tân dùng được và nhóm nghiệm thu).
+
+### Giao diện nền để Nguyên và Tân dùng
+
+| Cần | Dùng | Ghi chú |
+| --- | --- | --- |
+| Cấu hình | `require('../../config/env')` → `port`, `databaseUrl`, `jwtSecret`, `corsOrigin`, `uploadDir`, `now()` | Chỉ module này đọc `process.env`. `now()` đọc `APP_NOW`. Thiếu `JWT_SECRET` → server dừng kèm thông báo. |
+| DB | `require('../../db')` → `query(text, params)`, `tx(async client => …)`, `close()` | Chỉ tham số `$1, $2…`. |
+| Lỗi | `throw new AppError(status, code, message, fieldErrors = {}, extra = {})` từ `src/errors.js` | Một error handler duy nhất; 500 không lộ stack. |
+| Validate | `validateBody/Query/Params(schema)` từ `src/middleware/validate.js` → giá trị ở `req.valid.body/query/params` | Schema: `type` (string, integer, number, boolean, array, object), `required`, `minLength`, `maxLength`, `min`, `max`, `minItems`, `maxItems`, `enum`, `pattern`, `trim`, `messages`. Trường lạ bị từ chối. |
+| Auth | `requireAuth` (đặt `req.user = {id, role}`), `requireRole('admin', …)` từ `src/middleware/auth.js` | Không token / token sai → 401; sai role → 403. |
+| Đăng ký router | thêm vào mảng trong `src/routes.js` | Mỗi router khai báo đường dẫn đầy đủ sau `/api` (ví dụ `/catalogue/...`); 404/405 + `Allow` tự động, chỉ router một cấp. |
+| Schema + seed | `src/modules/<tên>/schema.sql` (`create table if not exists`) và `seed.js` xuất `seed(client)` (upsert) | `npm run seed`; thứ tự users → catalogue → chat → schedule → bookings → settings → payments → jobs → gallery → reminders. Module chưa có thư mục thì bị bỏ qua. |
+| Test | `test/helpers.js` → `startApp({routers}?)`, `api(token?).get/post/put/patch/delete(path, body?)`, `tokenFor(name, {secret?, expiresIn?}?)`, `resetDb({seed = true}?)` | `api` trả `{status, headers, body}`, đường dẫn tương đối `/api`. `resetDb()` xóa schema `public` của DB trong `DATABASE_URL` — chỉ trỏ vào DB dành cho test. |
+
+JWT: HS256, payload `{sub, role, iat, exp}`, hết hạn sau 8 giờ. 7 tài khoản demo: `linh`, `customer2`, `thao`, `mai`, `tuan`, `staff3`, `superadmin` (email `<tên>@gradstudio.test`, mật khẩu `<tên>-demo`).
+
+### File thêm hoặc sửa
+
+- Contract: `docs/api/01-auth.md` (thêm `customer2`, `staff3`, định dạng JWT, message 401/403).
+- Cấu hình/khung: `server/package.json`, `package-lock.json`, `.env.example`, `.gitignore`, `src/config/env.js`, `src/app.js`, `src/server.js`.
+- Lỗi/validate: `src/errors.js`, `src/middleware/validate.js`, `src/middleware/errorHandler.js`.
+- DB/seed: `src/db.js`, `src/seed.js`, `src/modules/users/schema.sql`, `src/modules/users/seed.js`.
+- Auth: `src/middleware/auth.js`, `src/modules/auth/routes.js`, `src/routes.js`.
+- Test (34 test): `test/boot.test.js`, `errors.test.js`, `helpers.test.js`, `seed.test.js`, `auth.test.js`, `helpers.js`.
+
+### Đã kiểm và chưa kiểm
+
+- Đã chạy: `npm test` 34 pass 0 fail trên PostgreSQL 18.7 (WSL); `npm run seed` hai lần; login và `/auth/me` bằng curl trên server thật.
+- NOT RUN: `npm ci --ignore-scripts` bản sạch; chạy trên postgres:17; `npm start` trên bản sạch.
+- Giới hạn đã biết: hash bcrypt trong `users` đổi mỗi lần seed (các dòng khác giữ nguyên); `notFoundHandler` chỉ tìm 405 trong router một cấp.
+
+### Việc cho người khác
+
+Nguyên (#34) và Tân (#35): thêm `schema.sql` + `seed.js` của module mình, đăng ký router trong `src/routes.js`, viết test dùng `test/helpers.js`. Cần hỏi Vinh nếu thiếu giao diện.
+
+Commit: `a9bd6ab`, `226ebba`, `0dfb623`, `2f97f09`, `54b9b8b`, `55dad7f`, `4ca54db`, `22a68aa`, `e9dc9e8`, `a3744ad`, `99ee27a`, `4db7687`. [AI-LOG](../../AI-LOG.md#pa4) · [Prompt](../../brief.md#pa4).

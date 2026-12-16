@@ -1606,3 +1606,51 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Dùng một link Xem gói chụp ở mọi chiều rộng, thêm nhãn Chi tiết lịch chụp và Xem thư viện ảnh, gom hai nút làm mới gallery thành một và làm rõ link quay về chi tiết và danh sách hội thoại.
 - **Rejected:** Lượt Playwright đầu tìm Mật khẩu theo tên gần đúng nên khớp cả nút Hiện mật khẩu. Chuyển sang tên chính xác của trường rồi chạy lại. Lỗi ở bộ kiểm.
 - **Checks:** Build thành công. Edge kiểm tương tác ở 360 và 1280 px, đọc response `/api`, không có pageerror. Checker normal riêng đạt 81/81 và 32/32. [Minh chứng](checks/pa3/integration/release/README.md)
+
+
+## PA#4
+
+### 2026-12-16 · PA#4 · Mục 1: khung server và module đọc env (#33)
+
+- **Tool:** Claude Code (Sonnet 5.5), Node 24, npm, PowerShell/Bash.
+- **Asked:** Dựng `server/` (package.json, lockfile, `.env.example`, `src/config/env.js`, `app.js`, `server.js`) sau khi hai test `S2 server refuses to start without JWT_SECRET, and starts with it` và `BOOT server listens on PORT from the environment` đã được commit ở trạng thái đỏ (commit 226ebba). [Prompt 1–6 trong brief.md](brief.md#pa4)
+- **Kept:** Một module duy nhất đọc `process.env` (`src/config/env.js`), thoát với thông báo khi thiếu `JWT_SECRET`, không có giá trị dự phòng. `.env` được nạp bằng cờ `--env-file-if-exists=.env` của Node trong script `start`/`seed`/`test`, nên module không tự đọc file `.env`.
+- **Changed:** Hai test đỏ → xanh (pass 2, fail 0). `git diff -- server/test` rỗng sau khi viết code.
+- **Rejected:** Trợ lý ghi đè nhầm `.gitignore` cũ bằng một bản mới khi tạo file; trợ lý tự phát hiện nhờ `git diff .gitignore` (mất các dòng sẵn có), tự khôi phục bằng `git checkout -- .gitignore` rồi chỉ thêm dòng mới; Vinh không phải nhắc. Một phương án đã cân nhắc nhưng không chọn: để `env.js` tự nạp `.env`, vì khi đó file `.env` có `JWT_SECRET` của máy Vinh làm test S2 thất bại.
+- **Checks:** `npm test` (2 pass); chạy tay không `JWT_SECRET` → thoát mã 1 kèm thông báo; có `JWT_SECRET` → nghe cổng 3055, `curl /` trả 404. PostgreSQL 18.7 trong WSL: `psql -h localhost -U gradstudio -d gradstudio_test -c "select 1"` trả `1` sau khi Vinh đặt lại mật khẩu (trước đó báo `password authentication failed`); server chưa dùng DB ở mục này. NOT RUN: `npm ci --ignore-scripts` bản sạch, `npm run seed` (chưa có seed).
+
+### 2026-12-16 · PA#4 · Mục 2: error handler thống nhất và validate (#33)
+
+- **Tool:** Claude Code (Sonnet 5.5), Node 24, npm, Bash.
+- **Asked:** Viết `server/test/errors.test.js` (13 test `ERR ...` và `VALIDATE ...`, mỗi test có request thành công kèm request bị chặn) trước; sau khi Vinh commit test đỏ (2f97f09), viết `src/errors.js`, `src/middleware/validate.js`, `src/middleware/errorHandler.js`, `src/routes.js` và đổi `src/app.js` thành `createApp({ routers })`. [Prompt 8–9 trong brief.md](brief.md#pa4)
+- **Kept:** `AppError(status, code, message, fieldErrors, extra)`; `validateBody/Query/Params` đặt giá trị đã kiểm lên `req.valid.*`, từ chối trường lạ, mỗi trường lỗi một message; handler 404/405 (đọc `Allow` từ các router) và một error handler duy nhất; 500 chỉ ghi stack vào log server, không vào response; `Cache-Control: no-store` trên `/api`.
+- **Changed:** Test đỏ (13 fail, `Cannot find module '../src/errors'`) → xanh (15/15 pass gồm 2 boot test). `git diff -- server/test` rỗng sau khi viết code.
+- **Rejected:** Bản code đầu của trợ lý dùng `express.json()` ở chế độ mặc định (`strict: true`), nên body `null`, `[]`, `42` bị trả `INVALID_JSON` thay vì `VALIDATION_ERROR` ở khóa `body` như contract. Test `VALIDATE body: null, array and scalar bodies fail on the key "body"` bắt được (actual `INVALID_JSON`, expected `VALIDATION_ERROR`). Sửa code bằng `strict: false` trong `src/app.js`; test không bị đổi.
+- **Checks:** `npm test` 15 pass 0 fail; chạy tay `GET /api/nope` → 404 `NOT_FOUND` có `Cache-Control: no-store`; `POST` JSON hỏng → `INVALID_JSON`. NOT RUN: kiểm tải multipart (chưa có upload), `npm ci --ignore-scripts` bản sạch.
+
+### 2026-12-17 · PA#4 · Mục 3: khung test và module db (#33)
+
+- **Tool:** Claude Code (Sonnet 5.5), Node 24, npm, Bash, PostgreSQL 18.7 (WSL).
+- **Asked:** Viết `server/test/helpers.test.js` (5 test `HELPERS ...`) trước; sau khi Vinh commit test đỏ và tạo `server/.env`, viết `server/src/db.js` và `server/test/helpers.js` (`startApp`, `api`, `tokenFor`, `resetDb`). [Prompt 10–11 trong brief.md](brief.md#pa4)
+- **Kept:** Payload JWT `{sub, role}` ký HS256, hết hạn 1 giờ mặc định (≤ 24 giờ), bí mật lấy từ `config`. `db.query(text, params)` chỉ dùng tham số; `db.tx` commit khi thành công, rollback khi lỗi. `resetDb` xóa và tạo lại schema `public`, rồi seed trừ khi `{ seed: false }`. `startApp` nghe `127.0.0.1` cổng trống; `api()` nói chuyện với app mới nhất còn chạy.
+- **Changed:** Test đỏ (5 fail, `Cannot find module './helpers'`) → xanh (20/20 pass gồm boot và errors). `git status` chỉ thêm `src/db.js` và `test/helpers.js`; `helpers.test.js` không bị sửa.
+- **Rejected:** Chưa có lỗi nào của trợ lý ở mục này. Lưu ý thiết kế: `resetDb()` mặc định gọi `seedAll` từ `src/seed.js` (chưa tồn tại, làm ở mục 4), nên mọi test gọi `resetDb()` không kèm `{ seed: false }` sẽ lỗi cho đến khi có seed.
+- **Checks:** `npm test` 20 pass 0 fail, không có `.skip/.only/todo`. NOT RUN: `resetDb()` có seed (chưa có seed), `npm ci --ignore-scripts` bản sạch.
+
+### 2026-12-17 · PA#4 · Mục 4: schema và seed 7 tài khoản demo (#33)
+
+- **Tool:** Claude Code (Sonnet 5.5), Node 24, npm, Bash, PostgreSQL 18.7 (WSL).
+- **Asked:** Viết `server/test/seed.test.js` (5 test `SEED ...`) trước; sau khi Vinh commit test đỏ, viết `src/seed.js`, `src/modules/users/schema.sql` và `src/modules/users/seed.js`. [Prompt 12–13 trong brief.md](brief.md#pa4)
+- **Kept:** Mỗi module có `schema.sql` (`create table if not exists`) và `seed(client)`; `seedAll()` chạy theo thứ tự cố định, bỏ qua module chưa có thư mục, gói trong một transaction. Seed dùng upsert nên chạy lại không tạo trùng và đưa dòng về giá trị gốc. Mật khẩu hash bằng bcryptjs; `created_at` lấy từ `APP_NOW`. Schema có `unique(email)` và `check` cho role.
+- **Changed:** Test đỏ (5 fail, `Cannot find module '../src/seed'`) → xanh (25/25 pass). `git diff -- server/test` rỗng sau khi viết code.
+- **Rejected:** Chưa có lỗi nào của trợ lý ở mục này.
+- **Checks:** `npm test` 25 pass 0 fail; chạy tay `npm run seed` hai lần liên tiếp đều thành công; `node src/seed.js` khi thiếu `DATABASE_URL` thoát với thông báo (xem test). NOT RUN: `npm ci --ignore-scripts` bản sạch, seed trên postgres:17.
+
+### 2026-12-17 · PA#4 · Mục 5: đăng nhập, JWT và phân quyền (#33)
+
+- **Tool:** Claude Code (Sonnet 5.5), Node 24, npm, Bash, curl, PostgreSQL 18.7 (WSL).
+- **Asked:** Chốt định dạng JWT và message 401/403 trong `docs/api/01-auth.md` trước; viết `server/test/auth.test.js` (9 test `AUTH ...`); sau khi Vinh commit contract và test đỏ, viết `src/middleware/auth.js`, `src/modules/auth/routes.js` và đăng ký router trong `src/routes.js`. [Prompt 14–15 trong brief.md](brief.md#pa4)
+- **Kept:** `requireAuth` chỉ chấp nhận `Bearer <JWT>` HS256, kiểm user còn tồn tại, đặt `req.user = {id, role}` với role lấy từ token. `requireRole(...roles)` trả 403 `FORBIDDEN`. Login chuẩn hóa email (trim, chữ thường), so mật khẩu bằng bcryptjs; email không tồn tại vẫn so với một hash giả để cùng thời gian và cùng phản hồi 401 với sai mật khẩu. Token hết hạn sau 8 giờ (≤ 24 giờ). Validate dùng message theo contract.
+- **Changed:** Test đỏ (9 fail, `Cannot find module '../src/middleware/auth'`) → xanh (34/34 pass). `git diff -- server/test` rỗng sau khi viết code.
+- **Rejected:** Chưa có lỗi nào của trợ lý ở mục này; code xanh ngay lần chạy đầu. Hạn chế của test đỏ: cả 9 test cùng đỏ vì thiếu một module, không phân biệt từng hành vi.
+- **Checks:** `npm test` 34 pass 0 fail. Chạy tay server thật cổng 3057: login `thao` → 200 + JWT; `/auth/me` với token → 200; sai mật khẩu → 401 `INVALID_CREDENTIALS`; `/auth/me` không token → 401 `UNAUTHENTICATED`. NOT RUN: `npm ci --ignore-scripts` bản sạch, postgres:17.
