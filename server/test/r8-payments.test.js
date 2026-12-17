@@ -1,0 +1,96 @@
+'use strict';
+// Red first (#35, R8). Contract: docs/api/06-payments.md "## Changes" 18/12/2026.
+// Each rejection test is paired with a correct request that must succeed, so a 404 for a missing route is not a valid red.
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const ph = require('./pay-helpers');
+
+let helpers; let db; let app;
+const linh = () => helpers.api(helpers.tokenFor('linh'));
+
+before(async () => {
+  helpers = require('./helpers');
+  db = require('../src/db');
+  await helpers.resetDb();
+  app = await helpers.startApp();
+  ph.setBaseUrl(() => app.baseUrl);
+});
+after(async () => { if (app) await app.close(); if (db) await db.close(); });
+
+async function newDeposit(bookingId = 'GS-1024') {
+  const res = await linh().post(`/bookings/${bookingId}/payments`, { kind: 'deposit' });
+  assert.ok([200, 201].includes(res.status), `create deposit session: ${res.status} ${JSON.stringify(res.body)}`);
+  return res.body;
+}
+const booking = async () => (await linh().get('/bookings/GS-1024')).body;
+
+test('R3 deposit amount comes from the booking, and the gateway URL carries it x100 with a valid signature', async () => {
+  const p = await newDeposit();
+  assert.equal(p.amount, 540000);
+  assert.equal(p.status, 'pending');
+  const bad = await linh().post('/bookings/GS-1024/payments', { kind: 'deposit', amount: 1 });
+  assert.equal(bad.status, 400, 'an amount in the body is an extra field');
+  const url = new URL(p.gatewayUrl);
+  const params = Object.fromEntries(url.searchParams);
+  assert.equal(params.vnp_Amount, '54000000');
+  assert.equal(params.vnp_TxnRef, p.id);
+  assert.equal(params.vnp_SecureHash, ph.sign(params));
+});
+
+test('R8 a correctly signed success result confirms the payment; the legacy test-result route is gone', async () => {
+  const p = await newDeposit();
+  const legacy = await linh().post(`/payments/${p.id}/test-result`, { outcome: 'success' });
+  assert.equal(legacy.status, 404);
+  const ok = await linh().post(`/payments/${p.id}/gateway-result`, ph.gatewayResult(p));
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.status, 'succeeded');
+});
+
+test('R8 a wrong, missing or altered-amount signature is rejected and changes nothing', async () => {
+  await helpers.resetDb();
+  const p = await newDeposit();
+  const before = await booking();
+  const wrongSig = await linh().post(`/payments/${p.id}/gateway-result`, ph.gatewayResult(p, { secret: 'not-the-secret' }));
+  const { vnp_SecureHash, ...noSig } = ph.gatewayResult(p);
+  const missing = await linh().post(`/payments/${p.id}/gateway-result`, noSig);
+  const tampered = await linh().post(`/payments/${p.id}/gateway-result`, ph.gatewayResult(p, { amount: 100 }));
+  const otherRef = await linh().post(`/payments/${p.id}/gateway-result`, ph.gatewayResult({ ...p, id: 'pay-other' }));
+  for (const [name, r] of Object.entries({ wrongSig, missing, tampered, otherRef })) {
+    assert.equal(r.status, 400, name);
+    assert.equal(r.body.error.code, 'INVALID_GATEWAY_RESULT', name);
+  }
+  assert.equal((await linh().get(`/payments/${p.id}`)).body.status, 'pending');
+  assert.deepEqual(await booking(), before, 'booking untouched');
+  const ok = await linh().post(`/payments/${p.id}/gateway-result`, ph.gatewayResult(p));
+  assert.equal(ok.status, 200, 'the same session still works with a correct signature');
+});
+
+test('R8 sending the same result twice applies it once and never returns 500', async () => {
+  await helpers.resetDb();
+  const p = await newDeposit();
+  const result = ph.gatewayResult(p);
+  const first = await linh().post(`/payments/${p.id}/gateway-result`, result);
+  const mid = await booking();
+  const second = await linh().post(`/payments/${p.id}/gateway-result`, result);
+  assert.equal(first.status, 200);
+  assert.ok([200, 409].includes(second.status), `second: ${second.status}`);
+  assert.deepEqual(await booking(), mid, 'no second status change');
+  const jobs = await helpers.api(helpers.tokenFor('tuan')).get('/me/jobs');
+  assert.equal(jobs.body.filter((j) => j.bookingId === 'GS-1024' && j.taskType === 'shoot').length, 1, 'one shoot job');
+  const rem = await linh().get('/me/reminders');
+  assert.equal(rem.body.filter((r) => r.bookingId === 'GS-1024').length, 1, 'one reminder');
+});
+
+test('R8 a failed or cancelled payment changes no booking, job or reminder', async () => {
+  await helpers.resetDb();
+  const p = await newDeposit();
+  const before = await booking();
+  const cancelled = await linh().post(`/payments/${p.id}/gateway-result`, ph.gatewayResult(p, { code: '24' }));
+  assert.equal(cancelled.status, 200);
+  assert.equal(cancelled.body.status, 'failed');
+  assert.equal(cancelled.body.failureCode, 'gateway_declined');
+  assert.deepEqual(await booking(), before);
+  assert.equal((await linh().get('/me/reminders')).body.filter((r) => r.bookingId === 'GS-1024').length, 0);
+  const retry = await newDeposit();
+  assert.notEqual(retry.id, p.id, 'a new session after failure');
+});
