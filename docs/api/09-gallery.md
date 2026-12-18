@@ -258,3 +258,5 @@ Content-Type: application/json
 | 01/12/2026 | Chốt quota từ catalogue theo booking.package.id, xử lý trạng thái job chỉnh bị đặt lại và mã lỗi cho lựa chọn/nhận ảnh. |
 
 - 02/12/2026 · Lượt sửa sau audit PA3. Dùng error.fieldErrors bắt buộc trong ví dụ lỗi và áp dụng index API chung.
+
+- 18/12/2026 · Tân — PA4/#35. `photos[].url` là `/api/previews/{previewId}/file` (xem [08-jobs](08-jobs.md)), cần Bearer. Khách khác (vd. customer2 với GS-1024) nhận `404` ở gallery, selection, receive và file. PUT selection chỉ nhận ID thuộc preview của chính booking, tối đa `selectionLimit` (30), ngoài đó `400` field error `photoIds`.

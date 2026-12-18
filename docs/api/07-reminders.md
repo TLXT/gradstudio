@@ -65,3 +65,5 @@ Content-Type: application/json
 | 01/12/2026 | Áp dụng envelope lỗi M03 và giữ lời nhắc đã hủy trong danh sách khách. |
 
 - 02/12/2026 · Lượt sửa sau audit PA3. Dùng error.fieldErrors bắt buộc trong ví dụ lỗi và áp dụng index API chung.
+
+- 18/12/2026 · Tân — PA4/#35. Chốt bảng `reminders` để Nguyên làm R9 đọc/ghi `emailStatus`: `id` (text, khóa), `booking_id` (text), `scheduled_at` (timestamptz), `milestone_at` (timestamptz), `channels` (text[], `account`/`email`), `email_status` (text: `pending`, `sent`, `failed`, `cancelled`, mặc định `pending`), `message` (text), `sent_at` (timestamptz, null đến khi gửi), `created_at` (timestamptz). Nguyên chỉ cập nhật `email_status` và `sent_at`. `scheduled_at` = `milestone_at` trừ `getReminderOffsetHours()` giờ. Không đổi endpoint hay body.

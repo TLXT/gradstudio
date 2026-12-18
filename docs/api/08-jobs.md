@@ -127,3 +127,5 @@ Content-Type: application/json
 | 01/12/2026 | Chốt giao edit cho photographer, so sánh năm trường khi đổi lịch, xử lý job khi hủy và giới hạn upload M03. |
 
 - 02/12/2026 · Lượt sửa sau audit PA3. Dùng error.fieldErrors bắt buộc trong ví dụ lỗi và áp dụng index API chung. Dùng wildcard cho ID, booking và trạng thái của job đứng đầu danh sách có fixture tích hợp.
+
+- 18/12/2026 · Tân — PA4/#35. Upload preview (S5): server kiểm 8 byte đầu (JPEG `FF D8 FF`, PNG `89 50 4E 47 0D 0A 1A 0A`), không tin tên hoặc `Content-Type` khai báo. File sai nội dung trả `400` với field error `file` và không được lưu. File lưu trong `UPLOAD_DIR` (ngoài `server/src/`) với tên do server đặt. URL `previews[].url` là `/api/previews/{previewId}/file`, đọc cần Bearer của staff được giao, khách sở hữu booking hoặc admin, trả `Content-Type` `image/jpeg` hoặc `image/png` cùng `X-Content-Type-Options: nosniff`, không bao giờ HTML. Người khác hoặc không token: `401`/`404`. Giới hạn giữ 1 byte đến 5 MiB, `image/jpeg`, `image/png`. Staff không được giao job trả `404` ở GET/PATCH/upload.

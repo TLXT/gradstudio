@@ -276,3 +276,10 @@ Content-Type: application/json
 | 01/12/2026 | Chốt trang kết quả riêng theo ID phiên và mã 503 khi thiếu callback công việc/nhắc lịch. |
 
 - 02/12/2026 · Lượt sửa sau audit PA3. Dùng error.fieldErrors bắt buộc trong ví dụ lỗi và áp dụng index API chung.
+
+- 18/12/2026 · Tân — PA4/#35. Chuyển từ cổng thử giả lập sang cổng sandbox thật **VNPay** (HMAC-SHA512). Máy chấm không có internet, nên kết quả được xác nhận bằng chữ ký trong URL trình duyệt trả về, không dùng IPN/webhook.
+  - `POST /api/bookings/{bookingId}/payments`: phiên có thêm `gatewayUrl` (URL sandbox đã ký: `vnp_Amount` = `amount` × 100, `vnp_TxnRef` = `id` phiên, `vnp_ReturnUrl` = `VNP_RETURN_URL`, `vnp_SecureHash`). `targetUrl` bằng `gatewayUrl`. `amount` lấy từ booking ở server (R3), body không nhận số tiền.
+  - Endpoint nhận kết quả mới thay `POST /api/payments/{paymentId}/test-result` (gỡ, trả `404`): `POST /api/payments/{paymentId}/gateway-result`, Bearer Khách sở hữu phiên, body là object phẳng các tham số `vnp_*` mà VNPay gắn vào `VNP_RETURN_URL` (trang `/payments/result/{paymentId}` chuyển nguyên văn lên API).
+  - R8. Server tự tính lại `vnp_SecureHash`, so `vnp_TxnRef` với phiên, `vnp_Amount` với `amount` × 100. Thiếu/sai chữ ký, sai phiên hoặc sai số tiền trả `400 INVALID_GATEWAY_RESULT`, không đổi phiên, booking, job, nhắc lịch. Chữ ký đúng và `vnp_ResponseCode=00` mới là `succeeded`. Mã khác (gồm khách hủy `24`) lưu `failed/gateway_declined`, không đổi gì khác. Gửi lại cùng kết quả đã lưu trả `200` phiên hiện tại, không ghi lại lần hai. Gửi kết quả khác sau khi đã kết thúc trả `409 PAYMENT_ALREADY_FINALIZED`. Không bao giờ trả `500` vì gửi lặp.
+  - R4. Cọc thành công mới recheck người và phòng bằng `checkClash`. Còn trống: booking sang `booked` (Đã lịch), gán nhân viên, tạo job, tạo lời nhắc ở [07-reminders](07-reminders.md). Bị chiếm: `409 RESOURCE_CONFLICT` kèm `conflicts`, phiên `pending`, booking giữ Chờ cọc 30%.
+  - Biến môi trường (`server/.env.example`): `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `VNP_URL`, `VNP_RETURN_URL`. Giá trị thật chỉ ở `marking.env`, không commit.
