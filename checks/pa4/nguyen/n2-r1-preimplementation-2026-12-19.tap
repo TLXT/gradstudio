@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: R1 roster comes from persisted resources and a free check returns an empty conflict list
+not ok 1 - R1 roster comes from persisted resources and a free check returns an empty conflict list
+  ---
+  duration_ms: 952.2095
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r1-schedule.test.js:46:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    HTTP prerequisite not met (expected 200, got 404); 404/missing routes are infrastructure RED, not evidence of an R1 business-rule failure.
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    requireEndpoint (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:24:10)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:48:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: R1 Mai conflict explains 08:00–12:00 and every offered alternative passes the same HTTP checker
+not ok 2 - R1 Mai conflict explains 08:00–12:00 and every offered alternative passes the same HTTP checker
+  ---
+  duration_ms: 939.1257
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r1-schedule.test.js:68:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    HTTP prerequisite not met (expected 200, got 404); 404/missing routes are infrastructure RED, not evidence of an R1 business-rule failure.
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    requireEndpoint (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:24:10)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:69:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 uses half-open intervals and compares equivalent timestamps with different offsets
+not ok 3 - R1 uses half-open intervals and compares equivalent timestamps with different offsets
+  ---
+  duration_ms: 922.965
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r1-schedule.test.js:100:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    HTTP prerequisite not met (expected 200, got 404); 404/missing routes are infrastructure RED, not evidence of an R1 business-rule failure.
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    requireEndpoint (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:24:10)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:103:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 rejects malformed calendar dates, offsets, reversed intervals, resources and unknown fields
+not ok 4 - R1 rejects malformed calendar dates, offsets, reversed intervals, resources and unknown fields
+  ---
+  duration_ms: 865.3567
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r1-schedule.test.js:120:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    HTTP prerequisite not met (expected 200, got 404); 404/missing routes are infrastructure RED, not evidence of an R1 business-rule failure.
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    requireEndpoint (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:24:10)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:121:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 pending and cancelled bookings do not hold resources, while booked blocks the persisted schedule
+not ok 5 - R1 pending and cancelled bookings do not hold resources, while booked blocks the persisted schedule
+  ---
+  duration_ms: 890.778
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r1-schedule.test.js:143:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    HTTP prerequisite not met (expected 200, got 404); 404/missing routes are infrastructure RED, not evidence of an R1 business-rule failure.
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    requireEndpoint (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:24:10)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:146:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 reads staff and room busy intervals from the database rather than hardcoding the story
+not ok 6 - R1 reads staff and room busy intervals from the database rather than hardcoding the story
+  ---
+  duration_ms: 932.2695
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r1-schedule.test.js:167:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    HTTP prerequisite not met (expected 200, got 404); 404/missing routes are infrastructure RED, not evidence of an R1 business-rule failure.
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    requireEndpoint (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:24:10)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:170:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 opening hours from settings reject out-of-hours intervals but accept an interval ending at closing
+not ok 7 - R1 opening hours from settings reject out-of-hours intervals but accept an interval ending at closing
+  ---
+  duration_ms: 848.3494
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r1-schedule.test.js:186:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    HTTP prerequisite not met (expected 200, got 404); 404/missing routes are infrastructure RED, not evidence of an R1 business-rule failure.
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    requireEndpoint (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:24:10)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:187:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 read-only checks do not create bookings, change booking states or add held busy intervals
+not ok 8 - R1 read-only checks do not create bookings, change booking states or add held busy intervals
+  ---
+  duration_ms: 834.9614
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r1-schedule.test.js:201:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    HTTP prerequisite not met (expected 200, got 404); 404/missing routes are infrastructure RED, not evidence of an R1 business-rule failure.
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    requireEndpoint (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:24:10)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:203:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S4 schedule routes require Admin on both list and check, with a successful Admin request as control
+not ok 9 - S4 schedule routes require Admin on both list and check, with a successful Admin request as control
+  ---
+  duration_ms: 796.731
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r1-schedule.test.js:217:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    HTTP prerequisite not met (expected 200, got 404); 404/missing routes are infrastructure RED, not evidence of an R1 business-rule failure.
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    requireEndpoint (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:24:10)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r1-schedule.test.js:218:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 0
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8818.5034

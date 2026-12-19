@@ -108,3 +108,11 @@ Phần PA3 trên giữ lịch sử theo thời điểm cũ. PA4-N theo issue #34
 - Cần người dùng: commit mốc tài liệu/contract trước code theo AGENTS/plan. Có thể dùng lại cluster tạm cho test thay vì chờ cấu hình DB; DB dev/UI thường trực vẫn chưa có. Không tự push/comment/đóng issue hoặc nhận peer approval.
 
 [Prompt](../../brief.md#pa4-nguyen-start-n0-n1) · [AI log](../../AI-LOG.md#pa4-nguyen-start-n0-n1).
+
+### N2 — Bắt đầu test R1/S4 sau commit tài liệu 5e73837
+
+Ngày 19/12/2026. Thêm `server/test/r1-schedule.test.js`, 8 test R1 và 1 S4 schedule, HTTP thật qua core. Chưa có handler/schema/seed schedule hoặc helper booking PA4. Runner đã có `--test-file` và `--evidence-prefix`, mặc định chỉ chạy 5 file nền để không ghi đè kết quả N0 bằng suite mới.
+
+Kết quả: 9 fail do HTTP 404 ở prerequisite, không tính RED nghiệp vụ; DB tạm đã dừng. Chờ người dùng commit test consumer trước implementation. [Báo cáo/TAP/metadata](../../checks/pa4/nguyen/n2-r1-preimplementation-2026-12-19.md). R4 và test cạnh tranh payment chưa chạy, không lấy SQL setup trạng thái booking của R1 thay bằng chứng payment.
+
+[Prompt](../../brief.md#pa4-nguyen-n2-tests) · [AI log](../../AI-LOG.md#pa4-nguyen-n2-tests).

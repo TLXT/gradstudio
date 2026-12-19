@@ -197,3 +197,9 @@ Người dùng đã yêu cầu thực hiện plan ở prompt tiếp theo; giới
 - N1: đã soạn [model, helper, seed và test matrix](pa4-nguyen-n1-design.md), thêm phần PA4/Changes cho 03–05/10/11. Đây là draft sẵn review/commit, chưa baseline.
 - Gate hiện tại: tài liệu/contract chưa commit, HEAD vẫn 07482cc; cần người dùng commit mốc theo AGENTS/plan trước triển khai code. Có thể tái tạo DB test bằng runner; test rule còn chưa viết và không được giả đỏ nghiệp vụ bằng 404.
 - N2–N7 và test rule PA4: chưa thực hiện, **NOT RUN**. Rubric PA4, catalogue DB, adapter jobs/reminders và review helper vẫn là phụ thuộc chưa giải quyết.
+
+### Sau commit 5e73837
+
+Người dùng xác nhận đã commit; Git xác minh `5e73837 docs(pa4-n): prepare contracts and verify foundation baseline`, working tree sạch. Đã chuyển sang bước viết test N2: 9 test HTTP R1/S4, runner chọn file riêng và không ghi đè evidence baseline. Kết quả trước implementation là 9 lỗi prerequisite 404, **chưa được tính RED nghiệp vụ**. [Báo cáo](../../checks/pa4/nguyen/n2-r1-preimplementation-2026-12-19.md).
+
+Chờ lưu mốc test consumer riêng trước khi code, không ghi N2 xong hoặc coi tất cả test requirement đã được đáp ứng. Test/implementation/ghi nhận business RED cần lịch sử thật; không chỉnh expected/seed hoặc viết handler sai có chủ đích để làm đẹp quá trình.

@@ -18,10 +18,28 @@ import time
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--bin-dir', default=r'C:\Program Files\PostgreSQL\18\bin')
+    parser.add_argument('--test-file', action='append', default=[],
+                        help='Path relative to server/test; repeat for a targeted suite')
+    parser.add_argument('--evidence-prefix', default='n0-foundation-isolated',
+                        help='New report name; old evidence is never overwritten')
     args = parser.parse_args()
     binaries = Path(args.bin_dir).resolve()
     root = Path(__file__).resolve().parents[3]
     evidence = Path(__file__).resolve().parent
+    if not args.evidence_prefix or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_'
+                                       for c in args.evidence_prefix):
+        raise SystemExit('Evidence prefix must contain only letters, numbers, dash or underscore')
+    report = evidence / args.evidence_prefix
+    if report.with_suffix('.tap').exists() or report.with_suffix('.json').exists():
+        raise SystemExit('Evidence already exists; choose a new --evidence-prefix')
+    names = args.test_file or ['auth.test.js', 'boot.test.js', 'errors.test.js',
+                              'helpers.test.js', 'seed.test.js']
+    tests = []
+    for name in names:
+        path = (root / 'server' / 'test' / name).resolve()
+        if not path.is_relative_to((root / 'server' / 'test').resolve()) or not path.is_file():
+            raise SystemExit(f'Invalid or missing test file: {name}')
+        tests.append(str(path.relative_to(root / 'server')))
     for name in ('initdb', 'postgres', 'pg_isready', 'createdb', 'pg_ctl'):
         if not (binaries / (name + '.exe')).is_file():
             raise SystemExit(f'Missing PostgreSQL binary: {name}')
@@ -47,7 +65,8 @@ def main():
     server = subprocess.Popen([str(binaries / 'postgres.exe'), '-D', str(cluster / 'data'),
                                '-h', '127.0.0.1', '-p', str(port)],
                               stdout=server_log, stderr=subprocess.STDOUT, creationflags=flags)
-    summary = {'scope': 'Existing 34 foundation tests; no PA4-N business-rule implementation',
+    summary = {'scope': 'Targeted HTTP tests on a newly initialized PostgreSQL cluster' if args.test_file
+                       else 'Existing 34 foundation tests; no PA4-N business-rule implementation',
                'postgres': str(binaries), 'database': 'gradstudio_nguyen_test',
                'host': '127.0.0.1', 'port': port, 'cluster': str(cluster),
                'existing_database_touched': False}
@@ -67,9 +86,7 @@ def main():
         env = {**os.environ, 'JWT_SECRET': secrets.token_hex(32),
                'DATABASE_URL': f'postgres://pa4_nguyen_test@127.0.0.1:{port}/gradstudio_nguyen_test',
                'APP_NOW': '2026-10-23T14:00:00+07:00'}
-        tests = sorted(str(p.relative_to(root / 'server'))
-                       for p in (root / 'server' / 'test').glob('*.test.js'))
-        with (evidence / 'n0-foundation-isolated.tap').open('w', encoding='utf-8') as log:
+        with report.with_suffix('.tap').open('w', encoding='utf-8') as log:
             result = subprocess.run(['node', '--test', '--test-concurrency=1', *tests],
                                     cwd=root / 'server', env=env, stdout=log,
                                     stderr=subprocess.STDOUT, creationflags=flags, timeout=180)
@@ -86,7 +103,7 @@ def main():
         server_log.close()
         summary['stop_exit_code'] = stop.returncode
         summary['temporary_server_stopped'] = server.poll() is not None
-        (evidence / 'n0-foundation-isolated.json').write_text(
+        report.with_suffix('.json').write_text(
             json.dumps(summary, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps(summary, ensure_ascii=False))
     raise SystemExit(summary.get('test_exit_code', 1))

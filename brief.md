@@ -3227,3 +3227,13 @@ Trả lời câu hỏi về việc chuẩn bị DATABASE_URL cho DB chỉ dùng 
 ~~~~text
 Tạm thời chưa he
 ~~~~
+
+<a id="pa4-nguyen-n2-tests"></a>
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · 19/12/2026 · Xác nhận commit và tiếp tục N2
+
+Thời điểm kiểm tra trạng thái: 23:36 ICT (UTC+7), không phải timestamp gửi prompt.
+
+~~~~text
+Đã commit 
+~~~~

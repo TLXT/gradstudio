@@ -35,6 +35,8 @@ Nguồn: [tracking #38](https://github.com/TLXT/gradstudio/issues/38), [nền #3
 - [ ] Đối chiếu cột bảng reminders trong `07-reminders.md`: Tân sở hữu bảng/endpoint; Nguyên phụ trách gửi email và cập nhật trạng thái gửi theo giao diện đã chốt.
 - [ ] Chốt seed `GS-1024`, `GS-1030`–`GS-1033`: Nguyên seed booking/lịch bận, Tân seed payments/jobs/previews tương ứng.
 
+Commit tài liệu/contract đã được xác minh ở `5e73837`. Lượt N2 tiếp theo đã viết 9 test HTTP R1/S4 schedule và chạy trên cluster PostgreSQL tạm: 9 fail do endpoint 404, **chưa phải RED nghiệp vụ hợp lệ**; chưa tick hai mục viết đủ test mọi rule/đỏ đúng nguyên nhân. [Kết quả N2 trước implementation](../../checks/pa4/nguyen/n2-r1-preimplementation-2026-12-19.md). Chưa viết implementation trước khi người dùng lưu mốc test.
+
 Đề xuất của Tân **chưa được Nguyên xác nhận**: [pa4-t-decisions.md](https://github.com/TLXT/gradstudio/blob/tan/pa4-t-payments-step1/docs/plans/pa4-t-decisions.md). Không tự coi đề xuất là contract đã chốt hoặc gửi xác nhận thay người dùng.
 
 ## 3. Resource và quy tắc backend
@@ -139,6 +141,7 @@ Nguồn: [tracking #38](https://github.com/TLXT/gradstudio/issues/38), [nền #3
 | 19/12/2026 | Đọc remote, tạo nhánh từ main, lưu prompt/log và lập checklist | [Brief](../../brief.md#pa4-nguyen-branch-checklist), [AI log](../../AI-LOG.md#pa4-nguyen-branch-checklist), nhánh `feature/34-pa4-nguyen` tại `07482cc` | Toàn bộ triển khai và kiểm thử PA4-N chưa thực hiện trong lượt này |
 | 19/12/2026 | Lập kế hoạch chi tiết N0–N7, đối chiếu AGENTS, contract và code nền | [Plan](pa4-nguyen-plan.md), [Brief](../../brief.md#pa4-nguyen-detailed-plan), [AI log](../../AI-LOG.md#pa4-nguyen-detailed-plan) | Chưa chạy baseline/triển khai PA4-N; rubric, catalogue và điểm nối Tân cần xác minh |
 | 19/12/2026 | N0: 15 test không DB rồi 34/34 test nền trên PostgreSQL tạm đạt; chuẩn bị N1/data model/test matrix và bổ sung 5 contract PA4 | [N0](../../checks/pa4/nguyen/n0-baseline-2026-12-19.md), [N1](pa4-nguyen-n1-design.md), [AI log](../../AI-LOG.md#pa4-nguyen-start-n0-n1) | Chờ commit contract; chưa code backend/test rule, chưa review giao diện với đồng đội hoặc đọc rubric gốc |
+| 19/12/2026 | Xác minh commit 5e73837; thêm 9 test R1/S4 HTTP, chạy ra 404 hạ tầng | [N2](../../checks/pa4/nguyen/n2-r1-preimplementation-2026-12-19.md), [AI log](../../AI-LOG.md#pa4-nguyen-n2-tests) | Chờ commit test consumer trước implementation; chưa có RED nghiệp vụ hợp lệ hoặc endpoint lịch |
 
 ## 8. Kiểm tra tài liệu lượt chuẩn bị
 

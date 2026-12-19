@@ -125,7 +125,7 @@ Chỉ nhận đỏ nghiệp vụ khi HTTP đi tới hành vi đang kiểm; thi�
 
 ## 7. Các mốc chưa được vượt
 
-1. Commit tài liệu hiện tại/contract PA4 trước code: chưa có, HEAD vẫn 07482cc. Assistant không tự commit theo AGENTS; cần người dùng thực hiện hoặc cấp yêu cầu commit rõ ràng.
+1. Commit tài liệu/contract PA4 trước code đã có: `5e73837`, xác minh sau khi người dùng báo đã commit. Test consumer R1/S4 đã được chuẩn bị ở lượt sau; chưa commit và chưa có RED nghiệp vụ hợp lệ. Assistant không tự commit theo AGENTS.
 2. DB test: ban đầu thiếu server/.env nhưng đã giải quyết cho baseline bằng runner tạo instance test tạm, chạy 34/34 test rồi dừng. Các lần sau có thể dùng cùng phương pháp; không dùng DB mặc định trên máy. Chưa có DB dev thường trực cho thao tác UI/manual.
 3. Rubric PA4 gốc: chưa có trong repo local/remote main đã kiểm tra. Chưa thể xác nhận chi tiết chấm hoặc giải quyết dứt điểm seed profile.
 4. Catalogue schema và adapter jobs/reminders: chưa có ở baseline. Đã có đề xuất bàn giao cho Tân, chưa có review hay giao diện catalogue DB do Vinh cung cấp.
