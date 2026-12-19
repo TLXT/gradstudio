@@ -26,6 +26,7 @@ test('R8 vnpay: the payment URL carries amount x100, the session id and a signat
   assert.equal(url.origin + url.pathname, process.env.VNP_URL);
   assert.equal(q.vnp_Amount, '54000000');
   assert.equal(q.vnp_TxnRef, payment.id);
+  assert.equal(q.vnp_ReturnUrl, `${process.env.VNP_RETURN_URL}/${payment.id}`);
   assert.equal(q.vnp_CreateDate, '20261023140000');
   assert.equal(q.vnp_SecureHash, ph.sign(q));
 });

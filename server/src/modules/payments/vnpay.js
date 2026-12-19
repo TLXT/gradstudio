@@ -41,7 +41,7 @@ function buildPaymentUrl({ paymentId, amount, ip = '127.0.0.1', now = config.now
     vnp_Locale: 'vn',
     vnp_OrderInfo: `Thanh toan ${paymentId}`,
     vnp_OrderType: 'other',
-    vnp_ReturnUrl: returnUrl,
+    vnp_ReturnUrl: `${returnUrl.replace(/\/+$/, '')}/${encodeURIComponent(paymentId)}`, // the result page of this session
     vnp_TxnRef: paymentId,
   };
   params.vnp_SecureHash = sign(params);
