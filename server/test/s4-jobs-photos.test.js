@@ -27,13 +27,16 @@ test('S4 staff3 cannot read or edit tuan\'s job, nor add a preview to GS-1024', 
 });
 
 test('S4 job lists show only the caller\'s own jobs', async () => {
-  const mine = (await as('tuan').get('/me/jobs')).body;
+  const list = await as('tuan').get('/me/jobs');
+  assert.equal(list.status, 200, 'control: staff can list jobs');
+  const mine = list.body;
   assert.ok(mine.length > 0 && mine.every((j) => j.assigneeId === 'staff-tuan'));
   assert.deepEqual((await as('staff3').get('/me/jobs')).body.filter((j) => j.bookingId === 'GS-1024'), []);
   assert.equal((await as('linh').get('/me/jobs')).status, 403, 'a customer is not staff');
 });
 
 test('S4 preview files open for the customer and staff of GS-1024 only', async () => {
+  assert.ok(preview.url, 'control: the assignee could upload a preview');
   const get = (token) => fetch(`${app.baseUrl}${preview.url}`, { headers: token ? { authorization: `Bearer ${token}` } : {} });
   assert.equal((await get(helpers.tokenFor('linh'))).status, 200, 'control: the owner');
   assert.equal((await get(null)).status, 401);

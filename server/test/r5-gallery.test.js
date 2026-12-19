@@ -27,7 +27,9 @@ test('R5 the customer reads the gallery and saves a selection of at most 30 of t
 });
 
 test('R5 ids that are not previews of this booking, or duplicated, are rejected', async () => {
-  const ids = (await as('linh').get('/bookings/GS-1033/gallery')).body.photos.map((p) => p.id);
+  const g = await as('linh').get('/bookings/GS-1033/gallery');
+  assert.equal(g.status, 200, 'control: the gallery opens');
+  const ids = g.body.photos.map((p) => p.id);
   const foreign = await as('linh').put('/bookings/GS-1033/gallery/selection', { photoIds: [ids[0], 'preview-GS-1024-1'] });
   assert.equal(foreign.status, 400);
   const dup = await as('linh').put('/bookings/GS-1033/gallery/selection', { photoIds: [ids[0], ids[0]] });
