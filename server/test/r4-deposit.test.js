@@ -36,14 +36,14 @@ test('R4 a paid deposit on a free slot schedules the booking, assigns staff, cre
 
 test('R4 if the person or room was taken meanwhile, the booking stays Cho coc with a reason and nothing is created', async () => {
   await helpers.resetDb();
-  // GS-1030 is a Linh booking in the seed that holds the same resource window as GS-1024 once it is confirmed.
-  const first = await pay('GS-1030');
-  assert.equal(first.res.status, 200, 'control: the first deposit succeeds');
-  const { res } = await pay('GS-1024');
+  // Seed fixtures (docs/handoffs/tan.md): GS-1024 is free; GS-1030 wants Mai on 24/10 08:00-09:00 while Mai is already busy.
+  const control = await pay('GS-1024');
+  assert.equal(control.res.status, 200, 'control: a deposit on a free slot succeeds');
+  const { res } = await pay('GS-1030');
   assert.equal(res.status, 409);
   assert.equal(res.body.error.code, 'RESOURCE_CONFLICT');
   assert.ok(res.body.error.conflicts.length > 0, 'a reason is given');
-  assert.equal((await linh().get('/bookings/GS-1024')).body.status, 'pending_deposit');
+  assert.equal((await linh().get('/bookings/GS-1030')).body.status, 'pending_deposit');
   const jobs = (await helpers.api(helpers.tokenFor('tuan')).get('/me/jobs')).body;
-  assert.equal(jobs.filter((j) => j.bookingId === 'GS-1024').length, 0);
+  assert.equal(jobs.filter((j) => j.bookingId === 'GS-1030').length, 0);
 });
