@@ -1654,3 +1654,49 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Test đỏ (9 fail, `Cannot find module '../src/middleware/auth'`) → xanh (34/34 pass). `git diff -- server/test` rỗng sau khi viết code.
 - **Rejected:** Chưa có lỗi nào của trợ lý ở mục này; code xanh ngay lần chạy đầu. Hạn chế của test đỏ: cả 9 test cùng đỏ vì thiếu một module, không phân biệt từng hành vi.
 - **Checks:** `npm test` 34 pass 0 fail. Chạy tay server thật cổng 3057: login `thao` → 200 + JWT; `/auth/me` với token → 200; sai mật khẩu → 401 `INVALID_CREDENTIALS`; `/auth/me` không token → 401 `UNAUTHENTICATED`. NOT RUN: `npm ci --ignore-scripts` bản sạch, postgres:17.
+
+<a id="pa4-nguyen-remote-analysis"></a>
+
+### 2026-12-19 · PA4-N · Nguyên · Đọc remote và phân tích phân công (#34)
+
+- **Tool:** Codex, PowerShell, Git chỉ đọc và GitHub REST/raw API; thử đọc bằng web tool nhưng không truy cập được, chuyển sang API. Máy không có GitHub CLI (`gh`).
+- **Asked:** Đọc repo remote và phân tích task giao cho Khôi Nguyên. [Prompt nguyên văn](brief.md#pa4-nguyen-remote-analysis).
+- **Kept:** Source và Git ở lượt phân tích được giữ nguyên; phân biệt task PA3 đã đóng với task PA4 hiện hành.
+- **Changed:** Cung cấp phân tích trong hội thoại về #34, R1/R2/R3/R7/R9/S4, Superadmin, các mốc và phụ thuộc với Vinh/Tân. Entry này ghi bổ sung sau khi người dùng yêu cầu lưu log.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Đọc issue #26, #33–#38, comment #33/#34, PR #39/#40, danh sách nhánh, tree và router server trên remote; đọc đề xuất tạm `docs/plans/pa4-t-decisions.md` ở nhánh Tân. Remote main tại `07482cc299e8d2325b3c8d2abec998a0aab34ce4` mới có backend auth/users; #33 đã đóng, #34 còn mở. Chữ ký helper/schema/seed do Tân đề xuất chưa được Nguyên xác nhận. Một link trong trả lời phân tích dùng anchor `issuecomment-0` không xác định; nguồn đúng để tra cứu là [issue #33](https://github.com/TLXT/gradstudio/issues/33) và `docs/handoffs/vinh.md`. Không chạy backend, DB, test hay UI: **NOT RUN**.
+
+<a id="pa4-nguyen-branch-checklist"></a>
+
+### 2026-12-19 · PA4-N · Nguyên · Tạo nhánh và checklist (#34)
+
+- **Tool:** Codex, PowerShell, Git và apply_patch.
+- **Asked:** Tạo branch mới, lưu nguyên văn prompt vào brief, tham khảo log cũ và tạo checklist Markdown theo dõi nhiệm vụ. [Prompt nguyên văn](brief.md#pa4-nguyen-branch-checklist).
+- **Kept:** Toàn bộ prompt/log lịch sử và source của nhóm. Chỉ đánh dấu hoàn tất các thao tác thực sự đã làm; checklist không chứng nhận chức năng PA4.
+- **Changed:** Fetch `origin main`, tạo và chuyển sang `feature/34-pa4-nguyen` từ `07482cc299e8d2325b3c8d2abec998a0aab34ce4`. Thêm hai prompt thực tế của phiên theo thứ tự vào `brief.md`, hai entry cá nhân dưới PA#4 vào AI log và [checklist PA4-N](docs/plans/pa4-nguyen-checklist.md). Không commit, push hay merge trong lượt này.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Trước thao tác: nhánh `feature/Nguyen_Issue`, working tree sạch. Sau fetch/switch: nhánh mới ở main remote, working tree sạch trước khi viết tài liệu. Đã đọc AGENTS, README, DESIGN và các mẫu brief/AI log trên nhánh mới. `git diff --check` không báo lỗi, diff `server/test` rỗng. Python xác nhận hai prompt nguyên văn, mỗi prompt một lần, anchor duy nhất và link nội bộ mới hợp lệ; checklist có 6 mục xong, 63 mục chờ. Bộ kiểm đầu lỗi encoding khi PowerShell pipe tiếng Việt sang Python; đặt UTF-8 rồi chạy lại đạt, không sửa prompt. Backend, DB, test HTTP và trình duyệt **NOT RUN** vì lượt này chỉ chuẩn bị nhánh và tài liệu.
+
+<a id="pa4-nguyen-detailed-plan"></a>
+
+### 2026-12-19 · PA4-N · Nguyên · Lập kế hoạch thực hiện chi tiết (#34)
+
+- **Tool:** Codex, PowerShell, Git chỉ đọc, apply_patch và Python kiểm tài liệu.
+- **Asked:** Lập plan chi tiết để hoàn thành công việc dựa vào checklist và AGENTS. [Prompt nguyên văn](brief.md#pa4-nguyen-detailed-plan).
+- **Kept:** Checklist làm nguồn tick tiến độ; giữ toàn bộ thay đổi tài liệu chưa commit của lượt trước, log cũ và source của nhóm. Không coi lập plan là đã triển khai rule.
+- **Changed:** Thêm [kế hoạch N0–N7](docs/plans/pa4-nguyen-plan.md), gồm phạm vi, xử lý khác biệt AGENTS PA3/phân công PA4, phụ thuộc, file dự kiến, thứ tự contract/test/code, điều kiện qua bước, test matrix, hai mốc bàn giao, dự toán 37 giờ và lịch đề xuất. Thêm link/nhật ký vào checklist, lưu nguyên văn prompt trong brief.
+- **Rejected:** Không có yêu cầu nào bị từ chối. Các chữ ký/schema đề xuất của Tân vẫn được ghi chưa xác nhận, không biến thành quyết định nhóm.
+- **Checks:** Trước sửa ở `07482cc`, nhánh `feature/34-pa4-nguyen` có brief/AI log đã sửa và checklist chưa tracked. Đã đọc AGENTS, checklist, contract liên quan và code seed/config/db/test helpers/users/router; nhận diện catalogue DB chưa có, config chưa export SMTP và thứ tự seed có thể ảnh hưởng FK. Chưa thấy rubric PA4 trong danh sách docs đã kiểm tra. Python xác nhận prompt nguyên văn đúng một lần, link nội bộ/anchor hợp lệ, đủ N0–N7, ước lượng tổng 37 giờ và tiến độ checklist giữ 6 xong/63 chờ. `git diff --check` không báo lỗi; `git diff -- server/test` rỗng. Backend/DB/SMTP/test HTTP/build/UI **NOT RUN**; chỉ kiểm tài liệu ở lượt này.
+
+<a id="pa4-nguyen-start-n0-n1"></a>
+
+### 2026-12-19 · PA4-N · Nguyên · Thực hiện N0 và chuẩn bị N1 (#34)
+
+- **Tool:** Codex, PowerShell, Git chỉ đọc, GitHub REST/raw API, Node/npm, apply_patch và Python kiểm tài liệu.
+- **Asked:** Hoàn thành công việc theo plan/checklist. [Prompt và phản hồi DB](brief.md#pa4-nguyen-start-n0-n1).
+- **Kept:** HEAD 07482cc và các thay đổi tài liệu sẵn có, source/test nền, mock/React PA3; không tự commit/push/merge. Tôn trọng contract trước code, test đỏ trước implementation và quyền sở hữu của Vinh/Tân.
+- **Changed:** Cài đúng dependency có sẵn qua npm ci --ignore-scripts (không đổi package/lock); chạy 15 test boot/errors không DB. Soạn [thiết kế N1](docs/plans/pa4-nguyen-n1-design.md), bổ sung draft PA4/Changes cho 03-chat, 04-schedule, 05-bookings, 10-admins, 11-settings. Ghi [kết quả N0](checks/pa4/nguyen/n0-baseline-2026-12-19.md), cập nhật checklist/plan và brief. Tách fixture create khỏi GS-1024 đã seed theo đề xuất PA4 để không âm thầm thay premise examples PA3.
+- **Rejected:** Không có yêu cầu nào bị từ chối. Không đoán mật khẩu/DB, không chạy DROP SCHEMA ở DB chưa được xác định là test; đây là giới hạn do thiếu cấu hình, không phải test đạt. Không ghi helper proposal là đã được đồng đội duyệt.
+- **Checks:** Node v22.20.0; npm ci exit 0, 94 packages cài, audit 95, npm báo 0 vulnerabilities tại lần chạy. `node --test --test-concurrency=1 test/boot.test.js test/errors.test.js` trong server với JWT_SECRET test tạm đạt 15/15, exit 0. PostgreSQL Windows service chạy và port 5432 mở; Docker daemon không chạy, WSL không có psql/pg_isready. server/.env chưa có; người dùng trả lời chưa cấu hình được DB test. Đọc lại issue #34/đề xuất Tân và tree main remote, chưa có PDF PA4 hoặc module catalogue DB trên baseline. Toàn suite 34 test, seed/resetDb, rule tests PA4, backend resource Nguyên, SMTP, build/UI **NOT RUN**. Gate commit tài liệu/contract chưa được vượt; chưa viết implementation hay test nghiệp vụ để giả tiến độ.
+- **Kiểm tra tiếp trong cùng lượt:** Tìm thấy binaries PostgreSQL 18 trên Windows, thêm runner `checks/pa4/nguyen/run-isolated-baseline.py` để tự tạo instance mới ở tmp/ bị ignore, bind loopback cổng tạm, seed/resetDb chỉ trong cluster đó. Chạy đủ 5 file nền: 34 pass, 0 fail, 0 skipped, exit 0, duration 16393.3532 ms. pg_ctl stop exit 0, instance tạm đã dừng. [TAP](checks/pa4/nguyen/n0-foundation-isolated.tap) và [metadata](checks/pa4/nguyen/n0-foundation-isolated.json). Vì vậy dòng NOT RUN toàn suite ở bước đầu đã được giải quyết cho baseline; test rule/resource Nguyên/SMTP/UI vẫn NOT RUN. Không cần mật khẩu/DB người dùng để chạy lại cách kiểm này; không sửa server/src, server/test hoặc package/lockfile.
+- **Kiểm tài liệu cuối lượt:** Python xác nhận prompt và phản hồi nguyên văn đúng một lần, anchor duy nhất, phần cũ 5 contract/handoff được giữ nguyên và link nội bộ N0/N1 hợp lệ; parse runner thành công. Xác nhận port PostgreSQL tạm đã đóng, không có server/.env, diff server/src/test/package/lock rỗng. Checklist 8 mục xong/61 chờ. `git diff --check` không có lỗi whitespace, chỉ cảnh báo Git LF→CRLF cho hai file. Chưa commit contract nên dừng trước N2 theo mục 3 của plan và mục 8 AGENTS, chờ người dùng thực hiện commit hoặc yêu cầu Git cụ thể.

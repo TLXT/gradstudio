@@ -1,0 +1,149 @@
+# PA4-N — Checklist của Nguyễn Đặng Khôi Nguyên
+
+**MSSV:** 24120394 · **GitHub:** @ImSoul0511 · **Task:** [#34](https://github.com/TLXT/gradstudio/issues/34) · **Ưu tiên:** P0 · **Ước lượng của issue:** khoảng 37 giờ.
+
+Nhánh: `feature/34-pa4-nguyen`, tạo ngày 19/12/2026 từ remote main `07482cc299e8d2325b3c8d2abec998a0aab34ce4` (đã merge nền #33 qua PR #39).
+
+Checklist này theo phân công PA4 #34/#38 đã đọc ngày 19/12/2026. PA3 #26 đã đóng; các checklist PA3 cũ giữ làm lịch sử. Chỉ tick khi có kết quả kiểm chứng; mục chưa tick là chưa xác nhận hoàn tất. Không coi code mock PA3 là backend PA4 đã xong.
+
+[Kế hoạch thực hiện chi tiết N0–N7](pa4-nguyen-plan.md) mô tả thứ tự, file dự kiến, phụ thuộc, kiểm thử và điều kiện qua từng bước. Tiến độ chức năng tiếp tục tick tại checklist này.
+
+## 1. Chuẩn bị và nguồn yêu cầu
+
+- [x] Đọc remote, xác định #34 là task hiện hành của Nguyên, #33 đã đóng.
+- [x] Đọc bàn giao nền của Vinh và đề xuất tạm của Tân trên remote.
+- [x] Kiểm tra working tree sạch trước khi tạo nhánh mới từ main remote.
+- [x] Tạo và chuyển sang `feature/34-pa4-nguyen`.
+- [x] Đọc mẫu brief/AI log, lưu nguyên văn hai prompt thực tế của phiên và ghi log cá nhân.
+- [x] Tạo checklist này để theo dõi công việc.
+- [ ] Đọc rubric PA4 gốc `PA4-rubric-express-back-end.pdf` và đối chiếu từng tiêu chí. Chưa thấy file này trong các đường dẫn yêu cầu đã kiểm tra; chưa xác nhận nội dung PDF.
+- [x] Rà lại contract hiện hành `docs/api/03-chat.md`, `04-schedule.md`, `05-bookings.md`, `10-admins.md`, `11-settings.md` và phần giao `06`–`09` trước triển khai. Đã soạn bổ sung PA4 và [thiết kế N1](pa4-nguyen-n1-design.md); chưa commit/review, chưa xác nhận giao diện DB của đồng đội.
+- [x] Kiểm tra môi trường Node, cài đặt theo quy ước nhóm và PostgreSQL dành riêng cho test; tự chạy nền #33. Node v22.20.0, cài dependency theo lockfile, chạy 34/34 test nền trên cluster PostgreSQL tạm và đã dừng; có TAP/metadata thật.
+
+N0 ban đầu chạy 15 test không DB khi người dùng chưa cấu hình DB. Sau đó runner tự tạo cluster PostgreSQL test tách biệt bằng binaries sẵn có, chạy đủ 34/34 test nền rồi dừng; không chạm DB người dùng. `server/.env` vẫn không có và không cần cho runner này. Rubric PA4 vẫn chưa có. [Kết quả N0](../../checks/pa4/nguyen/n0-baseline-2026-12-19.md).
+
+Nguồn: [tracking #38](https://github.com/TLXT/gradstudio/issues/38), [nền #33](https://github.com/TLXT/gradstudio/issues/33), [handoff Vinh](../handoffs/vinh.md).
+
+## 2. Contract, test trước code và điểm nối với Tân
+
+- [ ] Đối chiếu thay đổi cần thiết; ghi `## Changes`, commit contract trước code khi contract đổi.
+- [ ] Viết test HTTP có tên bắt đầu bằng R1, R2, R3, R7, R9 và S4 cho phạm vi Nguyên.
+- [ ] Mỗi test có cả request hợp lệ phải thành công và ca bị chặn; xác minh test đỏ đúng nguyên nhân, không chỉ vì endpoint trả 404.
+- [ ] Người dùng commit test đỏ trước khi triển khai code; giữ lịch sử thực, không dựng lại thứ tự commit.
+- [ ] Chốt chữ ký và vị trí export `checkClash`, `applyBookingTransition`, `getReminderOffsetHours` với Tân.
+- [ ] Chốt cột booking, trạng thái và quyền ghi giữa Nguyên/Tân; mọi lượt ghi liên quan dùng cùng transaction.
+- [ ] Đối chiếu cột bảng reminders trong `07-reminders.md`: Tân sở hữu bảng/endpoint; Nguyên phụ trách gửi email và cập nhật trạng thái gửi theo giao diện đã chốt.
+- [ ] Chốt seed `GS-1024`, `GS-1030`–`GS-1033`: Nguyên seed booking/lịch bận, Tân seed payments/jobs/previews tương ứng.
+
+Đề xuất của Tân **chưa được Nguyên xác nhận**: [pa4-t-decisions.md](https://github.com/TLXT/gradstudio/blob/tan/pa4-t-payments-step1/docs/plans/pa4-t-decisions.md). Không tự coi đề xuất là contract đã chốt hoặc gửi xác nhận thay người dùng.
+
+## 3. Resource và quy tắc backend
+
+### Chat — khoảng 6 giờ
+
+- [ ] `GET/POST /api/conversations` và `GET /api/conversations/{id}`.
+- [ ] `POST /api/conversations/{id}/messages`, lưu đúng hội thoại và đọc được từ hai phía.
+- [ ] Admin gửi proposal; khách sở hữu accept/decline qua endpoint decision.
+- [ ] Lọc và cập nhật trạng thái hội thoại theo contract; không giả phản hồi khách ở Admin.
+
+### R1 — Kiểm tra lịch — khoảng 6 giờ
+
+- [ ] `GET /api/schedule/resources?date=` và `POST /api/schedule/check`.
+- [ ] Xung đột 24/10/2026: phương án 09:00 báo Mai bận 08:00–12:00 bằng chữ, có gợi ý giờ rảnh.
+- [ ] Phương án makeup Mai 13:00–14:00, chụp Tuấn/Phòng B 14:00–16:00 hợp lệ.
+- [ ] Booking đã đặt chặn người/phòng; chờ cọc chưa chiếm lịch.
+- [ ] Thiết kế transaction/khóa phù hợp để hai request đồng thời không cùng giữ tài nguyên.
+- [ ] Export helper kiểm tra lịch để Tân tái sử dụng ở R4, kiểm lại sau tích hợp.
+
+### R2/R3 — Tạo, đọc booking và tính tiền — khoảng 7 giờ
+
+- [ ] `POST /api/bookings`: chưa có agreement trả 409; sau accept tạo booking gắn đúng hội thoại, trạng thái chờ cọc.
+- [ ] Chặn proposal đã bị từ chối/hết hiệu lực và request tạo lặp theo contract.
+- [ ] Server lấy giá gói, tính tổng/cọc/còn lại: 1.800.000/540.000/1.260.000 VND cho Premium; dữ liệu tiền từ client bị từ chối hoặc bỏ qua theo contract.
+- [ ] `GET /api/bookings` và `GET /api/bookings/{id}` trả đúng dữ liệu và payment status.
+- [ ] Export helper chuyển trạng thái; Tân không tự nhân bản nguồn trạng thái booking.
+
+### R7 — Đổi/hủy và final link — khoảng 4 giờ
+
+- [ ] `PATCH /api/bookings/{id}/schedule`: kiểm tra lại R1, trùng trả lý do và giữ nguyên dữ liệu cũ.
+- [ ] Đổi giờ thành công cập nhật lịch, công việc và lời nhắc qua giao diện phối hợp.
+- [ ] `POST /api/bookings/{id}/cancel`: chuyển trạng thái hợp lệ, giải phóng người/phòng và cập nhật dữ liệu liên quan.
+- [ ] `PATCH /api/bookings/{id}/final-link`: kiểm tra quyền, dữ liệu và điều kiện; gallery khách đọc được link.
+- [ ] Chỉ thao tác nhận ảnh đủ điều kiện mới hoàn thành booking; lưu link đơn thuần không hoàn thành.
+
+### S4 — Quyền chat/booking — khoảng 2 giờ
+
+- [ ] Không token trả 401; sai role bị chặn theo contract.
+- [ ] customer2 không đọc được hội thoại của Linh hoặc GS-1024; danh sách khách chỉ có dữ liệu của mình.
+- [ ] Linh không được tạo/đổi/hủy booking hoặc thêm final link bằng API Admin.
+- [ ] Admin thường không tạo Admin hoặc thay đổi settings.
+
+### Superadmin — khoảng 4 giờ
+
+- [ ] `GET/POST /api/admins` dùng user store chung, mật khẩu qua cơ chế hash của nền; tài khoản mới đăng nhập được.
+- [ ] Client không thể nâng quyền bằng trường `role` trong body.
+- [ ] `GET/PUT /api/settings`, validate giờ mở cửa và `reminderOffsetHours`, mặc định offset 24 giờ.
+- [ ] Export helper đọc offset cho Tân; đối chiếu quyết định đã ghi về giữ nhắc cũ khi đổi setting và tính lại khi đổi lịch.
+
+### R9 — Email nhắc — khoảng 5 giờ
+
+- [ ] Chọn thư viện SMTP và lệnh `npm run reminders` hoặc scheduler theo quy ước; ghi quyết định vào BACKEND.
+- [ ] Cấu hình `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` bằng biến môi trường; chỉ đưa placeholder vào repo.
+- [ ] Dùng `config.now()` và dữ liệu reminders; nội dung có mã booking, giờ và địa điểm.
+- [ ] Gửi đúng hạn theo rubric; chạy lại không gửi lặp, booking đã hủy không nhận email.
+- [ ] Kiểm lỗi SMTP và retry để không ghi đã gửi khi chưa gửi; ghi bằng chứng thật.
+- [ ] Lời nhắc email và `GET /api/me/reminders` của Tân dùng cùng dữ liệu.
+
+### Schema và seed — khoảng 2 giờ
+
+- [ ] Thêm `schema.sql` + `seed.js` vào `server/src/modules/{chat,schedule,bookings,settings}/` và các module riêng thực sự cần dùng; không tạo file rỗng.
+- [ ] Đăng ký router vào nền chung; query có tham số và dùng validate/AppError/auth của #33.
+- [ ] Seed đúng story Linh/Mai/Tuấn/Phòng B và hội thoại customer2, chạy lại không tạo bản ghi trùng.
+- [ ] Kiểm tra thứ tự schema/seed và khóa ngoại với module catalogue/users của Vinh, module của Tân.
+
+## 4. Tích hợp và kiểm thử
+
+- [ ] Chạy test từng quy tắc rồi suite backend; lưu lệnh, môi trường, kết quả và commit liên quan.
+- [ ] Kiểm cùng Tân: cọc thành công recheck và tạo đúng một bộ booking/jobs/reminders; ca tài nguyên vừa bận không giữ slot hoặc phân công sai.
+- [ ] Kiểm toàn luồng: khách hỏi → đề xuất → từ chối/đồng ý → tạo booking → cọc → đổi/hủy hoặc hoàn tất thanh toán/giao ảnh.
+- [ ] Kiểm R7 với công việc/lời nhắc thật; R9 với dữ liệu reminders thật và SMTP kiểm thử.
+- [ ] Kiểm G4/G5/G10/G11 từ client build trên server thật; lỗi nghiệp vụ từ server hiện rõ ở UI.
+- [ ] Sửa UI thuộc phần Nguyên khi thiếu; kiểm responsive/bàn phím/trạng thái bị ảnh hưởng, không sửa màn đồng đội ngoài phạm vi.
+- [ ] Kiểm seed trên DB rỗng và seed lại; bản cài sạch theo quy trình nhóm.
+
+## 5. Hồ sơ và nghiệm thu
+
+- [ ] Bổ sung phần cá nhân trong BACKEND.md: Data model; Rules and checks cho R1/R2/R3/R7/R9/S4; Reminders, file/test/request minh họa.
+- [ ] Mỗi prompt thật tiếp theo lưu nguyên văn đúng một lần vào root brief; ghi Tool/Asked/Kept/Changed/Rejected/Checks thật dưới PA#4 trong AI log.
+- [ ] Sau lượt dùng AI chạy `git diff -- server/test`; không sửa test/contract/seed chỉ để cho qua; ghi lỗi thật và NOT RUN khi chưa chạy.
+- [ ] Cập nhật handoff Nguyên với exports, schema/seed, điểm nối, checks, lỗi còn lại và PR/commit thực tế.
+- [ ] Người dùng thực hiện các commit mốc trước lượt AI tiếp theo theo #38; assistant không tự commit/push/merge ngoài yêu cầu cụ thể.
+- [ ] Có người khác review trước merge; PR trung gian dùng `Refs #34`, chỉ đóng issue khi đủ nghiệm thu.
+- [ ] Gửi evidence cuối cho Vinh để tích hợp, self-assessment và ZIP; Nguyên không sở hữu đóng ZIP theo phân công PA4.
+
+## 6. Mốc của issue và ưu tiên
+
+| Mốc | Hạn giờ Việt Nam | Trạng thái ở lượt chuẩn bị 19/12 |
+| --- | --- | --- |
+| Contract và test đỏ | 17/12/2026 | Mốc đã qua; chưa xác minh có bàn giao PA4-N, cần xử lý trước code |
+| Quy tắc/resource và test | 21/12/2026 | Chưa xác nhận hoàn thành |
+| Tích hợp và hồ sơ | 23/12/2026 | Chưa xác nhận hoàn thành |
+| Nộp chung | 22:00 ngày 23/12/2026 | Vinh điều phối |
+
+Ưu tiên bàn giao helper, schema và seed cho Tân sớm. Nền #33 đã có trên main dù #34 còn mang nhãn blocked tại thời điểm đọc. Không tự đổi nhãn hoặc gửi comment khi chưa được yêu cầu.
+
+## 7. Nhật ký tiến độ
+
+| Ngày | Công việc | Bằng chứng | Còn lại |
+| --- | --- | --- | --- |
+| 19/12/2026 | Đọc remote, tạo nhánh từ main, lưu prompt/log và lập checklist | [Brief](../../brief.md#pa4-nguyen-branch-checklist), [AI log](../../AI-LOG.md#pa4-nguyen-branch-checklist), nhánh `feature/34-pa4-nguyen` tại `07482cc` | Toàn bộ triển khai và kiểm thử PA4-N chưa thực hiện trong lượt này |
+| 19/12/2026 | Lập kế hoạch chi tiết N0–N7, đối chiếu AGENTS, contract và code nền | [Plan](pa4-nguyen-plan.md), [Brief](../../brief.md#pa4-nguyen-detailed-plan), [AI log](../../AI-LOG.md#pa4-nguyen-detailed-plan) | Chưa chạy baseline/triển khai PA4-N; rubric, catalogue và điểm nối Tân cần xác minh |
+| 19/12/2026 | N0: 15 test không DB rồi 34/34 test nền trên PostgreSQL tạm đạt; chuẩn bị N1/data model/test matrix và bổ sung 5 contract PA4 | [N0](../../checks/pa4/nguyen/n0-baseline-2026-12-19.md), [N1](pa4-nguyen-n1-design.md), [AI log](../../AI-LOG.md#pa4-nguyen-start-n0-n1) | Chờ commit contract; chưa code backend/test rule, chưa review giao diện với đồng đội hoặc đọc rubric gốc |
+
+## 8. Kiểm tra tài liệu lượt chuẩn bị
+
+- Trạng thái trước sửa: working tree sạch trên nhánh mới.
+- `git diff --check` không báo lỗi; `git diff -- server/test` rỗng. Phạm vi thay đổi chỉ gồm brief, AI log và checklist này.
+- Kiểm bằng Python: hai prompt được lưu nguyên văn, mỗi prompt đúng một lần; anchor mới không trùng; link nội bộ mới tới file và anchor có thật. Có 6 mục chuẩn bị đã xong, 63 mục còn chờ.
+- Lượt kiểm prompt đầu thất bại do PowerShell truyền tiếng Việt sang Python bằng encoding mặc định; đặt encoding đường pipe thành UTF-8 và chạy lại đạt, không thay prompt để vượt kiểm tra.
+- Backend/DB/test HTTP/UI: **NOT RUN**; lượt này chỉ chuẩn bị nhánh và tài liệu.

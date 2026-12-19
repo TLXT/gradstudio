@@ -441,3 +441,21 @@ Rubric yêu cầu mỗi endpoint có ít nhất một cặp ví dụ `http`. B�
 | 30/11/2026 | Nối ví dụ link ảnh GS-1027 tới file WebP cục bộ để kiểm thử mà không cần mạng. |
 
 - 02/12/2026 · Lượt sửa sau audit PA3. Thêm updatedAt vào response danh sách. Bổ sung ba ví dụ body lỗi tạo và đổi lịch.
+
+- 19/12/2026 · PA4-N draft trước code: bổ sung DB/unique agreement, tiền server tính, giao diện transition với Tân, rollback đổi/hủy và tách seed fixture PA4 khỏi examples PA3. Chưa commit/review hoặc kiểm thử handler PA4.
+
+## PA4 — R2, R3, R7 và transition
+
+Giữ method/path, role và JSON response trên. Dữ liệu lưu DB thật; create chỉ nhận conversationId/proposalId. Unknown fields, kể cả trường tiền/client customerId/role, trả 400 theo field; không nhận số tiền từ client.
+
+- Giá và quota lấy từ catalogue DB của Vinh, snapshot vào booking. Tổng là integer VND hợp lệ; cọc đề xuất `Math.round(total * 30 / 100)`, còn lại `total - deposit`, Premium 1800000/540000/1260000. Tên bảng/query catalogue chưa được bàn giao ở baseline, không thay bằng giá hardcode trong service.
+- Create kiểm accepted proposal hiện hành đúng hội thoại trong transaction, unique conversation/proposal ngăn tạo đôi. Thành công pending_deposit, chưa giữ slot; create lặp trả 409.
+- Helper đề xuất cho Tân: `applyBookingTransition(bookingId, to, client)` trả row sau cập nhật; chỉ cho pending_deposit→booked, booked→completed, pending_deposit/booked→cancelled. Trạng thái nguồn khác trả 409. Helper dùng transaction của caller, không tự commit; cọc phải recheck R1 dưới cơ chế khóa chung trước khi booked.
+- Change/cancel chỉ ở pending_deposit/booked; cancel lặp trả 409. G10 kiểm lại tài nguyên, cập nhật booking/jobs/reminders cùng transaction. Chưa có adapter backend của Tân thì mutation cần adapter trả 503 BOOKING_WORK_UNAVAILABLE và rollback, không giả đồng bộ thành công.
+- Final link chỉ lưu khi đã trả đủ và photos_ready=true; sai field/URL trả 400, chưa đủ điều kiện trả 409. Không complete booking chỉ vì thêm link. Khách đọc link qua gallery theo điều kiện G9.
+
+### Seed PA4 và ví dụ tạo booking
+
+Theo fixture bàn giao Tân, GS-1024 có sẵn pending_deposit sau seed. Test create dùng hội thoại riêng `conv-linh-create-pa4`, gửi proposal mới, khách accept rồi dùng các ID response để POST booking. Booking mới được cấp mã chưa có; không khẳng định sẽ lại là GS-1024. Các ví dụ PA3 ở trên giữ ngữ cảnh mock PA3, không dùng nguyên trạng làm bằng chứng PA4 trên seed khác. Việc rubric có cần profile khởi đầu chưa booking còn cần đối chiếu PDF gốc.
+
+Schema/cột của bookings, fixture GS-1030–GS-1033, ownership và helper ở [N1](../plans/pa4-nguyen-n1-design.md). Chưa có xác nhận review của Tân/Vinh; đây là tài liệu sẵn sàng review/commit trước triển khai.

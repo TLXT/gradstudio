@@ -593,3 +593,16 @@ Các cặp HTTP phía trên đã chạy qua bộ kiểm thử M02. Bảng này h
 | 30/11/2026 | Ghi cách Admin gắn gói cho hội thoại G3 khi gửi đề xuất đầu tiên. |
 
 - 02/12/2026 · Lượt sửa sau audit PA3. Trả tên tài nguyên trong activeProposal, lịch sử tin đề xuất và phản hồi gửi/quyết định. Thêm body cho đề xuất đã bị thay.
+
+- 19/12/2026 · PA4-N, draft trước triển khai: bổ sung tính bền vững DB, ràng buộc agreement/ownership và fixture create tách khỏi GS-1024 đã seed. Chưa commit/review, chưa chạy server PA4 cho resource này.
+
+## PA4 — Lưu trữ và agreement
+
+Bổ sung PA4 giữ method/path, payload và shape response PA3 ở trên; không áp dụng quy tắc reset state khi restart mock cho server thật. Hội thoại, messages, proposals và quyết định lưu PostgreSQL, đọc được sau restart. Quyền lấy từ JWT nền #33; khách đọc entity người khác trả 404, sai role trả 403, thiếu token trả 401.
+
+- Gửi proposal mới và vô hiệu proposal cũ cùng transaction; tối đa một proposal hiệu lực mỗi hội thoại. POST proposal kiểm lại lịch theo 04 nhưng không giữ slot.
+- Decision khóa dữ liệu proposal/hội thoại trước kiểm tra. Accept lặp cùng quyết định được trả kết quả đã ghi; quyết định trái ngược, proposal cũ hoặc hội thoại đã tạo booking mà thao tác không còn hợp lệ trả 409.
+- API tạo booking phải kiểm agreement đã lưu, không tin cờ frontend. Ràng buộc unique ở DB bảo đảm chỉ một booking mỗi hội thoại, kể cả hai request cùng đến.
+- Fixtures PA4 có GS-1024 chờ cọc ngay từ seed cho Tân. Luồng kiểm thử create dùng `conv-linh-create-pa4` chưa có booking, lấy proposal/booking ID từ response; không tái dùng premise GS-1024 chưa tồn tại của chuỗi examples PA3. Profile seed và quy tắc đối chiếu rubric còn chờ review.
+
+Schema, trường dùng chung, test matrix và điểm chưa chốt ở [thiết kế N1](../plans/pa4-nguyen-n1-design.md). Đây là bổ sung draft cho review/commit trước code, chưa chứng nhận handler PA4 đã tồn tại.

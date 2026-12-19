@@ -95,3 +95,16 @@ Các endpoint dưới đây là bản nháp để review. Auth dùng Bearer, rol
 - `node --test checks/pa3/nguyen/check-m02.mjs` đạt **6/6**. Lệnh chạy CLI contract checker với 30 ví dụ qua 18 route M02 và một ví dụ đăng nhập fixture. CLI báo 31/31 ví dụ, 19/19 route và 0 FAIL. [Kết quả](../../checks/pa3/nguyen/m02-mock-check.md)
 - Kiểm tra G4–G6 phía Admin, G10, G11 và 7 route ở 360/768/1280 px trên Chrome headless với bộ nối thử. Nu Checker không báo lỗi trên cả 7 bản HTML đã render. [Kết quả và ảnh](../../checks/pa3/nguyen/m02-ui-check.md)
 - API index, auth, catalogue, mock server chung và ứng dụng React của nhóm chưa có trên nhánh. Chạy checker ở entry point chính, bốn mode mock tích hợp, build Vite của nhóm và luồng G7–G9 trên code của Tân **NOT RUN**.
+
+## PA4-N — N0/N1, ngày 19/12/2026
+
+Phần PA3 trên giữ lịch sử theo thời điểm cũ. PA4-N theo issue #34; nhánh feature/34-pa4-nguyen từ main 07482cc đã có nền #33. Source nền không phải do Nguyên viết lại ở lượt này.
+
+- [Plan N0–N7](../plans/pa4-nguyen-plan.md), [checklist](../plans/pa4-nguyen-checklist.md), [thiết kế N1](../plans/pa4-nguyen-n1-design.md), [bằng chứng N0](../../checks/pa4/nguyen/n0-baseline-2026-12-19.md).
+- Đã cài dependency hiện có và kiểm 15/15 boot/errors không DB. Sau khi người dùng báo chưa cấu hình được DB, dùng binaries PostgreSQL sẵn có tạo cluster tạm, chạy đủ 34/34 test nền (gồm seed/resetDb) rồi dừng. [Runner](../../checks/pa4/nguyen/run-isolated-baseline.py) không dùng DB/dịch vụ sẵn có. Rule tests/seed module Nguyên/SMTP/UI **NOT RUN**.
+- Bổ sung draft PA4 trong 5 contract của Nguyên, chưa commit/review; chưa có exports/module backend PA4 của Nguyên. Bảng/helper trong N1 là thiết kế, không phải code đã bàn giao H1.
+- Cần Vinh: schema/query catalogue DB, đối chiếu phần PA4 trong AGENTS/rubric gốc và cách mở rộng config SMTP tập trung. Không sửa file chung thay Vinh ở lượt chuẩn bị.
+- Cần Tân: review chữ ký helper và cơ chế lock, cột booking, profile fixtures, adapter backend đồng bộ jobs/reminders khi đổi/hủy và schema email_status/sent_at. Không dùng callback RAM PA3 như thể đã là adapter PostgreSQL.
+- Cần người dùng: commit mốc tài liệu/contract trước code theo AGENTS/plan. Có thể dùng lại cluster tạm cho test thay vì chờ cấu hình DB; DB dev/UI thường trực vẫn chưa có. Không tự push/comment/đóng issue hoặc nhận peer approval.
+
+[Prompt](../../brief.md#pa4-nguyen-start-n0-n1) · [AI log](../../AI-LOG.md#pa4-nguyen-start-n0-n1).
