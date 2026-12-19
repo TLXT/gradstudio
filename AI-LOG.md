@@ -1654,3 +1654,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Test đỏ (9 fail, `Cannot find module '../src/middleware/auth'`) → xanh (34/34 pass). `git diff -- server/test` rỗng sau khi viết code.
 - **Rejected:** Chưa có lỗi nào của trợ lý ở mục này; code xanh ngay lần chạy đầu. Hạn chế của test đỏ: cả 9 test cùng đỏ vì thiếu một module, không phân biệt từng hành vi.
 - **Checks:** `npm test` 34 pass 0 fail. Chạy tay server thật cổng 3057: login `thao` → 200 + JWT; `/auth/me` với token → 200; sai mật khẩu → 401 `INVALID_CREDENTIALS`; `/auth/me` không token → 401 `UNAUTHENTICATED`. NOT RUN: `npm ci --ignore-scripts` bản sạch, postgres:17.
+
+### 2026-12-18 đến 2026-12-19 · PA#4 · Bước 1 và phần độc lập (#35)
+
+- **Tool:** Claude Code (Sonnet 5.5), Node, npm, Git Bash; PGlite làm Postgres tạm.
+- **Asked:** Tân yêu cầu làm step 1 của #35 trên branch riêng, làm phần không phụ thuộc #34, quyết thay các mục Nguyên chưa quyết và ghi ra file, hoàn thành step 1 và đăng comment lên #38, #34.
+- **Kept:** Cổng VNPay sandbox, xác nhận bằng chữ ký HMAC-SHA512; contract `06`–`09`; test đỏ R4, R5, R6, R8, S4, S5; module ký/kiểm chữ ký, upload kiểm byte đầu, schema payments/jobs/previews/gallery/reminders; thêm thư viện `multer` (không có install script). Code chưa được thành viên khác review.
+- **Changed:** Theo yêu cầu của Tân, bỏ dòng co-author khỏi các commit đã push (viết lại lịch sử và force-push trước khi merge).
+- **Rejected / lỗi của trợ lý:** (1) Test R4 coi GS-1030 là booking cọc thành công, trong khi theo `docs/handoffs/tan.md` đó là booking bị trùng lịch; trợ lý tự phát hiện khi đối chiếu fixture, sửa test trước khi viết route. (2) Ba test đỏ sai lý do (`TypeError` do dữ liệu chưa có); phát hiện khi chạy test, sửa bằng cách kiểm request đối chứng trước. (3) URL trả về gửi cho VNPay thiếu mã phiên; trợ lý phát hiện khi đối chiếu với contract, không có test nào bắt, đã thêm assert vào `vnpay.test.js`.
+- **Checks:** Test nền 46/46 đạt; test #35: 20 đỏ (route chưa có), 1 xanh; schema chạy hai lần trên PGlite. NOT RUN: PostgreSQL thật, sandbox VNPay thật, `npm ci --ignore-scripts` bản sạch.
