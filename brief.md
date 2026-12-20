@@ -3302,3 +3302,9 @@ Chép vào đi
 ~~~~text
 làm tiếp bạn tự lên plan và hoàn thành deadline kì này của tôi đi
 ~~~~
+
+#### 2026-12-20 18:56 · PA#4 · Tân · Prompt T21
+
+~~~~text
+nhớ dựa vào figma để hoàn chỉnh UI
+~~~~

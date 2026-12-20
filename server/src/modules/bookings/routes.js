@@ -9,15 +9,12 @@ const { findBooking, paymentOf } = require('./service');
 const router = express.Router();
 const ROOMS = { 'room-b': 'Phòng B' };
 
-router.get('/bookings/:bookingId', requireAuth, requireRole('customer', 'admin'), async (req, res) => {
-  const b = await findBooking(db, req.params.bookingId);
-  if (!b || (req.user.role === 'customer' && b.customer_id !== req.user.id)) {
-    throw new AppError(404, 'NOT_FOUND', 'Không tìm thấy booking.');
-  }
+// One booking as docs/api/05-bookings.md shows it; the final link is for admins only.
+async function serialize(b, role) {
   const { rows } = await db.query('select id, name from users where id = any($1)',
     [[b.customer_id, b.photographer_id, b.makeup_id].filter(Boolean)]);
   const name = (id) => rows.find((u) => u.id === id)?.name ?? null;
-  res.json({
+  return {
     id: b.id,
     customer: { id: b.customer_id, name: name(b.customer_id) },
     package: { id: b.package_id, name: b.package_name },
@@ -33,10 +30,27 @@ router.get('/bookings/:bookingId', requireAuth, requireRole('customer', 'admin')
     },
     payment: paymentOf(b),
     photosReady: b.photos_ready,
-    ...(req.user.role === 'admin' ? { finalFileUrl: b.final_file_url } : {}),
+    ...(role === 'admin' ? { finalFileUrl: b.final_file_url } : {}),
     createdAt: b.created_at,
     updatedAt: b.updated_at,
-  });
+  };
+}
+
+const readers = [requireAuth, requireRole('customer', 'admin')];
+
+router.get('/bookings', ...readers, async (req, res) => {
+  const mine = req.user.role === 'customer';
+  const { rows } = await db.query(
+    `select * from bookings ${mine ? 'where customer_id = $1' : ''} order by shoot_starts_at, id`, mine ? [req.user.id] : []);
+  res.json(await Promise.all(rows.map((b) => serialize(b, req.user.role))));
+});
+
+router.get('/bookings/:bookingId', ...readers, async (req, res) => {
+  const b = await findBooking(db, req.params.bookingId);
+  if (!b || (req.user.role === 'customer' && b.customer_id !== req.user.id)) {
+    throw new AppError(404, 'NOT_FOUND', 'Không tìm thấy booking.');
+  }
+  res.json(await serialize(b, req.user.role));
 });
 
 module.exports = router;

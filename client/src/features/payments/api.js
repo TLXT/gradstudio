@@ -9,8 +9,20 @@ export function startPayment(request, bookingId, kind, signal) {
   return request(bookingApiPath(bookingId) + '/payments', { method: 'POST', body: { kind }, signal });
 }
 
-export function submitPaymentResult(request, paymentId, outcome, signal) {
-  return request(paymentApiPath(paymentId) + '/test-result', { method: 'POST', body: { outcome }, signal });
+// The signed vnp_* parameters VNPay put on the return URL, passed on unchanged; the server verifies them.
+export function submitGatewayResult(request, paymentId, params, signal) {
+  return request(paymentApiPath(paymentId) + '/gateway-result', { method: 'POST', body: params, signal });
+}
+
+// Only the VNPay sandbox may be opened as the payment page.
+export function gatewayDestination(session) {
+  try {
+    const url = new URL(session.targetUrl);
+    if (url.protocol === 'https:' && url.hostname === 'sandbox.vnpayment.vn') return url.href;
+  } catch {
+    // A missing or invalid URL is handled by the caller.
+  }
+  return null;
 }
 
 // The API supplies the URLs. Keep both destinations inside the routes for this session.
@@ -18,7 +30,7 @@ export function paymentDestination(session, field) {
   const href = session?.[field];
   if (typeof href !== 'string' || typeof session?.id !== 'string') return null;
 
-  const base = field === 'targetUrl' ? paymentTestRoute : paymentResultRoute;
+  const base = paymentResultRoute;
   const origin = window.location.origin;
   try {
     const url = new URL(href, origin);

@@ -1672,3 +1672,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** 20 test đỏ → xanh, không sửa file test.
 - **Rejected:** Chưa ghi nhận lỗi nào bị test bắt ở lượt này.
 - **Checks:** 67/67 test đạt trên PGlite. NOT RUN: PostgreSQL thật, sandbox VNPay thật, màn hình client, `npm ci --ignore-scripts` bản sạch.
+
+### 2026-12-20 · PA#4 · Màn G7–G9 và layout theo Figma (#35)
+
+- **Tool:** Claude Code (Sonnet 5.5), Vite, PGlite, trình duyệt trong Claude Code.
+- **Asked:** Tân yêu cầu làm tiếp cho kịp hạn, và dựa vào Figma để hoàn chỉnh UI.
+- **Kept:** Màn thanh toán chuyển sang trang VNPay sandbox và gửi chữ ký về /gateway-result; ảnh preview tải kèm Bearer; GET /api/bookings (tạm); màn lịch chụp theo màn 3 của prototype PA1 (tab lọc, tuần, mốc giờ, thẻ booking, bản đồ minh họa).
+- **Changed:** Phần đầu kiểu nhật ký ảnh của PA2/PA3 được thay bằng layout Figma, khác quy định kế thừa trong DESIGN.md, theo yêu cầu của Tân. Sổ chuẩn bị, ảnh gợi ý và FAQ giữ bên dưới.
+- **Rejected / lỗi của trợ lý:** Lần dựng đầu số ngày đang chọn bị mất chữ, tiêu đề ngày quá to và giá tràn khung; phát hiện qua ảnh chụp và đã sửa. Không dựng dòng giờ yêu cầu ban đầu (API không có dữ liệu). Figma không có màn thư viện ảnh và nhân viên nên giữ giao diện cũ.
+- **Checks:** Trên máy với PGlite: đặt cọc GS-1024 bằng chữ ký thử chuyển sang Đã đặt lịch; ảnh khách và nhân viên hiện được; /bookings không tràn ngang ở 360 px; build client đạt; test server 67/67. NOT RUN: sandbox VNPay thật, PostgreSQL thật, W3C validator, zoom 200%.

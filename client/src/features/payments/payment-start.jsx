@@ -1,12 +1,10 @@
 import { useId } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { errorCode, errorFields } from '../customer-bookings/g7-data.js';
 import { useMutation } from '../customer-bookings/g7-state.js';
 import { MutationError } from '../customer-bookings/g7-ui.jsx';
-import { paymentDestination, paymentKindLabel, startPayment } from './api.js';
+import { gatewayDestination, paymentKindLabel, startPayment } from './api.js';
 
 export function PaymentStart({ request, bookingId, kind, onRecheck, disabled = false }) {
-  const navigate = useNavigate();
   const fieldId = useId();
   const { error, pending, run } = useMutation();
   const fieldError = errorFields(error).kind;
@@ -17,11 +15,11 @@ export function PaymentStart({ request, bookingId, kind, onRecheck, disabled = f
     void run(
       signal => startPayment(request, bookingId, kind, signal),
       session => {
-        const target = paymentDestination(session, 'targetUrl');
+        const target = gatewayDestination(session);
         if (!target || session.bookingId !== bookingId || session.kind !== kind) {
           throw new Error('Chưa mở được trang thanh toán thử cho lịch chụp này.');
         }
-        void navigate(target);
+        window.location.assign(target); // leaves the app for the VNPay sandbox page
       },
     );
   }

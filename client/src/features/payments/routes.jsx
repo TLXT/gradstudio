@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
   bookingApiPath, bookingRoute, bookingsRoute, errorCode, errorConflicts, errorFields, errorMessage, formatMoney,
@@ -8,10 +8,9 @@ import { BookingStatus, CustomerRoute, G7Page, MutationError, ReadState } from '
 import { customerGalleryPath, galleryApiPath } from '../customer-gallery/api.js';
 import { bookingHelpPath } from '../customer-chat/paths.js';
 import {
-  paymentApiPath, paymentDestination, paymentKindLabel, paymentResultRoute, paymentTestRoute, submitPaymentResult,
+  gatewayDestination, paymentApiPath, paymentKindLabel, paymentResultRoute, paymentTestRoute, submitGatewayResult,
 } from './api.js';
 
-const outcomeOptions = [['success', 'Thành công'], ['failure', 'Thất bại']];
 const sessionStatuses = new Map([
   ['pending', 'Phiên đang chờ kết quả'],
   ['succeeded', 'Thanh toán thử thành công'],
@@ -32,81 +31,49 @@ function SessionSummary({ session, result = false }) {
   );
 }
 
-function TestResultForm({ request, session }) {
+// Sends the gateway's answer to the server once, then reloads the session without the query string.
+function GatewayConfirm({ request, session, onDone }) {
+  const location = useLocation();
   const navigate = useNavigate();
-  const fieldId = useId();
-  const firstOption = useRef(null);
-  const [outcome, setOutcome] = useState('');
-  const [missingOutcome, setMissingOutcome] = useState(false);
+  const sent = useRef(false);
   const { error, pending, run } = useMutation();
-  const finalized = errorCode(error) === 'PAYMENT_ALREADY_FINALIZED';
   const conflict = errorCode(error) === 'RESOURCE_CONFLICT';
-  const returnUrl = paymentDestination(session, 'returnUrl');
-  const fieldError = missingOutcome ? 'Chọn một kết quả thử.' : errorFields(error).outcome;
-  const conflictReasons = conflict ? [...new Set(errorConflicts(error).map(item => item.reason).filter(Boolean))] : [];
+  const reasons = conflict ? [...new Set(errorConflicts(error).map(item => item.reason).filter(Boolean))] : [];
 
-  function submit(event) {
-    event.preventDefault();
-    if (!outcome) {
-      setMissingOutcome(true);
-      firstOption.current.focus();
-      return;
-    }
+  function send() {
+    const params = Object.fromEntries(new URLSearchParams(location.search));
     void run(
-      signal => submitPaymentResult(request, session.id, outcome, signal),
-      result => {
-        const destination = paymentDestination(result, 'returnUrl');
-        if (!destination || result.id !== session.id) {
-          throw new Error('Chưa mở được trang kết quả cho phiên này.');
-        }
-        void navigate(destination, { replace: true });
+      signal => submitGatewayResult(request, session.id, params, signal),
+      () => {
+        void navigate(location.pathname, { replace: true });
+        onDone();
       },
     );
   }
 
+  useEffect(() => {
+    if (sent.current) return;
+    sent.current = true;
+    send();
+  });
+
   return (
-    <section className="g7-card">
-      <h2>Kết quả mô phỏng</h2>
-      <form className="g7-stack g7-form" onSubmit={submit} noValidate>
-        {conflict ? (
-          <div className="g7-notice payment-conflict" role="alert">
-            <h3>Chưa thể cọc vì trùng lịch</h3>
-            {conflictReasons.length > 1 ? <ul>{conflictReasons.map(reason => <li key={reason}>{reason}</li>)}</ul>
-              : <p>{conflictReasons[0] ?? errorMessage(error)}</p>}
-            <p>Booking {session.bookingId} vẫn ở trạng thái <strong>Chờ cọc 30%</strong>. Hãy nhờ studio đổi giờ rồi quay lại thử cọc.</p>
-            <Link className="g7-button g7-button--secondary" to={bookingHelpPath(session.bookingId)}>Nhắn studio đổi lịch</Link>
-          </div>
-        ) : <MutationError error={error} inlineField="outcome" />}
-        <fieldset disabled={pending || finalized}>
-          <legend>Chọn kết quả thử</legend>
-          {outcomeOptions.map(([value, label], index) => (
-            <label className="g7-choice" key={value}>
-              <input
-                ref={index === 0 ? firstOption : undefined}
-                type="radio"
-                name="outcome"
-                value={value}
-                checked={outcome === value}
-                required
-                aria-invalid={fieldError ? true : undefined}
-                aria-describedby={fieldError ? fieldId : undefined}
-                onChange={() => { setOutcome(value); setMissingOutcome(false); }}
-              />
-              {label}
-            </label>
-          ))}
-          {fieldError && <p id={fieldId} className="g7-error" role="alert">{fieldError}</p>}
-        </fieldset>
-        <div className="g7-actions">
-          <button className="g7-button" type="submit" disabled={pending || finalized}>
-            {conflict ? 'Kiểm tra lại sau khi đổi lịch' : error ? 'Thử lại' : 'Gửi kết quả thử'}
-          </button>
-          {finalized && returnUrl && (
-            <Link className="g7-button g7-button--secondary" to={returnUrl}>Xem kết quả hiện tại</Link>
-          )}
+    <section className="g7-card g7-stack">
+      {pending && <p role="status">Đang xác nhận kết quả với studio…</p>}
+      {conflict ? (
+        <div className="g7-notice payment-conflict" role="alert">
+          <h3>Chưa thể cọc vì trùng lịch</h3>
+          {reasons.length > 1 ? <ul>{reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>
+            : <p>{reasons[0] ?? errorMessage(error)}</p>}
+          <p>Booking {session.bookingId} vẫn ở trạng thái <strong>Chờ cọc 30%</strong>. Hãy nhờ studio đổi giờ rồi kiểm tra lại.</p>
+          <Link className="g7-button g7-button--secondary" to={bookingHelpPath(session.bookingId)}>Nhắn studio đổi lịch</Link>
         </div>
-        {pending && <p role="status">Đang gửi kết quả thử…</p>}
-      </form>
+      ) : <MutationError error={error} />}
+      {error && (
+        <div className="g7-actions">
+          <button className="g7-button" type="button" disabled={pending} onClick={send}>Kiểm tra lại</button>
+        </div>
+      )}
     </section>
   );
 }
@@ -124,36 +91,10 @@ function BackToBooking({ session }) {
   );
 }
 
-function PaymentTest({ request }) {
+// Old links to the in-app test page go to the result page of the same session.
+function PaymentTestRedirect() {
   const { paymentId } = useParams();
-  const resource = useResource(request, paymentApiPath(paymentId));
-  const session = resource.data;
-  const returnUrl = paymentDestination(session, 'returnUrl');
-
-  return (
-    <G7Page title="Thanh toán thử">
-      <div className="g7-stack">
-        <p className="g7-test-banner"><strong>Môi trường thử nghiệm</strong> · Không thu tiền.</p>
-        {(session || resource.status !== 'loading') && <BackToBooking session={session} />}
-        <ReadState resource={resource} label="phiên thanh toán" empty="Chưa có phiên thanh toán này.">
-          {data => (
-            <>
-              <SessionSummary session={data} />
-              {data.status === 'pending' ? (
-                <TestResultForm key={data.id} request={request} session={data} />
-              ) : (
-                <div className="g7-actions">
-                  {returnUrl ? (
-                    <Link className="g7-button" to={returnUrl} replace>Xem kết quả thanh toán</Link>
-                  ) : <p className="g7-notice">Chưa có đường dẫn về trang kết quả của phiên này.</p>}
-                </div>
-              )}
-            </>
-          )}
-        </ReadState>
-      </div>
-    </G7Page>
-  );
+  return <Navigate to={paymentResultRoute + '/' + encodeURIComponent(paymentId)} replace />;
 }
 
 function BookingRecheck({ request, session }) {
@@ -184,7 +125,9 @@ function PaymentResult({ request }) {
   const { paymentId } = useParams();
   const resource = useResource(request, paymentApiPath(paymentId));
   const session = resource.data;
-  const targetUrl = paymentDestination(session, 'targetUrl');
+  const location = useLocation();
+  const answered = new URLSearchParams(location.search).has('vnp_SecureHash');
+  const targetUrl = session ? gatewayDestination(session) : null;
 
   return (
     <G7Page title="Kết quả thanh toán thử">
@@ -196,10 +139,13 @@ function PaymentResult({ request }) {
             <>
               <SessionSummary session={data} result />
               <BookingRecheck request={request} session={data} />
-              {data.status === 'pending' && (
+              {data.status === 'pending' && answered && (
+                <GatewayConfirm key={data.id} request={request} session={data} onDone={resource.retry} />
+              )}
+              {data.status === 'pending' && !answered && (
                 <div className="g7-actions">
                   <button className="g7-button g7-button--secondary" type="button" onClick={resource.retry}>Kiểm tra lại kết quả</button>
-                  {targetUrl && <Link className="g7-button" to={targetUrl}>Mở phiên thanh toán thử</Link>}
+                  {targetUrl && <a className="g7-button" href={targetUrl}>Mở trang thanh toán VNPay</a>}
                 </div>
               )}
             </>
@@ -226,7 +172,7 @@ export function createPaymentRoutes({ request, useAuth, signInPath }) {
       path: paymentTestRoute + '/:paymentId',
       element: (
         <PaymentCustomerRoute useAuth={useAuth} signInPath={signInPath}>
-          <PaymentTest request={request} />
+          <PaymentTestRedirect />
         </PaymentCustomerRoute>
       ),
     },

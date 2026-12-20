@@ -4,6 +4,7 @@ import { errorMessage, formatDay, formatTime } from '../customer-bookings/g7-dat
 import { useResource } from '../customer-bookings/g7-state.js';
 import { jobApiPath, jobsApiPath, staffJobPath, staffJobsPath } from './api.js';
 import { JobProgressForm, PreviewUploadForm, statusLabels } from './job-forms.jsx';
+import { useProtectedImage } from '../studio-photos/useProtectedImage.js';
 import './staff-jobs.css';
 
 const taskLabels = { makeup: 'Makeup', shoot: 'Chụp ảnh', edit: 'Chỉnh ảnh' };
@@ -164,7 +165,7 @@ function localPhotoUrl(value) {
 }
 
 function SelectedPhoto({ photo }) {
-  const src = localPhotoUrl(photo.url);
+  const { src, failed } = useProtectedImage(localPhotoUrl(photo.url));
   const [state, setState] = useState('loading');
 
   return (
@@ -175,7 +176,7 @@ function SelectedPhoto({ photo }) {
             <img src={src} alt={photo.alt} loading="lazy" onLoad={() => setState('ready')} onError={() => setState('error')} />
           )}
           {src && state === 'loading' && <p role="status">Đang tải ảnh…</p>}
-          {(!src || state === 'error') && (
+          {(failed || state === 'error' || !localPhotoUrl(photo.url)) && (
             <div className="staff-jobs-notice">
               <p className="staff-jobs-error" role="alert">Không tải được ảnh.</p>
               {src && (

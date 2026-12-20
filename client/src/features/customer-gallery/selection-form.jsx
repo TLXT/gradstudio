@@ -3,6 +3,7 @@ import { errorFields } from '../customer-bookings/g7-data.js';
 import { MutationError } from '../customer-bookings/g7-ui.jsx';
 import { localFilePath } from './api.js';
 import { PhotoViewer } from '../studio-photos/PhotoViewer.jsx';
+import { useProtectedImage } from '../studio-photos/useProtectedImage.js';
 
 export function BlockingReasons({ reasons, fallback }) {
   if (!reasons.length) return <p className="g7-muted">{fallback}</p>;
@@ -15,7 +16,7 @@ export function BlockingReasons({ reasons, fallback }) {
 
 function PreviewImage({ photo, number, onOpen }) {
   const [failed, setFailed] = useState(false);
-  const source = localFilePath(photo.url);
+  const { src: source, failed: blocked } = useProtectedImage(localFilePath(photo.url));
 
   return (
     <div className="gallery-preview">
@@ -23,7 +24,7 @@ function PreviewImage({ photo, number, onOpen }) {
         <button className="gallery-preview-open" type="button" aria-label={`Xem lớn ảnh ${number}`} onClick={() => onOpen(photo.id)}>
           <img src={source} alt={photo.alt} loading="lazy" decoding="async" onError={() => setFailed(true)} />
         </button>
-      ) : <p>Chưa mở được ảnh xem trước.</p>}
+      ) : <p>{source === null && !blocked && !failed ? 'Đang tải ảnh…' : 'Chưa mở được ảnh xem trước.'}</p>}
     </div>
   );
 }
