@@ -1663,3 +1663,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Theo yêu cầu của Tân, bỏ dòng co-author khỏi các commit đã push (viết lại lịch sử và force-push trước khi merge).
 - **Rejected / lỗi của trợ lý:** (1) Test R4 coi GS-1030 là booking cọc thành công, trong khi theo `docs/handoffs/tan.md` đó là booking bị trùng lịch; trợ lý tự phát hiện khi đối chiếu fixture, sửa test trước khi viết route. (2) Ba test đỏ sai lý do (`TypeError` do dữ liệu chưa có); phát hiện khi chạy test, sửa bằng cách kiểm request đối chứng trước. (3) URL trả về gửi cho VNPay thiếu mã phiên; trợ lý phát hiện khi đối chiếu với contract, không có test nào bắt, đã thêm assert vào `vnpay.test.js`.
 - **Checks:** Test nền 46/46 đạt; test #35: 20 đỏ (route chưa có), 1 xanh; schema chạy hai lần trên PGlite. NOT RUN: PostgreSQL thật, sandbox VNPay thật, `npm ci --ignore-scripts` bản sạch.
+
+### 2026-12-20 · PA#4 · Quy tắc R3–R6, R8, S4, S5 (#35)
+
+- **Tool:** Claude Code, Node, npm, Git Bash, PGlite.
+- **Asked:** Tân yêu cầu trợ lý tự lên kế hoạch và hoàn thành phần việc kịp hạn.
+- **Kept:** Route payments, jobs, gallery, reminders, preview file; seed GS-1031 đến GS-1033; bản tạm của bookings (vì #34 chưa có code). Chưa được thành viên nào review.
+- **Changed:** 20 test đỏ → xanh, không sửa file test.
+- **Rejected:** Chưa ghi nhận lỗi nào bị test bắt ở lượt này.
+- **Checks:** 67/67 test đạt trên PGlite. NOT RUN: PostgreSQL thật, sandbox VNPay thật, màn hình client, `npm ci --ignore-scripts` bản sạch.
