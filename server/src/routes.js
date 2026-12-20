@@ -2,4 +2,5 @@
 // Routers of every module, mounted on /api by createApp. Each module adds its router here.
 module.exports = [
   require('./modules/auth/routes'),
+  require('./modules/bookings/routes'), // TẠM (#35) until #34
 ];
