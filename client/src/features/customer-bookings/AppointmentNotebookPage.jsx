@@ -75,7 +75,7 @@ function weekNumber(key) {
 export function AppointmentTicket({ booking, request, retry, detail = false }) {
   const date = new Date(shootDate(booking));
   const { payment, schedule } = booking;
-  const Title = detail ? 'h2' : 'h3';
+  
   const first = schedule.makeup ?? schedule.shoot;
   const hours = (Date.parse(schedule.shoot.endsAt) - Date.parse(schedule.shoot.startsAt)) / 3_600_000;
   const [printing, setPrinting] = useState(false);
@@ -91,7 +91,7 @@ export function AppointmentTicket({ booking, request, retry, detail = false }) {
         <p className="board-code">{booking.id}</p>
         <p className="board-badge">{bookingStatusLabel(booking.status)}</p>
       </div>
-      <Title className="board-booking-title">Chụp ảnh tốt nghiệp</Title>
+      <h2 className="board-booking-title">Chụp ảnh tốt nghiệp</h2>
       <dl className="board-facts">
         <div><dt>Gói</dt><dd>{booking.package.name}</dd></div>
         <div><dt>Bao gồm</dt><dd>{schedule.makeup ? 'Makeup · ' : ''}{hours} giờ chụp</dd></div>
@@ -138,7 +138,7 @@ export function DayTimeline({ booking }) {
   const date = new Date(shootDate(booking));
   return (
     <div className="board-day">
-      <h3 className="board-day-title">{weekday.format(date)}, {shortDate(date)} · Ngày của {firstName(booking.customer.name)} · {booking.id}</h3>
+      <h2 className="board-day-title">{weekday.format(date)}, {shortDate(date)} · Ngày của {firstName(booking.customer.name)} · {booking.id}</h2>
       <ol className="board-timeline">
         {crew(booking).map(({ label, name, slot, room }, index) => (
           <li key={label} data-step={room === undefined ? 'makeup' : 'shoot'}>
@@ -326,7 +326,7 @@ function Schedule({ bookings, initialDate, request, retry }) {
           {visible.length
             ? visible.map(booking => <DayTimeline key={booking.id} booking={booking} />)
             : <div className="board-empty">
-              <h3>Chưa có lịch chụp nào ở mục này.</h3>
+              <h2>Chưa có lịch chụp nào ở mục này.</h2>
               <button type="button" onClick={() => { setChosen(initialDate); setFilter('all'); }}>Xem lại ngày có lịch</button>
             </div>}
         </section>

@@ -9,7 +9,7 @@
   --board-line: #ebe3d8;
   color: var(--board-ink);
 }
-.board :is(h1, h3, p, dl, dd, ol) { margin: 0; }
+.board :is(h1, h2, p, dl, dd, ol) { margin: 0; }
 .board-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; padding-block: 2rem 1rem; }
 .board-header h1 { font: 500 clamp(2rem, 4vw, 2.75rem) / 1.2 var(--font-heading); }
 .board-header p { color: var(--board-muted); }
@@ -38,7 +38,7 @@
 .board .appointments-film-track > button[aria-pressed="true"] * { color: inherit; }
 .board .appointments-film-track > button .appointments-day-dot { background: var(--board-gold); }
 .board-day { padding-block-start: 1.25rem; }
-.board h3.board-day-title { margin-block-end: 1rem; color: var(--board-accent); font: 600 .8125rem / 1.5 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+.board h2.board-day-title { margin-block-end: 1rem; color: var(--board-accent); font: 600 .8125rem / 1.5 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
 .board-timeline { list-style: none; padding: 0; }
 .board-timeline li { position: relative; padding: 0 0 1.5rem 3.5rem; }
 .board-timeline li::before { content: ""; position: absolute; inset-block-start: .25rem; inset-inline-start: 0; inline-size: 2rem; block-size: 2rem; border: 1px solid var(--board-gold); border-radius: 50%; background: var(--board-soft); }
@@ -51,7 +51,7 @@
 .board-booking-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
 .board-code { color: var(--board-accent); font-size: .875rem; letter-spacing: .12em; }
 .board-badge { border-radius: 999px; padding: .125rem .75rem; background: #f3e6d0; color: #75501c; font-size: .8125rem; font-weight: 600; }
-.board-booking-title { margin: .75rem 0 !important; padding-block-end: .75rem; border-block-end: 1px solid var(--board-line); font: 500 1.625rem / 1.3 var(--font-heading); }
+.board h2.board-booking-title { margin: .75rem 0 !important; padding-block-end: .75rem; border-block-end: 1px solid var(--board-line); font: 500 1.625rem / 1.3 var(--font-heading); }
 .board-facts > div, .board-prices > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .25rem; }
 .board-facts dt, .board-prices dt { color: var(--board-muted); }
 .board-facts dd, .board-prices dd { text-align: end; font-weight: 600; }

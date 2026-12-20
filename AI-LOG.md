@@ -1681,3 +1681,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Phần đầu kiểu nhật ký ảnh của PA2/PA3 được thay bằng layout Figma, khác quy định kế thừa trong DESIGN.md, theo yêu cầu của Tân. Sổ chuẩn bị, ảnh gợi ý và FAQ giữ bên dưới.
 - **Rejected / lỗi của trợ lý:** Lần dựng đầu số ngày đang chọn bị mất chữ, tiêu đề ngày quá to và giá tràn khung; phát hiện qua ảnh chụp và đã sửa. Không dựng dòng giờ yêu cầu ban đầu (API không có dữ liệu). Figma không có màn thư viện ảnh và nhân viên nên giữ giao diện cũ.
 - **Checks:** Trên máy với PGlite: đặt cọc GS-1024 bằng chữ ký thử chuyển sang Đã đặt lịch; ảnh khách và nhân viên hiện được; /bookings không tràn ngang ở 360 px; build client đạt; test server 67/67. NOT RUN: sandbox VNPay thật, PostgreSQL thật, W3C validator, zoom 200%.
+
+### 2026-12-20 · PA#4 · Thử nốt luồng giao diện và cài sạch (#35)
+
+- **Tool:** Claude Code (Sonnet 5.5), Vite, PGlite, trình duyệt trong Claude Code.
+- **Asked:** Tân yêu cầu làm tiếp các phần còn chưa thử.
+- **Kept:** Không đổi chức năng.
+- **Changed:** Màn lịch chụp dùng h2 thay h3.
+- **Rejected / lỗi của trợ lý:** Layout mới nhảy cấp tiêu đề từ h1 sang h3; phát hiện khi kiểm cấu trúc trang, đã sửa.
+- **Checks:** Trên máy với PGlite: nhân viên upload ảnh (201), khách lưu 2 ảnh, nhận file (GS-1032 Hoàn thành), trả khoản còn lại bằng chữ ký thử, màn nhắc lịch hiện đúng; ở 640 px (tương đương zoom 200%) năm màn khách không tràn ngang, một h1, không trùng id, input có nhãn; bản clone mới: npm ci --ignore-scripts cho server và client, 12 test đơn vị và build đạt. NOT RUN: W3C validator, zoom thật của trình duyệt, màn nhân viên ở 640 px, sandbox VNPay thật, PostgreSQL thật.
