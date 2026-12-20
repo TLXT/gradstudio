@@ -5,4 +5,5 @@ module.exports = [
   require('./modules/bookings/routes'), // TẠM (#35) until #34
   require('./modules/payments/routes'),
   require('./modules/jobs/routes'),
+  require('./modules/gallery/routes'),
 ];
