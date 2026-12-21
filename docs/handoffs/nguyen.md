@@ -163,3 +163,9 @@ Phần chưa có: POST Admin proposal; G3 booking_request/package validation b�
 Test: `python checks/pa4/nguyen/run-isolated-baseline.py --test-file n3-chat-booking.test.js --no-evidence` đạt 12/12. Hồi quy cùng 5 file nền, r1-schedule và verify-n2-helpers đạt 60/60; chỉ có kết quả console, không TAP/JSON mới. Test đã commit giữ nguyên; trước implementation là 404 hạ tầng, không được đổi thành bằng chứng RED nghiệp vụ. Supabase/build/UI chưa kiểm và không có migration remote ở lượt này.
 
 Mốc cần tiếp theo: người dùng commit code xanh N3 độc lập, sau đó chuẩn bị test cho phần tiếp theo; catalogue của Vinh và adapter Tân vẫn là dependency. [Prompt](../../brief.md#pa4-nguyen-n3-implementation) · [AI log](../../AI-LOG.md#pa4-nguyen-n3-implementation).
+
+### Chuẩn bị N5 độc lập — 22/12/2026
+
+Đã thêm `server/test/n5-superadmin.test.js`, 6 ca HTTP G11/S4 cho Admin accounts, đăng nhập qua auth chung, validation/email trùng/concurrency và settings/quyền. Chạy PostgreSQL tạm với `--no-evidence`: 6 fail vì route 404; không nhận RED nghiệp vụ hợp lệ. Không có N5 implementation hoặc reminders giả.
+
+Code N3 đã được commit bên ngoài trong lúc chuẩn bị test tại 120c4cf, tách đúng khỏi test N5. Mốc tiếp theo là commit test consumer N5 trước implementation. Assistant chưa tự thực hiện Git ghi. Test mới không được dùng để tuyên bố suite tổng đang xanh.
