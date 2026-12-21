@@ -247,3 +247,13 @@ PR #41 được GET kiểm lại vẫn open/draft, head 6f11dd7, chưa merge. Vi
 8 ca kiểm: prerequisite catalogue thật pass; 7 ca đều dừng ở POST proposal 404, không nhận RED nghiệp vụ hợp lệ. Duration 10196.8853 ms, exit 1; cluster tạm dừng exit 0. Chưa viết implementation hoặc sửa expected sau thất bại. Coverage thiết kế gồm agreement/decision/proposal clash/concurrent create, server price/quota/snapshot, injection/package binding/roles. Chưa nhận các nhánh sau prerequisite đã chạy hoặc N3 hoàn thành. Kết quả suite 79 ca trước đó không bao gồm file mới.
 
 Mốc cần người dùng commit riêng trước implementation: server/test/r2-r3-create-booking.test.js và bốn file trong checks/pa4/nguyen/fixtures/vinh-catalogue/, message `test(pa4-n): add R2/R3 booking creation contract tests`. Bộ browser checks/hồ sơ trước đó vẫn cần commit theo mốc đã nêu. Không auto commit/push thêm lên PR sau lần tạo PR được yêu cầu.
+
+### R2/R3 implementation và test mở chat tiếp theo — 22/12/2026
+
+Đã xác minh commit test 564aabf và worktree sạch trước code. Thêm bookings/catalogue.js (readPackage: query catalogue owner qua transaction, không fallback), createBooking export trong bookings/service.js; thêm POST bookings và POST proposals cùng service.propose. Không thay shared routes/config hoặc module Vinh/Tân. Proposal khóa conversation, kiểm catalogue/R1 trước thay active proposal và ghi message. Create studio → conversation → proposal, kiểm agreement/unique linkage, đọc giá/quota với share lock, ghi snapshot pending và ID GS-UUID; không giữ lịch hoặc tạo peer work. Package FK và module catalogue production chưa tích hợp.
+
+R2/R3 8/8 pass (10174.9229 ms); hồi quy 11 file test + verify-n2-helpers/verify-superadmin-client/verify-m02-clients đạt 92/92 (65663.0059 ms), 0 fail/skip, cluster dừng exit 0. Giữ nguyên test 564aabf. Chưa nghiệm thu stale accepted proposal create, unsupported quote branches, UI create và bộ module tích hợp đầy đủ; không nhận checklist tổng xong.
+
+Chuẩn bị n3-opening-requests.test.js trước khi sửa opening handler: 4 ca, 1 pass/3 fail 503 (5971.511 ms), cluster dừng. Có text 201 và owner catalogue DB làm control trong mỗi ca; selected package/form bị handler hiện tại từ chối. Không phải 404/module test hỏng; chưa chạy các ca validation sau control G3 fail. Chưa viết G3 implementation. Không lấy 92/92 trước file mới làm kết quả toàn suite mới.
+
+Commit code xanh: `feat(pa4-n): implement proposals and catalogue-priced booking creation` (5 file production và hồ sơ cập nhật). Commit riêng consumer tiếp theo: `test(pa4-n): cover catalogue-backed chat opening requests` (n3-opening-requests.test.js). Không tự commit/push trong lượt triển khai này.

@@ -4,7 +4,7 @@ const db = require('../../db');
 const { AppError } = require('../../errors');
 const { requireAuth, requireRole } = require('../../middleware/auth');
 const { validateParams, validateQuery, validateBody } = require('../../middleware/validate');
-const { scheduleFromBooking, rescheduleBooking, cancelPendingBooking, saveFinalLink } = require('./service');
+const { scheduleFromBooking, rescheduleBooking, cancelPendingBooking, saveFinalLink, createBooking } = require('./service');
 const select = `select b.*,u.name as customer_name,m.name as makeup_name,p.name as photographer_name,r.name as room_name
   from bookings b join users u on u.id=b.customer_id left join studio_resources m on m.id=b.makeup_id
   join studio_resources p on p.id=b.photographer_id join studio_resources r on r.id=b.room_id`;
@@ -31,6 +31,14 @@ async function detail(client, id, user) {
     createdAt: new Date(row.created_at).toISOString(), ...(user.role === 'admin' ? { finalFileUrl: row.final_file_url } : {}) };
 }
 const bookingId = validateParams({ bookingId: { type: 'string', required: true, minLength: 1, maxLength: 64 } });
+router.post('/bookings', requireAuth, requireRole('admin'), validateQuery({}),
+  validateBody({ conversationId: { type: 'string', required: true, minLength: 1, maxLength: 64 },
+    proposalId: { type: 'string', required: true, minLength: 1, maxLength: 64 } }), async (req, res) => {
+    res.status(201).json(await db.tx(async client => {
+      const id = await createBooking(client, req.valid.body.conversationId, req.valid.body.proposalId);
+      return detail(client, id, req.user);
+    }));
+  });
 router.get('/bookings/:bookingId', requireAuth, requireRole('admin', 'customer'),
   validateParams({ bookingId: { type: 'string', required: true, minLength: 1, maxLength: 64 } }), validateQuery({}),
   async (req, res) => {

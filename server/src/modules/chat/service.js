@@ -2,7 +2,8 @@
 const { randomUUID } = require('node:crypto');
 const { AppError } = require('../../errors');
 const config = require('../../config/env');
-const { studioTime } = require('../schedule/service');
+const { studioTime, checkSchedule, validateSchedule } = require('../schedule/service');
+const { readPackage } = require('../bookings/catalogue');
 
 const fail = fields => new AppError(400, 'VALIDATION_ERROR', 'Dữ liệu không hợp lệ.', fields);
 const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -121,4 +122,28 @@ async function decide(client, id, proposalId, user, decision) {
     [id, status === 'accepted' ? 'confirmed' : 'advising', config.now()]);
   return proposalView(client, updated.rows[0]);
 }
-module.exports = { list, detail, create, reply, decide };
+async function propose(client, id, user, input) {
+  const row = await conversation(client, id, user, true);
+  if (row.booking_id) throw new AppError(409, 'CONFLICT', 'Hội thoại đã có booking. Hãy dùng thao tác đổi lịch.');
+  const packageId = row.package_id || input.packageId;
+  if (!packageId || (row.package_id && input.packageId && row.package_id !== input.packageId)) {
+    throw fail({ packageId: row.package_id ? 'Đề xuất phải dùng gói đã gắn với hội thoại.' : 'Chọn gói dịch vụ cho hội thoại.' });
+  }
+  await readPackage(client, packageId);
+  const schedule = await validateSchedule(client, input.schedule);
+  const { conflicts } = await checkSchedule(client, schedule, { suggest: false });
+  if (conflicts.length) throw new AppError(409, 'RESOURCE_CONFLICT', conflicts[0].reason, {}, { conflicts });
+  const now = config.now();
+  await client.query("update proposals set is_active=false,status='superseded' where conversation_id=$1 and is_active", [id]);
+  const proposalId = `proposal-${randomUUID()}`;
+  const saved = (await client.query(`insert into proposals
+    (id,conversation_id,package_id,schedule,status,is_active,created_at,decided_at)
+    values ($1,$2,$3,$4,'pending',true,$5,null) returning *`,
+  [proposalId, id, packageId, JSON.stringify(schedule), now])).rows[0];
+  await client.query(`insert into messages (id,conversation_id,author_id,kind,request_data,created_at)
+    values ($1,$2,$3,'proposal',$4,$5)`, [`msg-${randomUUID()}`, id, user.id, JSON.stringify({ proposalId }), now]);
+  await client.query("update conversations set package_id=$2,status='advising',updated_at=$3 where id=$1", [id, packageId, now]);
+  return proposalView(client, saved);
+}
+
+module.exports = { list, detail, create, reply, decide, propose };

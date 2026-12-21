@@ -1,8 +1,10 @@
 'use strict';
 const { AppError } = require('../../errors');
+const { randomUUID } = require('node:crypto');
 const config = require('../../config/env');
 const { checkSchedule, studioTime, validateSchedule } = require('../schedule/service');
 const { getReminderOffsetHours } = require('../settings/service');
+const { readPackage } = require('./catalogue');
 
 // All claim/reschedule/cancel writers must take this transaction-level lock
 // BEFORE row locks. A check alone is read-only and does not reserve resources.
@@ -103,5 +105,40 @@ async function saveFinalLink(client, id, value) {
   await client.query('update bookings set final_file_url=$2,updated_at=$3 where id=$1', [id, value, config.now()]);
 }
 
-module.exports = { checkClash, applyBookingTransition, getReminderOffsetHours,
+async function createBooking(client, conversationId, proposalId) {
+  // Consistent writer order, including callers that later confirm the deposit.
+  await lockBookingResources(client);
+  const conversation = (await client.query('select * from conversations where id=$1 for update', [conversationId])).rows[0];
+  if (!conversation) throw new AppError(404, 'NOT_FOUND', 'Không tìm thấy hội thoại.');
+  const proposal = (await client.query('select * from proposals where id=$1 and conversation_id=$2 for update',
+    [proposalId, conversationId])).rows[0];
+  if (!proposal) throw new AppError(404, 'NOT_FOUND', 'Không tìm thấy đề xuất trong hội thoại.');
+  const existing = (await client.query('select id from bookings where conversation_id=$1', [conversationId])).rows[0];
+  if (existing || !proposal.is_active || proposal.status !== 'accepted' || conversation.status !== 'confirmed'
+    || !conversation.package_id || conversation.package_id !== proposal.package_id) {
+    throw new AppError(409, 'CONFLICT', existing ? 'Hội thoại đã có booking.' : 'Cần Khách đồng ý với đề xuất hiện tại và chốt gói hợp lệ.');
+  }
+  const item = await readPackage(client, conversation.package_id, { quote: true });
+  const schedule = await validateSchedule(client, proposal.schedule);
+  const deposit = Math.round(item.price_vnd * 30 / 100);
+  const id = `GS-${randomUUID()}`;
+  const now = config.now();
+  // Pending create deliberately holds no resource slot and creates no peer
+  // payment/jobs/reminders. Deposit confirmation must recheck R1 later.
+  await client.query(`insert into bookings
+    (id,conversation_id,proposal_id,customer_id,package_id,package_name,photo_quota,status,
+     total_amount,deposit_amount,balance_amount,deposit_status,balance_status,
+     photographer_id,makeup_id,room_id,shoot_starts_at,shoot_ends_at,makeup_starts_at,makeup_ends_at,
+     final_file_url,photos_ready,created_at,updated_at)
+    values ($1,$2,$3,$4,$5,$6,$7,'pending_deposit',$8,$9,$10,'pending','pending',
+     $11,$12,$13,$14,$15,$16,$17,null,false,$18,$18)`,
+  [id, conversationId, proposalId, conversation.customer_id, item.id, item.name, item.photo_quota,
+    item.price_vnd, deposit, item.price_vnd - deposit, schedule.shoot.staffId, schedule.makeup?.staffId || null,
+    schedule.shoot.roomId, schedule.shoot.startsAt, schedule.shoot.endsAt,
+    schedule.makeup?.startsAt || null, schedule.makeup?.endsAt || null, now]);
+  await client.query('update conversations set updated_at=$2 where id=$1', [conversationId, now]);
+  return id;
+}
+
+module.exports = { checkClash, applyBookingTransition, getReminderOffsetHours, createBooking,
   lockBookingResources, scheduleFromBooking, rescheduleBooking, cancelPendingBooking, saveFinalLink };

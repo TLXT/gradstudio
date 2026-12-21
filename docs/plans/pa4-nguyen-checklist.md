@@ -45,7 +45,7 @@ Commit tài liệu/contract đã được xác minh ở `5e73837`. Lượt N2 ti
 
 - [ ] `GET/POST /api/conversations` và `GET /api/conversations/{id}`.
 - [x] `POST /api/conversations/{id}/messages`, lưu đúng hội thoại và đọc được từ hai phía. N3 kiểm cả thứ tự, concurrent replies và restart app.
-- [ ] Admin gửi proposal; khách sở hữu accept/decline qua endpoint decision.
+- [x] Admin gửi proposal; khách sở hữu accept/decline qua endpoint decision. Đã kiểm HTTP với catalogue owner schema/seed trong DB tạm; chưa nghiệm thu production/UI.
 - [x] Lọc và cập nhật trạng thái hội thoại theo contract; không giả phản hồi khách ở Admin. Đã kiểm unanswered/advising/confirmed và filter empty; completed lifecycle còn chờ tích hợp giao ảnh.
 
 ### R1 — Kiểm tra lịch — khoảng 6 giờ
@@ -63,11 +63,15 @@ Commit tài liệu/contract đã được xác minh ở `5e73837`. Lượt N2 ti
 
 Chuẩn bị tiếp sau PR #41: server/test/r2-r3-create-booking.test.js dùng schema.sql/seed.js/data.json nguyên của Vinh tại 50e3be9, lưu snapshot test-only có SHA-256 và nguồn tại checks/pa4/nguyen/fixtures/vinh-catalogue/README.md. Lượt kiểm 8 ca: 1 prerequisite catalogue đạt, 7 ca thiếu POST proposal trả 404 (10196.8853 ms); không nhận RED nghiệp vụ hoặc R3 hoàn tất. Chưa viết implementation, chưa đưa module catalogue vào production. Chờ commit test trước code; không coi 79/79 lịch sử bao gồm file mới này.
 
-- [ ] `POST /api/bookings`: chưa có agreement trả 409; sau accept tạo booking gắn đúng hội thoại, trạng thái chờ cọc.
+- [x] `POST /api/bookings`: chưa có agreement trả 409; sau accept tạo booking gắn đúng hội thoại, trạng thái chờ cọc. Test R2/R3 8/8, dùng catalogue thật trong DB test; chưa tích hợp module production.
 - [ ] Chặn proposal đã bị từ chối/hết hiệu lực và request tạo lặp theo contract.
-- [ ] Server lấy giá gói, tính tổng/cọc/còn lại: 1.800.000/540.000/1.260.000 VND cho Premium; dữ liệu tiền từ client bị từ chối hoặc bỏ qua theo contract.
-- [x] `GET /api/bookings` và `GET /api/bookings/{id}` trả đúng dữ liệu và payment status. Đọc snapshot DB, không nhận đây là R3 tính giá từ catalogue.
+- [x] Server lấy giá gói, tính tổng/cọc/còn lại: 1.800.000/540.000/1.260.000 VND cho Premium; từ chối field tiền từ client. Test còn đổi giá catalogue thành 2.000.001/quota 31, tạo snapshot 600.000/1.400.001 và kiểm sau restart. Production integration còn mở.
+- [x] `GET /api/bookings` và `GET /api/bookings/{id}` trả đúng dữ liệu và payment status. Đã đọc snapshot tạo mới bằng R3 trong test, không chỉ seed booking.
 - [ ] Export helper chuyển trạng thái; Tân không tự nhân bản nguồn trạng thái booking.
+
+Sau commit test 564aabf: thêm read adapter bookings/catalogue.js và API propose/create. R2/R3 8/8 pass (10174.9229 ms); hồi quy 92/92 pass (65663.0059 ms), cluster tạm dừng. Không sửa test đã commit, không tạo jobs/reminders hoặc giữ slot ở pending create. Chưa tick mục stale/repeat tổng vì còn cần kiểm create bằng proposal accepted đã bị thay trong bản tích hợp; code kiểm is_active/status và unique liên kết.
+
+Chuẩn bị tiếp `n3-opening-requests.test.js`: 4 ca, 1 pass/3 fail 503 (5971.511 ms). Mỗi ca đã có text-create 201 và catalogue DB thật làm control; handler hiện tại vẫn chặn gói/form nên chưa đạt. Chưa viết implementation G3. Kết quả 92/92 là trước file test G3 mới, không nhận toàn suite hiện tại xanh.
 
 ### R7 — Đổi/hủy và final link — khoảng 4 giờ
 

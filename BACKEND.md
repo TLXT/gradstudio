@@ -25,7 +25,7 @@ python checks/pa4/nguyen/run-isolated-baseline.py --test-file n5-superadmin.test
 | studio_resources, resource_busy | Nguyên | Nhân sự/phòng và lịch bận cố định |
 | bookings | Nguyên | Booking aggregate, FK hội thoại/proposal/tài nguyên/users; snapshots tiền/quota và payment flags dùng chung với Tân |
 | studio_settings | Nguyên | Một row studio: giờ mở cửa, offset 1–168 và Asia/Ho_Chi_Minh |
-| catalogue | Vinh | Chưa có module DB trên nhánh này; chưa tích hợp query giá/FK package |
+| catalogue | Vinh; Nguyên đọc qua bookings/catalogue.js | Query giá/quota đã có theo schema owner; module production/FK catalogue chưa tích hợp |
 | payments/jobs/gallery/reminders | Tân | Có công việc riêng ở nhánh Tân; chưa merge hoặc nghiệm thu liên gói ở phần này |
 
 Thứ tự seed theo core Vinh: users → catalogue → chat → schedule → bookings → settings → payments → jobs → gallery → reminders. Không tạo FK vòng từ chat tới bảng bookings chưa tồn tại. Messages thêm ordinal bằng ALTER ADD COLUMN IF NOT EXISTS để hỗ trợ cả schema N2 đã có. RLS bật trên các bảng mới của Nguyên; kiểm DB local không thay nghiệm thu quyền Data API toàn project Supabase hoặc bảng users của Vinh.
@@ -38,7 +38,9 @@ Thứ tự seed theo core Vinh: users → catalogue → chat → schedule → bo
 | GET /api/conversations | admin/customer | Filter status, chỉ hội thoại thuộc scope |
 | POST /api/conversations | customer | Tin văn bản chưa chọn gói; form/gói chờ catalogue |
 | GET /api/conversations/:id, POST .../messages | admin/customer sở hữu | Đọc/gửi tin theo hội thoại |
+| POST /api/conversations/:id/proposals | admin | Kiểm catalogue/R1, thay proposal hiệu lực và thêm message cùng transaction; không giữ slot |
 | POST /api/conversations/:id/proposals/:pid/decision | customer sở hữu | Accept/decline, idempotency và stale check |
+| POST /api/bookings | admin | Kiểm agreement, đọc giá/quota catalogue DB, tạo snapshot pending; cần module catalogue production |
 | GET /api/bookings, GET /api/bookings/:id | admin/customer sở hữu | Snapshot DB; finalFileUrl chỉ trong detail Admin |
 | GET/POST /api/admins | superadmin | List/create tài khoản admin trong users |
 | GET/PUT /api/settings | superadmin | Lưu atomic giờ mở cửa/offset |
@@ -51,8 +53,8 @@ Contract: [chat](docs/api/03-chat.md), [schedule](docs/api/04-schedule.md), [boo
 | --- | --- | --- |
 | R1 | schedule/service.js, routes.js; bookings/service.js | r1-schedule.test.js: roster/free/clash/alternatives, interval/offset, validation, booked/pending, DB busy, opening hours, read-only |
 | Booking helper | bookings/service.js | verify-n2-helpers.cjs kiểm transaction rollback/concurrency/gates; verification sau code, không thay R4 HTTP payment |
-| R2 một phần | chat/service.js, routes.js | n3-chat-booking.test.js kiểm decision/stale/idempotency; chưa có POST booking sau agreement hoặc Admin tạo proposal |
-| R3 | Chưa có | GET snapshot đã kiểm; chưa chứng minh tiền lấy từ catalogue DB, không dùng seed price thay bằng chứng |
+| R2 | chat/service.js/routes.js; bookings/service.js/routes.js | r2-r3-create-booking.test.js kiểm proposal/agreement/decline/stale decision/create repeat/concurrency; chưa nghiệm thu production/UI |
+| R3 | bookings/catalogue.js và service.js | Schema/seed catalogue thật của Vinh trong DB test; đổi giá/quota trước create chứng minh đọc DB, snapshot tồn tại sau đổi giá/restart; production module/FK còn chờ tích hợp |
 | R7 một phần | bookings/routes.js và service.js | N4 tests kiểm pending reschedule/cancel, clash rollback booking, final-link và quyền; booked change/cancel cần đồng bộ work vẫn trả 503 trước ghi, chưa hoàn thành R7 |
 | R9 Reminders một phần | reminders/email.js; src/send-reminders.js | r9-reminders.test.js: SMTP TCP cục bộ, due/owner/time/location, repeat, failed/retry, cancelled/future/account-only, concurrency; chưa tích hợp API Tân/SMTP bên ngoài |
 | S4 một phần | Các router phần Nguyên | R1/N3/N5 có request thành công cùng ca chặn; phần mutation booking/jobs/gallery chờ gói liên quan |
@@ -96,7 +98,7 @@ Helper CommonJS export từ bookings/service.js: checkClash, applyBookingTransit
 
 ## Not done và điều kiện hoàn thành
 
-- Catalogue DB, Admin proposal và create booking/R3, form G3 gắn danh mục.
+- Tích hợp catalogue DB production/FK và kiểm luồng Admin proposal/create booking trên bản tích hợp; mở chat từ gói/form G3 vẫn chưa triển khai.
 - Đổi/hủy/link ảnh cùng jobs/reminders; payment/gallery end-to-end.
 - Tích hợp worker R9 với schema/API production của Tân; kiểm reschedule/cancel liên gói và SMTP bên ngoài theo rubric.
 - Tích hợp React build với server thật, responsive/accessibility/HTML và toàn luồng theo vai trò.
@@ -128,3 +130,13 @@ Theo yêu cầu người dùng, [Draft PR #41](https://github.com/TLXT/gradstudi
 Catalogue backend đã được tìm thấy trên nhánh Vinh_issues tại 50e3be9adac6d369666af0856401dc825e797d11, gồm schema/seed/routes/data và bảng catalogue_packages có price_vnd, photo_quota, price_unit/is_starting_price. Main hiện chưa chứa module đó. Cần review/tích hợp module Vinh trước khi hoàn tất R2/R3; không lấy giá seed booking làm nguồn giá catalogue. R7 vẫn cần adapter đổi/hủy jobs/reminders của Tân; planBookingWork tại 29157bf chỉ insert khi tạo. Nội dung và giới hạn PR ở [bản body đã gửi](docs/plans/pa4-nguyen-pr-draft.md).
 
 Chuẩn bị test R2/R3 tiếp sau: `server/test/r2-r3-create-booking.test.js` đọc schema/seed/data catalogue nguyên của Vinh, snapshot test-only có nguồn và SHA-256 tại `checks/pa4/nguyen/fixtures/vinh-catalogue/README.md`. Không copy routes hay cài module catalogue production. Test dự kiến agreement/decline/stale/idempotency, proposal clash rollback, create concurrency, DB pricing/quota/snapshot qua restart, chèn tiền/owner/package, binding package và quyền. Lượt `--test-file r2-r3-create-booking.test.js --no-evidence`: 8 ca, 1 prerequisite catalogue pass, 7 fail do endpoint proposal 404, 10196.8853 ms; cluster dừng exit 0. Chưa phải RED nghiệp vụ, chưa chứng minh rule qua; test mới cần commit trước implementation. Không nhận suite hiện tại toàn bộ xanh dựa trên kết quả 79 ca cũ.
+
+## R2/R3 implementation sau test commit 564aabf
+
+Admin gửi proposal kiểm R1 và tồn tại gói, khóa conversation, thay active proposal, ghi message và cập nhật trạng thái trong cùng transaction. Create booking lấy studio lock → conversation → proposal, kiểm accepted/is_active/package và một booking mỗi hội thoại. Giá/quota/nhãn đọc từ catalogue_packages với row share lock, cọc Math.round(total*30/100), snapshot không bị đổi theo giá catalogue về sau. ID mới dùng GS-UUID, không chiếm mã GS-1024 đã seed. Không tạo payment/jobs/reminders hoặc giữ slot ở pending.
+
+Read adapter nằm trong module booking của Nguyên, không nhân bản catalogue production. Thiếu bảng trả 503 CATALOGUE_UNAVAILABLE; gói không tồn tại hoặc chưa có giá cố định theo booking/quota hợp lệ không được tự tính theo giá tham khảo. Catalogue của Vinh vẫn cần tích hợp/review và package FK chưa thêm. Không tự copy module owner hoặc nhận toàn N3 đã xong.
+
+8/8 test R2/R3 giữ nguyên từ 564aabf đạt, 10174.9229 ms. Hồi quy cùng 11 file test và 3 verification đạt 92/92, 0 fail/skip, 65663.0059 ms, exit 0; PostgreSQL tạm dừng exit 0. Chưa có build/UI create end-to-end hoặc Supabase mutation trong lượt này.
+
+Test mới n3-opening-requests.test.js chuẩn bị tiếp trước implementation G3: 4 ca, 1 pass/3 fail HTTP 503, 5971.511 ms, exit 1, cluster đã dừng. Text-create control trả 201 và bảng catalogue thật có Premium; lỗi xuất phát từ handler chưa hỗ trợ selected package/booking_request, không phải thiếu endpoint/DB. Ca thiếu catalogue giữ text chat hoạt động và trả 503 không ghi dở đạt. Chưa chạy các nhánh invalid form nằm sau control G3 bị chặn. 92/92 hồi quy trước đó không bao gồm file mới này; cần commit test trước khi mở rộng handler.

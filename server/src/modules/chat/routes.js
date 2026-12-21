@@ -16,6 +16,9 @@ router.get('/conversations/:conversationId', requireAuth, requireRole('admin', '
 router.post('/conversations/:conversationId/messages', requireAuth, requireRole('admin', 'customer'), params, validateQuery({}),
   validateBody({ text: { type: 'string', required: true, trim: true, minLength: 1, maxLength: 3000 } }),
   async (req, res) => res.status(201).json(await db.tx(client => service.reply(client, req.params.conversationId, req.user, req.valid.body.text))));
+router.post('/conversations/:conversationId/proposals', requireAuth, requireRole('admin'), params, validateQuery({}),
+  validateBody({ schedule: { type: 'object', required: true }, packageId: { ...id, required: false } }),
+  async (req, res) => res.status(201).json(await db.tx(client => service.propose(client, req.params.conversationId, req.user, req.valid.body))));
 router.post('/conversations/:conversationId/proposals/:proposalId/decision', requireAuth, requireRole('customer'),
   validateParams({ conversationId: id, proposalId: id }), validateQuery({}),
   validateBody({ decision: { type: 'string', required: true, enum: ['accept', 'decline'] } }),
