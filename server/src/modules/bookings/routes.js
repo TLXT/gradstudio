@@ -40,8 +40,9 @@ const readers = [requireAuth, requireRole('customer', 'admin')];
 
 router.get('/bookings', ...readers, async (req, res) => {
   const mine = req.user.role === 'customer';
-  const { rows } = await db.query(
-    `select * from bookings ${mine ? 'where customer_id = $1' : ''} order by shoot_starts_at, id`, mine ? [req.user.id] : []);
+  const { rows } = mine
+    ? await db.query('select * from bookings where customer_id = $1 order by shoot_starts_at, id', [req.user.id])
+    : await db.query('select * from bookings order by shoot_starts_at, id');
   res.json(await Promise.all(rows.map((b) => serialize(b, req.user.role))));
 });
 

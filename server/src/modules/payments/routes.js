@@ -74,7 +74,9 @@ async function ownedPayment(client, paymentId, userId, { lock = false } = {}) {
   if (!found) throw missing;
   const booking = await bookings.findBooking(client, found.booking_id, { lock }); // booking first: one lock order
   if (!booking || booking.customer_id !== userId) throw missing;
-  const { rows } = await client.query(`select * from payments where id = $1${lock ? ' for update' : ''}`, [paymentId]);
+  const { rows } = lock
+    ? await client.query('select * from payments where id = $1 for update', [paymentId])
+    : await client.query('select * from payments where id = $1', [paymentId]);
   return { payment: rows[0], booking };
 }
 

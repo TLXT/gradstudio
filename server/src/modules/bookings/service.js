@@ -10,7 +10,10 @@ const ALLOWED = {
 };
 
 async function findBooking(client, id, { lock = false } = {}) {
-  const { rows } = await client.query(`select * from bookings where id = $1${lock ? ' for update' : ''}`, [id]);
+  // Two fixed texts, never one built at runtime (S1).
+  const { rows } = lock
+    ? await client.query('select * from bookings where id = $1 for update', [id])
+    : await client.query('select * from bookings where id = $1', [id]);
   return rows[0] || null;
 }
 

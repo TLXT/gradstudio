@@ -30,9 +30,10 @@ const config = Object.freeze({
   corsOrigin: process.env.CORS_ORIGIN || '',
   uploadDir: process.env.UPLOAD_DIR || './uploads',
   // VNPay sandbox (R8). Not required at boot: the payment module refuses to start a payment when these are empty.
+  // The hash secret has no fallback (S2): unset stays undefined, and vnpay.sign() refuses to sign without it.
   vnpay: Object.freeze({
     tmnCode: process.env.VNP_TMN_CODE || '',
-    hashSecret: process.env.VNP_HASH_SECRET || '',
+    hashSecret: process.env.VNP_HASH_SECRET,
     url: process.env.VNP_URL || 'https://sandbox.vnpaytest.vn/paymentv2/vpcpay.html',
     returnUrl: process.env.VNP_RETURN_URL || '',
   }),
