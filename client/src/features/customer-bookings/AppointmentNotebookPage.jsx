@@ -12,7 +12,7 @@ import { PaymentStart } from '../payments/payment-start.jsx';
 import { PhotoStudio } from '../studio-photos/PhotoStudio.jsx';
 import { DateFilm, dateKey } from './DateFilm.jsx';
 import { bookingRoute, bookingStatusLabel, formatDay, formatMoney, formatTime, remindersRoute } from './g7-data.js';
-import { ReadState } from './g7-ui.jsx';
+import { ReadState, Skeleton } from './g7-ui.jsx';
 import '../../../../css/my-appointments.css';
 import '../studio-photos/photo-studio.css';
 
@@ -395,7 +395,7 @@ export function AppointmentNotebookPage({ resource, request }) {
               <Link className="appointments-text-link" to={remindersRoute}>Nhắc lịch <Arrow /></Link>
             </div>
           </div>
-          <ReadState resource={resource} label="lịch chụp" empty="Bạn chưa có lịch chụp.">
+          <ReadState resource={resource} label="lịch chụp" empty="Bạn chưa có lịch chụp." skeleton={<Skeleton count={2} />}>
             {() => <Schedule bookings={bookings} initialDate={dateOf(featured)} name={name} request={request} retry={resource.retry} />}
           </ReadState>
           {resource.status !== 'ready' || !bookings.length ? <AppointmentJournal name={name} /> : null}

@@ -4,7 +4,7 @@ import {
   bookingApiPath, bookingRoute, bookingsRoute, errorCode, errorConflicts, errorFields, errorMessage, formatMoney,
 } from '../customer-bookings/g7-data.js';
 import { useMutation, useResource } from '../customer-bookings/g7-state.js';
-import { BookingStatus, CustomerRoute, G7Page, MutationError, ReadState } from '../customer-bookings/g7-ui.jsx';
+import { BookingStatus, CustomerRoute, G7Page, MutationError, ReadState, Skeleton } from '../customer-bookings/g7-ui.jsx';
 import { customerGalleryPath, galleryApiPath } from '../customer-gallery/api.js';
 import { bookingHelpPath } from '../customer-chat/paths.js';
 import './payment-result.css';
@@ -143,7 +143,7 @@ function PaymentResult({ request }) {
       <div className="g7-stack">
         <p className="g7-test-banner"><strong>Môi trường thử nghiệm</strong> · Không thu tiền.</p>
         {(session || resource.status !== 'loading') && <BackToBooking session={session} />}
-        <ReadState resource={resource} label="kết quả thanh toán" empty="Chưa có phiên thanh toán này.">
+        <ReadState resource={resource} label="kết quả thanh toán" empty="Chưa có phiên thanh toán này." skeleton={<Skeleton />}>
           {data => (
             <>
               <SessionSummary session={data} result />

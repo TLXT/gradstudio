@@ -7,6 +7,7 @@ export function mountStudio(root, frames) {
   const cards = Array.from(root.querySelectorAll('[data-ap-card]'));
   const objects = cards.map((card, i) => get('ap-studio-object-' + (i + 1)));
   const fronts = cards.map((card, i) => get('ap-photo-front-' + (i + 1)));
+  const swings = cards.map(card => card.querySelector('.appointments-studio-swing'));
   const backs = cards.map((card, i) => get('ap-photo-back-' + (i + 1)));
   const clips = [1, 2, 3].map(i => get('ap-studio-clip-' + i));
   const camera = get('ap-studio-camera'), counter = get('ap-studio-count'), basket = get('ap-studio-basket');
@@ -14,7 +15,7 @@ export function mountStudio(root, frames) {
   const media = typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   const blank = () => ({ created: false, placement: 'inactive', slot: null, x: 0, y: 0,
-    angle: 0, vx: 0, vy: 0, spin: 0, face: 'front', tone: 'original', serial: 0, source: 0 });
+    angle: 0, vx: 0, vy: 0, spin: 0, face: 'front', tone: 'original', serial: 0, source: 0, swing: 0, swingV: 0 });
   const photos = cards.map(blank), memories = [-1, -1, -1];
   const paintedPhotos = cards.map(() => ({})), paintedClips = clips.map(() => ({}));
   const names = frames.map(photo => photo.title);
@@ -25,6 +26,7 @@ export function mountStudio(root, frames) {
   let busy = false, printing = null, serial = 0, cameraEpoch = 0;
   let frame = null, motionEpoch = 0, motionStart = 0, lastFrame = 0, quietFrames = 0, accumulator = 0;
   const STEP = 1 / 120;
+  let simTime = 0, tiltTimer = null, lastScroll = { y: window.scrollY, t: 0 };
   const now = () => typeof performance !== 'undefined' ? performance.now() : Date.now();
   const dialogsOpen = () => Boolean(document.querySelector('dialog[open]'));
   const canMove = () => !media.matches && visible && !document.hidden && !dialogsOpen();
@@ -32,6 +34,8 @@ export function mountStudio(root, frames) {
   const owner = slot => photos.findIndex(p => p.created && p.placement === 'hung' && p.slot === slot);
   const free = () => photos.map((p, i) => i).filter(i => ready(i) && photos[i].placement === 'free');
   const gripTurning = () => drag?.active && Math.abs(photos[drag.i].angle - drag.hangingAngle) > 0.2;
+  // A hung photo swings like a pendulum around its clip until the motion dies down.
+  const swinging = () => photos.some(p => p.placement === 'hung' && (Math.abs(p.swing) > 0.15 || Math.abs(p.swingV) > 0.6));
 
   function measure() {
     const box = stage.getBoundingClientRect();
@@ -108,6 +112,7 @@ export function mountStudio(root, frames) {
       if (previous.x !== p.x) card.style.left = p.x + 'px';
       if (previous.y !== p.y) card.style.top = p.y + 'px';
       if (previous.angle !== p.angle) card.style.setProperty('--ap-card-angle', p.angle + 'deg');
+      if (previous.swing !== p.swing) swings[i]?.style.setProperty('--ap-swing', p.swing.toFixed(2) + 'deg');
       const hung = p.placement === 'hung', disabled = busy || p.placement === 'printing';
       if (previous.serial !== p.serial || previous.hung !== hung) {
         const description = names[p.source] + ', ảnh minh họa ' + p.serial;
@@ -152,7 +157,7 @@ export function mountStudio(root, frames) {
   }
   function release(i, vx = 0, vy = 30) {
     const p = photos[i];
-    p.placement = 'free'; p.slot = null; p.vx = vx; p.vy = vy; p.spin = vx * 0.03;
+    p.placement = 'free'; p.slot = null; p.vx = vx; p.vy = vy; p.spin = vx * 0.03; p.swing = p.swingV = 0;
   }
   function pin(i, slot) {
     const p = photos[i];
@@ -167,6 +172,11 @@ export function mountStudio(root, frames) {
       else release(displaced, displaced % 2 ? 45 : -45, 60);
     }
     pin(i, slot);
+    // The photo arrives with the hand's sideways speed and keeps swinging; the line tugs its neighbours.
+    const kick = Math.max(-16, Math.min(16, (before.vx || 0) * 0.025));
+    photos[i].swing = Math.abs(kick) < 5 ? (slot % 2 ? 6 : -6) : kick;
+    photos[i].swingV = 0;
+    photos.forEach((p, j) => { if (j !== i && p.placement === 'hung') p.swingV += (p.slot < slot ? -1 : 1) * 18; });
     draw();
     animate(cards[i], [
       { transform: 'translate(' + (before.x - photos[i].x) + 'px,' + (before.y - photos[i].y) + 'px) rotate(' + before.angle + 'deg)' },
@@ -230,10 +240,25 @@ export function mountStudio(root, frames) {
   }
   function step(dt) {
     const held = drag && drag.active ? drag.i : -1;
+    simTime += dt;
     photos.forEach((p, i) => {
-      if (!ready(i) || p.placement !== 'free' || i === held) return;
+      if (!ready(i) || i === held) return;
+      if (p.placement === 'hung') {
+        // Damped pendulum: about one swing a second, mostly still after three seconds.
+        p.swingV += (-27 * p.swing - 1.9 * p.swingV) * dt;
+        p.swing = Math.max(-24, Math.min(24, p.swing + p.swingV * dt));
+        return;
+      }
+      if (p.placement !== 'free') return;
       p.vy += 2100 * dt;
       p.vx *= Math.exp(-0.9 * dt);
+      // Paper: air drag grows with speed, and a falling photo slips side to side and rocks.
+      const air = 0.0011 * Math.hypot(p.vx, p.vy);
+      p.vx -= p.vx * air * dt; p.vy -= p.vy * air * dt;
+      const fall = Math.max(0, Math.min(1, p.vy / 700));
+      const phase = simTime * 7 + p.serial * 1.9;
+      p.vx += Math.sin(phase) * 320 * fall * dt;
+      p.spin += Math.cos(phase) * 90 * fall * dt;
       p.x += p.vx * dt; p.y += p.vy * dt;
       const lean = Math.max(0, Math.abs(p.angle) - 8) * Math.sign(p.angle);
       p.spin -= lean * 18 * dt;
@@ -294,11 +319,11 @@ export function mountStudio(root, frames) {
     if (frame !== null && typeof window.cancelAnimationFrame === 'function') window.cancelAnimationFrame(frame);
     frame = null;
     if (settle) settleFree();
-    photos.forEach(p => { if (p.placement === 'free') p.vx = p.vy = p.spin = 0; });
+    photos.forEach(p => { if (p.placement === 'free') p.vx = p.vy = p.spin = 0; p.swing = p.swingV = 0; });
     draw();
   }
   function wake() {
-    if (!free().length && !gripTurning()) { if (frame !== null) stopMotion(); return; }
+    if (!free().length && !gripTurning() && !swinging()) { if (frame !== null) stopMotion(); return; }
     if (!canMove() || typeof window.requestAnimationFrame !== 'function') { stopMotion(true); return; }
     motionStart = now(); quietFrames = 0;
     if (frame !== null) return;
@@ -323,7 +348,9 @@ export function mountStudio(root, frames) {
       const moving = free().some(i => Math.hypot(photos[i].x - before[i].x, photos[i].y - before[i].y) > 0.25
         || Math.abs(photos[i].angle - before[i].angle) > 0.15);
       quietFrames = moving ? 0 : quietFrames + 1;
-      if (time - motionStart > 2400 || (quietFrames >= 8 && !gripTurning())) {
+      const swingingNow = swinging();
+      if ((time - motionStart > 2400 && !swingingNow) || time - motionStart > 6000
+        || (quietFrames >= 8 && !gripTurning() && !swingingNow)) {
         stopMotion(!drag && needsRestLayout());
         return;
       }
@@ -538,7 +565,13 @@ export function mountStudio(root, frames) {
       drag.lastX = event.clientX; drag.lastY = event.clientY; drag.time = now();
       drag.samples.push({ t: drag.time, x: event.clientX, y: event.clientY });
       while (drag.samples.length > 2 && drag.time - drag.samples[0].t > 100) drag.samples.shift();
-      p.placement = 'dragging'; p.slot = null;
+      p.placement = 'dragging'; p.slot = null; p.swing = p.swingV = 0;
+      // Lifted photo leans into the direction it is pulled; it levels out when the hand stops.
+      const card = cards[i];
+      card.style.setProperty('--ap-tilt-x', Math.max(-12, Math.min(12, -p.vy * 0.014)).toFixed(1) + 'deg');
+      card.style.setProperty('--ap-tilt-y', Math.max(-12, Math.min(12, p.vx * 0.014)).toFixed(1) + 'deg');
+      clearTimeout(tiltTimer);
+      tiltTimer = setTimeout(() => { card.style.removeProperty('--ap-tilt-x'); card.style.removeProperty('--ap-tilt-y'); }, 120);
       placeHeld(drag, angle);
       draw(); wake();
     };
@@ -601,6 +634,16 @@ export function mountStudio(root, frames) {
     if (event.key === 'Escape' && drag) { event.preventDefault(); cancelDrag(); }
   });
   listen(document, 'visibilitychange', sync);
+  // A quick scroll is a gust of air for the photos on the line.
+  listen(window, 'scroll', () => {
+    const time = now(), elapsed = (time - lastScroll.t) / 1000, dy = window.scrollY - lastScroll.y;
+    lastScroll = { y: window.scrollY, t: time };
+    if (elapsed <= 0 || elapsed > 0.2 || !canMove()) return;
+    const speed = dy / elapsed;
+    if (Math.abs(speed) < 900) return;
+    photos.forEach((p, i) => { if (p.placement === 'hung') p.swingV += Math.max(-30, Math.min(30, speed * 0.012)) * (i % 2 ? 1 : 0.8); });
+    wake();
+  });
   listen(window, 'resize', layout);
   const resizeObserver = new ResizeObserver(layout);
   resizeObserver.observe(stage);
@@ -624,6 +667,7 @@ export function mountStudio(root, frames) {
     visibilityObserver.disconnect();
     dialogObserver.disconnect();
     cameraEpoch++;
+    clearTimeout(tiltTimer);
     cancelEffects();
     cancelDrag(false);
     stopMotion();

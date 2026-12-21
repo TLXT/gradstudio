@@ -40,6 +40,7 @@ quyết thì bạn quyết luôn". Nguyên chưa xác nhận.
 | Tiêu đề việc là "Trang điểm", "Chụp ảnh", "Chỉnh ảnh", không kèm mã booking. | Giống mock PA3; mã booking đã có ở dòng Booking của thẻ. | `jobs/work.js`, `jobs/seed.js`, `gallery/routes.js` |
 | Cuộn phim ngày dựng lại: khung chọn đứng giữa, dải 21 ngày trượt; đà khi thả tối đa 3 ngày; ngày không có lịch hiện lịch gần nhất. | Tân nhờ làm thanh trượt ngày mượt, thật hơn (22/12). Mức 3 ngày do trợ lý chọn sau khi thử. | `customer-bookings/DateFilm.jsx`, `css/my-appointments.css` |
 | Góc ảnh: bước thời gian cố định 1/120 s, lực ném trung bình 80 ms, khung chứa cao cố định. | Sửa ảnh lơ lửng và cú ném thất thường thấy khi thử (22/12). | `studio-photos/mountStudio.js` |
+| Ảnh treo đung đưa (con lắc tắt dần), ảnh đang cầm nghiêng theo hướng kéo, ảnh rơi lả lướt; các hằng số vật lý do trợ lý chọn khi thử. Khung chờ hình thẻ thêm qua prop `skeleton` tùy chọn của `ReadState` (màn khác không đổi). | Tân yêu cầu làm nhóm 4 (22/12). | `studio-photos/`, `customer-bookings/g7-ui.jsx`, `customer-bookings/skeleton.css` |
 | Hộp xác nhận trước khi sang VNPay; trang kết quả có con dấu. Chữ trong hộp do trợ lý viết. | Khách biết số tiền và biết sắp rời trang trước khi đi. | `payments/payment-start.jsx`, `payments/routes.jsx` |
 | Ảnh xem trước tải bằng `fetch` có Bearer token rồi hiện bằng blob URL. | Ảnh preview là tài nguyên riêng tư; thẻ `<img>` không gửi được header. | `client/src/features/studio-photos/useProtectedImage.js` |
 

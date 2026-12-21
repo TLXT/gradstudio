@@ -59,3 +59,25 @@
   border-radius: 0.625rem;
   color: var(--ap-muted);
 }
+
+/* Hung photos swing around the clip; the angle comes from mountStudio. */
+.appointments-page--react .appointments-studio-swing { transform: rotate(var(--ap-swing, 0deg)); }
+
+/* Picking a photo up: it rises, its shadow falls further away and softer,
+   and it leans toward the pull. Putting it down brings the shadow back in. */
+.appointments-page--react .appointments-studio-photo {
+  transition: transform 160ms ease-out, box-shadow 200ms ease-out;
+}
+.appointments-page--react .appointments-studio-card[data-ap-placement="dragging"] .appointments-studio-photo {
+  transform: perspective(600px) translateY(-4px) scale(1.045)
+    rotateX(var(--ap-tilt-x, 0deg)) rotateY(var(--ap-tilt-y, 0deg));
+  box-shadow:
+    0 2px 3px color-mix(in srgb, var(--ap-ink) 10%, transparent),
+    10px 22px 26px color-mix(in srgb, var(--ap-ink) 24%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .appointments-page--react .appointments-studio-photo { transition: none; }
+  .appointments-page--react .appointments-studio-card[data-ap-placement="dragging"] .appointments-studio-photo {
+    transform: none;
+  }
+}

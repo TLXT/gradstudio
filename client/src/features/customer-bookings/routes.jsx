@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { AppointmentJournal, AppointmentNotebookPage, AppointmentTicket } from './AppointmentNotebookPage.jsx';
 import { bookingApiPath, bookingsApiPath, bookingsRoute } from './g7-data.js';
-import { CustomerRoute, G7Page, ReadState } from './g7-ui.jsx';
+import { CustomerRoute, G7Page, ReadState, Skeleton } from './g7-ui.jsx';
 import { useResource } from './g7-state.js';
 
 function BookingList({ request }) {
@@ -18,7 +18,7 @@ function BookingDetail({ request }) {
         <div className="g7-actions">
           <Link className="g7-button g7-button--secondary" to={bookingsRoute}>Tất cả lịch chụp</Link>
         </div>
-        <ReadState resource={resource} label="chi tiết lịch chụp" empty="Chưa có chi tiết lịch chụp này.">
+        <ReadState resource={resource} label="chi tiết lịch chụp" empty="Chưa có chi tiết lịch chụp này." skeleton={<Skeleton />}>
           {booking => (
             <div className="appointments-page appointments-page--react">
               <AppointmentTicket booking={booking} request={request} retry={resource.retry} detail />

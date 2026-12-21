@@ -1733,3 +1733,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Lần thử đầu, kéo nhanh 2 ô làm phim trượt 7 ngày; giới hạn phần trượt theo đà còn 3 ngày.
 - **Rejected / lỗi của trợ lý:** Không sửa header chung bị đè chữ ở 430 px (file của Vinh), chỉ ghi lại. Các mục lớn (ảnh đung đưa trên dây, va chạm hình chữ nhật xoay, chuyển trang liền mạch) để sau hạn nộp.
 - **Checks:** Build client đạt; `npm test` client 10/10 (server không đổi file). Trên trình duyệt ở 1280 px: kéo chậm 2 ô sang đúng 2 ngày, vuốt nhanh trượt thêm theo đà; phím ← → Home End đổi ngày và focus đi theo; ảnh rơi xuống đáy khung, treo lên kẹp được. Hộp xác nhận có tên, focus vào nút chính, Escape đóng và trả focus. Trang kết quả GS-1031 có con dấu. Ở 360 px /bookings và trang kết quả không tràn ngang, 1 h1. NOT RUN: giả lập giảm chuyển động (chỉ đọc lại CSS/JS), điện thoại thật, W3C, PostgreSQL thật.
+
+### 2026-12-22 · PA#4 · Nhóm 4: cầm ảnh, ảnh treo đung đưa, khung chờ (#35)
+
+- **Tool:** Claude Code (Opus 5.5), Vite, PGlite, trình duyệt trong Claude Code.
+- **Asked:** Tân yêu cầu làm nhóm 4 trong `docs/plans/pa4-t-ui-proposal.md` (B4, B5, B7, C5).
+- **Kept:** Cầm ảnh: ảnh to lên 4,5%, nhấc 4 px, bóng đổ xa và mờ hơn, nghiêng 3D theo hướng kéo rồi về phẳng khi tay dừng. Ảnh treo là con lắc tắt dần quanh kẹp (dùng sẵn wrapper `.appointments-studio-swing`), được đẩy khi vừa treo, khi treo ảnh bên cạnh và khi cuộn trang nhanh. Ảnh rơi có lực cản không khí và lả lướt sang hai bên. Khung chờ hình thẻ cuộc hẹn và lưới ảnh cho /bookings, chi tiết, thư viện, kết quả thanh toán; trình đọc màn hình vẫn nghe "Đang tải…".
+- **Changed:** Bóng đổ lúc đầu tính theo độ nghiêng bằng phép chia đơn vị góc trong `calc()`, đổi sang độ lệch cố định vì chưa chắc mọi trình duyệt hỗ trợ.
+- **Rejected:** Không đẩy ảnh treo khi ảnh khác va vào, vì ảnh đang kéo chạm ảnh treo thì ảnh treo đã bị tháo xuống.
+- **Checks:** Build client đạt, `npm test` client 10/10. Trên trình duyệt: góc ảnh treo dao động 6° → -3° → 2° rồi nhỏ dần; quy tắc CSS khi cầm cho ma trận phóng 1,045 và nhấc 4 px; khung chờ hiện khi làm chậm API 5 giây rồi được thay bằng thẻ thật; 360 px không tràn ngang, 1 h1. Pane trình duyệt bị ẩn khi đo nên nhịp khung hình chậm hơn thực tế. NOT RUN: giả lập giảm chuyển động (chỉ đọc lại code: ảnh không đung đưa, không nhấc, khung chờ không nhấp nháy), điện thoại thật, W3C.

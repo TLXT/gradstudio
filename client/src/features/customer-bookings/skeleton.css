@@ -1,0 +1,36 @@
+/* Loading shapes: a ticket (date block + two columns of lines) or a grid of photos. */
+.g7-skeleton { display: grid; gap: var(--space-4); }
+.g7-skeleton-ticket {
+  display: grid;
+  grid-template-columns: minmax(5rem, 1fr) 2fr 1.4fr;
+  gap: var(--space-4);
+  min-block-size: 14rem;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.g7-skeleton-lines { display: grid; align-content: start; gap: var(--space-3); }
+.g7-skeleton-block,
+.g7-skeleton-lines i,
+.g7-skeleton-photo {
+  display: block;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-border) 55%, var(--color-surface));
+}
+.g7-skeleton-block { block-size: 7rem; }
+.g7-skeleton-lines i { block-size: 0.875rem; }
+.g7-skeleton-lines i:first-child { block-size: 1.5rem; inline-size: 80%; }
+.g7-skeleton-lines i:nth-child(3) { inline-size: 60%; }
+.g7-skeleton-photos { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.g7-skeleton-photo { aspect-ratio: 4 / 3; }
+@media (max-width: 40rem) {
+  .g7-skeleton-ticket { grid-template-columns: 1fr; min-block-size: 0; }
+  .g7-skeleton-block { block-size: 4rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .g7-skeleton-block,
+  .g7-skeleton-lines i,
+  .g7-skeleton-photo { animation: g7-skeleton-pulse 1.2s ease-in-out infinite alternate; }
+}
+@keyframes g7-skeleton-pulse { to { opacity: .45; } }
