@@ -3326,3 +3326,65 @@ Làm tiếp ngay
 ~~~~text
 bn cần tôi làm gì thì ghi rõ ra à đừng liên quan tới 2 ng còn lại
 ~~~~
+
+#### 2026-12-21 10:40 · PA#4 · Tân · Prompt T25
+
+~~~~text
+Bạn cần đăng ký VNPay sandbox lấy TmnCode và HashSecret, rồi điền vào marking.env trên máy bạn mà không gửi mã cho tôi. Tôi sẽ build lại app để xử lý lỗi 401 vừa gặp. huongws daanx tungwf buocws
+~~~~
+
+#### 2026-12-21 10:41 · PA#4 · Tân · Prompt T26
+
+~~~~text
+Địa chỉ Website	http://localhost:4173. Nếu form không nhận thì điền link repo GitHub của bạn khoogn nhaanj r
+~~~~
+
+#### 2026-12-21 10:43 · PA#4 · Tân · Prompt T27
+
+~~~~text
+Bước 1. Đăng ký VNPay sandbox check laij treen git coi có phần này chưa và phần này Nguyên làm đk
+~~~~
+
+#### 2026-12-21 10:46 · PA#4 · Tân · Prompt T28
+
+~~~~text
+[ảnh chụp màn hình form đăng ký VNPay]
+~~~~
+
+#### 2026-12-21 10:48 · PA#4 · Tân · Prompt T29
+
+~~~~text
+2. Không có thư thì đổi địa chỉ website
+Giữ nguyên email, sửa ô Địa chỉ Website thành:
+
+```
+https://gradstudio-24120136.example.com
+```
+
+
+này thì đc mà để v có ảnh hưởng gì không
+~~~~
+
+#### 2026-12-21 10:50 · PA#4 · Tân · Prompt T30
+
+~~~~text
+[Tân dán phần "Thông tin cấu hình" trong email cấp tài khoản sandbox của VNPay: vnp_TmnCode, vnp_HashSecret, vnp_Url. Không chép giá trị vì có khóa bí mật; giá trị chỉ nằm trong server/.env và marking.env trên máy Tân.]
+~~~~
+
+#### 2026-12-21 10:50 · PA#4 · Tân · Prompt T31
+
+~~~~text
+làm tiếp tất cả còn lại giúp tôi
+~~~~
+
+#### 2026-12-21 10:51 · PA#4 · Tân · Prompt T32
+
+~~~~text
+nào cần tôi tự làm thì in ra màn hình
+~~~~
+
+#### 2026-12-21 10:56 · PA#4 · Tân · Prompt T33
+
+~~~~text
+Bạn bấm giúp
+~~~~

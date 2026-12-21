@@ -1690,3 +1690,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Màn lịch chụp dùng h2 thay h3.
 - **Rejected / lỗi của trợ lý:** Layout mới nhảy cấp tiêu đề từ h1 sang h3; phát hiện khi kiểm cấu trúc trang, đã sửa.
 - **Checks:** Trên máy với PGlite: nhân viên upload ảnh (201), khách lưu 2 ảnh, nhận file (GS-1032 Hoàn thành), trả khoản còn lại bằng chữ ký thử, màn nhắc lịch hiện đúng; ở 640 px (tương đương zoom 200%) năm màn khách không tràn ngang, một h1, không trùng id, input có nhãn; bản clone mới: npm ci --ignore-scripts cho server và client, 12 test đơn vị và build đạt. NOT RUN: W3C validator, zoom thật của trình duyệt, màn nhân viên ở 640 px, sandbox VNPay thật, PostgreSQL thật.
+
+### 2026-12-21 · PA#4 · Cấu hình VNPay sandbox và giao dịch thật (#35)
+
+- **Tool:** Claude Code (Sonnet 5.5, sau đó Opus 5.5), PGlite, trình duyệt trong Claude Code.
+- **Asked:** Tân đăng ký merchant sandbox VNPay, nhờ tạo file cấu hình, làm tiếp phần còn lại và bấm giúp các bước trên trang sandbox.
+- **Kept:** `server/.env`, `marking.env` tạo trên máy Tân (git bỏ qua); host cổng đổi sang `sandbox.vnpaytest.vn` theo email VNPay (contract ghi trước code); giờ tạo giao dịch lấy đồng hồ thật.
+- **Changed:** `vnp_CreateDate` trước lấy `APP_NOW` (23/10/2026) nên VNPay báo "Giao dịch đã quá thời gian chờ thanh toán".
+- **Rejected / lỗi của trợ lý:** Trợ lý dùng `config.now()` (ngày giả lập của câu chuyện) cho thời điểm gửi cổng thật. Test không bắt được vì test truyền ngày cố định; lỗi lộ ra khi thử với sandbox thật, đã sửa và chạy lại test.
+- **Checks:** Giao dịch thật trên sandbox VNPay qua giao diện: GS-1024 cọc 540.000đ, thẻ test NCB, OTP 123456 → trang kết quả "Thanh toán thử thành công", booking Đã đặt lịch, có job chụp và 1 lời nhắc. Test server 67/67 trên PGlite. NOT RUN: PostgreSQL thật, máy chấm không có internet.
