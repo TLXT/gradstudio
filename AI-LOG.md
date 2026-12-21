@@ -1864,3 +1864,9 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Tool/Asked:** Tôi sử dụng Codex, Git và GitHub API để tiếp tục bàn giao phần task của tôi qua PR nháp đã yêu cầu.
 - **Kept/Changed:** Codex giữ test/source, sửa body PR trong docs/plans/pa4-nguyen-pr-draft.md, commit 377e111 và đẩy các commit R2/R3/G3 lên nhánh PR. Không merge/đóng issue hoặc gửi bình luận/review riêng.
 - **Rejected/Checks:** Không nhận catalogue test-only hoặc R7 guard 503 là tích hợp hoàn tất. API xác nhận PR #41 open/draft=true, merged=false, head 377e111b5ae7e24fa55ee03b61e82089076dcf1d sau cập nhật. Body ghi 96/96 theo ba nhóm, log lỗi full cũ và các mục production/UI/review còn thiếu. Không có thay đổi runtime nên không chạy lại tests; credential chỉ dùng trong bộ nhớ, không in/lưu token.
+
+### 2026-12-22 · PA4-N · Publish và nêu người phụ thuộc trong PR
+
+- **Tool/Asked:** Tôi yêu cầu publish/tạo PR và ghi rõ còn đợi phần việc của ai. Codex kiểm Git và GitHub API trước sửa, thấy worktree sạch và Draft PR #41 đang open tại 7c14316; dùng PR hiện có để tránh tạo trùng.
+- **Kept/Changed:** Tôi giữ source/test và trạng thái Draft. Codex bổ sung bảng phụ thuộc vào body PR: Vinh (tích hợp catalogue đã có), Tân (#35/PR #40: interface jobs/reminders và các module liên gói), cùng các việc Nguyên vẫn phải hoàn thiện ở #34. Không ghi đồng đội đã review, không chuyển trách nhiệm R7 phía booking sang họ.
+- **Rejected/Checks:** Không merge hoặc đóng issue, không gửi bình luận/review riêng. Đây là chỉnh tài liệu/PR nên không chạy lại tests; kết quả 96/96 trước đó giữ đúng phạm vi ba nhóm. Kết quả publish/API sẽ đối chiếu sau khi thực hiện.

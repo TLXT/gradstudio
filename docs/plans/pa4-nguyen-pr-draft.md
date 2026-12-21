@@ -31,6 +31,16 @@ Backend phần Nguyên đã có R1, chat và form yêu cầu, proposal/agreement
 
 ## Còn thiếu / điểm tích hợp cần review
 
+### Đang chờ phần việc của ai?
+
+| Người / phạm vi | Cần bàn giao hoặc phối hợp | Ảnh hưởng đến PR này |
+| --- | --- | --- |
+| **Lê Thái Vinh — catalogue và nền tích hợp** | Review/tích hợp catalogue production đã có ở Vinh_issues 50e3be9; thống nhất query/schema và khóa ngoại package với phần Nguyên. Đây là chờ tích hợp module đã có, không khẳng định Vinh chưa viết catalogue. | Chưa nghiệm thu mở chat từ catalogue → proposal → tạo booking trên bản ghép thật. |
+| **Trần Lê Xuân Tân — [PA4-T #35](https://github.com/TLXT/gradstudio/issues/35), [PR #40](https://github.com/TLXT/gradstudio/pull/40)** | Chốt interface đồng bộ đổi/hủy jobs–reminders với Nguyên; tích hợp payments/jobs/gallery/reminders và review helper/khóa/transaction chung. planBookingWork ở b2eca312 chỉ tạo mới, chưa đồng bộ đổi/hủy. | R7 booked mutation vẫn chặn 503; chưa kiểm liên gói cọc/đổi/hủy/nhận ảnh hoặc email và reminders API cùng dữ liệu production. |
+| **Nguyễn Đặng Khôi Nguyên — [PA4-N #34](https://github.com/TLXT/gradstudio/issues/34), PR này** | Sau khi chốt điểm nối, hoàn thiện R7 phía booking, package FK/integration, kiểm thêm stale/quote và chạy UI/liên gói, cập nhật hồ sơ/evidence và xử lý review. | Task #34 còn mở; các việc này vẫn thuộc Nguyên, không chuyển trách nhiệm sang Vinh/Tân. |
+
+PR giữ **Draft** để bàn giao phần hiện có trong lúc chờ phối hợp; chưa merge hoặc đóng #34. Reviewer cần đối chiếu owner/source thực tế trước khi nhận toàn luồng đạt.
+
 - Catalogue production/FK và UI đầy đủ: schema/seed của Vinh tại Vinh_issues 50e3be9 đã được dùng nguyên làm prerequisite test; chưa tích hợp module production. Read adapter không fallback giá seed booking. Cần kiểm lại các nhánh stale accepted proposal create và gói chưa có quote cố định.
 - R7 booked reschedule/cancel còn trả 503 BOOKING_WORK_UNAVAILABLE trước ghi vì thiếu adapter đồng bộ jobs/reminders. Đã đọc lại jobs/work.js của Tân tại b2eca312aa47041f829f436eaf33a21aa0bf45cb: planBookingWork vẫn chỉ insert khi tạo, chưa thay adapter đổi/hủy. Không nhận R7 đầy đủ.
 - Tân cần review schema booking, thứ tự khóa studio → booking → reminders và helper exports. Payment/gallery/reminders API chưa merge trong head này; R9 test chỉ dùng schema tham chiếu có nguồn, không là module production thay thế.
