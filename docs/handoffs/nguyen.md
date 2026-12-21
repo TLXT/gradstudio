@@ -267,3 +267,5 @@ Code R2/R3 đã lưu tại cf67bba, test G3 tại 98ca45a, trước implementati
 Kết quả cuối: other-resources 35/35 (56044.3969 ms), exit/PG stop 0/0. Tổng 96/96 qua ba DB tạm độc lập, không phải một lượt full liên tục. Báo cáo checks/pa4/nguyen/n3-opening-2026-12-22.md liên kết phạm vi evidence và giới hạn còn lại.
 
 Rà TAP dở thấy concurrency assertion lỗi, PostgreSQL XX000 và Node out-of-memory; chưa xác định chính xác nguyên nhân assertion. Giữ nguyên log lỗi (gồm trailing whitespace raw stack trace), không coi lượt đó là PASS hoặc chỉ mất handle. Chi tiết trong báo cáo G3.
+
+PR #41 đã cập nhật lên 377e111 sau khi push R2/R3/G3 và evidence; body đồng bộ theo docs/plans/pa4-nguyen-pr-draft.md. GitHub API xác nhận open/draft, chưa merge. R7 booked reschedule/cancel, catalogue production và kiểm liên gói/UI/review vẫn còn thiếu; không đóng #34. Bản jobs/work.js của Tân tại b2eca312 vẫn chưa có adapter đổi/hủy.
