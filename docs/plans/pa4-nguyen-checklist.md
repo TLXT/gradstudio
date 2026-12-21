@@ -95,15 +95,15 @@ N5 API đã có: 6/6 test mục tiêu và 66/66 hồi quy đạt ngày 22/12/202
 
 ### R9 — Email nhắc — khoảng 5 giờ
 
-Đã chuẩn bị 7 test SMTP/worker: 1 ca Nodemailer gửi vào SMTP thu thư cục bộ đạt, 6 ca thiếu worker chưa đạt (không tính RED nghiệp vụ). Dùng schema test tham chiếu từ Tân; chưa tích hợp production reminders hoặc nhận R9 hoàn thành. Chờ commit test trước implementation.
+Test R9 đã commit tại d56b8fd trước implementation. Worker hiện đạt 7/7 test trên PostgreSQL tạm và SMTP TCP thu thư cục bộ (5978.6332 ms). Dùng schema tham chiếu từ Tân; chưa tích hợp production reminders/API hoặc nhận R9 hoàn thành toàn bộ.
 
-Người dùng đã cho phép Nodemailer 10.6.10 và SMTP config; đã thêm dependency pin exact với --ignore-scripts, config.smtp và SMTP_SECURE example. Chưa có worker, schema reminders Tân chưa tích hợp local và chưa có kiểm gửi SMTP. Đây mới là phần chuẩn bị, không tick R9 hoàn thành.
+Người dùng đã cho phép Nodemailer 10.6.10 và SMTP config. Worker đọc config.smtp, config.now(), chỉ cập nhật email_status/sent_at trên bảng reminders của Tân; không tự tạo schema production. Giữ khóa booking rồi reminder trong lúc gửi, ghi sent sau SMTP accept. SMTP bên ngoài và API account reminders chưa kiểm tích hợp.
 
-- [ ] Chọn thư viện SMTP và lệnh `npm run reminders` hoặc scheduler theo quy ước; ghi quyết định vào BACKEND.
-- [ ] Cấu hình `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` bằng biến môi trường; chỉ đưa placeholder vào repo.
-- [ ] Dùng `config.now()` và dữ liệu reminders; nội dung có mã booking, giờ và địa điểm.
+- [x] Chọn Nodemailer 10.6.10 và lệnh `npm run reminders`; ghi vào BACKEND. Chưa có scheduler hoặc xác nhận rubric gốc.
+- [x] Cấu hình `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` qua config duy nhất; chỉ placeholder trong env example.
+- [x] Dùng `config.now()` và dữ liệu reminders; test nội dung có mã booking, giờ Việt Nam và địa điểm.
 - [ ] Gửi đúng hạn theo rubric; chạy lại không gửi lặp, booking đã hủy không nhận email.
-- [ ] Kiểm lỗi SMTP và retry để không ghi đã gửi khi chưa gửi; ghi bằng chứng thật.
+- [x] SMTP cục bộ trả 451 ghi failed/sent_at null; lần chạy sau gửi được, đánh dấu sent. Không retry ngay trong cùng lượt. Chưa kiểm lỗi SMTP nhà cung cấp thật.
 - [ ] Lời nhắc email và `GET /api/me/reminders` của Tân dùng cùng dữ liệu.
 
 ### Schema và seed — khoảng 2 giờ

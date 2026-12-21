@@ -54,7 +54,7 @@ Contract: [chat](docs/api/03-chat.md), [schedule](docs/api/04-schedule.md), [boo
 | R2 một phần | chat/service.js, routes.js | n3-chat-booking.test.js kiểm decision/stale/idempotency; chưa có POST booking sau agreement hoặc Admin tạo proposal |
 | R3 | Chưa có | GET snapshot đã kiểm; chưa chứng minh tiền lấy từ catalogue DB, không dùng seed price thay bằng chứng |
 | R7 một phần | bookings/routes.js và service.js | N4 tests kiểm pending reschedule/cancel, clash rollback booking, final-link và quyền; booked change/cancel cần đồng bộ work vẫn trả 503 trước ghi, chưa hoàn thành R7 |
-| R9 Reminders | Chưa có worker SMTP | Chưa gửi email; schema/endpoint reminders thuộc Tân, chờ tích hợp |
+| R9 Reminders một phần | reminders/email.js; src/send-reminders.js | r9-reminders.test.js: SMTP TCP cục bộ, due/owner/time/location, repeat, failed/retry, cancelled/future/account-only, concurrency; chưa tích hợp API Tân/SMTP bên ngoài |
 | S4 một phần | Các router phần Nguyên | R1/N3/N5 có request thành công cùng ca chặn; phần mutation booking/jobs/gallery chờ gói liên quan |
 | G11 | admins/routes.js; settings/routes.js, service.js | n5-superadmin.test.js kiểm role, validation, duplicate/concurrency, login Admin mới và settings persistence/atomic |
 
@@ -68,6 +68,28 @@ Hồi quy tiếp sau khi SMTP config/dependency đã thay đổi: 72/72 pass, 0 
 
 ## Settings và điểm nối công việc
 
+### Chạy email worker R9
+
+Sau khi tích hợp schema/seed reminders của Tân vào DB dùng để chạy ứng dụng, cấu hình SMTP qua các biến trong `server/.env.example`, rồi chạy trong `server/`:
+
+```sh
+npm run reminders
+```
+
+Lệnh chạy một lượt rồi thoát, không cài scheduler. Chọn pending/failed đến hạn theo config.now(); mỗi mục thử tối đa một lần trong một lượt. Nội dung đọc owner/booking/phòng hiện hành, dùng múi giờ Asia/Ho_Chi_Minh. Không gửi mục account-only hoặc booking không còn booked. Thiếu bảng reminders là lỗi; worker không tự tạo bảng hoặc trả thành công giả. SMTP_USER/PASS phải cùng có hoặc cùng trống. Host ngoài loopback phải dùng implicit TLS hoặc STARTTLS với kiểm chứng certificate.
+
+Worker khóa booking trước reminder và recheck trước gửi, tương thích thứ tự khóa dự kiến của booked mutation. Chỉ cập nhật email_status và sent_at; không dời scheduled_at khi đổi settings. Output chỉ là số sent/failed/skipped, exit 1 nếu có lỗi, không log credential hay nội dung SMTP. Tiến trình chết hoặc DB commit lỗi sau khi SMTP đã nhận thư vẫn có thể dẫn tới gửi trùng ở lần chạy sau; SMTP không cung cấp atomic commit với PostgreSQL. Không cam kết exactly-once hoặc tự retry ngay trong cùng lượt.
+
+Test consumer commit d56b8fd được giữ nguyên. Lượt mục tiêu 7/7 pass, 5978.6332 ms trên PostgreSQL mới + SMTP TCP thu thư loopback; có xác nhận recipient, nội dung, trạng thái DB, lỗi 451/retry và concurrency. Đây là bằng chứng local SMTP, không phải thư gửi qua nhà cung cấp thật hoặc nghiệm thu GET /api/me/reminders. Tái hiện an toàn từ root:
+
+```sh
+python checks/pa4/nguyen/run-isolated-baseline.py --test-file r9-reminders.test.js --no-evidence
+```
+
+Không chạy test resetDb trên DATABASE_URL Supabase. Runner trên tạo và dừng PostgreSQL test riêng, không chạm DB đã có.
+
+Hồi quy sau worker: 79/79 pass, 0 fail/skip, 69177.6892 ms, gồm 34 test nền, R1 9, N3 12, N4 6, N5 6, R9 7 và 5 verification helper. PostgreSQL test dừng thành công; không ghi Supabase hoặc gửi thư bên ngoài. Các test giữ nguyên từ commit trước implementation tương ứng. Không lưu TAP/JSON mới vì chạy --no-evidence; console và AI log ghi phạm vi thực tế.
+
 PUT settings chỉ ghi studio_settings, không dời nhắc đã lập. Offset được đọc bằng `getReminderOffsetHours(client)` khi caller lập/đổi lịch. Chưa kiểm lifecycle nhắc lịch thật sau thay settings vì module reminders Tân chưa tích hợp; không tạo bảng/adapter giả để tick hoàn thành.
 
 Helper CommonJS export từ bookings/service.js: checkClash, applyBookingTransition, getReminderOffsetHours, lockBookingResources. Caller dùng cùng `db.tx` client và lấy studio advisory lock trước booking row lock; transition recheck trước booked. Caller chịu trách nhiệm xác nhận gateway và ghi payment/jobs/reminders atomic. [Handoff chi tiết](docs/handoffs/nguyen.md).
@@ -76,7 +98,7 @@ Helper CommonJS export từ bookings/service.js: checkClash, applyBookingTransit
 
 - Catalogue DB, Admin proposal và create booking/R3, form G3 gắn danh mục.
 - Đổi/hủy/link ảnh cùng jobs/reminders; payment/gallery end-to-end.
-- Worker SMTP R9 và kiểm đến hạn/retry/chống gửi lặp.
+- Tích hợp worker R9 với schema/API production của Tân; kiểm reschedule/cancel liên gói và SMTP bên ngoài theo rubric.
 - Tích hợp React build với server thật, responsive/accessibility/HTML và toàn luồng theo vai trò.
 - Rubric PA4 gốc chưa có trong repo đã kiểm tra; chưa kết luận đạt từng tiêu chí hoặc tự chấm điểm.
 - Review đồng đội, PR/integration, kiểm bản sạch, evidence cuối và ZIP chung do nhóm điều phối.

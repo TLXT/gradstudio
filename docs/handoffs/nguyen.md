@@ -203,3 +203,13 @@ N4 đã commit tại 6599c6b, SMTP foundation tại 809b18e. Commit SMTP có che
 Files mới server/test/r9-reminders.test.js và server/test/fixtures/smtp-capture.js: 7 ca, một ca SMTP TCP thật đạt; sáu ca worker fail vì server/src/send-reminders.js chưa tồn tại. Kiểm đến hạn/owner/time/location, không gửi lặp, đổi setting không dời nhắc, canceled/future/account-only, SMTP lỗi/retry và concurrency. APP_NOW/SMTP được truyền vào child, không đọc cloud .env.
 
 Kết quả 1 pass/6 fail, 4079.118 ms, không phải RED nghiệp vụ hợp lệ; không có worker code hoặc email gửi cho người thật. Commit test trước implementation: `test(pa4-n): add SMTP reminder worker contract tests`. Schema snapshot không chứng minh GET /api/me/reminders đã được mount trong production, vẫn cần tích hợp Tân.
+
+### R9 email worker — 22/12/2026
+
+Đã xác minh commit test d56b8fd và worktree sạch trước implementation. Thêm server/src/modules/reminders/email.js (export sendDueReminders), server/src/send-reminders.js (CLI), script npm run reminders; cập nhật env example và BACKEND/checklist. Không tạo schema/seed/routes reminders của Tân. Worker cần bảng thật theo schema tại commit 29157bf557ba96fb8ac19a370720c69a34c63680 và bookings/users/studio_resources của nền hiện tại.
+
+Khóa booking rồi reminder, recheck booked/due/channel/status; chỉ ghi email_status/sent_at. Gửi qua Nodemailer với config.smtp, giờ config.now(), nội dung chứa booking/time/phòng. Lỗi SMTP ghi failed, retry ở lượt sau; sent không gửi lại trong vận hành bình thường. SMTP accept rồi process/DB chết trước commit vẫn có cửa sổ gửi trùng. Booking mutation phải giữ cùng thứ tự khóa khi tích hợp; SMTP có timeout 10 giây mỗi giai đoạn mạng và giữ lock trong khi gửi.
+
+7/7 test R9 giữ nguyên đạt (5978.6332 ms), PostgreSQL tạm đã dừng, SMTP thu thư cục bộ thực sự nhận thư. Đây không phải xác nhận SMTP bên ngoài, reminders API/UI, hoặc booked reschedule/cancel đã tích hợp. Tái hiện và giới hạn xem mục R9 của BACKEND.md. Không ghi Supabase, không gửi email cho hộp thư thật.
+
+Hồi quy cuối bao gồm 10 file test và verify-n2-helpers.cjs: 79/79 pass, 0 fail/skip, 69177.6892 ms; cluster tạm đã dừng exit 0. Giữ nguyên test commit d56b8fd. Commit code xanh đề nghị: `feat(pa4-n): implement SMTP reminder email worker`. R3/catalogue, booked work-sync, API reminders và tích hợp UI/review vẫn chưa hoàn thành.
