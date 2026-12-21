@@ -15,12 +15,12 @@ async function addJob(client, { booking, taskType, assigneeId, title, startsAt, 
 async function planBookingWork(client, booking) {
   if (booking.makeup_id) {
     await addJob(client, {
-      booking, taskType: 'makeup', assigneeId: booking.makeup_id, title: `Trang điểm ${booking.id}`,
+      booking, taskType: 'makeup', assigneeId: booking.makeup_id, title: 'Trang điểm',
       startsAt: booking.makeup_starts_at, endsAt: booking.makeup_ends_at, location: 'Phòng trang điểm',
     });
   }
   await addJob(client, {
-    booking, taskType: 'shoot', assigneeId: booking.photographer_id, title: `Chụp ảnh ${booking.id}`,
+    booking, taskType: 'shoot', assigneeId: booking.photographer_id, title: 'Chụp ảnh',
     startsAt: booking.shoot_starts_at, endsAt: booking.shoot_ends_at, location: 'Phòng B',
   });
 

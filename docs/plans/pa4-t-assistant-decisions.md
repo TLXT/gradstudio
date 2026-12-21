@@ -34,9 +34,10 @@ quyết thì bạn quyết luôn". Nguyên chưa xác nhận.
 
 | Quyết định | Lý do | Ở đâu |
 | --- | --- | --- |
-| Màn lịch chụp dựng theo màn 3 của Figma: tab lọc trạng thái, tuần, mốc giờ, thẻ booking, bản đồ minh họa. Bỏ JournalHero, AppointmentJournal, PhotoStudio; giữ sổ chuẩn bị, ảnh gợi ý và FAQ ở dưới. | **Theo yêu cầu của Tân** ("nhớ dựa vào figma để hoàn chỉnh UI"). Cách này khác quy định giữ giao diện PA02 trong `DESIGN.md`. | `client/src/features/customer-bookings/` |
-| Không dựng dòng "giờ yêu cầu ban đầu" của Figma. | API không có dữ liệu cho dòng này, và không được viết sẵn dữ liệu trong component. | `AppointmentNotebookPage.jsx` |
-| Thư viện ảnh và màn nhân viên giữ giao diện cũ. | Figma không có hai màn này. | `customer-gallery/`, `staff-jobs/` |
+| ~~Màn lịch chụp dựng theo màn 3 của Figma~~ **Đã bỏ ngày 22/12.** Trả `AppointmentNotebookPage.jsx` và `customer-bookings/routes.jsx` về bản PA3 trên `main`, xóa `booking-board.css`. | Trợ lý hiểu "dựa vào figma để hoàn chỉnh UI" thành thay cả bố cục, nên màn không còn giống bản PA3 của Tân mà cũng không giống hẳn Figma. Ngày 22/12 Tân chọn giữ bản FE PA3 của mình. | `client/src/features/customer-bookings/` |
+| Các màn G7–G9 giữ giao diện PA3; chỉ thay phần chức năng (VNPay, API server thật, ảnh có Bearer). | Theo lựa chọn của Tân ngày 22/12 và quy định giữ giao diện PA02/PA3 trong `AGENTS.md`. | `payments/`, `customer-gallery/`, `staff-jobs/` |
+| Ảnh preview của seed dùng ảnh minh họa `client/public/demo/gs-1027-final.webp` (đúng ảnh mock PA3 dùng, nguồn ở `PROTOTYPE.md`) thay cho ô PNG một màu. | Để thư viện ảnh trông giống bản PA3. Thiếu file thì vẫn trả PNG. | `server/src/modules/gallery/routes.js` |
+| Tiêu đề việc là "Trang điểm", "Chụp ảnh", "Chỉnh ảnh", không kèm mã booking. | Giống mock PA3; mã booking đã có ở dòng Booking của thẻ. | `jobs/work.js`, `jobs/seed.js`, `gallery/routes.js` |
 | Ảnh xem trước tải bằng `fetch` có Bearer token rồi hiện bằng blob URL. | Ảnh preview là tài nguyên riêng tư; thẻ `<img>` không gửi được header. | `client/src/features/studio-photos/useProtectedImage.js` |
 
 ## 4. Hồ sơ và bằng chứng

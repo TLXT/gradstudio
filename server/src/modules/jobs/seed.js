@@ -13,7 +13,7 @@ async function seed(client) {
     await client.query(
       `insert into jobs (id, booking_id, assignee_id, title, task_type, status, location)
        values ($1, $2, 'staff-tuan', $3, $4, $5, $6) on conflict do nothing`,
-      [`job-${bookingId}-${type}`, bookingId, `${TITLES[type]} ${bookingId}`, type, status, type === 'shoot' ? 'Phòng B' : 'Studio']);
+      [`job-${bookingId}-${type}`, bookingId, TITLES[type], type, status, type === 'shoot' ? 'Phòng B' : 'Studio']);
   }
   for (const [bookingId, count] of PREVIEWS) {
     for (let n = 1; n <= count; n += 1) {

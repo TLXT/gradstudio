@@ -1716,3 +1716,11 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Kept:** Ảnh chụp màn /bookings cho thấy nhãn ở thẻ booking bị ngắt giữa từ ("Ngà/y") vì cột nhãn co về 0. Nhãn giờ giữ độ rộng, giá trị tự xuống dòng (`booking-board.css`).
 - **Rejected / lỗi của trợ lý:** Lỗi có từ lần dựng theo Figma ngày 20/12; lần kiểm trước chỉ đo tràn ngang nên không thấy.
 - **Checks:** Xem lại bằng ảnh chụp ở khung desktop; 360 px không tràn ngang. Build client đạt.
+
+### 2026-12-22 · PA#4 · Trả màn lịch chụp về giao diện FE PA3 (#35)
+
+- **Tool:** Claude Code (Opus 5.5), Vite, PGlite, mock PA3 trên `main`, trình duyệt trong Claude Code.
+- **Asked:** Tân thấy UI không giống bản FE PA3 Tân đã làm, cũng không giống prototype. Khi được hỏi, Tân chọn giữ bản FE PA3.
+- **Kept:** Dựng bản `main` (mock PA3) ở cổng riêng và so từng màn ở 1280×900 với nhánh. Trả `AppointmentNotebookPage.jsx` và `customer-bookings/routes.jsx` về bản `main`, xóa `booking-board.css`. Chức năng mới vẫn giữ vì `PaymentStart` đã chuyển sang VNPay. Ảnh preview của seed dùng ảnh minh họa có giấy phép mà mock dùng; tiêu đề việc bỏ mã booking cho giống mock.
+- **Rejected / lỗi của trợ lý:** Ngày 20/12 trợ lý hiểu "dựa vào figma để hoàn chỉnh UI" thành thay hẳn bố cục PA3 bằng layout Figma, và dựng Figma cũng chưa đúng (font, header, icon, dòng giờ yêu cầu ban đầu). Bản sửa nhãn thẻ booking (`0c29a4d`) không còn tác dụng vì file CSS đó đã bị xóa.
+- **Checks:** /bookings, chi tiết, thư viện ảnh, nhắc lịch, việc nhân viên giống bản `main` khi so ảnh chụp; /bookings ở 360 px không tràn ngang, 1 h1. `npm test` 67/67 trên nhánh; bản ghép với `Vinh_issues` 95/95. 7 trang W3C đã lưu lại. NOT RUN: W3C, PostgreSQL thật.

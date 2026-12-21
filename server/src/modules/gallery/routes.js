@@ -9,7 +9,16 @@ const bookings = require('../bookings/service');
 const { addJob, jobOfType } = require('../jobs/work');
 const { sendStoredImage } = require('../jobs/uploads');
 const { readGallery } = require('./state');
+const fs = require('node:fs');
+const path = require('node:path');
 const placeholder = require('./placeholder');
+
+// Seeded previews have no uploaded file. Show the licensed demo photo the PA3 mock used
+// (client/public/demo, source in PROTOTYPE.md); fall back to a plain PNG when it is missing.
+const DEMO_PHOTO = path.join(__dirname, '..', '..', '..', '..', 'client', 'public', 'demo', 'gs-1027-final.webp');
+const seedImage = fs.existsSync(DEMO_PHOTO)
+  ? { type: 'image/webp', bytes: fs.readFileSync(DEMO_PHOTO) }
+  : { type: 'image/png', bytes: placeholder };
 
 const router = express.Router();
 const customer = [requireAuth, requireRole('customer')];
@@ -42,7 +51,7 @@ router.put('/bookings/:bookingId/gallery/selection', ...customer, validateBody({
     }
     if (photoIds.length && !(await jobOfType(client, booking.id, 'edit'))) {
       await addJob(client, {
-        booking, taskType: 'edit', assigneeId: booking.photographer_id, title: `Chỉnh ảnh ${booking.id}`,
+        booking, taskType: 'edit', assigneeId: booking.photographer_id, title: 'Chỉnh ảnh',
         startsAt: null, endsAt: null, location: 'Studio',
       });
     }
@@ -76,8 +85,8 @@ router.get('/previews/:previewId/file', requireAuth, async (req, res) => {
   const allowed = file && ((role === 'customer' && file.customer_id === id) || (role === 'staff' && file.assigned) || role === 'admin');
   if (!allowed) throw new AppError(404, 'NOT_FOUND', 'Không tìm thấy ảnh.');
   if (file.storage_key.startsWith('seed:')) {
-    res.set({ 'Content-Type': 'image/png', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, no-store' });
-    return res.send(placeholder);
+    res.set({ 'Content-Type': seedImage.type, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, no-store' });
+    return res.send(seedImage.bytes);
   }
   return sendStoredImage(res, file.storage_key);
 });
