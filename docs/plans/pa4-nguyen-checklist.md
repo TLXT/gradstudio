@@ -61,6 +61,8 @@ Commit tài liệu/contract đã được xác minh ở `5e73837`. Lượt N2 ti
 
 ### R2/R3 — Tạo, đọc booking và tính tiền — khoảng 7 giờ
 
+Chuẩn bị tiếp sau PR #41: server/test/r2-r3-create-booking.test.js dùng schema.sql/seed.js/data.json nguyên của Vinh tại 50e3be9, lưu snapshot test-only có SHA-256 và nguồn tại checks/pa4/nguyen/fixtures/vinh-catalogue/README.md. Lượt kiểm 8 ca: 1 prerequisite catalogue đạt, 7 ca thiếu POST proposal trả 404 (10196.8853 ms); không nhận RED nghiệp vụ hoặc R3 hoàn tất. Chưa viết implementation, chưa đưa module catalogue vào production. Chờ commit test trước code; không coi 79/79 lịch sử bao gồm file mới này.
+
 - [ ] `POST /api/bookings`: chưa có agreement trả 409; sau accept tạo booking gắn đúng hội thoại, trạng thái chờ cọc.
 - [ ] Chặn proposal đã bị từ chối/hết hiệu lực và request tạo lặp theo contract.
 - [ ] Server lấy giá gói, tính tổng/cọc/còn lại: 1.800.000/540.000/1.260.000 VND cho Premium; dữ liệu tiền từ client bị từ chối hoặc bỏ qua theo contract.
@@ -122,6 +124,10 @@ Người dùng đã cho phép Nodemailer 10.6.10 và SMTP config. Worker đọc 
 - [ ] Kiểm G4/G5/G10/G11 từ client build trên server thật; lỗi nghiệp vụ từ server hiện rõ ở UI.
 
 Kiểm bổ sung N7 ngày 22/12: `npm ci --ignore-scripts --no-audit --no-fund` cài 24 package theo lockfile client, không sửa package/lock. `npm run build` đạt (133 modules); cảnh báo JS chunk 524.50 kB. Build tạo cùng nội dung hai assets đã tracked, chỉ chuẩn hóa lại CRLF của working tree sau đối chiếu byte đã bỏ CRLF; không sửa source/dist nội dung. `verify-superadmin-client.cjs` kiểm API client chung và feature Superadmin thật qua Express/DB tạm, 2/2 đạt (3359.4457 ms), gồm create/refetch/login/duplicate và settings/save/nested errors/role. Đây không render React hoặc kiểm trình duyệt, nên chưa tick mục toàn bộ client build/UI.
+
+Lượt browser tiếp sau đã có [kết quả G11 preview](../../checks/pa4/nguyen/n7-superadmin-browser-2026-12-22.md): direct route → sign-in → quay lại settings, lưu offset 36, F5 vẫn 36, list Admin từ API, Back và logout. Dùng Chrome thật và DB tạm, fixture dừng thành công. Chưa kiểm các viewport/validator/form lỗi/UI đầy đủ hoặc G4/G5/G10, nên giữ mục tổng N7 chưa hoàn thành. Verification client đã commit tại 6f11dd7.
+
+Verification sau code `verify-m02-clients.cjs` đạt 3/3 (1861.264 ms) trên DB tạm: customer-chat và Admin chat dùng cùng thread thật, scheduling roster/check/clash/field errors, pending reschedule/cancel và final-link/role/ownership qua API clients của frontend. Chưa kiểm tạo proposal/booking, booked mutation hoặc DOM; không thay kết quả suite đầy đủ trước đó bằng số tổng cộng chưa chạy cùng nhau.
 - [ ] Sửa UI thuộc phần Nguyên khi thiếu; kiểm responsive/bàn phím/trạng thái bị ảnh hưởng, không sửa màn đồng đội ngoài phạm vi.
 - [ ] Kiểm seed trên DB rỗng và seed lại; bản cài sạch theo quy trình nhóm.
 
@@ -133,6 +139,9 @@ Kiểm bổ sung N7 ngày 22/12: `npm ci --ignore-scripts --no-audit --no-fund` 
 - [ ] Cập nhật handoff Nguyên với exports, schema/seed, điểm nối, checks, lỗi còn lại và PR/commit thực tế.
 - [ ] Người dùng thực hiện các commit mốc trước lượt AI tiếp theo theo #38; assistant không tự commit/push/merge ngoài yêu cầu cụ thể.
 - [ ] Có người khác review trước merge; PR trung gian dùng `Refs #34`, chỉ đóng issue khi đủ nghiệm thu.
+- [x] Theo yêu cầu tạo PR trước khi chờ, đã đẩy commit head 6f11dd7 và mở [Draft PR #41](https://github.com/TLXT/gradstudio/pull/41) vào main, dùng Refs #34; chưa merge/đóng issue. Browser checks và tài liệu đang sửa chưa nằm trong head này.
+
+Phụ thuộc R2/R3 cập nhật 22/12: catalogue đã tìm thấy trên `Vinh_issues` tại 50e3be9 (schema/seed/routes/data), chưa có trên main; không tiếp tục coi toàn bộ remote thiếu module. Cần review/tích hợp module thực trước consumer R3. Tân tại 29157bf chưa có adapter đồng bộ đổi/hủy; PR #41 ghi rõ phần cần phối hợp. Không tự sửa module đồng đội hoặc nhận đã review.
 - [ ] Gửi evidence cuối cho Vinh để tích hợp, self-assessment và ZIP; Nguyên không sở hữu đóng ZIP theo phân công PA4.
 
 ## 6. Mốc của issue và ưu tiên

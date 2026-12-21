@@ -27,7 +27,11 @@ def main():
                         help='New report name; old evidence is never overwritten')
     parser.add_argument('--no-evidence', action='store_true',
                         help='Print test results without writing TAP/JSON reports')
+    parser.add_argument('--test-timeout-seconds', type=int, default=180,
+                        help='Subprocess timeout, 1..1800 seconds (manual preview needs longer)')
     args = parser.parse_args()
+    if not 1 <= args.test_timeout_seconds <= 1800:
+        raise SystemExit('Test timeout must be between 1 and 1800 seconds')
     binaries = Path(args.bin_dir).resolve()
     root = Path(__file__).resolve().parents[3]
     evidence = Path(__file__).resolve().parent
@@ -100,7 +104,7 @@ def main():
             result = subprocess.run(['node', '--test', '--test-concurrency=1', *tests],
                                     cwd=root / 'server', env=env, capture_output=True,
                                     text=True, encoding='utf-8', errors='replace',
-                                    creationflags=flags, timeout=180)
+                                    creationflags=flags, timeout=args.test_timeout_seconds)
             # Console only: show test names/results and diagnostic summaries.
             # Full TAP/JSON is intentionally not written in this mode.
             for line in (result.stdout + result.stderr).splitlines():
@@ -110,7 +114,7 @@ def main():
             with report.with_suffix('.tap').open('w', encoding='utf-8') as log:
                 result = subprocess.run(['node', '--test', '--test-concurrency=1', *tests],
                                         cwd=root / 'server', env=env, stdout=log,
-                                        stderr=subprocess.STDOUT, creationflags=flags, timeout=180)
+                                        stderr=subprocess.STDOUT, creationflags=flags, timeout=args.test_timeout_seconds)
         summary['test_exit_code'] = result.returncode
         summary['test_files'] = tests
     finally:

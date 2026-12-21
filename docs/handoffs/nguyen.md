@@ -221,3 +221,29 @@ Hồi quy cuối bao gồm 10 file test và verify-n2-helpers.cjs: 79/79 pass, 0
 Build client ban đầu thiếu vite vì chưa cài node_modules; npm ci --ignore-scripts theo lockfile đã có cài 24 package, npm run build sau đó đạt (133 modules, chunk JS 524.50 kB có warning). Không sửa dependency/lockfile. Hai file dist build có nội dung giống HEAD sau chuẩn hóa newline, đã đưa working tree về CRLF, không để lại thay đổi nội dung dist.
 
 Thêm verify-superadmin-client.cjs, verification sau code chứ không nhận test-first: import API client chung và Superadmin feature thực, gọi HTTP vào Express/DB tạm, kiểm create/refetch/login/error/permission và settings. 2/2 pass, 3359.4457 ms, cluster dừng exit 0. Không sửa server/test hoặc production source. Browser/DOM/auth navigation/responsive vẫn NOT RUN. Commit đề nghị: `test(pa4-n): verify Superadmin client against real API`.
+
+### N7 browser G11 preview — 22/12/2026
+
+Verification client đã được người dùng commit tại 6f11dd7. Thêm serve-isolated-preview.cjs và tùy chọn --test-timeout-seconds (mặc định vẫn 180) cho runner để kiểm thủ công bằng DB tạm; không đổi config ứng dụng hoặc thêm dependency. Preview bind 127.0.0.1:4173, API fixture 127.0.0.1:3001. Fixture không phải test-first; chỉ phục vụ bằng chứng browser, kết thúc bằng stop file và finally đóng tiến trình.
+
+Đã quan sát qua Chrome/CUA: protected direct route qua đăng nhập rồi trở lại settings, lưu offset 36 và F5 còn 36, list Admin Thảo sau loading, Back đúng trang và logout. Báo cáo checks/pa4/nguyen/n7-superadmin-browser-2026-12-22.md ghi đầy đủ phạm vi/NOT RUN, không có PNG/HTML export. Fixture 1/1 pass (159312.2133 ms), cluster dừng exit 0; 1 ca fixture không phải suite UI tự động. Bổ sung giới hạn vòng chờ 800 giây sau lượt kiểm; cú pháp đạt, chưa chạy tới nhánh hết hạn. Cổng 3001/4173 không còn listener sau dừng. N7 tổng và các phụ thuộc liên gói còn mở.
+
+Commit đề nghị: `test(pa4-n): add isolated preview and Superadmin browser checks`.
+
+### Verification M02 và Draft PR #41 — 22/12/2026
+
+Thêm verify-m02-clients.cjs, dùng API modules frontend thật với Express/PostgreSQL tạm: chat hai phía và ownership; scheduling resources/free/clash/field errors; pending reschedule/cancel, final link và role/ownership. 3/3 pass, 1861.264 ms, cluster dừng exit 0, không sửa production source hoặc test đã commit. Verification sau implementation, không dùng làm RED/TDD hoặc nghiệm thu UI.
+
+Đối chiếu lại Vinh_issues ở 50e3be9 thấy catalogue/schema.sql, seed.js, routes.js và data.json. Catalogue chưa có main nhưng đã có ở nhánh owner; cập nhật blocker R3 thành review/tích hợp interface thực, không còn khẳng định toàn remote thiếu catalogue. Không tự copy/sửa module Vinh. Tân 29157bf vẫn cần adapter đổi/hủy work; chưa có bình luận mới ở issue #35 khi kiểm.
+
+Người dùng yêu cầu nguyên văn “Nếu cần đợi thì tạo PR trước để đợi”. Codex đã push các commit hiện có của nhánh feature/34-pa4-nguyen (không auto commit file đang sửa), mở Draft https://github.com/TLXT/gradstudio/pull/41 vào main. GET kiểm lại: open, draft=true, merged=false, head 6f11dd7022f3a3ac0e0d3ae4c4f64b5d8665825a, 13 commit/60 file, Refs #34. Không yêu cầu review hoặc gửi comment riêng; không merge/đóng issue. PR body nêu rõ R2/R3, booked R7, tích hợp Tân/UI/rubric/review còn thiếu; browser checks và verification M02 chưa nằm trong head đã push.
+
+Đã quét 60 file tracked của nhánh đối với private-key/PAT và URL Supabase có password: không thấy pattern; server/.env không tracked, CA certificate công khai được tracked. Credential GitHub chỉ dùng trong bộ nhớ qua Git Credential Manager và HTTPS API, không in/lưu token. Không thay Git config/branch hoặc stage file hộ người dùng. Nội dung PR lưu tại docs/plans/pa4-nguyen-pr-draft.md.
+
+### Test R2/R3 theo catalogue owner — 22/12/2026
+
+PR #41 được GET kiểm lại vẫn open/draft, head 6f11dd7, chưa merge. Việc chờ adapter Tân không ngăn chuẩn bị test riêng Nguyên. Thêm server/test/r2-r3-create-booking.test.js và snapshot nguyên ba file catalogue Vinh (schema.sql, seed.js, data.json) từ 50e3be9, README lưu provenance/SHA-256. Snapshot chỉ chạy trong PostgreSQL tạm, không fallback production hoặc xác nhận tích hợp owner. Không copy catalogue routes, không sửa schema/seed gốc hoặc thêm package giả.
+
+8 ca kiểm: prerequisite catalogue thật pass; 7 ca đều dừng ở POST proposal 404, không nhận RED nghiệp vụ hợp lệ. Duration 10196.8853 ms, exit 1; cluster tạm dừng exit 0. Chưa viết implementation hoặc sửa expected sau thất bại. Coverage thiết kế gồm agreement/decision/proposal clash/concurrent create, server price/quota/snapshot, injection/package binding/roles. Chưa nhận các nhánh sau prerequisite đã chạy hoặc N3 hoàn thành. Kết quả suite 79 ca trước đó không bao gồm file mới.
+
+Mốc cần người dùng commit riêng trước implementation: server/test/r2-r3-create-booking.test.js và bốn file trong checks/pa4/nguyen/fixtures/vinh-catalogue/, message `test(pa4-n): add R2/R3 booking creation contract tests`. Bộ browser checks/hồ sơ trước đó vẫn cần commit theo mốc đã nêu. Không auto commit/push thêm lên PR sau lần tạo PR được yêu cầu.

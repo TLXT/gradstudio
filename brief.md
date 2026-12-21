@@ -3283,3 +3283,13 @@ Phản hồi thực tế cho câu hỏi cho phép thêm Nodemailer 10.6.10 và m
 ~~~~text
 Cho phép thêm Nodemailer và cấu hình SMTP
 ~~~~
+
+<a id="pa4-nguyen-draft-pr-wait"></a>
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · M02 · 22/12/2026 · PR trước khi chờ phụ thuộc
+
+Phản hồi thực tế cho câu hỏi về catalogue của Vinh và adapter đổi/hủy jobs–reminders của Tân. Ghi nhận trong phiên ngày 22/12 theo giờ Việt Nam; không có timestamp gửi chính xác, không suy đoán giờ gửi.
+
+~~~~text
+Nếu cần đợi thì tạo PR trước để đợi
+~~~~

@@ -116,3 +116,15 @@ python checks/pa4/nguyen/run-isolated-baseline.py --check-file verify-superadmin
 ```
 
 Kết quả 2/2 pass, 0 fail/skip, 3359.4457 ms; cluster đã dừng. Không gộp thành kết quả suite hồi quy mới hoặc dùng thay bằng chứng DOM/browser, direct route/F5, responsive, bàn phím, validator hay tích hợp nhắc liên gói. Các mục này vẫn chưa kiểm.
+
+Kiểm browser G11 tiếp theo: [bằng chứng và cách tái hiện](checks/pa4/nguyen/n7-superadmin-browser-2026-12-22.md). Chrome native trên Vite preview/API thật/DB tạm đã quan sát direct route qua sign-in và quay lại trang, lưu settings offset 36 rồi F5 vẫn 36, list Thảo từ API, Back về settings và logout. Fixture chỉ bind loopback; kết thúc đã đóng API/Vite/PostgreSQL. Không dùng cấu hình Supabase. Chưa có bằng chứng responsive/validator hoặc kiểm đầy đủ form lỗi, role và các màn khác trong browser.
+
+Kiểm API consumers M02 hiện có: `python checks/pa4/nguyen/run-isolated-baseline.py --check-file verify-m02-clients.cjs --no-evidence` đạt 3/3, 1861.264 ms, PostgreSQL test dừng thành công. Dùng createChatApi/createConversationApi/createSchedulingApi/createBookingApi thật với shared client qua HTTP: thread hai phía, roster/free/clash/field errors và pending mutations/final-link/ownership. Không render React, không thay catalogue hoặc adapters còn thiếu bằng stub, không kiểm create proposal/booking hay booked work-sync.
+
+## PR và phụ thuộc còn chờ
+
+Theo yêu cầu người dùng, [Draft PR #41](https://github.com/TLXT/gradstudio/pull/41) đã mở vào main với 13 commit/60 file, head 6f11dd7, Refs #34. Chưa merge hoặc đóng issue. Browser fixture/report và verification M02 đang ở working tree khi tạo PR, chưa có trong head này; không nhận là file đã publish.
+
+Catalogue backend đã được tìm thấy trên nhánh Vinh_issues tại 50e3be9adac6d369666af0856401dc825e797d11, gồm schema/seed/routes/data và bảng catalogue_packages có price_vnd, photo_quota, price_unit/is_starting_price. Main hiện chưa chứa module đó. Cần review/tích hợp module Vinh trước khi hoàn tất R2/R3; không lấy giá seed booking làm nguồn giá catalogue. R7 vẫn cần adapter đổi/hủy jobs/reminders của Tân; planBookingWork tại 29157bf chỉ insert khi tạo. Nội dung và giới hạn PR ở [bản body đã gửi](docs/plans/pa4-nguyen-pr-draft.md).
+
+Chuẩn bị test R2/R3 tiếp sau: `server/test/r2-r3-create-booking.test.js` đọc schema/seed/data catalogue nguyên của Vinh, snapshot test-only có nguồn và SHA-256 tại `checks/pa4/nguyen/fixtures/vinh-catalogue/README.md`. Không copy routes hay cài module catalogue production. Test dự kiến agreement/decline/stale/idempotency, proposal clash rollback, create concurrency, DB pricing/quota/snapshot qua restart, chèn tiền/owner/package, binding package và quyền. Lượt `--test-file r2-r3-create-booking.test.js --no-evidence`: 8 ca, 1 prerequisite catalogue pass, 7 fail do endpoint proposal 404, 10196.8853 ms; cluster dừng exit 0. Chưa phải RED nghiệp vụ, chưa chứng minh rule qua; test mới cần commit trước implementation. Không nhận suite hiện tại toàn bộ xanh dựa trên kết quả 79 ca cũ.
