@@ -1883,3 +1883,9 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Kept/Changed:** Contract 773d34c trước test 940d472. Codex thêm work-sync.js và nối service booking: đồng bộ jobs/reminders, giữ transaction/lock, assignee từ resource.user_id, offset settings mới, cancel work/giải phóng slot. Không sửa module Tân hoặc ghi Supabase. Schema test lấy nguyên owner 01faaec.
 - **Rejected:** Không tạo adapter giả hoặc bỏ kiểm quyền. Lượt đầu 0/6 do guard; sau implementation 5/6 vì test dùng Admin thay Superadmin cho settings. Codex sửa duy nhất token prerequisite ở commit 62a0450, giữ API authorization/expected và lưu TAP lỗi. Không coi peer integration/review hoặc gallery receive đã đạt.
 - **Checks:** Nhóm R7/pending/helpers 17/17, 20723.3366 ms; R1/G11/R9 22/22, 23567.3148 ms, exit/PG stop 0/0. Có TAP/JSON và report r7-booked-2026-12-22.md. Fault injection PostgreSQL trigger kiểm rollback booking/jobs/reminders; concurrency một thành công/một 409, makeup bỏ/thêm và resource alias đều đạt. 39 ca là kiểm liên quan, không ghi full suite 102/102. Chưa kiểm UI/module owner production.
+
+### 2026-12-22 · PA4-N · Kiểm vòng đời R7/R9 bổ sung
+
+- **Tool/Asked:** Tôi dùng Codex, Node/PostgreSQL tạm và SMTP loopback để kiểm điểm nối thuộc phần booking/email của tôi.
+- **Kept/Changed:** Không sửa production hoặc consumer đã commit. Codex thêm verification sau implementation: HTTP đổi lịch → CLI SMTP, gửi đúng hạn/lặp/lịch mới/hủy; trigger fault khi cancel và giữ nguyên edit job. Không nhận đây là test-first hoặc peer API integration.
+- **Rejected/Checks:** Lượt đầu 2/3 pass, case edit job lỗi SQL 42601 vì INSERT test thiếu một giá trị task_type. Sửa đúng giá trị edit trong setup, không sửa expected hoặc backend; giữ TAP lỗi. Chạy lại 3/3 pass, PG stop 0; TAP/JSON tại prefix r7-email-lifecycle-corrected-2026-12-22. Không thư bên ngoài/Supabase, không kết luận toàn issue hoàn tất.
