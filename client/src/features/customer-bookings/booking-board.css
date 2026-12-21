@@ -68,5 +68,8 @@
 .board-map-art span { position: absolute; inset: 35% auto auto 50%; translate: -50% 0; border-radius: 999px; padding: .125rem .75rem; background: var(--board-ink); color: var(--board-surface); font: .8125rem var(--font-heading); }
 .board-map p { display: grid; padding: .75rem 1rem; }
 .board-map p span { color: var(--board-muted); font-size: .875rem; }
-.board-facts dt, .board-prices dt { flex: 1 1 0; min-inline-size: 0; }
+/* Labels keep their width (no "Ngà/y" split); a long value wraps instead. */
+.board-facts dt { flex: none; white-space: nowrap; }
+.board-facts dd { flex: 1 1 auto; min-inline-size: 0; overflow-wrap: anywhere; }
+.board-prices dt { flex: 1 1 0; min-inline-size: 0; }
 .board-facts dd, .board-prices dd { flex: 0 1 auto; margin: 0; }

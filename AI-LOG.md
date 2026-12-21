@@ -1708,3 +1708,11 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Không gửi HTML thẳng từ trang lên W3C được (trình duyệt chặn), nên lưu HTML đã render ra file rồi gửi bằng curl.
 - **Rejected / lỗi của trợ lý:** Lần chạy test thứ hai trên bản ghép, trợ lý chép đè `env.js` của nhánh lên bản ghép nên mất phần CORS của Vinh, 5 test S3 báo lỗi; đã lấy lại file của bản ghép và chỉ sửa dòng `hashSecret`. Không vượt màn kiểm tra chống bot của W3C.
 - **Checks:** Nhánh 67/67; bản ghép 95/95; màn nhân viên 640/360 px không tràn ngang. NOT RUN: W3C (503 rồi 429 + Cloudflare challenge, validator.nu 502, không có Java), PostgreSQL thật, zoom 200%.
+
+### 2026-12-21 · PA#4 · Sửa nhãn thẻ booking khi chạy lại UI (#35)
+
+- **Tool:** Claude Code (Opus 5.5), trình duyệt trong Claude Code.
+- **Asked:** Tân yêu cầu chạy lại app để xem giao diện.
+- **Kept:** Ảnh chụp màn /bookings cho thấy nhãn ở thẻ booking bị ngắt giữa từ ("Ngà/y") vì cột nhãn co về 0. Nhãn giờ giữ độ rộng, giá trị tự xuống dòng (`booking-board.css`).
+- **Rejected / lỗi của trợ lý:** Lỗi có từ lần dựng theo Figma ngày 20/12; lần kiểm trước chỉ đo tràn ngang nên không thấy.
+- **Checks:** Xem lại bằng ảnh chụp ở khung desktop; 360 px không tràn ngang. Build client đạt.
