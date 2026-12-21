@@ -8,6 +8,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import socket
 import subprocess
@@ -24,6 +25,8 @@ def main():
                         help='Additional verification file relative to checks/pa4/nguyen')
     parser.add_argument('--evidence-prefix', default='n0-foundation-isolated',
                         help='New report name; old evidence is never overwritten')
+    parser.add_argument('--no-evidence', action='store_true',
+                        help='Print test results without writing TAP/JSON reports')
     args = parser.parse_args()
     binaries = Path(args.bin_dir).resolve()
     root = Path(__file__).resolve().parents[3]
@@ -32,7 +35,7 @@ def main():
                                        for c in args.evidence_prefix):
         raise SystemExit('Evidence prefix must contain only letters, numbers, dash or underscore')
     report = evidence / args.evidence_prefix
-    if report.with_suffix('.tap').exists() or report.with_suffix('.json').exists():
+    if not args.no_evidence and (report.with_suffix('.tap').exists() or report.with_suffix('.json').exists()):
         raise SystemExit('Evidence already exists; choose a new --evidence-prefix')
     names = args.test_file if args.test_file or args.check_file else [
         'auth.test.js', 'boot.test.js', 'errors.test.js', 'helpers.test.js', 'seed.test.js']
@@ -93,10 +96,21 @@ def main():
         env = {**os.environ, 'JWT_SECRET': secrets.token_hex(32),
                'DATABASE_URL': f'postgres://pa4_nguyen_test@127.0.0.1:{port}/gradstudio_nguyen_test',
                'APP_NOW': '2026-10-23T14:00:00+07:00'}
-        with report.with_suffix('.tap').open('w', encoding='utf-8') as log:
+        if args.no_evidence:
             result = subprocess.run(['node', '--test', '--test-concurrency=1', *tests],
-                                    cwd=root / 'server', env=env, stdout=log,
-                                    stderr=subprocess.STDOUT, creationflags=flags, timeout=180)
+                                    cwd=root / 'server', env=env, capture_output=True,
+                                    text=True, encoding='utf-8', errors='replace',
+                                    creationflags=flags, timeout=180)
+            # Console only: show test names/results and diagnostic summaries.
+            # Full TAP/JSON is intentionally not written in this mode.
+            for line in (result.stdout + result.stderr).splitlines():
+                if re.match(r'^(?:ok |not ok |# (?:tests |pass |fail |skipped |duration_ms ))', line) or line.lstrip().startswith(('error:', 'message:', 'expected:', 'actual:')):
+                    print(line, flush=True)
+        else:
+            with report.with_suffix('.tap').open('w', encoding='utf-8') as log:
+                result = subprocess.run(['node', '--test', '--test-concurrency=1', *tests],
+                                        cwd=root / 'server', env=env, stdout=log,
+                                        stderr=subprocess.STDOUT, creationflags=flags, timeout=180)
         summary['test_exit_code'] = result.returncode
         summary['test_files'] = tests
     finally:
@@ -110,8 +124,9 @@ def main():
         server_log.close()
         summary['stop_exit_code'] = stop.returncode
         summary['temporary_server_stopped'] = server.poll() is not None
-        report.with_suffix('.json').write_text(
-            json.dumps(summary, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        if not args.no_evidence:
+            report.with_suffix('.json').write_text(
+                json.dumps(summary, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps(summary, ensure_ascii=False))
     raise SystemExit(summary.get('test_exit_code', 1))
 
