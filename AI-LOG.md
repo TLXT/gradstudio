@@ -1870,3 +1870,9 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Tool/Asked:** Tôi yêu cầu publish/tạo PR và ghi rõ còn đợi phần việc của ai. Codex kiểm Git và GitHub API trước sửa, thấy worktree sạch và Draft PR #41 đang open tại 7c14316; dùng PR hiện có để tránh tạo trùng.
 - **Kept/Changed:** Tôi giữ source/test và trạng thái Draft. Codex bổ sung bảng phụ thuộc vào body PR: Vinh (tích hợp catalogue đã có), Tân (#35/PR #40: interface jobs/reminders và các module liên gói), cùng các việc Nguyên vẫn phải hoàn thiện ở #34. Không ghi đồng đội đã review, không chuyển trách nhiệm R7 phía booking sang họ.
 - **Rejected/Checks:** Không merge hoặc đóng issue, không gửi bình luận/review riêng. Đây là chỉnh tài liệu/PR nên không chạy lại tests; kết quả 96/96 trước đó giữ đúng phạm vi ba nhóm. Kết quả publish/API sẽ đối chiếu sau khi thực hiện.
+
+### 2026-12-22 · PA4-N · Contract R7 booked work-sync
+
+- **Asked/Tool:** Tôi yêu cầu hoàn thiện R7. Codex đọc Git/diff, service/test/contract hiện có và schema/work.js Tân tại 01faaec bằng GitHub API.
+- **Kept/Changed:** Tôi giữ module Tân; Codex bổ sung contract adapter phía booking của tôi: transaction/lock, jobs assignee theo resource.user_id, reschedule reset pending và tính nhắc theo offset mới, cancel work đúng booking, rollback khi lỗi. Chưa viết test hoặc implementation adapter.
+- **Rejected/Checks:** Không ghi Tân đã review; helper owner vẫn chỉ tạo mới. Chưa chạy kiểm runtime cho phần mới, không nhận R7 hoàn thành. Contract được lưu riêng trước consumer/code.

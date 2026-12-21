@@ -446,6 +446,18 @@ Rubric yêu cầu mỗi endpoint có ít nhất một cặp ví dụ `http`. B�
 
 ## PA4 — R2, R3, R7 và transition
 
+### R7 booked work-sync — 22/12/2026
+
+Theo yêu cầu trực tiếp hoàn thiện R7, Nguyên triển khai adapter tại `bookings/work-sync.js`, không sửa schema/handler Tân. Giao diện nội bộ `syncBookingWork(client, previous, next)` dùng cùng transaction của mutation, sau khóa studio → booking; adapter khóa jobs theo id rồi reminders theo id. Schema đối chiếu nhánh Tân commit `01faaec389caee9771d833c48eaebe8638820b2c`. Đây là contract triển khai phía Nguyên để review, chưa xác nhận Tân đã duyệt.
+
+- Chỉ booked change/cancel cần adapter; pending không tạo hoặc sửa jobs/reminders. Thiếu bảng jobs/reminders trả 503 BOOKING_WORK_UNAVAILABLE và không ghi dở.
+- Đổi lịch thành công cập nhật/đảm bảo makeup và shoot jobs theo tài nguyên hiện hành (assignee lấy studio_resources.user_id, không suy resource ID là user ID). Giữ ID job hiện có; job cho lịch/assignment mới đặt pending. Bỏ makeup hủy makeup job; thêm lại makeup khôi phục job canonical. Edit job giữ nguyên khi chỉ đổi lịch, không xóa preview/payment/gallery.
+- Nhắc của booking đổi lịch lấy mốc sớm nhất và offset settings mới nhất, cập nhật message, scheduled_at/milestone_at; đặt email_status pending, sent_at null cho lịch mới. Giữ ID/channels và các booking khác; nếu thiếu bản ghi canonical thì tạo. Đổi settings riêng không dời nhắc đã lập.
+- Hủy booked chuyển booking cancelled, hủy mọi job và mọi reminder của đúng booking, giữ dữ liệu ảnh/payment và lịch sử sent_at. Email worker khóa booking trước reminder, nên hủy/đổi và gửi email được tuần tự hóa; thư đã SMTP accept không thu hồi được.
+- Clash 409 xảy ra trước đồng bộ. Bất kỳ lỗi ghi work/reminder nào khiến transaction rollback cả booking, jobs và reminders; lỗi adapter trả 503, không báo thành công từng phần. Hai booked mutations tranh cùng tài nguyên chỉ một request thành công dưới studio lock.
+
+Changes 22/12/2026: bổ sung contract adapter R7 phía Nguyên trước test/implementation, vì helper planBookingWork của Tân chỉ INSERT ON CONFLICT DO NOTHING nên không đồng bộ đổi/hủy. Nghiệm thu code phía booking bằng schema owner thật trong DB tạm không thay review/integration của owner.
+
 Giữ method/path, role và JSON response trên. Dữ liệu lưu DB thật; create chỉ nhận conversationId/proposalId. Unknown fields, kể cả trường tiền/client customerId/role, trả 400 theo field; không nhận số tiền từ client.
 
 - Giá và quota lấy từ catalogue DB của Vinh, snapshot vào booking. Tổng là integer VND hợp lệ; cọc đề xuất `Math.round(total * 30 / 100)`, còn lại `total - deposit`, Premium 1800000/540000/1260000. Tên bảng/query catalogue chưa được bàn giao ở baseline, không thay bằng giá hardcode trong service.
