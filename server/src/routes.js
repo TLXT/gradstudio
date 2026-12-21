@@ -5,4 +5,6 @@ module.exports = [
   require('./modules/schedule/routes'),
   require('./modules/chat/routes'),
   require('./modules/bookings/routes'),
+  require('./modules/admins/routes'),
+  require('./modules/settings/routes'),
 ];

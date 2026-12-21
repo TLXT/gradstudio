@@ -1,0 +1,80 @@
+# GradStudio PA4 — Backend đang phát triển
+
+Phần bàn giao hiện tại của Nguyễn Đặng Khôi Nguyên (24120394), issue #34. Ngày 22/12/2026. Tài liệu này mô tả source và kiểm tra hiện có; chưa chứng nhận toàn backend, tích hợp hoặc bài nộp đã hoàn thành. Các phần của Vinh/Tân cần owner bổ sung và review.
+
+## How to run và môi trường
+
+Backend trong `server/`, Node >=22, Express/CommonJS và PostgreSQL qua node-postgres. Dependency hiện có cài bằng `npm ci --ignore-scripts` trong server. `.env` là cấu hình local bị Git ignore; tên biến nằm trong [env example](server/.env.example). Không đưa giá trị thực, password hoặc token vào tài liệu/commit.
+
+`npm start` trong server khởi động API, không có nghĩa React đã được chuyển khỏi mock. `npm run seed` ghi schema/dữ liệu mẫu vào DATABASE_URL đang chọn; chỉ thực hiện trên DB dev đã được nhóm xác định. Supabase hiện mới kiểm tra kết nối đọc với TLS; chưa thực hiện seed/migration hoặc kiểm giao diện cloud trong phần Nguyên.
+
+Kiểm thử dùng [runner PostgreSQL tạm](checks/pa4/nguyen/run-isolated-baseline.py), không dùng `.env` cloud để chạy resetDb. Runner tự tạo DB local, inject env cho process con và dừng instance sau chạy. Thư mục cluster ở tmp/ bị ignore. Có thể chọn file và `--no-evidence` để chỉ xem console:
+
+```powershell
+python checks/pa4/nguyen/run-isolated-baseline.py --test-file n5-superadmin.test.js --no-evidence
+```
+
+Để chạy toàn bộ phần hiện có, truyền các file auth, boot, errors, helpers, seed, r1-schedule, n3-chat-booking, n5-superadmin và `--check-file verify-n2-helpers.cjs`. Danh sách test có thể thay đổi ở các mốc sau; không lấy kết quả cũ cho code mới. `npm test` đọc `.env` và helper nền xóa schema public, nên không chạy lệnh đó với DATABASE_URL Supabase.
+
+## Data model và ownership
+
+| Bảng | Owner | Nội dung hiện tại |
+| --- | --- | --- |
+| users | Vinh; Nguyên thêm Admin qua API | Danh tính/role/hash bcrypt dùng chung; không có admins store thứ hai |
+| conversations, messages, proposals | Nguyên | Hội thoại theo customer; tin có ordinal identity; một proposal hiệu lực/hội thoại |
+| studio_resources, resource_busy | Nguyên | Nhân sự/phòng và lịch bận cố định |
+| bookings | Nguyên | Booking aggregate, FK hội thoại/proposal/tài nguyên/users; snapshots tiền/quota và payment flags dùng chung với Tân |
+| studio_settings | Nguyên | Một row studio: giờ mở cửa, offset 1–168 và Asia/Ho_Chi_Minh |
+| catalogue | Vinh | Chưa có module DB trên nhánh này; chưa tích hợp query giá/FK package |
+| payments/jobs/gallery/reminders | Tân | Có công việc riêng ở nhánh Tân; chưa merge hoặc nghiệm thu liên gói ở phần này |
+
+Thứ tự seed theo core Vinh: users → catalogue → chat → schedule → bookings → settings → payments → jobs → gallery → reminders. Không tạo FK vòng từ chat tới bảng bookings chưa tồn tại. Messages thêm ordinal bằng ALTER ADD COLUMN IF NOT EXISTS để hỗ trợ cả schema N2 đã có. RLS bật trên các bảng mới của Nguyên; kiểm DB local không thay nghiệm thu quyền Data API toàn project Supabase hoặc bảng users của Vinh.
+
+## API phần Nguyên hiện có
+
+| Endpoint | Role | Phạm vi |
+| --- | --- | --- |
+| GET /api/schedule/resources, POST /api/schedule/check | admin | R1 đọc DB, không giữ slot |
+| GET /api/conversations | admin/customer | Filter status, chỉ hội thoại thuộc scope |
+| POST /api/conversations | customer | Tin văn bản chưa chọn gói; form/gói chờ catalogue |
+| GET /api/conversations/:id, POST .../messages | admin/customer sở hữu | Đọc/gửi tin theo hội thoại |
+| POST /api/conversations/:id/proposals/:pid/decision | customer sở hữu | Accept/decline, idempotency và stale check |
+| GET /api/bookings, GET /api/bookings/:id | admin/customer sở hữu | Snapshot DB; finalFileUrl chỉ trong detail Admin |
+| GET/POST /api/admins | superadmin | List/create tài khoản admin trong users |
+| GET/PUT /api/settings | superadmin | Lưu atomic giờ mở cửa/offset |
+
+Contract: [chat](docs/api/03-chat.md), [schedule](docs/api/04-schedule.md), [bookings](docs/api/05-bookings.md), [admins](docs/api/10-admins.md), [settings](docs/api/11-settings.md). JWT/auth/error/validate dùng nền #33, không viết core thứ hai. Sai ownership đọc entity trả 404, sai role 403, không token 401. SQL dùng placeholder; không nối input vào truy vấn.
+
+## Rules and checks — phạm vi đã chứng minh
+
+| Rule/resource | Source | Test và giới hạn |
+| --- | --- | --- |
+| R1 | schedule/service.js, routes.js; bookings/service.js | r1-schedule.test.js: roster/free/clash/alternatives, interval/offset, validation, booked/pending, DB busy, opening hours, read-only |
+| Booking helper | bookings/service.js | verify-n2-helpers.cjs kiểm transaction rollback/concurrency/gates; verification sau code, không thay R4 HTTP payment |
+| R2 một phần | chat/service.js, routes.js | n3-chat-booking.test.js kiểm decision/stale/idempotency; chưa có POST booking sau agreement hoặc Admin tạo proposal |
+| R3 | Chưa có | GET snapshot đã kiểm; chưa chứng minh tiền lấy từ catalogue DB, không dùng seed price thay bằng chứng |
+| R7 | Helper nền có guard | Chưa có reschedule/cancel/final-link HTTP đồng bộ công việc |
+| R9 Reminders | Chưa có worker SMTP | Chưa gửi email; schema/endpoint reminders thuộc Tân, chờ tích hợp |
+| S4 một phần | Các router phần Nguyên | R1/N3/N5 có request thành công cùng ca chặn; phần mutation booking/jobs/gallery chờ gói liên quan |
+| G11 | admins/routes.js; settings/routes.js, service.js | n5-superadmin.test.js kiểm role, validation, duplicate/concurrency, login Admin mới và settings persistence/atomic |
+
+N2: 48/48 gồm nền và verification; N3: 60/60 sau thêm 12 test N3; các lượt có thời điểm và phạm vi trong AI log/handoff. Lịch sử RED của endpoint mới ban đầu là 404 hạ tầng, không coi là RED nghiệp vụ hợp lệ. Không tạo lại lịch sử để nhận đã đạt tiêu chí đó.
+
+N5 ngày 22/12/2026: riêng 6 test Superadmin/settings đạt 6/6; hồi quy đầy đủ 66/66, 0 fail/skip, duration 55679.4398 ms. Test N5 ở commit f7ccf4a trước implementation, giữ nguyên sau code. Runner chạy `--no-evidence` trên cluster tạm rồi dừng, kết quả ở console và AI log, không có TAP/JSON mới cho lượt này. Chưa kiểm G11 trên React build hoặc DB cloud.
+
+## Settings và điểm nối công việc
+
+PUT settings chỉ ghi studio_settings, không dời nhắc đã lập. Offset được đọc bằng `getReminderOffsetHours(client)` khi caller lập/đổi lịch. Chưa kiểm lifecycle nhắc lịch thật sau thay settings vì module reminders Tân chưa tích hợp; không tạo bảng/adapter giả để tick hoàn thành.
+
+Helper CommonJS export từ bookings/service.js: checkClash, applyBookingTransition, getReminderOffsetHours, lockBookingResources. Caller dùng cùng `db.tx` client và lấy studio advisory lock trước booking row lock; transition recheck trước booked. Caller chịu trách nhiệm xác nhận gateway và ghi payment/jobs/reminders atomic. [Handoff chi tiết](docs/handoffs/nguyen.md).
+
+## Not done và điều kiện hoàn thành
+
+- Catalogue DB, Admin proposal và create booking/R3, form G3 gắn danh mục.
+- Đổi/hủy/link ảnh cùng jobs/reminders; payment/gallery end-to-end.
+- Worker SMTP R9 và kiểm đến hạn/retry/chống gửi lặp.
+- Tích hợp React build với server thật, responsive/accessibility/HTML và toàn luồng theo vai trò.
+- Rubric PA4 gốc chưa có trong repo đã kiểm tra; chưa kết luận đạt từng tiêu chí hoặc tự chấm điểm.
+- Review đồng đội, PR/integration, kiểm bản sạch, evidence cuối và ZIP chung do nhóm điều phối.
+
+Không đánh dấu issue #34 hoàn thành khi những mục trên chưa có bằng chứng phù hợp. [Plan](docs/plans/pa4-nguyen-plan.md) và [checklist](docs/plans/pa4-nguyen-checklist.md) giữ phạm vi công việc đầy đủ.

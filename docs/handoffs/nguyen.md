@@ -169,3 +169,11 @@ Mốc cần tiếp theo: người dùng commit code xanh N3 độc lập, sau đ
 Đã thêm `server/test/n5-superadmin.test.js`, 6 ca HTTP G11/S4 cho Admin accounts, đăng nhập qua auth chung, validation/email trùng/concurrency và settings/quyền. Chạy PostgreSQL tạm với `--no-evidence`: 6 fail vì route 404; không nhận RED nghiệp vụ hợp lệ. Không có N5 implementation hoặc reminders giả.
 
 Code N3 đã được commit bên ngoài trong lúc chuẩn bị test tại 120c4cf, tách đúng khỏi test N5. Mốc tiếp theo là commit test consumer N5 trước implementation. Assistant chưa tự thực hiện Git ghi. Test mới không được dùng để tuyên bố suite tổng đang xanh.
+
+### N5 implementation — 22/12/2026
+
+Đã xác minh test consumer commit f7ccf4a và worktree sạch. Thêm admins/routes.js (users chung, bcryptjs, normalize email, unique conflict 409), settings/routes.js (Superadmin, validate input) và saveSettings trong settings/service.js (upsert atomic; không ghi reminders). Routes chung đăng ký thêm admins/settings, giữ nguyên route cũ.
+
+6/6 test mục tiêu và 66/66 hồi quy (34 nền + R1 9 + N3 12 + N5 6 + verification helper 5) đạt trên PostgreSQL tạm, stop exit 0; không sửa test. Lệnh full dùng các test-file nêu trên, check-file verify-n2-helpers.cjs và --no-evidence. Không có TAP/JSON mới hoặc migration Supabase. G11 UI và vòng đời nhắc thật chưa kiểm.
+
+Đã thêm BACKEND.md làm phần đóng góp hiện có của Nguyên, ghi rõ phạm vi chưa xong và owner khác cần review; không coi tài liệu nhóm hoàn tất. Cần lưu commit code N5 xanh trước bước triển khai tiếp theo: `feat(pa4-n): implement Superadmin accounts and settings`.

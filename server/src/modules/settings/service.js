@@ -15,4 +15,16 @@ async function getReminderOffsetHours(client) {
   return (await readSettings(client)).reminderOffsetHours;
 }
 
-module.exports = { readSettings, getReminderOffsetHours };
+async function saveSettings(client, { openingHours, reminderOffsetHours }) {
+  // A single atomic statement; existing booking reminders are deliberately
+  // untouched. Rescheduling is responsible for applying the latest offset.
+  await client.query(
+    `insert into studio_settings (id,opens_at,closes_at,reminder_offset_hours,time_zone)
+     values ('studio',$1,$2,$3,'Asia/Ho_Chi_Minh') on conflict (id) do update set
+       opens_at=excluded.opens_at,closes_at=excluded.closes_at,
+       reminder_offset_hours=excluded.reminder_offset_hours`,
+    [openingHours.opensAt, openingHours.closesAt, reminderOffsetHours]);
+  return readSettings(client);
+}
+
+module.exports = { readSettings, getReminderOffsetHours, saveSettings };

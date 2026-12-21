@@ -84,10 +84,12 @@ Commit tài liệu/contract đã được xác minh ở `5e73837`. Lượt N2 ti
 
 ### Superadmin — khoảng 4 giờ
 
-- [ ] `GET/POST /api/admins` dùng user store chung, mật khẩu qua cơ chế hash của nền; tài khoản mới đăng nhập được.
-- [ ] Client không thể nâng quyền bằng trường `role` trong body.
-- [ ] `GET/PUT /api/settings`, validate giờ mở cửa và `reminderOffsetHours`, mặc định offset 24 giờ.
+- [x] `GET/POST /api/admins` dùng user store chung, mật khẩu qua cơ chế hash của nền; tài khoản mới đăng nhập được. Test N5 dùng auth thật và restart app.
+- [x] Client không thể nâng quyền bằng trường `role` trong body. Test N5 xác nhận 400 và quyền Superadmin trên cả đọc/ghi.
+- [x] `GET/PUT /api/settings`, validate giờ mở cửa và `reminderOffsetHours`, mặc định offset 24 giờ. Đã kiểm atomic validation, lưu DB và restart.
 - [ ] Export helper đọc offset cho Tân; đối chiếu quyết định đã ghi về giữ nhắc cũ khi đổi setting và tính lại khi đổi lịch.
+
+N5 API đã có: 6/6 test mục tiêu và 66/66 hồi quy đạt ngày 22/12/2026. Phần helper đã export; lifecycle reminders thật và G11 trên client build vẫn chưa kiểm, không tick thay bằng kết quả DB getter.
 
 ### R9 — Email nhắc — khoảng 5 giờ
 

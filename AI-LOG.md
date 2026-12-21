@@ -1756,3 +1756,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Rejected:** Chưa có phương án bị loại sau thực hiện. Tôi không tính endpoint 404 là test đỏ nghiệp vụ hợp lệ.
 - **Checks:** Cú pháp test đạt; runner `--test-file n5-superadmin.test.js --no-evidence` thực sự chạy 6 ca, 0 pass/6 fail do HTTP prerequisite 404, 0 skipped, exit 1; duration 3124.7935 ms. Instance PostgreSQL test dừng thành công, stop exit 0. Chưa có RED nghiệp vụ hoặc kiểm chứng N5 implementation. Không sinh TAP/JSON mới; chưa chạy lại suite 60 ca vì code N3 không đổi ở lượt chuẩn bị này.
 - **Đối chiếu Git cuối lượt:** Trong khi Codex chuẩn bị test, code N3 đã được commit bên ngoài tại `120c4cf feat(pa4-n): implement chat and booking read APIs`. Tôi ghi nhận trạng thái mới thay vì tiếp tục báo chờ commit N3. Hiện chỉ còn test N5 và phần tài liệu chuẩn bị này chưa commit; assistant không phải bên tạo commit 120c4cf.
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Triển khai API N5
+
+- **Tool:** Tôi sử dụng Codex, PowerShell, Node/PostgreSQL tạm và Git chỉ đọc.
+- **Asked:** Tôi tiếp tục mục tiêu hoàn thành task theo plan sau khi tự lưu mốc test N5; Codex xác minh commit f7ccf4a và working tree sạch trước implementation.
+- **Kept:** Tôi giữ test đã commit, user/auth store của Vinh, dependency hiện có và dữ liệu Supabase. Codex không tự commit/push hoặc sửa test/seed để vượt kiểm tra.
+- **Changed:** Codex thêm GET/POST admins, GET/PUT settings, dùng users chung và bcryptjs, xử lý email normalize/unique/race, validation/role injection và phân quyền Superadmin. Settings ghi cả hai nhóm atomic, giữ getter chung và không cập nhật reminders. Routes chung được thêm hai router; test nền xác minh tác động. Tôi bổ sung BACKEND.md cho phần Nguyên hiện có, checklist và handoff, ghi rõ phần nhóm chưa tích hợp.
+- **Rejected:** Không có phương án bị loại sau kiểm thử. Tôi không ghi getter offset đã đạt vòng đời nhắc lịch, không dùng dữ liệu giả để thay reminders/catalogue của đồng đội và không coi 404 trước code là RED nghiệp vụ hợp lệ.
+- **Checks:** Test N5 mục tiêu đạt 6/6, 0 fail/skip, duration 8660.9752 ms; toàn bộ hồi quy đạt 66/66, 0 fail/skip, duration 55679.4398 ms. Runner --no-evidence chỉ trả console, không sinh TAP/JSON mới; cả hai PostgreSQL tạm dừng thành công. Kiểm đăng nhập Admin mới, restart, duplicate/concurrent email, validation atomic và role của bốn endpoint. Supabase migration, G11 UI, nhắc lịch thật/R7/R9 và create booking R3 **NOT RUN**. Code N5 chưa được commit tại thời điểm cập nhật.
