@@ -66,7 +66,9 @@ Cập nhật G3: handler selected package/booking_request đã đạt 4/4 test g
 Chuẩn bị tiếp sau PR #41: server/test/r2-r3-create-booking.test.js dùng schema.sql/seed.js/data.json nguyên của Vinh tại 50e3be9, lưu snapshot test-only có SHA-256 và nguồn tại checks/pa4/nguyen/fixtures/vinh-catalogue/README.md. Lượt kiểm 8 ca: 1 prerequisite catalogue đạt, 7 ca thiếu POST proposal trả 404 (10196.8853 ms); không nhận RED nghiệp vụ hoặc R3 hoàn tất. Chưa viết implementation, chưa đưa module catalogue vào production. Chờ commit test trước code; không coi 79/79 lịch sử bao gồm file mới này.
 
 - [x] `POST /api/bookings`: chưa có agreement trả 409; sau accept tạo booking gắn đúng hội thoại, trạng thái chờ cọc. Test R2/R3 8/8, dùng catalogue thật trong DB test; chưa tích hợp module production.
-- [ ] Chặn proposal đã bị từ chối/hết hiệu lực và request tạo lặp theo contract.
+- [x] Chặn proposal đã bị từ chối/hết hiệu lực và request tạo lặp theo contract. Verification bổ sung r2-r3-edge-verification-2026-12-22 đạt 2/2, bao gồm accepted proposal bị thay và fixed quote gates; không sửa backend.
+
+Điều kiện goal mới: người dùng cho phép kết thúc khi chỉ còn đồng đội nghiệm thu. Own browser G4/G5/G10 chưa có đủ evidence nên vẫn cần hoàn thiện phần này, không gộp thành peer acceptance. Các ghi chú thiếu stale/quote verification bên dưới là lịch sử trước verification bổ sung.
 - [x] Server lấy giá gói, tính tổng/cọc/còn lại: 1.800.000/540.000/1.260.000 VND cho Premium; từ chối field tiền từ client. Test còn đổi giá catalogue thành 2.000.001/quota 31, tạo snapshot 600.000/1.400.001 và kiểm sau restart. Production integration còn mở.
 - [x] `GET /api/bookings` và `GET /api/bookings/{id}` trả đúng dữ liệu và payment status. Đã đọc snapshot tạo mới bằng R3 trong test, không chỉ seed booking.
 - [ ] Export helper chuyển trạng thái; Tân không tự nhân bản nguồn trạng thái booking.

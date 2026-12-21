@@ -3309,3 +3309,11 @@ Prompt thực tế; không có timestamp gửi chính xác, không suy đoán gi
 ~~~~text
 Vậy tranh thủ xong R7 đi
 ~~~~
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · 22/12/2026 · Điều kiện kết thúc goal
+
+Prompt thực tế; không có timestamp gửi chính xác.
+
+~~~~text
+Nếu chỉ còn nghiệm thu của đồng đội thì coi như xong goal
+~~~~

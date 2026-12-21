@@ -1889,3 +1889,9 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Tool/Asked:** Tôi dùng Codex, Node/PostgreSQL tạm và SMTP loopback để kiểm điểm nối thuộc phần booking/email của tôi.
 - **Kept/Changed:** Không sửa production hoặc consumer đã commit. Codex thêm verification sau implementation: HTTP đổi lịch → CLI SMTP, gửi đúng hạn/lặp/lịch mới/hủy; trigger fault khi cancel và giữ nguyên edit job. Không nhận đây là test-first hoặc peer API integration.
 - **Rejected/Checks:** Lượt đầu 2/3 pass, case edit job lỗi SQL 42601 vì INSERT test thiếu một giá trị task_type. Sửa đúng giá trị edit trong setup, không sửa expected hoặc backend; giữ TAP lỗi. Chạy lại 3/3 pass, PG stop 0; TAP/JSON tại prefix r7-email-lifecycle-corrected-2026-12-22. Không thư bên ngoài/Supabase, không kết luận toàn issue hoàn tất.
+
+### 2026-12-22 · PA4-N · Điều kiện goal và R2/R3 edge verification
+
+- **Asked/Tool:** Tôi cho phép kết thúc khi chỉ còn đồng đội nghiệm thu. Codex đọc lại issue #34/checklist, dùng Node/PostgreSQL tạm để kiểm độc lập.
+- **Kept/Changed:** Không sửa backend/consumer cũ/seed owner. Thêm verification sau code cho accepted proposal bị thay, quote không cố định/thiếu quota và valid control tạo booking. Không nhận đây là test-first hoặc nghiệm thu peer API.
+- **Rejected/Checks:** 2/2 pass, 4657.2753 ms, PG stop 0; TAP/JSON prefix r2-r3-edge-verification-2026-12-22. Patch hồ sơ đầu có hunks ngược thứ tự bị từ chối nguyên khối, đã chỉnh lại. Own UI G4/G5/G10 chưa đủ bằng chứng browser nên chưa đánh goal complete; peer review/merge sẽ không giữ goal mở khi phần tôi đủ kiểm.

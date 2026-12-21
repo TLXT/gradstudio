@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: R2 an accepted proposal becomes unusable for create after replacement, while the newly accepted proposal succeeds
+ok 1 - R2 an accepted proposal becomes unusable for create after replacement, while the newly accepted proposal succeeds
+  ---
+  duration_ms: 1890.2861
+  type: 'test'
+  ...
+# Subtest: R3 incomplete or non-fixed quotes cannot create a booking; a valid catalogue quote succeeds with server totals
+ok 2 - R3 incomplete or non-fixed quotes cannot create a booking; a valid catalogue quote succeeds with server totals
+  ---
+  duration_ms: 1804.9798
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4657.2753
