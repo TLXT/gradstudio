@@ -26,7 +26,8 @@ function vnpDate(date) {
 }
 
 // amount is whole VND from the booking; VNPay wants it x100.
-function buildPaymentUrl({ paymentId, amount, ip = '127.0.0.1', now = config.now() }) {
+// now is the real clock, not APP_NOW: VNPay rejects a session created months ago as expired.
+function buildPaymentUrl({ paymentId, amount, ip = '127.0.0.1', now = new Date() }) {
   const { tmnCode, url, returnUrl } = config.vnpay;
   if (!tmnCode || !url || !returnUrl) throw new Error('VNP_TMN_CODE, VNP_URL and VNP_RETURN_URL must be set.');
   if (!Number.isInteger(amount) || amount <= 0) throw new Error('amount must be a positive integer (VND).');
