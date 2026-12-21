@@ -10,6 +10,8 @@ Checklist này theo phân công PA4 #34/#38 đã đọc ngày 19/12/2026. PA3 #2
 
 ## 1. Chuẩn bị và nguồn yêu cầu
 
+**Chốt bàn giao cá nhân 22/12:** backend và phần kiểm độc lập đã có evidence, gồm browser G4/G5/G10 bổ sung. Theo điều kiện mới, không chờ đồng đội nghiệm thu để kết thúc goal cá nhân. Xem [completion audit](../handoffs/nguyen-completion-audit.md) cho mapping yêu cầu, ngoại lệ lịch sử RED và các bước ghép/review còn mở. Những ô tổng/peer acceptance giữ nguyên để không nhận toàn issue/nhóm đã PASS.
+
 - [x] Đọc remote, xác định #34 là task hiện hành của Nguyên, #33 đã đóng.
 - [x] Đọc bàn giao nền của Vinh và đề xuất tạm của Tân trên remote.
 - [x] Kiểm tra working tree sạch trước khi tạo nhánh mới từ main remote.

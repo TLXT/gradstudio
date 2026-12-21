@@ -98,6 +98,8 @@ Helper CommonJS export từ bookings/service.js: checkClash, applyBookingTransit
 
 ## Not done và điều kiện hoàn thành
 
+Cập nhật bàn giao cá nhân: browser G4/G5/G10 đã được kiểm trên dist + real API/DB tạm, [evidence](checks/pa4/nguyen/n7-admin-browser-2026-12-22.md). [Audit cuối](docs/handoffs/nguyen-completion-audit.md) phân biệt phần đã kiểm với integration/review chung bên dưới. Theo điều kiện mới của người dùng, không đợi peer acceptance để chốt goal cá nhân; không đồng nghĩa chứng nhận toàn rubric hoặc đóng issue.
+
 - Tích hợp catalogue DB production/FK và kiểm UI mở chat/proposal/create booking trên bản tích hợp.
 - Tích hợp/review adapter đổi/hủy với module Tân và kiểm payment/gallery/receive end-to-end. Adapter phía booking đã có, không còn chờ Tân viết adapter thay.
 - Tích hợp worker R9 với schema/API production của Tân; kiểm reschedule/cancel liên gói và SMTP bên ngoài theo rubric.
