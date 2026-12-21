@@ -5,7 +5,7 @@ import { MutationError } from '../customer-bookings/g7-ui.jsx';
 import { gatewayDestination, paymentKindLabel, startPayment } from './api.js';
 import './payment-start.css';
 
-export function PaymentStart({ request, bookingId, kind, amount, onRecheck, disabled = false }) {
+export function PaymentStart({ request, bookingId, kind, amount, onRecheck, disabled = false, label }) {
   const fieldId = useId();
   const titleId = useId();
   const dialog = useRef(null);
@@ -50,7 +50,7 @@ export function PaymentStart({ request, bookingId, kind, amount, onRecheck, disa
       <div>
         <button ref={trigger} className="g7-button" type="submit" disabled={disabled || pending}
           aria-describedby={fieldError ? fieldId : undefined} aria-haspopup="dialog">
-          {error ? `Thử lại thanh toán · ${paymentKindLabel(kind)}` : `Thanh toán thử · ${paymentKindLabel(kind)}`}
+          {error ? `Thử lại thanh toán · ${paymentKindLabel(kind)}` : label ?? `Thanh toán thử · ${paymentKindLabel(kind)}`}
         </button>
         {fieldError && <p id={fieldId} className="g7-error">{fieldError}</p>}
       </div>

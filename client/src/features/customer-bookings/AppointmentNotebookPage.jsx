@@ -1,13 +1,16 @@
-import { Fragment, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { EmptyState } from '../../components/DataState.jsx';
 import { getCatalogue } from '../catalogue/api.js';
 import { stylePhotos } from '../catalogue/model.js';
-import { customerGalleryPath } from '../customer-gallery/api.js';
+import { customerGalleryPath, galleryApiPath } from '../customer-gallery/api.js';
 import ResourceState from '../customer-chat/ResourceState.jsx';
+import { chatPath } from '../customer-chat/paths.js';
 import { useResource } from '../customer-chat/useResource.js';
+import { useResource as useGallery } from './g7-state.js';
+import { Notebook, useBook } from './Notebook.jsx';
 import { PaymentStart } from '../payments/payment-start.jsx';
 import { PhotoStudio } from '../studio-photos/PhotoStudio.jsx';
 import { DateFilm, dateKey } from './DateFilm.jsx';
@@ -15,6 +18,7 @@ import { bookingRoute, bookingStatusLabel, formatDay, formatMoney, formatTime, r
 import { ReadState, Skeleton } from './g7-ui.jsx';
 import '../../../../css/my-appointments.css';
 import '../studio-photos/photo-studio.css';
+import './journal.css';
 
 const dateParts = { timeZone: 'Asia/Ho_Chi_Minh' };
 const dateLong = new Intl.DateTimeFormat('vi-VN', { ...dateParts, dateStyle: 'long' });
@@ -34,7 +38,6 @@ const shootDate = booking => booking.schedule.shoot.startsAt;
 const dateOf = booking => dateKey(shootDate(booking));
 const arrival = booking => new Date(Date.parse((booking.schedule.makeup ?? booking.schedule.shoot).startsAt) - 600_000);
 const firstName = name => name.trim().split(/\s+/).at(-1);
-const shortDate = date => formatDay(date).slice(0, 5);
 
 function recentBookings(bookings) {
   const updated = booking => Date.parse(booking.updatedAt) || 0;
@@ -65,56 +68,87 @@ function crew(booking) {
   ].filter(item => item.slot);
 }
 
-function JournalHero({ booking, name, request, bookings }) {
+function Stamp({ booking }) {
+  return <span className="appointments-stamp" data-status={booking.status}><span>{bookingStatusLabel(booking.status)}</span></span>;
+}
+
+const needsDeposit = booking => booking.status === 'pending_deposit' && booking.payment.depositStatus === 'pending';
+
+function Deposit({ booking, request, retry }) {
+  const amount = booking.payment.depositAmount;
+  return <>
+    <PaymentStart request={request} bookingId={booking.id} kind="deposit" amount={amount} onRecheck={retry}
+      label={'Đặt cọc ' + formatMoney(amount)} />
+    <small>VNPay thử nghiệm · Không thu tiền thật</small>
+  </>;
+}
+
+function JournalHero({ booking, onDay, choose, name, today, gallery, request, retry }) {
   const date = booking && new Date(shootDate(booking));
-  const teams = booking ? crew(booking).filter(item => item.name) : [];
+  const days = date && (Date.parse(dateOf(booking)) - Date.parse(today)) / 86400000;
+  const booked = booking?.status === 'booked';
+  const completed = booking?.status === 'completed';
+  const countdown = booked && days > 0;
+  let greeting = 'Chào ' + name + ', cùng xem lại lịch chụp của mình nhé.';
+  if (booking && needsDeposit(booking)) greeting = name + ' còn một bước để xác nhận lịch chụp.';
+  else if (completed) greeting = 'Cùng nhìn lại ngày tốt nghiệp của ' + name + '.';
+  else if (booking?.status === 'cancelled') greeting = 'Lịch chụp này của ' + name + ' đã hủy.';
+  else if (gallery?.photos.length) greeting = 'Những khung hình của ' + name + ' đã sẵn sàng.';
+  else if (countdown) greeting = 'Hẹn gặp ' + name + ' sau ' + days + ' ngày nữa.';
+  else if (booked && days === 0) greeting = 'Hẹn gặp ' + name + ' hôm nay!';
+  const album = completed || gallery?.photos.length > 0 || gallery?.canReceive;
+
   return (
     <section className="appointments-hero" aria-labelledby="ap-title">
       <div className="appointments-hero-copy">
-        <p className="appointments-kicker">Nhật ký chụp ảnh{date && ` / Tháng ${dateOf(booking).slice(5, 7)}.${dateOf(booking).slice(0, 4)}`}</p>
-        <h1 id="ap-title"><span className="appointments-title-line">Lịch chụp</span>{' '}
-          <span className="appointments-title-script">của tôi
-            <svg className="appointments-title-flourish" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M4 17C88 3 194 4 310 11M47 22C140 13 233 14 316 18" />
-            </svg>
-          </span>
-        </h1>
-        <p className="appointments-hero-greeting">Chào {name}, hẹn một ngày thật đẹp.</p>
-        <p className="appointments-hero-description">Xem lại cuộc hẹn và chuẩn bị cho buổi chụp của bạn.</p>
-        <a className="appointments-text-link" href="#ap-schedule">Lật đến cuộc hẹn của {name} <Arrow /></a>
-        {date && (
-          <aside className="appointments-hero-note" aria-label={`Ghi nhớ cuộc hẹn ${booking.id}`}>
-            <span className="appointments-note-day" aria-hidden="true">{dayOfMonth.format(date)}<span>{month.format(date)}</span></span>
-            <div>
-              <p className="appointments-note-kicker">Hẹn {name} vào {weekday.format(date).toLocaleLowerCase('vi')}</p>
-              <p className="appointments-note-date"><time dateTime={dateOf(booking)}>{dateLong.format(date)}</time></p>
-              <p>Có mặt <strong><Time value={arrival(booking)} /></strong> · {booking.schedule.makeup ? 'Makeup' : 'Chụp'} từ <strong><Time value={(booking.schedule.makeup ?? booking.schedule.shoot).startsAt} /></strong></p>
+        <p className="appointments-kicker">Nhật ký chụp ảnh{date && ' / ' + monthYear.format(date)}</p>
+        <h1 id="ap-title">Lịch chụp <span className="appointments-title-script">của tôi
+          <svg className="appointments-title-flourish" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 17C88 3 194 4 310 11M47 22C140 13 233 14 316 18" />
+          </svg>
+        </span></h1>
+        <p className="appointments-hero-greeting">{greeting}</p>
+        {date && <aside className="appointments-hero-note" aria-label={'Ghi nhớ cuộc hẹn ' + booking.id}>
+          <span className="appointments-note-day" aria-hidden="true">{dayOfMonth.format(date)}<span>{month.format(date)}</span></span>
+          <div>
+            <div className="ap-note-status">
+              {onDay.length > 1 ? <label>Phiếu hẹn
+                <select value={booking.id} onChange={event => choose(dateOf(booking), event.target.value)}>
+                  {onDay.map(item => <option key={item.id} value={item.id}>
+                    {item.id} · {formatTime(shootDate(item))}
+                  </option>)}
+                </select>
+              </label> : <strong>{booking.id}</strong>}
+              <Stamp booking={booking} />
             </div>
-          </aside>
-        )}
-        {teams.length > 0 && (
-          <aside className="appointments-crew" aria-labelledby="ap-crew-title">
-            <h2 id="ap-crew-title">Đồng hành cùng {name}</h2>
-            <ul className="appointments-crew-list">{teams.map(({ label, name, slot }) => (
-              <li key={label}><span className="appointments-crew-initial" aria-hidden="true">{name[0]}</span>
-                <div><strong>{name}</strong><span>{label}</span></div><p><TimeRange slot={slot} /></p></li>
-            ))}</ul>
-          </aside>
-        )}
-        <nav className="appointments-film-nav" aria-label="Các phần trong nhật ký">
-          <a href="#ap-schedule"><span className="appointments-film-index" aria-hidden="true">01</span><span>Cuộc hẹn</span></a>
-          <a href="#ap-preparation"><span className="appointments-film-index" aria-hidden="true">02</span><span>Chuẩn bị</span></a>
-          <a href="#ap-inspiration"><span className="appointments-film-index" aria-hidden="true">03</span><span>Khung hình</span></a>
-        </nav>
+            <p className="appointments-note-date"><time dateTime={dateOf(booking)}>{weekday.format(date)}, {dateLong.format(date)}</time></p>
+            <p>{booking.package.name}</p>
+            {booking.status !== 'cancelled' && <p>Có mặt <strong><Time value={arrival(booking)} /></strong> · Chụp <strong><TimeRange slot={booking.schedule.shoot} /></strong></p>}
+            {countdown && <p className="ap-countdown">Còn {days} ngày nữa đến buổi chụp</p>}
+          </div>
+          {booking.status !== 'cancelled' && <div className="ap-primary" key={booking.id}>
+            {needsDeposit(booking) ? <Deposit {...{ booking, request, retry }} />
+              : album ? <Link className="appointments-button appointments-button-primary" to={customerGalleryPath(booking.id)} viewTransition>
+                {!completed && gallery?.canSelect ? 'Chọn ảnh' : 'Xem album'} <Arrow /></Link>
+              : <a className="appointments-button appointments-button-primary" href="#ap-journal-title">Xem lịch trình <Arrow /></a>}
+          </div>}
+        </aside>}
+        <div className="ap-quick">
+          <a className="appointments-text-link" href="#ap-schedule">Xem lịch hẹn <Arrow /></a>
+          {booking && booking.status !== 'cancelled' && <a className="appointments-text-link" href="#ap-preparation">Sổ chuẩn bị</a>}
+          <a className="appointments-text-link" href="#ap-inspiration">Bảng ghim ảnh</a>
+          <Link className="appointments-text-link ap-mobile-chat" to={chatPath}>Chat với studio</Link>
+        </div>
       </div>
-      <PhotoStudio request={request} bookings={bookings} />
     </section>
   );
 }
 
-export function AppointmentTicket({ booking, request, retry, detail = false }) {
+export function AppointmentTicket({ booking, request, retry, detail = false, gallery }) {
   const date = new Date(shootDate(booking));
   const { payment } = booking;
+  const paid = payment.balanceStatus === 'paid' ? 100 : payment.depositStatus === 'paid' ? 30 : 0;
+  const active = booking.status !== 'cancelled';
   const Title = detail ? 'h2' : 'h3';
   const [printing, setPrinting] = useState(false);
 
@@ -132,7 +166,7 @@ export function AppointmentTicket({ booking, request, retry, detail = false }) {
       </div>
       <div className="appointments-ticket-info">
         <p className="appointments-kicker">Cuộc hẹn của {firstName(booking.customer.name)}</p><Title>{booking.package.name}</Title>
-        <p className="appointments-stamp"><span>{bookingStatusLabel(booking.status)}</span></p>
+        <Stamp booking={booking} />
         <p className="appointments-agreement">{booking.customer.name}</p>
         <dl className="appointments-ticket-times">
           <div><dt>Có mặt</dt><dd><strong><Time value={arrival(booking)} /></strong> · sớm 10 phút</dd></div>
@@ -145,21 +179,26 @@ export function AppointmentTicket({ booking, request, retry, detail = false }) {
         </details>
         <div className="appointments-ticket-actions">
           {!detail && <Link className="appointments-text-link" to={bookingRoute(booking.id)} viewTransition>Chi tiết lịch chụp {booking.id} <Arrow /></Link>}
-          <Link className="appointments-text-link" to={customerGalleryPath(booking.id)} viewTransition>Xem thư viện ảnh <Arrow /></Link>
-          <button className="appointments-text-link" type="button" onClick={print}>In phiếu hẹn</button>
+          {active && paid > 0 && <Link className="appointments-text-link" to={customerGalleryPath(booking.id)} viewTransition>Xem thư viện ảnh <Arrow /></Link>}
+          {active && <button className="appointments-text-link" type="button" onClick={print}>In phiếu hẹn</button>}
         </div>
       </div>
       <div className="appointments-ticket-payment">
-        <p className="appointments-kicker">Cuống thanh toán</p>
+        <p className="appointments-kicker">Thông tin thanh toán</p>
+        <div className="ap-meter">
+          <strong>Đã thanh toán {paid}%</strong>
+          <progress value={paid} max="100" aria-label="Tiến độ thanh toán" />
+          <div><span>Cọc 30%</span><span>100%</span></div>
+        </div>
         <dl className="appointments-prices">
           <div><dt>Tổng giá</dt><dd>{formatMoney(payment.totalAmount)}</dd></div>
-          <div className="appointments-deposit"><dt>Cọc 30%</dt><dd>{formatMoney(payment.depositAmount)}</dd></div>
-          <div><dt>Còn lại</dt><dd>{formatMoney(payment.balanceAmount)}</dd></div>
+          <div className={needsDeposit(booking) ? "appointments-deposit" : undefined}><dt>Cọc 30%</dt><dd>{formatMoney(payment.depositAmount)}</dd></div>
+          <div className={gallery?.canPayBalance ? 'appointments-deposit' : undefined}><dt>{paid === 100 ? 'Đã trả 70%' : 'Còn lại'}</dt><dd>{formatMoney(payment.balanceAmount)}</dd></div>
         </dl>
-        <p className="appointments-balance-note">{payment.balanceStatus === 'paid' ? 'Đã thanh toán khoản còn lại.' : 'Khoản còn lại thanh toán sau buổi chụp.'}</p>
-        {payment.depositStatus === 'paid' && <p>Đã thanh toán cọc.</p>}
-        {booking.status === 'pending_deposit' && payment.depositStatus === 'pending' &&
-          <PaymentStart request={request} bookingId={booking.id} kind="deposit" amount={payment.depositAmount} onRecheck={retry} />}
+        {active && paid !== 100 && <p className="appointments-balance-note">Thanh toán khoản còn lại sau khi chọn ảnh.</p>}
+        {needsDeposit(booking) && <Deposit {...{ booking, request, retry }} />}
+        {active && gallery?.canPayBalance && <Link className="appointments-button appointments-button-primary"
+          to={customerGalleryPath(booking.id)}>Thanh toán {formatMoney(payment.balanceAmount)} trong thư viện</Link>}
       </div>
       {printing && createPortal(
         <section className="appointments-page appointments-page--react appointments-receipt" aria-label="Phiếu hẹn">
@@ -180,102 +219,39 @@ export function AppointmentTicket({ booking, request, retry, detail = false }) {
   );
 }
 
-function Notebook({ name, booking }) {
-  const [page, setPage] = useState(1);
-  const [flipping, setFlipping] = useState(false);
-  const leaf = useRef(null);
-  const flip = useRef(null);
-  const [checked, setChecked] = useState([false, false, false]);
-  const next = useRef(null);
-  const studioTitle = useRef(null);
-  const tasks = ['Kiểm tra lại các mốc giờ trong lịch hẹn.', 'Chuẩn bị trang phục đã thống nhất.',
-    booking ? `Lên kế hoạch đến trước 10 phút, lúc ${formatTime(arrival(booking))}.` : 'Lên kế hoạch đến trước giờ hẹn 10 phút.'];
-  const count = checked.filter(Boolean).length;
-  // Like a real notebook bound on the left: page 1 is the leaf that turns over the binding.
-  // Forward, it lifts off and turns away to show page 2 under it; back, it turns down over page 2.
-  function turn(target) {
-    if (flip.current || target === page) return;
-    const focus = () => requestAnimationFrame(() => (target === 2 ? studioTitle : next).current?.focus());
-    const element = leaf.current;
-    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (still || typeof element?.animate !== 'function') { setPage(target); focus(); return; }
-    const open = { transform: 'perspective(1400px) rotateY(0deg)', filter: 'brightness(1)', boxShadow: '0 0 0 transparent' };
-    const lifted = { transform: 'perspective(1400px) rotateY(-55deg)', filter: 'brightness(.93)', boxShadow: '18px 8px 28px rgb(38 43 40 / 28%)', offset: 0.55 };
-    const away = { transform: 'perspective(1400px) rotateY(-92deg)', filter: 'brightness(.82)', boxShadow: '4px 4px 10px rgb(38 43 40 / 12%)', opacity: 0 };
-    const frames = target === 2 ? [open, lifted, away] : [away, { ...lifted, offset: 0.45 }, open];
-    setFlipping(true);
-    if (target === 1) setPage(1);
-    flip.current = element.animate(frames, { duration: 560, easing: 'cubic-bezier(.45, .05, .25, 1)' });
-    flip.current.finished.catch(() => {}).then(() => {
-      flip.current = null;
-      setFlipping(false);
-      if (target === 2) setPage(2);
-      focus();
-    });
-  }
-
-  return (
-    <aside className="appointments-preparation" id="ap-preparation">
-      <details className="appointments-notebook" open data-ap-page={page} data-ap-flipping={flipping || undefined}>
-        <summary className="appointments-notebook-cover"><span>Sổ chuẩn bị của {name}</span><span aria-hidden="true">{booking && shortDate(shootDate(booking))}</span></summary>
-        <div className="appointments-notebook-pages">
-          <div className="appointments-notebook-page" data-ap-notebook-page="1" inert={page !== 1} ref={leaf}>
-            <p className="appointments-kicker">01 / Một chút chuẩn bị</p><h2>Mang theo tâm trạng thật vui.</h2>
-            <p>Góc chuẩn bị dành cho một buổi chụp nhẹ nhàng.</p>
-            <div className="appointments-progress"><p><strong>{count}</strong>/{tasks.length} việc đã sẵn sàng</p>
-              <progress value={count} max={tasks.length} aria-label="Tiến độ chuẩn bị" /></div>
-            <fieldset className="appointments-checklist">
-              <legend className="appointments-sr-only">Ba việc cần chuẩn bị</legend>
-              {tasks.map((task, index) => (
-                <label key={index}><input type="checkbox" checked={checked[index]} onChange={event => {
-                  const value = event.target.checked;
-                  setChecked(previous => previous.map((item, position) => position === index ? value : item));
-                }} /><span>{task}</span></label>
-              ))}
-            </fieldset>
-            <button type="button" className="appointments-text-link appointments-notebook-next" ref={next} onClick={() => turn(2)}>Thông tin studio <Arrow /></button>
-          </div>
-          <div className="appointments-notebook-page" data-ap-notebook-page="2" inert={page !== 2}>
-            <p className="appointments-kicker">02 / Nơi mình gặp nhau</p><h2 tabIndex={-1} ref={studioTitle}>Thông tin studio</h2>
-            <p><strong>GradStudio{booking?.resourceLabels.room && ` · ${booking.resourceLabels.room}`}</strong></p>
-            {booking && <p>{booking.resourceLabels.photographer && `Chụp với ${booking.resourceLabels.photographer} · `}<TimeRange slot={booking.schedule.shoot} /></p>}
-            <button type="button" className="appointments-text-link appointments-notebook-back" onClick={() => turn(1)}><Arrow /> Về trang chuẩn bị</button>
-          </div>
-        </div>
-      </details>
-    </aside>
-  );
+export function DetailJournal({ booking, name }) {
+  const { user } = useAuth();
+  const book = useBook(user.id, booking.id);
+  const catalogue = useResource(getCatalogue);
+  return <AppointmentJournal {...{ booking, name, book, catalogue }} detail />;
 }
 
-export function AppointmentJournal({ booking, name }) {
-  const steps = booking ? [
+function AppointmentJournal({ booking, name, book, catalogue, detail }) {
+  const steps = [
     { label: 'Đến và chuẩn bị', time: <Time value={arrival(booking)} />, note: 'Có mặt sớm 10 phút trước mốc đầu tiên.' },
     ...crew(booking).map(({ label, name, slot, room }) => ({
       label: name ? `${label} với ${name}` : label,
       time: <TimeRange slot={slot} />, note: room,
     })),
-  ] : [];
+  ];
   return (
     <div className="appointments-notebook-grid">
       <section className="appointments-journal" aria-labelledby="ap-journal-title">
-        <p className="appointments-kicker">02 / Nhật ký buổi chụp</p><h2 id="ap-journal-title">Từng khoảnh khắc, thật thong thả.</h2>
-        {booking ? <>
-          <p className="appointments-journal-date">{dateLong.format(new Date(shootDate(booking)))} · {booking.id}</p>
-          <ol className="appointments-journal-list">
-            {steps.map(({ label, time, note }, index) => (
-              <li key={label}><span className="appointments-step" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                <div><p className="appointments-journal-time">{time}</p><h3>{label}</h3>{note && <p>{note}</p>}</div></li>
-            ))}
-          </ol>
-        </> : <p>Chưa có cuộc hẹn để ghi vào nhật ký.</p>}
+        <p className="appointments-kicker">02 / Nhật ký buổi chụp</p><h2 id="ap-journal-title" tabIndex={-1}>Lịch trình buổi chụp</h2>
+        <p className="appointments-journal-date">{dateLong.format(new Date(shootDate(booking)))} · {booking.id}</p>
+        <ol className="appointments-journal-list">
+          {steps.map(({ label, time, note }, index) => (
+            <li key={label}><span className="appointments-step" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div><p className="appointments-journal-time">{time}</p><h3>{label}</h3>{note && <p>{note}</p>}</div></li>
+          ))}
+        </ol>
       </section>
-      <Notebook name={name} booking={booking} />
+      <Notebook key={booking.id} {...{ name, booking, book, catalogue, detail }} />
     </div>
   );
 }
 
-function InspirationBoard({ resource }) {
-  const [unpinned, setUnpinned] = useState(() => new Set());
+function InspirationBoard({ resource, book, booking }) {
   const [view, setView] = useState(null);
   const dialog = useRef(null);
   const opener = useRef(null);
@@ -283,7 +259,7 @@ function InspirationBoard({ resource }) {
     <section className="appointments-inspiration" id="ap-inspiration" aria-labelledby="ap-inspiration-title">
       <div className="appointments-section-heading">
         <div><p className="appointments-kicker">03 / Vài khung hình gợi ý</p><h2 id="ap-inspiration-title">Giữ lại một chút thanh xuân.</h2></div>
-        <p className="appointments-section-note">Ảnh tham khảo phong cách.</p>
+        <p className="appointments-section-note">{booking ? 'Ghim ảnh vào sổ ' + booking.id : 'Chọn một lịch để ghim ảnh vào sổ.'}</p>
       </div>
       <ResourceState resource={resource}>{data => {
         const photos = stylePhotos(data);
@@ -293,12 +269,8 @@ function InspirationBoard({ resource }) {
         <div className="appointments-gallery">
           {photos.map((photo, index) => (
             <figure className="appointments-polaroid" key={photo.id}>
-              <button type="button" className="appointments-photo-pin" aria-label={`Ghim ảnh ${photo.title}`} aria-pressed={!unpinned.has(photo.id)}
-                onClick={() => setUnpinned(previous => {
-                  const next = new Set(previous);
-                  if (!next.delete(photo.id)) next.add(photo.id);
-                  return next;
-                })} />
+              {booking && <button type="button" className="appointments-photo-pin" aria-label={`Ghim ảnh ${photo.title}`} aria-pressed={book.pins.includes(photo.id)}
+                onClick={() => book.toggle('pins', photo.id)} />}
               <a href={photo.src} aria-label={`Mở ảnh tham khảo ${photo.title}`} aria-haspopup="dialog" aria-controls="ap-image-dialog" onClick={event => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
@@ -347,81 +319,101 @@ function AppointmentFAQ({ booking }) {
   );
 }
 
-function Schedule({ bookings, initialDate, request, retry, name }) {
-  const [chosen, setChosen] = useState(null);
-  const [filter, setFilter] = useState('all');
-  const date = chosen ?? initialDate;
-  const options = bookings.some(item => item.status === 'cancelled') ? filters : filters.slice(0, -1);
-  const matching = bookings.filter(item => filter === 'all' || item.status === filter);
-  const onDay = matching.filter(item => dateOf(item) === date);
-  // An empty day keeps the nearest booked day on screen instead of wiping the list.
-  const nearest = onDay.length || !matching.length ? null
-    : matching.map(dateOf).sort((a, b) => Math.abs(Date.parse(a) - Date.parse(date)) - Math.abs(Date.parse(b) - Date.parse(date)))[0];
-  const visible = nearest ? matching.filter(item => dateOf(item) === nearest) : onDay;
-
-  return (
-    <>
-      <fieldset className="appointments-collection" data-ap-enhanced="true">
-        <legend className="appointments-sr-only">Lọc lịch chụp theo trạng thái và ngày</legend>
-        {options.map(([status, label]) => (
-          <Fragment key={status}>
-            <input className="appointments-filter-input" type="radio" name="appointment-filter" id={`ap-filter-${status}`}
-              checked={filter === status} onChange={() => setFilter(status)} />
-            <label className="appointments-filter" htmlFor={`ap-filter-${status}`}>
-              {label} <span>{status === 'all' ? bookings.length : bookings.filter(item => item.status === status).length}</span>
-            </label>
-          </Fragment>
-        ))}
-        <DateFilm date={date} bookings={bookings} onDate={setChosen} />
-        <div className="appointments-result">
-          {nearest && (
-            <p className="appointments-nearest" role="status">
-              <span>Không có lịch ngày {formatDay(date)}. Đang hiện lịch gần nhất, ngày {formatDay(nearest)}.</span>
-              <button type="button" className="appointments-button appointments-button-secondary" onClick={() => setChosen(nearest)}>
-                Đến ngày {formatDay(nearest)}
-              </button>
-            </p>
-          )}
-          {visible.length ? visible.map(booking => <AppointmentTicket key={booking.id} booking={booking} request={request} retry={retry} />)
-            : <div className="appointments-empty">
-              <h3>Chưa có lịch chụp nào ở mục này.</h3>
-              <button type="button" className="appointments-button appointments-button-secondary" onClick={() => {
-                setChosen(initialDate);
-                setFilter('all');
-              }}>Xem lại ngày có lịch</button>
-            </div>}
-        </div>
-      </fieldset>
-      <AppointmentJournal name={name} booking={visible[0]} />
-    </>
-  );
+function useToday() {
+  const [today, setToday] = useState(() => dateKey(Date.now()));
+  useEffect(() => {
+    const update = () => setToday(dateKey(Date.now()));
+    const timer = setInterval(update, 60000);
+    window.addEventListener('focus', update);
+    return () => { clearInterval(timer); window.removeEventListener('focus', update); };
+  }, []);
+  return today;
 }
 
 export function AppointmentNotebookPage({ resource, request }) {
   const { user } = useAuth();
   const catalogue = useResource(getCatalogue);
+  const today = useToday();
   const name = firstName(user.name);
   const bookings = recentBookings(resource.data ?? []);
-  const featured = bookings[0];
+  const [params, setParams] = useSearchParams();
+  const day = params.get('day');
+  const chosen = /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day)) && dateKey(day) === day ? day : null;
+  const selectedId = params.get('booking');
+  const options = bookings.some(item => item.status === 'cancelled') ? filters : filters.slice(0, -1);
+  const filter = options.find(([value]) => value === params.get('status'))?.[0] ?? 'all';
+  const matching = bookings.filter(item => filter === 'all' || item.status === filter);
+  const active = bookings.filter(item => ['booked', 'pending_deposit'].includes(item.status));
+  const next = active.filter(item => dateOf(item) >= today).sort((a, b) => Date.parse(shootDate(a)) - Date.parse(shootDate(b)))[0];
+  const initial = bookings.find(item => item.id === selectedId) ?? next ?? active.find(needsDeposit) ?? bookings[0];
+  const date = chosen ?? (initial ? dateOf(initial) : today);
+  const onDay = matching.filter(item => dateOf(item) === date);
+  const booking = onDay.find(item => item.id === (selectedId ?? initial?.id)) ?? onDay[0];
+  const current = booking?.status === 'cancelled' ? null : booking;
+  const nearest = !booking && matching.map(dateOf).sort((a, b) =>
+    Math.abs(Date.parse(a) - Date.parse(date)) - Math.abs(Date.parse(b) - Date.parse(date)))[0];
+  const book = useBook(user.id, current?.id);
+  const source = current?.payment.depositStatus === 'paid' ? current
+    : bookings.find(item => item.status !== 'cancelled' && item.payment.depositStatus === 'paid');
+  const photos = useGallery(request, source ? galleryApiPath(source.id) : null);
+  const gallery = source && current?.id === source.id ? photos.data : null;
+  const retry = resource.retry;
+
+  function choose(day, id, status = filter) {
+    const query = new URLSearchParams({ day });
+    if (id) query.set('booking', id);
+    if (status !== 'all') query.set('status', status);
+    setParams(query, { replace: true, preventScrollReset: true });
+  }
   return (
     <div className="appointments-page appointments-page--react">
-      <div className="appointments-shell">
-        <JournalHero name={name} booking={featured} request={request} bookings={bookings} />
+      <div className="appointments-shell ap-layout">
+        <JournalHero {...{ booking, onDay, choose, name, today, gallery, request, retry }} />
+        <PhotoStudio userId={user.id} sourceId={source?.id} resource={photos} />
         <section className="appointments-schedule" id="ap-schedule" aria-labelledby="ap-schedule-title" tabIndex={-1}>
           <div className="appointments-section-heading">
-            <div><p className="appointments-kicker">01 / Cuộc hẹn</p><h2 id="ap-schedule-title">Đã hẹn một buổi chiều.</h2></div>
-            <div className="appointments-section-note">
-              {featured && <p>{monthYear.format(new Date(shootDate(featured)))}</p>}
-              <Link className="appointments-text-link" to={remindersRoute}>Nhắc lịch <Arrow /></Link>
-            </div>
+            <div><p className="appointments-kicker">01 / Cuộc hẹn</p><h2 id="ap-schedule-title">Những cuộc hẹn của {name}</h2></div>
+            <Link className="appointments-text-link" to={remindersRoute}>Nhắc lịch <Arrow /></Link>
           </div>
           <ReadState resource={resource} label="lịch chụp" empty="Bạn chưa có lịch chụp." skeleton={<Skeleton count={2} />}>
-            {() => <Schedule bookings={bookings} initialDate={dateOf(featured)} name={name} request={request} retry={resource.retry} />}
+            {() => <fieldset className="appointments-collection" data-ap-enhanced="true">
+              <legend className="appointments-sr-only">Lọc lịch chụp theo trạng thái và ngày</legend>
+              {options.map(([status, label]) => (
+                <Fragment key={status}>
+                  <input className="appointments-filter-input" type="radio" name="appointment-filter" id={'ap-filter-' + status}
+                    checked={filter === status} onChange={() => choose(date, booking?.id, status)} />
+                  <label className="appointments-filter" htmlFor={'ap-filter-' + status}>
+                    {label} <span>{status === 'all' ? bookings.length : bookings.filter(item => item.status === status).length}</span>
+                  </label>
+                </Fragment>
+              ))}
+              <DateFilm date={date} today={today} bookings={matching} onDate={choose} />
+              <div className="appointments-result">
+                {onDay.length > 1 && <div className="ap-switch" role="group" aria-label="Chọn phiếu hẹn">
+                  {onDay.map(item => <button type="button" key={item.id} aria-pressed={booking.id === item.id}
+                    onClick={() => choose(date, item.id)}>
+                    <strong>{item.id}</strong> · <TimeRange slot={item.schedule.shoot} /> · {bookingStatusLabel(item.status)}
+                  </button>)}
+                </div>}
+                {booking ? <AppointmentTicket key={booking.id} {...{ booking, request, retry, gallery }} /> : <>
+                  <div className="appointments-empty" role="status">
+                    <h3>{name} chưa có lịch chụp {filter !== 'all' && 'khớp bộ lọc '}vào ngày này.</h3>
+                    {filter !== 'all' && <button type="button" className="appointments-text-link" onClick={() => choose(date, null, 'all')}>Bỏ lọc trạng thái</button>}
+                  </div>
+                  {nearest && <aside className="appointments-nearest" aria-label="Gợi ý ngày khác">
+                    <strong>Gợi ý · Ngày có lịch gần nhất</strong>
+                    <button type="button" className="appointments-button appointments-button-secondary" onClick={() => choose(nearest)}>
+                      Xem ngày {formatDay(nearest)}
+                    </button>
+                  </aside>}
+                </>}
+              </div>
+            </fieldset>}
           </ReadState>
-          {resource.status !== 'ready' || !bookings.length ? <AppointmentJournal name={name} /> : null}
+          {current && <AppointmentJournal name={name} booking={current} book={book} catalogue={catalogue} />}
         </section>
-        <InspirationBoard resource={catalogue} />
-        <AppointmentFAQ booking={featured} />
+        <InspirationBoard resource={catalogue} book={book} booking={current} />
+        <AppointmentFAQ booking={current} />
       </div>
     </div>
   );

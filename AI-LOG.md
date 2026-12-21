@@ -1760,3 +1760,21 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Nguyên nhân: lật về trang 1 xoay quanh mép phải (gốc xoay 350 px) dù gáy ở bên trái; trang cũ biến mất ngay còn trang mới mờ rồi xoay vào; hiệu ứng trong `css/my-appointments.css` bị hiệu ứng `notebook-turn` trong `client/src/styles/motion.css` (file chung) đè. Bỏ thuộc tính `data-ap-turning` nên cả hai hiệu ứng CSS cũ không còn chạy; không sửa file của Vinh (quy tắc `notebook-turn` trong `motion.css` giờ không còn dùng, báo Vinh khi tích hợp).
 - **Rejected:** Không cài Java và tải `vnu.jar` khi Tân chưa trả lời.
 - **Checks:** Build client đạt, `npm test` client 10/10. Trên trình duyệt: lật tới góc -15° → -61° → -85° → -91° rồi trang 2, focus vào "Thông tin studio"; lật về trang 1 phẳng lại, focus vào nút "Thông tin studio"; 360 px không tràn ngang. Pane ẩn nên nhịp khung hình chậm hơn thực tế. NOT RUN: W3C, giả lập giảm chuyển động, điện thoại thật.
+
+### 22/12/2026 · PA#4 · T52 · Trần Lê Xuân Tân 24120136 · M03 · Refs #35
+
+- **Tool** — Codex, Vite, Node, mock, Playwright và Edge headless. Mốc đầu `01faaec`.
+- **Asked** — Nâng cấp phần đầu trang, Góc studio, vé và thanh toán, cuộn phim, sổ cá nhân, mobile và câu chữ cho trang lịch chụp.
+- **Kept** — Bố cục nhật ký ảnh, vé, cuộn phim kéo được, mô phỏng vật lý, lật quanh gáy trái, preview, xác nhận trước khi sang cổng thử. Giữ thay đổi dist có sẵn.
+- **Changed** — Đồng bộ phiếu theo URL, chặn thao tác nhầm ngày, đếm ngày Việt Nam, đọc quyền từ gallery, thêm bốn trang sổ và lưu theo tài khoản/phiếu. Góc studio có hướng dẫn, rửa ảnh, ghi lời nhắn, lưu bố cục và mở rộng. Sửa trường hợp chỉ có một ảnh, chồng logo ở 768 px và bỏ qua hiệu ứng sau cuộn nhanh. Sửa quy tắc mobile trong CSS tính năng.
+- **Rejected** — Không ghi cứng ba ngày hay tự gán địa chỉ studio. Khách có thể nhập địa chỉ vào sổ để mở Maps. Không thay hợp đồng API, seed, server hoặc lưu file ảnh vào localStorage.
+- **Checks** — Build, 10/10 test chung, Edge ở 360/768/1024/1280, đổi lịch, sổ, gallery, hiệu ứng, kéo/thả và F5. [Biên bản T52](checks/pa4/tan/t52-journal/report.md) phân biệt mock, fixture và các phần NOT RUN gồm backend PA04, VNPay, zoom 200%, điện thoại thật, W3C.
+
+### 22/12/2026 · PA#4 · T53 · Trần Lê Xuân Tân 24120136 · M03 · Refs #35
+
+- **Tool** — Codex, Git.
+- **Asked** — Tân yêu cầu commit các thay đổi vừa hoàn tất.
+- **Kept** — Source, ảnh kiểm thử và hồ sơ T52 trên nhánh hiện tại.
+- **Changed** — Cập nhật nhật ký và bàn giao cho commit cục bộ.
+- **Rejected** — Để riêng thay đổi có sẵn ở `client/dist`. Không push.
+- **Checks** — Đã đọc trạng thái và diff từ mốc `01faaec`. Trước T53 không có file staged.

@@ -3496,3 +3496,122 @@ bạn chạy bằng máy ảo giúp tôi đc ko
 ~~~~text
 cái cuốn số ghi chú gì lật siêu kì
 ~~~~
+
+#### 2026-12-22 01:15 (giờ Việt Nam, lúc bắt đầu xử lý) · PA#4 · Trần Lê Xuân Tân · 24120136 · M03 · Prompt T52
+
+~~~~text
+## 1. Cải thiện phần đầu trang
+
+Hiện tại phần tiêu đề và góc studio chiếm khá nhiều diện tích, khiến khách phải cuộn xuống mới thấy thông tin thanh toán.
+
+- Giảm kích thước tiêu đề khoảng 15–20%.
+- Đưa trạng thái đặt lịch lên phiếu hẹn đầu trang.
+- Thêm đếm ngược **Còn 3 ngày nữa đến buổi chụp** khi đã xác nhận lịch.
+- Thêm nút hành động chính ngay bên dưới ngày hẹn.
+- Cá nhân hóa lời chào theo trạng thái booking.
+
+| Trạng thái       | Nội dung gợi ý                          | Nút chính         |
+| ---------------- | --------------------------------------- | ----------------- |
+| Chờ cọc          | Linh còn một bước để xác nhận lịch chụp | Đặt cọc 540.000 ₫ |
+| Đã đặt lịch      | Hẹn gặp Linh sau 3 ngày nữa             | Xem lịch trình    |
+| Có ảnh xem trước | Những khung hình của Linh đã sẵn sàng   | Chọn ảnh          |
+| Hoàn thành       | Cùng nhìn lại ngày tốt nghiệp của Linh  | Xem album         |
+
+## 2. Nâng cấp Góc studio ⭐
+
+Đây là phần mình muốn đầu tư nhất vì có thể trở thành điểm đặc trưng của website.
+
+
+
+Hiện tại khi chưa bấm máy ảnh, khay ảnh khá trống và người dùng khó biết có thể tương tác.
+
+| Đề xuất              | Cách thực hiện                                                        |
+| -------------------- | --------------------------------------------------------------------- |
+| Hướng dẫn tương tác  | Thêm chữ viết tay “Bấm vào máy ảnh để khám phá nhé” cùng mũi tên cong |
+| Hiệu ứng chụp ảnh    | Máy ảnh nhún nhẹ, đèn flash lóe và ảnh từ từ chạy ra                  |
+| Rửa ảnh Polaroid     | Ảnh mới xuất hiện màu trắng rồi dần hiện rõ trong 1–2 giây            |
+| Lưu bố cục           | Tải lại trang vẫn giữ nguyên vị trí ảnh và ảnh đang treo              |
+| Mặt sau ảnh          | Cho khách viết lời nhắn hoặc ghi lại kỷ niệm                          |
+| Phân biệt nguồn ảnh  | Ghi rõ ảnh minh họa hoặc ảnh từ buổi chụp của khách                   |
+| Chế độ toàn màn hình | Mở rộng góc studio để tự do sắp xếp ảnh                               |
+
+Code hiện tại đã có kéo thả, lật ảnh, hiệu ứng đung đưa và sử dụng ảnh preview của khách khi có dữ liệu. Có thể phát triển tiếp trên nền đó.
+
+## 3. Cải tiến phiếu hẹn và thanh toán
+
+Phiếu hẹn dạng vé hiện tại khá hợp với concept. Mình đề xuất thêm một số chi tiết.
+
+- **Đã đặt lịch** dùng con dấu xanh rêu hơi nghiêng, giống dấu xác nhận trên vé giấy.
+- **Chờ cọc** dùng màu hổ phách để phân biệt với trạng thái lỗi.
+- **Đã hủy** dùng chữ đỏ trầm và nền giấy nhạt.
+- Thêm thanh tiến độ thanh toán 30% – 100%.
+- Làm nổi bật số tiền cần thanh toán ngay.
+- Thu gọn những phiếu hẹn khác khi có nhiều lịch cùng ngày.
+- Chỉ hiển thị các hành động phù hợp với từng trạng thái.
+
+Đặc biệt, khi có hai lịch cùng ngày như GS-1024 và GS-1030, nên cho phép chọn phiếu đang xem để lịch trình và sổ chuẩn bị bên dưới cập nhật theo đúng phiếu đó.
+
+## 4. Nâng cấp cuộn phim chọn ngày
+
+Giữ nguyên thiết kế cuộn phim nhưng bổ sung thêm:
+
+- Nút **Hôm nay**.
+- Nút chuyển nhanh đến **Ngày có lịch tiếp theo**.
+- Bấm vào tên tháng để mở lịch tháng.
+- Chấm màu kèm chú thích trạng thái dưới ngày có lịch.
+- Hiển thị số cuộc hẹn nếu một ngày có nhiều lịch.
+
+Có một điểm cần sửa trong code hiện tại. Khi chọn ngày không có lịch, trang vẫn hiển thị phiếu của ngày gần nhất dù đã có thông báo giải thích. Mình sẽ tách phiếu gợi ý đó thành một khu vực riêng để khách tránh thanh toán nhầm lịch.
+
+## 5. Biến sổ chuẩn bị thành sổ tay cá nhân
+
+Hiện tại checklist có ba mục và trạng thái được giữ trong React state nên tải lại trang sẽ mất.
+
+
+
+Mình đề xuất phát triển thành cuốn sổ gồm bốn trang.
+
+| Trang           | Nội dung                                   |
+| --------------- | ------------------------------------------ |
+| 01 — Chuẩn bị   | Checklist trang phục, phụ kiện, giấy tờ    |
+| 02 — Studio     | Địa chỉ, phòng chụp, chỉ đường Google Maps |
+| 03 — Phong cách | Những ảnh tham khảo khách đã ghim          |
+| 04 — Ghi chú    | Lời nhắc cá nhân, yêu cầu đặc biệt         |
+
+Thêm hiệu ứng lật trang có bóng giấy, lưu trạng thái riêng theo từng booking và hỗ trợ người dùng đã bật chế độ giảm chuyển động.
+
+## 6. Tinh chỉnh giao diện mobile
+
+Ở ảnh kiểm thử 360px, thanh điều hướng xuống nhiều dòng và Góc studio chiếm khá nhiều chiều cao.
+
+
+
+Mình sẽ sắp xếp lại thứ tự hiển thị trên điện thoại.
+
+1. Header gọn với logo và avatar.
+2. Lời chào và phiếu hẹn gần nhất.
+3. Nút thanh toán hoặc xem lịch trình.
+4. Cuộn phim và danh sách lịch.
+5. Sổ chuẩn bị.
+6. Góc studio có thể mở rộng.
+7. Bảng ghim ảnh và FAQ.
+
+## 7. Sửa một số câu chữ
+
+| Hiện tại                          | Đề xuất                              |
+| --------------------------------- | ------------------------------------ |
+| Đã hẹn một buổi chiều.            | Những cuộc hẹn của Linh              |
+| Cuống thanh toán                  | Thông tin thanh toán                 |
+| Lật đến cuộc hẹn của Linh         | Xem lịch hẹn                         |
+| Từng khoảnh khắc, thật thong thả. | Lịch trình buổi chụp                 |
+| 0/9 ảnh · 0/3 treo                | 0/9 ảnh · Đã treo 0/3                |
+| Chưa có lịch chụp nào ở mục này.  | Linh chưa có lịch chụp vào ngày này. |
+
+Đặc biệt câu **“Đã hẹn một buổi chiều”** đang được viết cố định, trong khi dữ liệu mẫu có cả lịch chụp lúc 8 giờ sáng.
+~~~~
+
+#### 2026-12-22 01:45 (giờ Việt Nam, lúc bắt đầu xử lý) · PA#4 · Trần Lê Xuân Tân · 24120136 · M03 · Prompt T53
+
+~~~~text
+acceptcommit giúp tôi
+~~~~

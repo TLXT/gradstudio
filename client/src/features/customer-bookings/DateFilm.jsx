@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef } from 'react';
-import { formatDay } from './g7-data.js';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { bookingStatusLabel, formatDay } from './g7-data.js';
 
 const weekdays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 const dayNumber = new Intl.DateTimeFormat('vi-VN', { timeZone: 'UTC', day: 'numeric' });
@@ -25,16 +25,68 @@ export function dateKey(value) {
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-export function DateFilm({ date, bookings, onDate }) {
+const keyOf = day => day.toISOString().slice(0, 10);
+
+function Markers({ statuses }) {
+  if (!statuses?.length) return null;
+  return <span className="ap-marks" aria-hidden="true">
+    {Array.from(new Set(statuses), status => <i key={status} data-status={status} />)}
+    {statuses.length > 1 && <b>{statuses.length}</b>}
+  </span>;
+}
+
+function MonthPicker({ date, onDate, byDay, label }) {
+  const dialog = useRef(null);
+  const [month, setMonth] = useState(date.slice(0, 7));
+  const start = new Date(month + '-01');
+  const offset = (start.getUTCDay() + 6) % 7;
+  const count = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0)).getUTCDate();
+  function browse(step) {
+    start.setUTCMonth(start.getUTCMonth() + step);
+    setMonth(keyOf(start).slice(0, 7));
+  }
+  return <>
+    <button className="appointments-text-link" type="button" aria-haspopup="dialog" onClick={() => {
+      setMonth(date.slice(0, 7));
+      dialog.current.showModal();
+    }}><strong>Tháng {Number(date.slice(5, 7))} / {date.slice(0, 4)} ﹀</strong></button>
+    <dialog ref={dialog} className="appointments-dialog ap-month" aria-labelledby="ap-month-title">
+      <div className="appointments-film-controls">
+        <button type="button" aria-label="Tháng trước" onClick={() => browse(-1)}>←</button>
+        <h3 id="ap-month-title" aria-live="polite">Tháng {start.getUTCMonth() + 1} / {start.getUTCFullYear()}</h3>
+        <button type="button" aria-label="Tháng sau" onClick={() => browse(1)}>→</button>
+      </div>
+      <div className="ap-month-grid">
+        {weekdays.map(day => <span key={day}>{day}</span>)}
+        {Array.from({ length: count }, (_, index) => {
+          const day = moveDay(start, index), key = keyOf(day);
+          return <button type="button" key={key} aria-label={label(day)} aria-pressed={key === date}
+            style={index ? undefined : { gridColumnStart: offset + 1 }} onClick={() => {
+              dialog.current.close();
+              onDate(key);
+            }}>{index + 1}<Markers statuses={byDay.get(key)} /></button>;
+        })}
+      </div>
+      <button type="button" className="appointments-text-link" onClick={() => dialog.current.close()}>Đóng lịch</button>
+    </dialog>
+  </>;
+}
+
+export function DateFilm({ date, today, bookings, onDate }) {
   const selected = new Date(date);
   const weekday = (selected.getUTCDay() + 6) % 7;
   const days = Array.from({ length: VISIBLE + 2 * BUFFER }, (_, i) => moveDay(selected, i - CENTER - BUFFER));
-  const bookingDays = new Set(bookings.map(booking => dateKey(booking.schedule.shoot.startsAt)));
+  const byDay = Map.groupBy(bookings, item => dateKey(item.schedule.shoot.startsAt));
+  for (const [day, items] of byDay) byDay.set(day, items.map(item => item.status));
+  const next = [...byDay.keys()].sort().find(day => day > date);
+  const label = day => {
+    const statuses = byDay.get(keyOf(day));
+    return dayLabel.format(day) + (statuses ? ', ' + statuses.length + ' lịch, ' + statuses.map(bookingStatusLabel).join(', ') : '');
+  };
   const drag = useRef(null);
   const skipClick = useRef(false);
   const viewport = useRef(null);
   const film = useRef({ travel: 0, pending: null, wheel: 0 });
-  const keyOf = day => day.toISOString().slice(0, 10);
 
   const cellWidth = () => (viewport.current?.querySelector('.appointments-film-window')?.clientWidth ?? 0) / VISIBLE;
   const setOffset = (offset, travel = film.current.travel) => {
@@ -144,7 +196,12 @@ export function DateFilm({ date, bookings, onDate }) {
   return (
     <div className="appointments-dates">
       <div className="appointments-film-header">
-        <p><strong>Cuộn phim tháng {selected.getUTCMonth() + 1}</strong><span role="status">Ngày {formatDay(date)}</span></p>
+        <MonthPicker {...{ date, onDate, byDay, label }} />
+        <span role="status">Ngày {formatDay(date)}</span>
+        <div className="ap-quick">
+          <button type="button" className="appointments-text-link" onClick={() => onDate(today)}>Hôm nay</button>
+          <button type="button" className="appointments-text-link" disabled={!next} onClick={() => onDate(next)}>Ngày có lịch tiếp theo</button>
+        </div>
         <div className="appointments-film-controls">
           <button type="button" aria-label="Lùi một ngày" onClick={() => shift(-1)}>←</button>
           <button type="button" aria-label="Tiến một ngày" onClick={() => shift(1)}>→</button>
@@ -162,21 +219,24 @@ export function DateFilm({ date, bookings, onDate }) {
             }}>
             {days.map((day, position) => {
               const key = keyOf(day);
-              const hasBooking = bookingDays.has(key);
               const steps = position - CENTER - BUFFER;
               const shown = Math.abs(steps) <= CENTER;
               return (
                 <button type="button" key={key} aria-pressed={key === date} tabIndex={shown ? 0 : -1}
                   aria-hidden={shown ? undefined : 'true'}
-                  aria-label={`${dayLabel.format(day)}${hasBooking ? ', có lịch chụp' : ''}`}
+                  aria-label={label(day)}
                   onKeyDown={onKey} onClick={() => shift(steps)}>
                   <span>{weekdays[(day.getUTCDay() + 6) % 7]}</span><span>{dayNumber.format(day)}</span>
-                  {hasBooking && <span className="appointments-day-dot" aria-hidden="true" />}
+                  <Markers statuses={byDay.get(key)} />
                 </button>
               );
             })}
           </div>
         </div>
+      </div>
+      <div className="ap-legend">
+        {Array.from(new Set(bookings.map(item => item.status)), status =>
+          <span key={status}><Markers statuses={[status]} />{bookingStatusLabel(status)}</span>)}
       </div>
     </div>
   );

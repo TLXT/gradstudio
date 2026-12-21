@@ -1,5 +1,5 @@
 // Studio physics and camera sequence ported from js/my-appointments.js (PA2).
-export function mountStudio(root, frames) {
+export function mountStudio(root, frames, storageKey) {
   const get = id => root.querySelector('#' + id);
   const stage = get('ap-studio-stage');
   const listeners = new AbortController();
@@ -14,10 +14,12 @@ export function mountStudio(root, frames) {
   let paintedSag = 0;
   const camera = get('ap-studio-camera'), counter = get('ap-studio-count'), basket = get('ap-studio-basket');
   const status = get('ap-studio-status');
+  const editor = get('ap-photo-editor'), note = editor.querySelector('textarea');
+  let editing = null, restored = false, saveTimer;
   const media = typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   const blank = () => ({ created: false, placement: 'inactive', slot: null, x: 0, y: 0,
-    angle: 0, vx: 0, vy: 0, spin: 0, face: 'front', tone: 'original', serial: 0, source: 0, swing: 0, swingV: 0 });
+    angle: 0, vx: 0, vy: 0, spin: 0, face: 'front', tone: 'original', serial: 0, source: 0, swing: 0, swingV: 0, note: '' });
   const photos = cards.map(blank), memories = [-1, -1, -1];
   const paintedPhotos = cards.map(() => ({})), paintedClips = clips.map(() => ({}));
   const names = frames.map(photo => photo.title);
@@ -32,7 +34,7 @@ export function mountStudio(root, frames) {
   const STEP = 1 / 120;
   let simTime = 0, tiltTimer = null, lastScroll = { y: window.scrollY, t: 0 };
   const now = () => typeof performance !== 'undefined' ? performance.now() : Date.now();
-  const dialogsOpen = () => Boolean(document.querySelector('dialog[open]'));
+  const dialogsOpen = () => [...document.querySelectorAll('dialog[open]')].some(dialog => !dialog.contains(root));
   const canMove = () => !media.matches && visible && !document.hidden && !dialogsOpen();
   const ready = i => photos[i].created && photos[i].placement !== 'printing';
   const owner = slot => photos.findIndex(p => p.created && p.placement === 'hung' && p.slot === slot);
@@ -40,6 +42,79 @@ export function mountStudio(root, frames) {
   const gripTurning = () => drag?.active && Math.abs(photos[drag.i].angle - drag.hangingAngle) > 0.2;
   // A hung photo swings like a pendulum around its clip until the motion dies down.
   const swinging = () => photos.some(p => p.placement === 'hung' && (Math.abs(p.swing) > 0.15 || Math.abs(p.swingV) > 0.6));
+
+  function renderPhoto(i) {
+    const p = photos[i];
+    const image = fronts[i].querySelector('img') ?? new Image();
+    image.alt = '';
+    image.draggable = false;
+    image.src = frames[p.source].src;
+    if (!image.parentNode) fronts[i].prepend(image);
+    backs[i].textContent = p.note || 'Viết lời nhắn…';
+    cards[i].hidden = false;
+  }
+  function edit(i) {
+    editing = i;
+    editor.hidden = i === null;
+    if (i === null) return;
+    editor.querySelector('span').textContent = 'Lời nhắn cho ảnh ' + photos[i].serial;
+    note.value = photos[i].note;
+  }
+  listen(note, 'input', () => {
+    if (editing === null) return;
+    photos[editing].note = note.value;
+    backs[editing].textContent = note.value || 'Viết lời nhắn…';
+    save();
+  });
+
+  // Store only stable coordinates and metadata. Rebuild images from the current authorized source.
+  function save() {
+    clearTimeout(saveTimer);
+    if (!restored || drag || !width || !height) return;
+    const records = photos.map(p => p.created ? {
+      serial: p.serial, x: p.x / width, y: p.y / height, angle: p.angle,
+      slot: p.slot, face: p.face, note: p.note,
+    } : null);
+    try { localStorage.setItem(storageKey, JSON.stringify({ width, height, records })); }
+    catch { get('ap-studio-warning').hidden = false; }
+  }
+  function restore() {
+    restored = true;
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch { return; }
+    if (!Array.isArray(saved?.records)) return;
+    saved.records.slice(0, cards.length).forEach((record, i) => {
+      if (!record || !Number.isSafeInteger(record.serial) || record.serial < 1 ||
+          ![record.x, record.y, record.angle].every(Number.isFinite)) return;
+      const { serial: number, slot, angle } = record;
+      serial = Math.max(serial, number);
+      Object.assign(photos[i], {
+        created: true, serial: number, source: (number - 1) % frames.length,
+        tone: ['original', 'vintage', 'mono'][(number - 1) % 3],
+        face: record.face === 'back' ? 'back' : 'front',
+        note: typeof record.note === 'string' ? record.note.slice(0, 160) : '',
+        x: record.x * width, y: record.y * height, angle, placement: 'free',
+      });
+      if ([0, 1, 2].includes(slot) && owner(slot) < 0) Object.assign(photos[i], { slot, placement: 'hung' });
+      renderPhoto(i);
+      if (photos[i].face === 'back') edit(i);
+    });
+    if (!serial) return;
+    updateRows();
+    setGeometry(measure());
+    photos.forEach((p, i) => {
+      if (p.placement === 'hung') pin(i, p.slot);
+      else if (p.created) {
+        p.y = saved.records[i].y * height;
+        constrain(i);
+      }
+    });
+    if (saved.width !== width || saved.height !== height) settleFree();
+    draw();
+  }
+  function updateRows() {
+    root.dataset.rows = String(Math.max(1, Math.ceil(photos.filter(p => p.created).length / 3)));
+  }
 
   function measure() {
     const box = stage.getBoundingClientRect();
@@ -157,7 +232,11 @@ export function mountStudio(root, frames) {
       }
       Object.assign(previous, { owner: i, candidate, serial, disabled });
     });
-    const count = photos.filter(p => p.created).length + '/' + photos.length + ' ảnh · ' + photos.filter(p => p.placement === 'hung').length + '/' + clips.length + ' treo';
+    const count = photos.filter(p => p.created).length + '/' + photos.length + ' ảnh · Đã treo ' + photos.filter(p => p.placement === 'hung').length + '/' + clips.length;
+    if (restored && !drag && !busy) {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(save, 140);
+    }
     if (paintedCount !== count) { counter.textContent = count; paintedCount = count; }
     if (paintedBusy !== busy) {
       root.dataset.apBusy = String(busy);
@@ -444,6 +523,7 @@ export function mountStudio(root, frames) {
     if (!ready(i) || busy) return;
     const p = photos[i], back = p.face !== 'back';
     p.face = back ? 'back' : 'front';
+    if (back || editing === i) edit(back ? i : null);
     if (flips.has(i)) flips.get(i).cancel();
     draw();
     const element = get('ap-photo-flipper-' + (i + 1));
@@ -455,7 +535,7 @@ export function mountStudio(root, frames) {
       flips.set(i, animation);
       animation.finished.catch(() => {}).then(() => { if (flips.get(i) === animation) flips.delete(i); });
     }
-    status.textContent = kind[0].toUpperCase() + kind.slice(1) + ' ' + p.serial + (back ? ': GradStudio — góc lưu niệm.' : ': mặt trước.');
+    status.textContent = kind[0].toUpperCase() + kind.slice(1) + ' ' + p.serial + (back ? ': ' + (p.note || 'Viết lời nhắn bên dưới khay.') : ': mặt trước.');
   }
   function finishCamera(gravity = true) {
     cameraEpoch++;
@@ -476,22 +556,25 @@ export function mountStudio(root, frames) {
     if (busy || dialogsOpen()) return;
     cancelDrag();
     const inactive = photos.findIndex(p => !p.created);
-    const i = inactive >= 0 ? inactive : free().sort((a, b) => photos[a].serial - photos[b].serial)[0];
-    if (i === undefined) return;
+    const i = inactive >= 0 ? inactive : free().filter(index => !photos[index].note)
+      .sort((a, b) => photos[a].serial - photos[b].serial)[0];
+    if (i === undefined) {
+      get('ap-studio-full').hidden = false;
+      return;
+    }
+    get('ap-studio-full').hidden = true;
+    if (editing === i) edit(null);
     const replaced = photos[i].created ? photos[i].serial : null;
     if (flips.has(i)) { flips.get(i).cancel(); flips.delete(i); }
-    const number = ++serial, source = (number - 1) % 3;
+    const number = ++serial, source = (number - 1) % frames.length;
     Object.assign(photos[i], blank(), { created: true, placement: 'printing', serial: number, source,
-      tone: ['original', 'vintage', 'mono'][source], angle: 0 });
-    const face = get('ap-photo-front-' + (i + 1));
-    const image = face.querySelector('img') ?? new Image();
-    image.alt = '';
-    image.draggable = false;
-    image.src = frames[source].src;
-    if (!image.parentNode) face.prepend(image);
-    cards[i].hidden = false;
+      tone: ['original', 'vintage', 'mono'][(number - 1) % 3] });
+    renderPhoto(i);
+    updateRows();
     setGeometry(measure());
     const box = stage.getBoundingClientRect(), slot = get('ap-camera-slot').getBoundingClientRect();
+    // A keyboard jump or fast scroll can put the camera on screen before the observer fires.
+    visible = box.bottom > 0 && box.top < window.innerHeight && box.width > 0;
     const p = photos[i];
     p.x = slot.left - box.left + slot.width / 2 - sizes[i].width / 2;
     const startY = slot.bottom - box.top - sizes[i].height;
@@ -505,29 +588,38 @@ export function mountStudio(root, frames) {
     };
     if (!canMove() || typeof cards[i].animate !== 'function') { finishCamera(); announce(); return; }
     animate(get('ap-camera-lens'), [{ transform: 'scale(1)' }, { transform: 'scale(.85)' }, { transform: 'scale(1)' }], { duration: 140 });
-    animate(get('ap-camera-flash'), [{ opacity: 0.4 }, { opacity: 1 }, { opacity: 0.4 }], { duration: 140 });
+    animate(camera, [{ translate: '0 0' }, { translate: '0 5px' }, { translate: '0 -3px' }, { translate: '0 0' }], { duration: 340 });
+    animate(camera.querySelector('.ap-flash'), [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }], { duration: 260 });
+    fronts[i].querySelector('img').animate([
+      { opacity: 0 }, { opacity: 0, offset: .24 }, { opacity: 1 }
+    ], { duration: 1800, easing: 'ease-in-out' });
     animate(get('ap-camera-shutter'), [{ transform: 'translateY(0)' }, { transform: 'translateY(2px)' }, { transform: 'translateY(0)' }], { duration: 140 });
     animate(cards[i], [
       { transform: 'translateY(' + (startY - p.y) + 'px)', clipPath: 'inset(75% 0 0 0)', opacity: 0.6 },
       { transform: 'translateY(0)', clipPath: 'inset(0)', opacity: 1 }
-    ], { duration: 550, easing: 'cubic-bezier(.2,.65,.4,1)' }).then(() => {
+    ], { duration: 850, easing: 'cubic-bezier(.2,.65,.4,1)' }).then(() => {
       if (epoch !== cameraEpoch || !busy) return;
       finishCamera(); announce();
     });
   }
   function resetProps() {
+    if (photos.some(p => p.note) && !window.confirm('Xóa bố cục và tất cả lời nhắn trên ảnh?')) return;
+    edit(null);
+    get('ap-studio-full').hidden = true;
     cancelDrag(false);
     cameraEpoch++; printing = null; busy = false;
     cancelEffects(); stopMotion();
     photos.forEach(p => Object.assign(p, blank()));
     cards.forEach(card => card.querySelector('.appointments-photo-front img')?.remove());
     memories.fill(-1); serial = 0; suppressedClick = null;
+    updateRows();
     draw();
     if (objects.includes(document.activeElement)) camera.focus();
     status.textContent = 'Đã sắp lại góc studio. Dây và khay chưa có ảnh.';
   }
   function layout() {
     const next = measure();
+    if (!next.width || !next.height) return;
     if (next.width === width && next.height === height && next.basketTop === basketTop
       && next.anchors.every((point, i) => point.x === anchors[i]?.x && point.y === anchors[i]?.y)
       && next.sizes.every((size, i) => !photos[i].created || (size.width === sizes[i]?.width && size.height === sizes[i]?.height))) return;
@@ -546,12 +638,13 @@ export function mountStudio(root, frames) {
       }
     });
     settleFree(); draw();
+    if (!restored) restore();
   }
   function sync() {
     if (canMove()) return;
     cancelDrag(false);
     if (busy) finishCamera(false);
-    cancelEffects(); stopMotion(true);
+    cancelEffects(); stopMotion(needsRestLayout());
   }
 
   clips.forEach((clip, slot) => listen(clip, 'click', () => {
@@ -686,11 +779,12 @@ export function mountStudio(root, frames) {
     photos.forEach((p, i) => { if (p.placement === 'hung') p.swingV += Math.max(-30, Math.min(30, speed * 0.012)) * (i % 2 ? 1 : 0.8); });
     wake();
   });
+  listen(window, 'pagehide', save);
   listen(window, 'resize', layout);
   const resizeObserver = new ResizeObserver(layout);
   resizeObserver.observe(stage);
   const visibilityObserver = new IntersectionObserver(entries => {
-    visible = entries[0].isIntersecting;
+    visible = entries.at(-1).isIntersecting;
     sync();
   });
   visibilityObserver.observe(root);
@@ -713,5 +807,6 @@ export function mountStudio(root, frames) {
     cancelEffects();
     cancelDrag(false);
     stopMotion();
+    save();
   };
 }
