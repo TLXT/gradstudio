@@ -3275,3 +3275,11 @@ Ghi bổ sung prompt đã gửi trước lượt chỉnh cách ghi log; không c
 ~~~~text
 Tiếp tục phần việc kế
 ~~~~
+
+### PA4-N · 22/12/2026 · Đồng ý dependency và cấu hình SMTP
+
+Phản hồi thực tế cho câu hỏi cho phép thêm Nodemailer 10.6.10 và mở rộng SMTP config; không có timestamp gửi chính xác. Không chứa bí mật SMTP.
+
+~~~~text
+Cho phép thêm Nodemailer và cấu hình SMTP
+~~~~

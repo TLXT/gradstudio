@@ -177,3 +177,21 @@ Code N3 đã được commit bên ngoài trong lúc chuẩn bị test tại 120c
 6/6 test mục tiêu và 66/66 hồi quy (34 nền + R1 9 + N3 12 + N5 6 + verification helper 5) đạt trên PostgreSQL tạm, stop exit 0; không sửa test. Lệnh full dùng các test-file nêu trên, check-file verify-n2-helpers.cjs và --no-evidence. Không có TAP/JSON mới hoặc migration Supabase. G11 UI và vòng đời nhắc thật chưa kiểm.
 
 Đã thêm BACKEND.md làm phần đóng góp hiện có của Nguyên, ghi rõ phạm vi chưa xong và owner khác cần review; không coi tài liệu nhóm hoàn tất. Cần lưu commit code N5 xanh trước bước triển khai tiếp theo: `feat(pa4-n): implement Superadmin accounts and settings`.
+
+### Test N4 trước implementation — 22/12/2026
+
+Đã chuẩn bị server/test/n4-booking-mutations.test.js: 6 ca HTTP pending reschedule/cancel, clash không ghi dở booking, final-link/URL/payment/photo gate và role. Lượt kiểm trên cluster mới: 0 pass/6 fail HTTP 404, không nhận RED nghiệp vụ; instance đã dừng. Chưa có schema/adapter giả của Tân, chưa kiểm booked reschedule đồng bộ jobs/reminders hoặc gallery receive.
+
+Đã đọc jobs/schema.sql, jobs/work.js và reminders/schema.sql từ nhánh tan/pa4-t-payments-step1. Helper planBookingWork chỉ INSERT ... ON CONFLICT DO NOTHING khi tạo, không thể gọi thay cho cập nhật lịch/hủy; R7 liên gói còn cần interface thực sự tương thích. Không copy nguyên nhánh hoặc tự sửa module owner khác.
+
+Các mốc Git còn chờ: commit code N5 xanh, rồi commit riêng file test N4 với message `test(pa4-n): add booking mutation and access contract tests`. Git được xác minh ở f7ccf4a ngày 22/12; không có tiến trình test đang chạy hoặc thao tác commit tự động.
+
+### N4 phase 1 và SMTP foundation — 22/12/2026
+
+Đã xác minh hai commit người dùng: 5462d41 (N5 code) và 10e96b1 (N4 test). API mutations hiện có pending reschedule/cancel và final-link có gate/validation. Booked clash trả 409 trước ghi; booked change/cancel không clash trả 503 trước cập nhật vì adapter công việc chưa có. Không nhận đây là R7 đầy đủ.
+
+Test N4 giữ nguyên đạt 6/6; hồi quy trước SMTP config đạt 72/72. Sau đó người dùng cho phép nodemailer 10.6.10 và SMTP config: đã cài --save-exact --ignore-scripts, thêm config.smtp và SMTP_SECURE trong env example. Probe dependency/config và 2 boot test đạt; chưa có worker, chưa SMTP connection. `config.smtp` chứa user/pass nên tuyệt đối không ghi toàn object vào log.
+
+Hai mốc commit cần tách: `feat(pa4-n): add pending booking mutations and final links` (booking routes/service và tài liệu), rồi `chore(server): add approved Nodemailer and SMTP configuration` (package/lock, config/env.js, .env.example). Chưa tự thực hiện Git ghi. API booked reschedule/cancel, reminders lifecycle, gửi email và tích hợp UI vẫn mở.
+
+Đã hồi quy lại sau SMTP config/dependency: 72/72 pass, 0 fail/skip, 58712.4974 ms, cluster tạm dừng; source/test không sửa sau kiểm tra ngoài tài liệu. Lượt này không còn giới hạn chỉ kiểm boot cho config mới. Không dùng 72 test để nhận worker email đã xong.

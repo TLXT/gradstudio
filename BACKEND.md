@@ -53,7 +53,7 @@ Contract: [chat](docs/api/03-chat.md), [schedule](docs/api/04-schedule.md), [boo
 | Booking helper | bookings/service.js | verify-n2-helpers.cjs kiểm transaction rollback/concurrency/gates; verification sau code, không thay R4 HTTP payment |
 | R2 một phần | chat/service.js, routes.js | n3-chat-booking.test.js kiểm decision/stale/idempotency; chưa có POST booking sau agreement hoặc Admin tạo proposal |
 | R3 | Chưa có | GET snapshot đã kiểm; chưa chứng minh tiền lấy từ catalogue DB, không dùng seed price thay bằng chứng |
-| R7 | Helper nền có guard | Chưa có reschedule/cancel/final-link HTTP đồng bộ công việc |
+| R7 một phần | bookings/routes.js và service.js | N4 tests kiểm pending reschedule/cancel, clash rollback booking, final-link và quyền; booked change/cancel cần đồng bộ work vẫn trả 503 trước ghi, chưa hoàn thành R7 |
 | R9 Reminders | Chưa có worker SMTP | Chưa gửi email; schema/endpoint reminders thuộc Tân, chờ tích hợp |
 | S4 một phần | Các router phần Nguyên | R1/N3/N5 có request thành công cùng ca chặn; phần mutation booking/jobs/gallery chờ gói liên quan |
 | G11 | admins/routes.js; settings/routes.js, service.js | n5-superadmin.test.js kiểm role, validation, duplicate/concurrency, login Admin mới và settings persistence/atomic |
@@ -61,6 +61,10 @@ Contract: [chat](docs/api/03-chat.md), [schedule](docs/api/04-schedule.md), [boo
 N2: 48/48 gồm nền và verification; N3: 60/60 sau thêm 12 test N3; các lượt có thời điểm và phạm vi trong AI log/handoff. Lịch sử RED của endpoint mới ban đầu là 404 hạ tầng, không coi là RED nghiệp vụ hợp lệ. Không tạo lại lịch sử để nhận đã đạt tiêu chí đó.
 
 N5 ngày 22/12/2026: riêng 6 test Superadmin/settings đạt 6/6; hồi quy đầy đủ 66/66, 0 fail/skip, duration 55679.4398 ms. Test N5 ở commit f7ccf4a trước implementation, giữ nguyên sau code. Runner chạy `--no-evidence` trên cluster tạm rồi dừng, kết quả ở console và AI log, không có TAP/JSON mới cho lượt này. Chưa kiểm G11 trên React build hoặc DB cloud.
+
+N4 phase 1: test mục tiêu 6/6, hồi quy 72/72 (50093.0873 ms), chưa bao gồm kiểm code SMTP config thêm sau. Người dùng cho phép Nodemailer 10.6.10, đã pin dependency và cài --ignore-scripts; config.smtp là nguồn SMTP duy nhất, gồm host/port/secure/user/pass/from. Config validation và 2 boot test đạt sau thay đổi; worker SMTP và email **chưa được triển khai**, không lấy dependency load thay bằng chứng gửi thư.
+
+Hồi quy tiếp sau khi SMTP config/dependency đã thay đổi: 72/72 pass, 0 fail/skip, 58712.4974 ms. Không có SMTP connection hoặc Supabase mutation trong lượt hồi quy này; test sử dụng PostgreSQL tạm và instance đã dừng.
 
 ## Settings và điểm nối công việc
 

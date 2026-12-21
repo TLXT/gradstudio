@@ -69,6 +69,8 @@ Commit tài liệu/contract đã được xác minh ở `5e73837`. Lượt N2 ti
 
 ### R7 — Đổi/hủy và final link — khoảng 4 giờ
 
+Phase 1 đã có pending reschedule/cancel, clash rollback booking và final-link/permission, 6/6 test mục tiêu và 72/72 hồi quy trước SMTP config. Chưa hoàn tất các mục bên dưới vì booked work-sync, gallery và nhận ảnh còn cần tích hợp thật. Không coi lỗi 503 bảo toàn dữ liệu là booked mutation thành công.
+
 - [ ] `PATCH /api/bookings/{id}/schedule`: kiểm tra lại R1, trùng trả lý do và giữ nguyên dữ liệu cũ.
 - [ ] Đổi giờ thành công cập nhật lịch, công việc và lời nhắc qua giao diện phối hợp.
 - [ ] `POST /api/bookings/{id}/cancel`: chuyển trạng thái hợp lệ, giải phóng người/phòng và cập nhật dữ liệu liên quan.
@@ -92,6 +94,8 @@ Commit tài liệu/contract đã được xác minh ở `5e73837`. Lượt N2 ti
 N5 API đã có: 6/6 test mục tiêu và 66/66 hồi quy đạt ngày 22/12/2026. Phần helper đã export; lifecycle reminders thật và G11 trên client build vẫn chưa kiểm, không tick thay bằng kết quả DB getter.
 
 ### R9 — Email nhắc — khoảng 5 giờ
+
+Người dùng đã cho phép Nodemailer 10.6.10 và SMTP config; đã thêm dependency pin exact với --ignore-scripts, config.smtp và SMTP_SECURE example. Chưa có worker, schema reminders Tân chưa tích hợp local và chưa có kiểm gửi SMTP. Đây mới là phần chuẩn bị, không tick R9 hoàn thành.
 
 - [ ] Chọn thư viện SMTP và lệnh `npm run reminders` hoặc scheduler theo quy ước; ghi quyết định vào BACKEND.
 - [ ] Cấu hình `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` bằng biến môi trường; chỉ đưa placeholder vào repo.
