@@ -195,3 +195,11 @@ Test N4 giữ nguyên đạt 6/6; hồi quy trước SMTP config đạt 72/72. S
 Hai mốc commit cần tách: `feat(pa4-n): add pending booking mutations and final links` (booking routes/service và tài liệu), rồi `chore(server): add approved Nodemailer and SMTP configuration` (package/lock, config/env.js, .env.example). Chưa tự thực hiện Git ghi. API booked reschedule/cancel, reminders lifecycle, gửi email và tích hợp UI vẫn mở.
 
 Đã hồi quy lại sau SMTP config/dependency: 72/72 pass, 0 fail/skip, 58712.4974 ms, cluster tạm dừng; source/test không sửa sau kiểm tra ngoài tài liệu. Lượt này không còn giới hạn chỉ kiểm boot cho config mới. Không dùng 72 test để nhận worker email đã xong.
+
+### R9 test consumer — 22/12/2026
+
+N4 đã commit tại 6599c6b, SMTP foundation tại 809b18e. Commit SMTP có checks/pa4/nguyen/fixtures/tan-reminders-schema.sql, schema nguyên của Tân tại 29157bf557ba96fb8ac19a370720c69a34c63680; chỉ dựng prerequisite test, không là production module hoặc thay tích hợp #35.
+
+Files mới server/test/r9-reminders.test.js và server/test/fixtures/smtp-capture.js: 7 ca, một ca SMTP TCP thật đạt; sáu ca worker fail vì server/src/send-reminders.js chưa tồn tại. Kiểm đến hạn/owner/time/location, không gửi lặp, đổi setting không dời nhắc, canceled/future/account-only, SMTP lỗi/retry và concurrency. APP_NOW/SMTP được truyền vào child, không đọc cloud .env.
+
+Kết quả 1 pass/6 fail, 4079.118 ms, không phải RED nghiệp vụ hợp lệ; không có worker code hoặc email gửi cho người thật. Commit test trước implementation: `test(pa4-n): add SMTP reminder worker contract tests`. Schema snapshot không chứng minh GET /api/me/reminders đã được mount trong production, vẫn cần tích hợp Tân.

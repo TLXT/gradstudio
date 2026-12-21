@@ -95,6 +95,8 @@ N5 API đã có: 6/6 test mục tiêu và 66/66 hồi quy đạt ngày 22/12/202
 
 ### R9 — Email nhắc — khoảng 5 giờ
 
+Đã chuẩn bị 7 test SMTP/worker: 1 ca Nodemailer gửi vào SMTP thu thư cục bộ đạt, 6 ca thiếu worker chưa đạt (không tính RED nghiệp vụ). Dùng schema test tham chiếu từ Tân; chưa tích hợp production reminders hoặc nhận R9 hoàn thành. Chờ commit test trước implementation.
+
 Người dùng đã cho phép Nodemailer 10.6.10 và SMTP config; đã thêm dependency pin exact với --ignore-scripts, config.smtp và SMTP_SECURE example. Chưa có worker, schema reminders Tân chưa tích hợp local và chưa có kiểm gửi SMTP. Đây mới là phần chuẩn bị, không tick R9 hoàn thành.
 
 - [ ] Chọn thư viện SMTP và lệnh `npm run reminders` hoặc scheduler theo quy ước; ghi quyết định vào BACKEND.
