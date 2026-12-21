@@ -27,6 +27,8 @@ function vnpDate(date) {
 
 // amount is whole VND from the booking; VNPay wants it x100.
 // now is the real clock, not APP_NOW: VNPay rejects a session created months ago as expired.
+// A link is payable for PAY_WINDOW after it is made, so the route signs a new one each time the customer starts.
+const PAY_WINDOW = 15 * 60 * 1000;
 function buildPaymentUrl({ paymentId, amount, ip = '127.0.0.1', now = new Date() }) {
   const { tmnCode, url, returnUrl } = config.vnpay;
   if (!tmnCode || !url || !returnUrl) throw new Error('VNP_TMN_CODE, VNP_URL and VNP_RETURN_URL must be set.');
@@ -38,6 +40,7 @@ function buildPaymentUrl({ paymentId, amount, ip = '127.0.0.1', now = new Date()
     vnp_Amount: String(amount * 100),
     vnp_CreateDate: vnpDate(now),
     vnp_CurrCode: 'VND',
+    vnp_ExpireDate: vnpDate(new Date(now.getTime() + PAY_WINDOW)),
     vnp_IpAddr: ip,
     vnp_Locale: 'vn',
     vnp_OrderInfo: `Thanh toan ${paymentId}`,

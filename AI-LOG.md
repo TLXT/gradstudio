@@ -1787,3 +1787,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed** — Sổ bốn trang cao khác nhau (461–560 px ở 1280 px) nên phần dưới giật khi lật: bốn trang giờ nằm chung một ô lưới, trang không mở dùng `visibility: hidden` và `inert`, nên chiều cao cố định. Bọc `setPointerCapture` trong try ở `DateFilm.jsx` và `mountStudio.js` để nhả tay quá nhanh không ném lỗi.
 - **Rejected** — Không đổi thiết kế hay câu chữ T52 vì đo không thấy lỗi; không sửa file chung.
 - **Checks** — Build đạt, `npm test` client 10/10. 1280 px: sổ 560 px ở cả bốn trang, lật hai chiều quanh gáy trái, focus vào tiêu đề trang mới; toàn màn hình mở 1280×800, đóng thì focus về nút. 360 px: `/bookings`, chi tiết GS-1030/GS-1031, thư viện GS-1031, `/account/reminders` không tràn, một h1, không trùng id, không nút dưới 44 px. Khung cuộn phim khớp ô ngày (lệch dưới 1 px). Console lần tải mới không có lỗi ngoài 404 `/api/catalogue` đã biết. NOT RUN: W3C (máy chủ 503/502), điện thoại thật, PostgreSQL thật.
+
+### 22/12/2026 · PA#4 · T55–T56 · VNPay báo quá hạn khi mở lại phiên đang chờ (#35)
+
+- **Tool** — Claude Code (Opus 5.5), node:test, PGlite, trình duyệt trong Claude Code.
+- **Asked** — Tân bấm Đặt cọc thì VNPay báo giao dịch quá thời gian chờ ngay; hỏi có phải dùng lại link lần trước, và muốn mỗi lần bấm tạo mới.
+- **Kept** — Hợp đồng `06-payments.md`: còn phiên `pending` thì POST trả `200` cùng phiên, không tạo phiên thứ hai; `vnp_TxnRef` vẫn là id phiên; R3 số tiền lấy từ phiên/booking.
+- **Changed** — Nguyên nhân: route trả nguyên `gateway_url` đã lưu, mang `vnp_CreateDate` của lần bấm đầu, nên VNPay coi là quá hạn. Giờ mỗi lần bấm server ký lại link mới cho phiên đang chờ và lưu đè `gateway_url`; link có thêm `vnp_ExpireDate` = lúc tạo + 15 phút. Cổng chưa cấu hình thì vẫn trả phiên cũ như trước (không ném 500).
+- **Rejected** — Tạo phiên mới mỗi lần bấm: trái hợp đồng (một phiên chờ cho mỗi booking và khoản) và ràng buộc trong `payments/schema.sql`.
+- **Checks** — Test đỏ trước: `vnpay.test.js` (thiếu `vnp_ExpireDate`) và test mới trong `r8-payments.test.js` (link cũ bị dùng lại); sau sửa 12/12. Cả bộ server trên PGlite mới: 65/68; 3 test helpers/seed lỗi `ECONNRESET` của PGlite, lỗi y hệt trên code chưa sửa (đã stash để so). Trên trình duyệt: hai lần POST cách 2 giây cùng `pay-GS-1030-deposit-1`, `vnp_CreateDate` 02:44:19 rồi 02:44:21, hết hạn sau 15 phút; bấm Đặt cọc → Tiếp tục sang VNPay mở trang "Chọn phương thức thanh toán (Test)", không nhập thẻ. NOT RUN: thanh toán thẻ thử đến cuối, PostgreSQL thật.

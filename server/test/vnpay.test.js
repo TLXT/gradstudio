@@ -28,6 +28,7 @@ test('R8 vnpay: the payment URL carries amount x100, the session id and a signat
   assert.equal(q.vnp_TxnRef, payment.id);
   assert.equal(q.vnp_ReturnUrl, `${process.env.VNP_RETURN_URL}/${payment.id}`);
   assert.equal(q.vnp_CreateDate, '20261023140000');
+  assert.equal(q.vnp_ExpireDate, '20261023141500', 'the link is payable for 15 minutes after it is made');
   assert.equal(q.vnp_SecureHash, ph.sign(q));
 });
 

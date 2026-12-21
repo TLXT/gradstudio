@@ -37,6 +37,22 @@ test('R3 deposit amount comes from the booking, and the gateway URL carries it x
   assert.equal(params.vnp_SecureHash, ph.sign(params));
 });
 
+test('R8 starting again while a session is pending returns the same session with a freshly signed link', async () => {
+  const first = await newDeposit('GS-1030');
+  const stale = first.gatewayUrl.replace(/vnp_CreateDate=\d{14}/, 'vnp_CreateDate=20261221010000');
+  await db.query('update payments set gateway_url = $1 where id = $2', [stale, first.id]);
+  const again = await linh().post('/bookings/GS-1030/payments', { kind: 'deposit' });
+  assert.equal(again.status, 200, 'a pending session is reused, not duplicated');
+  assert.equal(again.body.id, first.id);
+  const q = Object.fromEntries(new URL(again.body.gatewayUrl).searchParams);
+  const vn = (s) => Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10) - 7, +s.slice(10, 12), +s.slice(12, 14));
+  assert.ok(Math.abs(vn(q.vnp_CreateDate) - Date.now()) < 120000, `created now, not reused: ${q.vnp_CreateDate}`);
+  assert.equal(vn(q.vnp_ExpireDate) - vn(q.vnp_CreateDate), 15 * 60000);
+  assert.equal(q.vnp_TxnRef, first.id);
+  assert.equal(q.vnp_SecureHash, ph.sign(q));
+  assert.equal((await linh().get(`/payments/${first.id}`)).body.gatewayUrl, again.body.gatewayUrl, 'the fresh link is stored');
+});
+
 test('R8 a correctly signed success result confirms the payment; the legacy test-result route is gone', async () => {
   const p = await newDeposit();
   const legacy = await linh().post(`/payments/${p.id}/test-result`, { outcome: 'success' });

@@ -49,10 +49,17 @@ router.post('/bookings/:bookingId/payments', ...customer, validateBody({
     const existing = (await client.query(
       'select * from payments where booking_id = $1 and kind = $2 order by created_at', [booking.id, kind])).rows;
     const pending = existing.find((p) => p.status === 'pending');
-    if (pending) return [200, pending];
-
     const { tmnCode, hashSecret, returnUrl } = config.vnpay;
-    if (!tmnCode || !hashSecret || !returnUrl) {
+    const ready = Boolean(tmnCode && hashSecret && returnUrl);
+    if (pending && !ready) return [200, pending];
+    if (pending) {
+      // Same session (contract: no duplicate), but a freshly signed link: the stored one expires 15 minutes after it was made.
+      const fresh = vnpay.buildPaymentUrl({ paymentId: pending.id, amount: pending.amount, ip: req.ip });
+      const { rows } = await client.query('update payments set gateway_url = $1 where id = $2 returning *', [fresh, pending.id]);
+      return [200, rows[0]];
+    }
+
+    if (!ready) {
       throw new AppError(503, 'PAYMENT_GATEWAY_UNAVAILABLE', 'Cổng thanh toán chưa được cấu hình.');
     }
     const id = `pay-${booking.id}-${kind}-${existing.length + 1}`;
