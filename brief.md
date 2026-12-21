@@ -3635,3 +3635,15 @@ cái mã qr thanh toán bị v mặc dù mới bấm vô có thể nó đg bị 
 ~~~~text
 mỗi lần bấm vào phải tạo mới chứ nhỉ
 ~~~~
+
+#### 2026-12-22 02:48 · PA#4 · Tân · Prompt T57
+
+~~~~text
+hướng dẫn chạy w3c
+~~~~
+
+#### 2026-12-22 02:49 · PA#4 · Tân · Prompt T58
+
+~~~~text
+Làm giúp tôi
+~~~~

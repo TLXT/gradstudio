@@ -37,6 +37,8 @@
 
 /* Page changes between customer screens cross-fade, and a booking ticket morphs into its
    detail page (view-transition-name set per booking). Browsers without the API change pages as before. */
+/* The name comes in as a custom property, so the markup stays valid for the W3C checker. */
+[data-vt] { view-transition-name: var(--vt); }
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(*) { animation-duration: 340ms; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
   ::view-transition-old(root),

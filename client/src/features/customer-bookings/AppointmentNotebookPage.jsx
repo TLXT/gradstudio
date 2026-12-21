@@ -159,7 +159,7 @@ export function AppointmentTicket({ booking, request, retry, detail = false, gal
   }
   return (
     <article className="appointments-ticket" aria-label={`Cuộc hẹn ${booking.id}`} data-status={booking.status}
-      style={{ viewTransitionName: `ticket-${booking.id}` }}>
+      data-vt style={{ "--vt": `ticket-${booking.id}` }}>
       <div className="appointments-ticket-date">
         <time dateTime={dateOf(booking)}><span className="appointments-date-number">{dayOfMonth.format(date)}</span><span>{monthYear.format(date)}</span></time>
         <p>{weekday.format(date)}</p><span className="appointments-ticket-bars" aria-hidden="true" /><p className="appointments-ticket-code">{booking.id}</p>

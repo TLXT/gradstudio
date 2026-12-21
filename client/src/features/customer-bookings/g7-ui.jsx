@@ -29,7 +29,7 @@ export function Skeleton({ shape = 'ticket', count = 1, name }) {
   return (
     <div className="g7-skeleton g7-skeleton-tickets" aria-hidden="true">
       {Array.from({ length: count }, (_, i) => (
-        <div key={i} className="g7-skeleton-ticket" style={i === 0 && name ? { viewTransitionName: name } : undefined}>
+        <div key={i} className="g7-skeleton-ticket" data-vt={i === 0 && name ? true : undefined} style={i === 0 && name ? { "--vt": name } : undefined}>
           <span className="g7-skeleton-block" />
           <span className="g7-skeleton-lines"><i /><i /><i /><i /></span>
           <span className="g7-skeleton-lines"><i /><i /><i /></span>

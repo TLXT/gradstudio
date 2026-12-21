@@ -1796,3 +1796,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed** — Nguyên nhân: route trả nguyên `gateway_url` đã lưu, mang `vnp_CreateDate` của lần bấm đầu, nên VNPay coi là quá hạn. Giờ mỗi lần bấm server ký lại link mới cho phiên đang chờ và lưu đè `gateway_url`; link có thêm `vnp_ExpireDate` = lúc tạo + 15 phút. Cổng chưa cấu hình thì vẫn trả phiên cũ như trước (không ném 500).
 - **Rejected** — Tạo phiên mới mỗi lần bấm: trái hợp đồng (một phiên chờ cho mỗi booking và khoản) và ràng buộc trong `payments/schema.sql`.
 - **Checks** — Test đỏ trước: `vnpay.test.js` (thiếu `vnp_ExpireDate`) và test mới trong `r8-payments.test.js` (link cũ bị dùng lại); sau sửa 12/12. Cả bộ server trên PGlite mới: 65/68; 3 test helpers/seed lỗi `ECONNRESET` của PGlite, lỗi y hệt trên code chưa sửa (đã stash để so). Trên trình duyệt: hai lần POST cách 2 giây cùng `pay-GS-1030-deposit-1`, `vnp_CreateDate` 02:44:19 rồi 02:44:21, hết hạn sau 15 phút; bấm Đặt cọc → Tiếp tục sang VNPay mở trang "Chọn phương thức thanh toán (Test)", không nhập thẻ. NOT RUN: thanh toán thẻ thử đến cuối, PostgreSQL thật.
+
+### 22/12/2026 · PA#4 · T57–T58 · Kiểm W3C bằng vnu.jar, sửa view-transition-name (#35)
+
+- **Tool** — Claude Code (Opus 5.5), trình duyệt trong Claude Code, vnu.jar 26.12.17, Java Temurin 21 (zip).
+- **Asked** — Tân hỏi cách chạy W3C rồi nhờ làm luôn.
+- **Kept** — 2 trang nhân viên (giao diện không đổi). Link VNPay trong trang kết quả vẫn che `?redacted=1`; quét 7 file không có `vnp_`, chữ ký, token hay giá trị trong `server/.env`.
+- **Changed** — Lưu lại 5 trang khách từ bản hiện tại. `validator.w3.org` 503 và `validator.nu` 502 nên chạy `vnu.jar` tải từ bản phát hành của W3C trên GitHub (MD5 khớp). Lần đầu 2 error ở vé: `view-transition-name` trong `style` inline mà Nu checker chưa biết. Vé giờ chỉ mang biến `--vt` và `data-vt`, CSS `[data-vt] { view-transition-name: var(--vt); }` trong `skeleton.css`. Điền bảng trong `checks/pa4/tan/pa4-t-checks-2026-12-21.md`.
+- **Rejected** — Cài Java bằng winget: không có gói cài cho người dùng, gói cài cho cả máy cần UAC; dùng bản zip trong thư mục tạm, không đổi cấu hình máy.
+- **Checks** — 7 file: 0 errors, 0 warnings. Chuyển cảnh vé → chi tiết vẫn chạy (`ticket-GS-1030`, `startViewTransition` được gọi 1 lần). Build đạt, `npm test` client 10/10.
