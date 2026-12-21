@@ -295,3 +295,22 @@ liệu. Mock phục vụ preview giữ nguyên tiến trình và state Bước 6
 Trước khi merge cần hoàn tất G1 catalogue, UI Customer G3/G6 và bổ sung
 các endpoint M03 vào index. Sau đó chạy lại checker trên mock mới và luồng
 trình duyệt từ Customer đến lúc nhận ảnh.
+
+## PA#4 · #35 · 21/12/2026
+
+Nhánh `tan/pa4-t-payments-step1`, PR #40 (chưa merge). Server Node/Express/PostgreSQL thay mock:
+`server/src/modules/payments`, `jobs`, `gallery`, `reminders` và lớp tạm `bookings` (chờ #34 của Nguyên thay).
+Quyết định thay cho phần Nguyên chưa chốt: `docs/plans/pa4-t-decisions.md`. Cổng VNPay: `docs/plans/pa4-t-gateway.md`.
+
+| Cách kiểm | Kết quả |
+| --- | --- |
+| `npm test` trên nhánh | 67/67 pass (PGlite) |
+| Ghép thử với `origin/Vinh_issues` trên bản sao tạm | 95/95 pass sau commit `3478eb4` (S1: câu SQL cố định; S2: bỏ giá trị mặc định của `VNP_HASH_SECRET`) |
+| Thanh toán VNPay sandbox thật qua UI | Thành công, GS-1024 sang Đã đặt lịch, có job Tuấn và lời nhắc |
+| Màn nhân viên 640 px và 360 px | Không tràn ngang, 1 h1, ô nhập có nhãn |
+| W3C Nu trên 7 màn đã render | NOT RUN qua script (Cloudflare chặn); file chờ tải lên ở `checks/pa4/tan/w3c-pages/` |
+
+Khi ghép với `Vinh_issues`: `server/src/routes.js` xung đột, giữ cả router `catalogue` và 5 router M03.
+Chi tiết: [biên bản kiểm 21/12](../../checks/pa4/tan/pa4-t-checks-2026-12-21.md).
+
+Not done: PostgreSQL thật, zoom 200%, W3C (chờ Tân tải lên), `client/dist` build lại sau khi merge.

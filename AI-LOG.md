@@ -1699,3 +1699,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** `vnp_CreateDate` trước lấy `APP_NOW` (23/10/2026) nên VNPay báo "Giao dịch đã quá thời gian chờ thanh toán".
 - **Rejected / lỗi của trợ lý:** Trợ lý dùng `config.now()` (ngày giả lập của câu chuyện) cho thời điểm gửi cổng thật. Test không bắt được vì test truyền ngày cố định; lỗi lộ ra khi thử với sandbox thật, đã sửa và chạy lại test.
 - **Checks:** Giao dịch thật trên sandbox VNPay qua giao diện: GS-1024 cọc 540.000đ, thẻ test NCB, OTP 123456 → trang kết quả "Thanh toán thử thành công", booking Đã đặt lịch, có job chụp và 1 lời nhắc. Test server 67/67 trên PGlite. NOT RUN: PostgreSQL thật, máy chấm không có internet.
+
+### 2026-12-21 · PA#4 · Kiểm cuối: ghép thử với nhánh Vinh, 640 px, W3C (#35)
+
+- **Tool:** Claude Code (Opus 5.5), PGlite, trình duyệt trong Claude Code, curl.
+- **Asked:** Tân đồng ý gửi các trang lên W3C và yêu cầu làm hết phần còn lại trong ngày.
+- **Kept:** Ghép thử `tan/pa4-t-payments-step1` với `origin/Vinh_issues` trên bản sao tạm; S1/S2 báo 3 câu SQL dựng bằng template string và giá trị mặc định `|| ''` của `VNP_HASH_SECRET`. Sửa thành câu SQL cố định và bỏ giá trị mặc định (commit `3478eb4`). Bằng chứng ở `checks/pa4/tan/`.
+- **Changed:** Không gửi HTML thẳng từ trang lên W3C được (trình duyệt chặn), nên lưu HTML đã render ra file rồi gửi bằng curl.
+- **Rejected / lỗi của trợ lý:** Lần chạy test thứ hai trên bản ghép, trợ lý chép đè `env.js` của nhánh lên bản ghép nên mất phần CORS của Vinh, 5 test S3 báo lỗi; đã lấy lại file của bản ghép và chỉ sửa dòng `hashSecret`. Không vượt màn kiểm tra chống bot của W3C.
+- **Checks:** Nhánh 67/67; bản ghép 95/95; màn nhân viên 640/360 px không tràn ngang. NOT RUN: W3C (503 rồi 429 + Cloudflare challenge, validator.nu 502, không có Java), PostgreSQL thật, zoom 200%.
