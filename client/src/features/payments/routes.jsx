@@ -94,7 +94,7 @@ function BackToBooking({ session }) {
 
   return (
     <div className="g7-actions">
-      <Link className={answered ? 'g7-button' : 'g7-button g7-button--secondary'} to={path}>{label}</Link>
+      <Link className={answered ? 'g7-button' : 'g7-button g7-button--secondary'} to={path} viewTransition>{label}</Link>
       {balance && <Link className="g7-button g7-button--secondary" to={bookingRoute(session.bookingId)}>Về lịch chụp</Link>}
     </div>
   );

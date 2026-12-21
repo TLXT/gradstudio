@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { errorFields } from '../customer-bookings/g7-data.js';
 import { MutationError } from '../customer-bookings/g7-ui.jsx';
 import { localFilePath } from './api.js';
@@ -29,6 +29,21 @@ function PreviewImage({ photo, number, onOpen }) {
   );
 }
 
+// Photos the studio added since this browser last opened the gallery get a "Mới" tag.
+// Only a display hint kept in localStorage; the first visit marks nothing.
+function useNewPhotos(bookingId, photos) {
+  const key = 'gradstudio.gallery.seen.' + bookingId;
+  const ids = photos.map(photo => photo.id).join(',');
+  const [seen] = useState(() => {
+    try { const stored = window.localStorage.getItem(key); return stored === null ? null : new Set(stored.split(',')); }
+    catch { return null; }
+  });
+  useEffect(() => {
+    try { window.localStorage.setItem(key, ids); } catch { /* storage full or blocked: no tags */ }
+  }, [key, ids]);
+  return photoId => Boolean(seen) && !seen.has(photoId);
+}
+
 export function SelectionForm({ gallery, draft, setDraft, pending, error, feedback, onSave }) {
   const id = useId();
   const [quotaPhoto, setQuotaPhoto] = useState(null);
@@ -45,6 +60,7 @@ export function SelectionForm({ gallery, draft, setDraft, pending, error, feedba
   const chosen = new Set(photoIds);
   const fieldError = validation ?? errorFields(error).photoIds;
   const quotaMessage = `Đã đạt giới hạn ${selectionLimit} ảnh. Bỏ chọn một ảnh để chọn ảnh khác.`;
+  const isNew = useNewPhotos(gallery.bookingId, photos);
 
   function change(nextIds) {
     setQuotaPhoto(null);
@@ -106,6 +122,7 @@ export function SelectionForm({ gallery, draft, setDraft, pending, error, feedba
                 return (
                   <li className="gallery-photo" data-selected={checked} key={photo.id}>
                     <PreviewImage key={photo.url} photo={photo} number={number} onOpen={setViewId} />
+                    {isNew(photo.id) && <span className="gallery-new">Mới</span>}
                     {canSelect ? (
                       <label className="gallery-choice">
                         <input
@@ -118,7 +135,7 @@ export function SelectionForm({ gallery, draft, setDraft, pending, error, feedba
                           aria-describedby={description || undefined}
                           onChange={event => toggle(photo.id, event.target.checked)}
                         />
-                        Ảnh {number}
+                        Ảnh {number}{isNew(photo.id) && <span className="visually-hidden">, ảnh mới</span>}
                       </label>
                     ) : <p className="gallery-caption">Ảnh {number}{checked && ' · Đã lưu'}</p>}
                     {atQuota && <p className="gallery-caption g7-error" id={`${id}-quota`} role="status">{quotaMessage}</p>}
@@ -131,6 +148,7 @@ export function SelectionForm({ gallery, draft, setDraft, pending, error, feedba
         {photos.length === 0 && fieldError && <p className="g7-error" role="alert">{fieldError}</p>}
         {canSelect || draft !== null ? (
           <div className="g7-actions gallery-form-actions">
+            {canSelect && <p className="gallery-bar-count" aria-hidden="true"><strong>{photoIds.length}/{selectionLimit}</strong> đã chọn</p>}
             {canSelect && (
               <>
                 <button className="g7-button" type="submit" disabled={pending || draft === null}>

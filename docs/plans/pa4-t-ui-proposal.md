@@ -2,7 +2,7 @@
 
 Ngày 22/12 Tân yêu cầu "Làm theo thứ tự". Đã làm: B1, B2, B3, A1, A2, A3, A4, C1, C2.
 C3 có sẵn (về lại trang thì danh sách tự tải lại). Cùng ngày làm thêm nhóm 4: B4, B5, B7, C5.
-Phần còn lại (B6, B8, B9, C4, C6) chưa làm. Giao diện vẫn theo bản FE PA3
+Sau đó làm nốt B6, B8, B9, C4, C6. Tất cả mục trong đề xuất đã làm. Giao diện vẫn theo bản FE PA3
 (nhật ký ảnh); các đề xuất chỉ làm thao tác thật hơn và mượt hơn, không đổi bố cục.
 
 ## Hiện trạng đo được (1280×900, nhánh `tan/pa4-t-payments-step1`)

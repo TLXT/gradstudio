@@ -34,3 +34,16 @@
   .g7-skeleton-photo { animation: g7-skeleton-pulse 1.2s ease-in-out infinite alternate; }
 }
 @keyframes g7-skeleton-pulse { to { opacity: .45; } }
+
+/* Page changes between customer screens cross-fade, and a booking ticket morphs into its
+   detail page (view-transition-name set per booking). Browsers without the API change pages as before. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) { animation-duration: 340ms; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 220ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none; }
+}

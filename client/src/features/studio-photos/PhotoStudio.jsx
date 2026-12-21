@@ -1,14 +1,21 @@
 import { memo, useLayoutEffect, useRef } from 'react';
 import { CameraArtwork } from './CameraArtwork.jsx';
 import { studioFrames } from './frames.js';
+import { useOwnFrames } from './useOwnFrames.js';
 import { mountStudio } from './mountStudio.js';
 
 const clips = [1, 2, 3];
 const cardSlots = Array.from({ length: 9 }, (_, index) => index + 1);
 
-export const PhotoStudio = memo(function PhotoStudio() {
+export const PhotoStudio = memo(function PhotoStudio({ request, bookings }) {
+  const own = useOwnFrames(request, bookings);
+  // The corner remounts once when the customer's own photos arrive.
+  return <Studio key={own ? 'own' : 'demo'} frames={own ?? studioFrames} />;
+});
+
+function Studio({ frames }) {
   const root = useRef(null);
-  useLayoutEffect(() => mountStudio(root.current, studioFrames), []);
+  useLayoutEffect(() => mountStudio(root.current, frames), [frames]);
 
   return (
     <div className="appointments-studio-column" id="goc-studio" tabIndex={-1}>
@@ -50,7 +57,7 @@ export const PhotoStudio = memo(function PhotoStudio() {
             </figure>
           ))}
           <button className="appointments-studio-camera appointments-studio-prop" id="ap-studio-camera" type="button"
-            aria-label="Tạo ảnh lưu niệm minh họa" aria-controls="ap-studio-basket" aria-describedby="ap-studio-keyboard">
+            aria-label={frames.some(frame => frame.own) ? 'In ảnh preview của bạn' : 'Tạo ảnh lưu niệm minh họa'} aria-controls="ap-studio-basket" aria-describedby="ap-studio-keyboard">
             <CameraArtwork />
           </button>
           <div className="appointments-studio-basket" id="ap-studio-basket" role="group" aria-label="Khung chứa ảnh lưu niệm">
@@ -62,4 +69,4 @@ export const PhotoStudio = memo(function PhotoStudio() {
       </div>
     </div>
   );
-});
+}

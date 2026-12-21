@@ -16,9 +16,9 @@ function BookingDetail({ request }) {
     <G7Page title={`Lịch chụp ${bookingId}`}>
       <div className="g7-stack">
         <div className="g7-actions">
-          <Link className="g7-button g7-button--secondary" to={bookingsRoute}>Tất cả lịch chụp</Link>
+          <Link className="g7-button g7-button--secondary" to={bookingsRoute} viewTransition>Tất cả lịch chụp</Link>
         </div>
-        <ReadState resource={resource} label="chi tiết lịch chụp" empty="Chưa có chi tiết lịch chụp này." skeleton={<Skeleton />}>
+        <ReadState resource={resource} label="chi tiết lịch chụp" empty="Chưa có chi tiết lịch chụp này." skeleton={<Skeleton name={`ticket-${bookingId}`} />}>
           {booking => (
             <div className="appointments-page appointments-page--react">
               <AppointmentTicket booking={booking} request={request} retry={resource.retry} detail />

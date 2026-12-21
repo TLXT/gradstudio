@@ -10,6 +10,8 @@ export function mountStudio(root, frames) {
   const swings = cards.map(card => card.querySelector('.appointments-studio-swing'));
   const backs = cards.map((card, i) => get('ap-photo-back-' + (i + 1)));
   const clips = [1, 2, 3].map(i => get('ap-studio-clip-' + i));
+  const rope = root.querySelector('.appointments-studio-rope'), ropePath = rope?.querySelector('path');
+  let paintedSag = 0;
   const camera = get('ap-studio-camera'), counter = get('ap-studio-count'), basket = get('ap-studio-basket');
   const status = get('ap-studio-status');
   const media = typeof window.matchMedia === 'function'
@@ -19,6 +21,8 @@ export function mountStudio(root, frames) {
   const photos = cards.map(blank), memories = [-1, -1, -1];
   const paintedPhotos = cards.map(() => ({})), paintedClips = clips.map(() => ({}));
   const names = frames.map(photo => photo.title);
+  // With the customer's own preview photos the camera prints those; otherwise demo photos.
+  const kind = frames.some(photo => photo.own) ? 'ảnh của bạn' : 'ảnh minh họa';
   const effects = new Set(), flips = new Map();
   let width = 1, height = 1, sizes = [], anchors = [], basketTop = 0;
   let paintedCount, paintedBusy;
@@ -94,7 +98,24 @@ export function mountStudio(root, frames) {
     });
     return nearest;
   }
+  // The line sags a little more with each photo on it, and the clips ride down with it.
+  // The path is a quadratic curve, so a clip at fraction t of the width drops by sag * 2t(1 - t).
+  function sagRope() {
+    const sag = photos.filter(p => p.placement === 'hung').length * 14;
+    if (sag === paintedSag || !ropePath) return;
+    paintedSag = sag;
+    ropePath.setAttribute('d', 'M16 16 Q500 ' + (112 + sag) + ' 984 16');
+    const scale = (rope.clientHeight || 56) / 120;
+    clips.forEach(clip => {
+      const holder = clip.parentElement;
+      const t = Math.max(0, Math.min(1, (holder.offsetLeft / (width || 1) * 1000 - 16) / 968));
+      holder.style.translate = '0 ' + (sag * 2 * t * (1 - t) * scale).toFixed(1) + 'px';
+    });
+    anchors = measure().anchors;
+    photos.forEach((p, i) => { if (p.placement === 'hung') { const { swing, swingV } = p; pin(i, p.slot); Object.assign(p, { swing, swingV }); } });
+  }
   function draw() {
+    sagRope();
     photos.forEach((p, i) => {
       const card = cards[i], previous = paintedPhotos[i];
       if (previous.created !== p.created) {
@@ -115,7 +136,7 @@ export function mountStudio(root, frames) {
       if (previous.swing !== p.swing) swings[i]?.style.setProperty('--ap-swing', p.swing.toFixed(2) + 'deg');
       const hung = p.placement === 'hung', disabled = busy || p.placement === 'printing';
       if (previous.serial !== p.serial || previous.hung !== hung) {
-        const description = names[p.source] + ', ảnh minh họa ' + p.serial;
+        const description = names[p.source] + ', ' + kind + ' ' + p.serial;
         objects[i].setAttribute('aria-label', (hung ? 'Thả ảnh ' : 'Lật ảnh ') + description);
       }
       if (previous.disabled !== disabled) objects[i].setAttribute('aria-disabled', String(disabled));
@@ -131,7 +152,7 @@ export function mountStudio(root, frames) {
       if (previous.owner !== i) clip.dataset.apOccupied = i < 0 ? '' : String(i + 1);
       if (previous.owner !== i || previous.candidate !== candidate || previous.serial !== serial) {
         clip.setAttribute('aria-label', candidate < 0 ? 'Kẹp ' + (slot + 1) + ', chưa có ảnh để treo'
-          : (i >= 0 ? 'Thả ảnh minh họa ' : 'Treo ảnh minh họa ') + serial + ' ở kẹp ' + (slot + 1));
+          : (i >= 0 ? 'Thả ' : 'Treo ') + kind + ' ' + serial + ' ở kẹp ' + (slot + 1));
         clip.setAttribute('aria-controls', candidate < 0 ? 'ap-studio-basket' : cards[candidate].id);
       }
       Object.assign(previous, { owner: i, candidate, serial, disabled });
@@ -183,9 +204,33 @@ export function mountStudio(root, frames) {
       { transform: 'translate(0,0) rotate(' + photos[i].angle + 'deg)' }
     ], { duration: 320, easing: 'ease-out' });
     wake();
-    status.textContent = 'Đã treo ảnh minh họa ' + photos[i].serial + ' ở kẹp ' + (slot + 1) + '.';
+    status.textContent = 'Đã treo ' + kind + ' ' + photos[i].serial + ' ở kẹp ' + (slot + 1) + '.';
   }
 
+  // Separating axis test for two rotated rectangles. Returns the smallest overlap and its
+  // direction (from i towards j), or null when there is a gap of at least `gap` between them.
+  function overlapOf(i, j, gap = 1) {
+    const a = photos[i], b = photos[j];
+    const boxes = [[a, sizes[i]], [b, sizes[j]]].map(([p, size]) => {
+      const r = p.angle * Math.PI / 180, cos = Math.cos(r), sin = Math.sin(r);
+      return { x: p.x + size.width / 2, y: p.y + size.height / 2, w: size.width / 2, h: size.height / 2,
+        axes: [[cos, sin], [-sin, cos]] };
+    });
+    const [A, B] = boxes, dx = B.x - A.x, dy = B.y - A.y;
+    const reach = (box, ax, ay) => box.w * Math.abs(box.axes[0][0] * ax + box.axes[0][1] * ay)
+      + box.h * Math.abs(box.axes[1][0] * ax + box.axes[1][1] * ay);
+    let best = null;
+    for (const [ax, ay] of [...A.axes, ...B.axes]) {
+      const along = dx * ax + dy * ay;
+      const overlap = reach(A, ax, ay) + reach(B, ax, ay) + gap - Math.abs(along);
+      if (overlap <= 0) return null;
+      if (!best || overlap < best.overlap) {
+        const sign = along < 0 ? -1 : 1;
+        best = { overlap, nx: ax * sign, ny: ay * sign, dx, dy };
+      }
+    }
+    return best;
+  }
   function contacts(held = -1, pushing = false) {
     const gap = 1;
     for (let pass = 0; pass < 5; pass++) {
@@ -193,9 +238,9 @@ export function mountStudio(root, frames) {
       for (let i = 0; i < photos.length; i++) for (let j = i + 1; j < photos.length; j++) {
         const a = photos[i], b = photos[j];
         if (!ready(i) || !ready(j) || (a.placement === 'hung' && b.placement === 'hung')) continue;
-        const ar = rect(i), br = rect(j), dx = br.x - ar.x, dy = br.y - ar.y;
-        const ox = ar.rx + br.rx + gap - Math.abs(dx), oy = ar.ry + br.ry + gap - Math.abs(dy);
-        if (ox <= 0 || oy <= 0) continue;
+        const hit = overlapOf(i, j, gap);
+        if (!hit) continue;
+        const ar = rect(i), br = rect(j), { dx, dy } = hit;
         if (pushing && (held === i || held === j)) {
           if (a.placement === 'hung' && held !== i) release(i, photos[held].vx * 0.25, 30);
           if (b.placement === 'hung' && held !== j) release(j, photos[held].vx * 0.25, 30);
@@ -204,9 +249,8 @@ export function mountStudio(root, frames) {
         const ib = j === held || b.placement === 'hung' ? 0 : 1;
         if (ia + ib === 0) continue;
         adjusted = true;
-        const horizontal = ox < oy;
-        const nx = horizontal ? (dx < 0 ? -1 : 1) : 0, ny = horizontal ? 0 : (dy < 0 ? -1 : 1);
-        const penetration = (horizontal ? ox : oy) + 0.02;
+        const { nx, ny } = hit;
+        const penetration = hit.overlap + 0.02;
         a.x -= nx * penetration * ia / (ia + ib); a.y -= ny * penetration * ia / (ia + ib);
         b.x += nx * penetration * ib / (ia + ib); b.y += ny * penetration * ib / (ia + ib);
         const velocity = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
@@ -216,21 +260,20 @@ export function mountStudio(root, frames) {
           a.vx -= impulse * nx * ia; a.vy -= impulse * ny * ia;
           b.vx += impulse * nx * ib; b.vy += impulse * ny * ib;
           if (restitution) {
-            const lever = horizontal ? nx * dy / (ar.ry + br.ry) : -ny * dx / (ar.rx + br.rx);
+            // Off-centre hits turn the photos: the further the centres sit beside the normal, the more.
+            const lever = (nx * dy - ny * dx) / ((ar.rx + br.rx + ar.ry + br.ry) / 2);
             const twist = impulse * lever * 0.24;
             a.spin += twist * ia; b.spin += twist * ib;
           }
         }
         if (ia) constrain(i); if (ib) constrain(j);
         if (held === i || held === j) {
-          const nextA = rect(i), nextB = rect(j);
-          const rx = nextA.rx + nextB.rx + gap - Math.abs(nextB.x - nextA.x);
-          const ry = nextA.ry + nextB.ry + gap - Math.abs(nextB.y - nextA.y);
-          if (rx > 0 && ry > 0) {
-            const remainder = (horizontal ? rx : ry) + 0.02;
+          const rest = overlapOf(i, j, gap);
+          if (rest) {
+            const remainder = rest.overlap + 0.02;
             const heldPhoto = photos[held], direction = held === i ? -1 : 1;
-            heldPhoto.x += direction * nx * remainder;
-            heldPhoto.y += direction * ny * remainder;
+            heldPhoto.x += direction * rest.nx * remainder;
+            heldPhoto.y += direction * rest.ny * remainder;
             constrain(held);
           }
         }
@@ -306,13 +349,12 @@ export function mountStudio(root, frames) {
     if (drag && drag.active) contacts(drag.i, true);
   }
   function needsRestLayout() {
-    const loose = free().map(rect);
-    const floor = height - 12;
-    // A photo rests on the floor or on another photo; anything else was left in the air.
-    const resting = a => a.y + a.ry >= floor - 2 || loose.some(b => b !== a
-      && Math.abs(a.x - b.x) < a.rx + b.rx && Math.abs(b.y - b.ry - (a.y + a.ry)) < 4);
-    return loose.some((a, i) => a.y - a.ry < basketTop || !resting(a) || loose.slice(i + 1).some(b =>
-      Math.abs(a.x - b.x) < a.rx + b.rx - 0.75 && Math.abs(a.y - b.y) < a.ry + b.ry - 0.75));
+    const ids = free(), floor = height - 12;
+    // A photo rests on the floor or leans on a photo below it; anything else was left in the air.
+    const resting = i => { const a = rect(i); return a.y + a.ry >= floor - 2 || ids.some(j => j !== i
+      && rect(j).y > a.y && overlapOf(i, j, 4)); };
+    return ids.some((i, k) => rect(i).y - rect(i).ry < basketTop || !resting(i)
+      || ids.slice(k + 1).some(j => (overlapOf(i, j, 0)?.overlap ?? 0) > 0.75));
   }
   function stopMotion(settle = false) {
     motionEpoch++;
@@ -413,7 +455,7 @@ export function mountStudio(root, frames) {
       flips.set(i, animation);
       animation.finished.catch(() => {}).then(() => { if (flips.get(i) === animation) flips.delete(i); });
     }
-    status.textContent = 'Ảnh minh họa ' + p.serial + (back ? ': GradStudio — góc lưu niệm.' : ': mặt trước.');
+    status.textContent = kind[0].toUpperCase() + kind.slice(1) + ' ' + p.serial + (back ? ': GradStudio — góc lưu niệm.' : ': mặt trước.');
   }
   function finishCamera(gravity = true) {
     cameraEpoch++;
@@ -458,7 +500,7 @@ export function mountStudio(root, frames) {
     busy = true; printing = i; const epoch = ++cameraEpoch;
     draw();
     const announce = () => {
-      status.textContent = 'Đã tạo ảnh minh họa ' + number + (replaced === null ? '.' : ', thay ảnh ' + replaced + ' cũ nhất trong khay.')
+      status.textContent = 'Đã tạo ' + kind + ' ' + number + (replaced === null ? '.' : ', thay ảnh ' + replaced + ' cũ nhất trong khay.')
         + ' Ảnh đang treo được giữ nguyên.';
     };
     if (!canMove() || typeof cards[i].animate !== 'function') { finishCamera(); announce(); return; }

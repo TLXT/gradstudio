@@ -65,7 +65,7 @@ function crew(booking) {
   ].filter(item => item.slot);
 }
 
-function JournalHero({ booking, name }) {
+function JournalHero({ booking, name, request, bookings }) {
   const date = booking && new Date(shootDate(booking));
   const teams = booking ? crew(booking).filter(item => item.name) : [];
   return (
@@ -107,7 +107,7 @@ function JournalHero({ booking, name }) {
           <a href="#ap-inspiration"><span className="appointments-film-index" aria-hidden="true">03</span><span>Khung hình</span></a>
         </nav>
       </div>
-      <PhotoStudio />
+      <PhotoStudio request={request} bookings={bookings} />
     </section>
   );
 }
@@ -124,7 +124,8 @@ export function AppointmentTicket({ booking, request, retry, detail = false }) {
     finally { setPrinting(false); }
   }
   return (
-    <article className="appointments-ticket" aria-label={`Cuộc hẹn ${booking.id}`} data-status={booking.status}>
+    <article className="appointments-ticket" aria-label={`Cuộc hẹn ${booking.id}`} data-status={booking.status}
+      style={{ viewTransitionName: `ticket-${booking.id}` }}>
       <div className="appointments-ticket-date">
         <time dateTime={dateOf(booking)}><span className="appointments-date-number">{dayOfMonth.format(date)}</span><span>{monthYear.format(date)}</span></time>
         <p>{weekday.format(date)}</p><span className="appointments-ticket-bars" aria-hidden="true" /><p className="appointments-ticket-code">{booking.id}</p>
@@ -143,8 +144,8 @@ export function AppointmentTicket({ booking, request, retry, detail = false }) {
           <summary>Chi tiết gói</summary><div><p>{booking.package.name} · {formatMoney(payment.totalAmount)}</p></div>
         </details>
         <div className="appointments-ticket-actions">
-          {!detail && <Link className="appointments-text-link" to={bookingRoute(booking.id)}>Chi tiết lịch chụp {booking.id} <Arrow /></Link>}
-          <Link className="appointments-text-link" to={customerGalleryPath(booking.id)}>Xem thư viện ảnh <Arrow /></Link>
+          {!detail && <Link className="appointments-text-link" to={bookingRoute(booking.id)} viewTransition>Chi tiết lịch chụp {booking.id} <Arrow /></Link>}
+          <Link className="appointments-text-link" to={customerGalleryPath(booking.id)} viewTransition>Xem thư viện ảnh <Arrow /></Link>
           <button className="appointments-text-link" type="button" onClick={print}>In phiếu hẹn</button>
         </div>
       </div>
@@ -386,7 +387,7 @@ export function AppointmentNotebookPage({ resource, request }) {
   return (
     <div className="appointments-page appointments-page--react">
       <div className="appointments-shell">
-        <JournalHero name={name} booking={featured} />
+        <JournalHero name={name} booking={featured} request={request} bookings={bookings} />
         <section className="appointments-schedule" id="ap-schedule" aria-labelledby="ap-schedule-title" tabIndex={-1}>
           <div className="appointments-section-heading">
             <div><p className="appointments-kicker">01 / Cuộc hẹn</p><h2 id="ap-schedule-title">Đã hẹn một buổi chiều.</h2></div>
