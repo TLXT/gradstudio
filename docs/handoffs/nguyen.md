@@ -269,3 +269,9 @@ Kết quả cuối: other-resources 35/35 (56044.3969 ms), exit/PG stop 0/0. T�
 Rà TAP dở thấy concurrency assertion lỗi, PostgreSQL XX000 và Node out-of-memory; chưa xác định chính xác nguyên nhân assertion. Giữ nguyên log lỗi (gồm trailing whitespace raw stack trace), không coi lượt đó là PASS hoặc chỉ mất handle. Chi tiết trong báo cáo G3.
 
 PR #41 đã cập nhật lên 377e111 sau khi push R2/R3/G3 và evidence; body đồng bộ theo docs/plans/pa4-nguyen-pr-draft.md. GitHub API xác nhận open/draft, chưa merge. R7 booked reschedule/cancel, catalogue production và kiểm liên gói/UI/review vẫn còn thiếu; không đóng #34. Bản jobs/work.js của Tân tại b2eca312 vẫn chưa có adapter đổi/hủy.
+
+### R7 booked adapter phía Nguyên — 22/12/2026
+
+Contract 773d34c, test 940d472, sửa prerequisite settings token 62a0450 trước lưu implementation. Thêm bookings/work-sync.js export syncBookingWork(client,previous,next), gọi từ reschedule/cancel dưới studio → booking lock, adapter khóa jobs rồi reminders. Query đúng schema Tân 01faaec, không sửa module/schema owner; không seed peer schema production. Thiếu bảng hoặc lỗi ghi 503 và rollback toàn bộ. Các chính sách reset pending/nhắc mới, giữ IDs/channels/sent history khi cancel ở contract 05.
+
+17/17 mục tiêu/helper và 22/22 R1/G11/R9 đạt, PG stop 0 cả hai nhóm, có TAP/JSON. Trước đó 0/6 do guard 503, rồi 5/6 vì test setup dùng Admin đổi settings; sửa riêng token sang Superadmin, không đổi API quyền hoặc expected. Evidence checks/pa4/nguyen/r7-booked-2026-12-22.md. Cần Tân review adapter và kiểm payment/jobs/gallery/reminders API trong bản ghép, không còn chờ Tân viết adapter phía booking. Final-link/gallery receive integration vẫn mở.

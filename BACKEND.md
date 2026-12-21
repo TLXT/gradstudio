@@ -55,7 +55,7 @@ Contract: [chat](docs/api/03-chat.md), [schedule](docs/api/04-schedule.md), [boo
 | Booking helper | bookings/service.js | verify-n2-helpers.cjs kiểm transaction rollback/concurrency/gates; verification sau code, không thay R4 HTTP payment |
 | R2 | chat/service.js/routes.js; bookings/service.js/routes.js | r2-r3-create-booking.test.js kiểm proposal/agreement/decline/stale decision/create repeat/concurrency; chưa nghiệm thu production/UI |
 | R3 | bookings/catalogue.js và service.js | Schema/seed catalogue thật của Vinh trong DB test; đổi giá/quota trước create chứng minh đọc DB, snapshot tồn tại sau đổi giá/restart; production module/FK còn chờ tích hợp |
-| R7 một phần | bookings/routes.js và service.js | N4 tests kiểm pending reschedule/cancel, clash rollback booking, final-link và quyền; booked change/cancel cần đồng bộ work vẫn trả 503 trước ghi, chưa hoàn thành R7 |
+| R7 backend | bookings/routes.js, service.js, work-sync.js | Booked/pending reschedule/cancel, atomic jobs/reminders, clash/fault rollback, concurrency; gallery receive và peer integration còn chờ |
 | R9 Reminders một phần | reminders/email.js; src/send-reminders.js | r9-reminders.test.js: SMTP TCP cục bộ, due/owner/time/location, repeat, failed/retry, cancelled/future/account-only, concurrency; chưa tích hợp API Tân/SMTP bên ngoài |
 | S4 một phần | Các router phần Nguyên | R1/N3/N5 có request thành công cùng ca chặn; phần mutation booking/jobs/gallery chờ gói liên quan |
 | G11 | admins/routes.js; settings/routes.js, service.js | n5-superadmin.test.js kiểm role, validation, duplicate/concurrency, login Admin mới và settings persistence/atomic |
@@ -99,7 +99,7 @@ Helper CommonJS export từ bookings/service.js: checkClash, applyBookingTransit
 ## Not done và điều kiện hoàn thành
 
 - Tích hợp catalogue DB production/FK và kiểm UI mở chat/proposal/create booking trên bản tích hợp.
-- Đổi/hủy/link ảnh cùng jobs/reminders; payment/gallery end-to-end.
+- Tích hợp/review adapter đổi/hủy với module Tân và kiểm payment/gallery/receive end-to-end. Adapter phía booking đã có, không còn chờ Tân viết adapter thay.
 - Tích hợp worker R9 với schema/API production của Tân; kiểm reschedule/cancel liên gói và SMTP bên ngoài theo rubric.
 - Tích hợp React build với server thật, responsive/accessibility/HTML và toàn luồng theo vai trò.
 - Rubric PA4 gốc chưa có trong repo đã kiểm tra; chưa kết luận đạt từng tiêu chí hoặc tự chấm điểm.
@@ -132,6 +132,8 @@ Catalogue backend đã được tìm thấy trên nhánh Vinh_issues tại 50e3b
 Chuẩn bị test R2/R3 tiếp sau: `server/test/r2-r3-create-booking.test.js` đọc schema/seed/data catalogue nguyên của Vinh, snapshot test-only có nguồn và SHA-256 tại `checks/pa4/nguyen/fixtures/vinh-catalogue/README.md`. Không copy routes hay cài module catalogue production. Test dự kiến agreement/decline/stale/idempotency, proposal clash rollback, create concurrency, DB pricing/quota/snapshot qua restart, chèn tiền/owner/package, binding package và quyền. Lượt `--test-file r2-r3-create-booking.test.js --no-evidence`: 8 ca, 1 prerequisite catalogue pass, 7 fail do endpoint proposal 404, 10196.8853 ms; cluster dừng exit 0. Chưa phải RED nghiệp vụ, chưa chứng minh rule qua; test mới cần commit trước implementation. Không nhận suite hiện tại toàn bộ xanh dựa trên kết quả 79 ca cũ.
 
 ## R2/R3 implementation sau test commit 564aabf
+
+Cập nhật R7: adapter phía booking đã đồng bộ jobs/reminders khi đổi/hủy booked; 17/17 mục tiêu/helper + 22/22 hồi quy liên quan đạt. [Contract](docs/api/05-bookings.md) và [evidence](checks/pa4/nguyen/r7-booked-2026-12-22.md) ghi policy, lỗi test prerequisite được sửa và giới hạn integration. Các ghi chú cũ nói chưa có adapter là lịch sử trước lượt này.
 
 Cập nhật G3 sau test commit 98ca45a: mở chat từ gói và booking_request đã triển khai, 4/4 test mục tiêu đạt. Hồi quy theo ba nhóm đạt tổng 96/96, có [báo cáo và TAP/JSON](checks/pa4/nguyen/n3-opening-2026-12-22.md); bản full bị ngắt không được tính pass. Tích hợp production/UI vẫn mở; các đoạn chuẩn bị G3 bên dưới là lịch sử trước implementation.
 

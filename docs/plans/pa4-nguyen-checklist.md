@@ -77,11 +77,13 @@ Chuẩn bị tiếp `n3-opening-requests.test.js`: 4 ca, 1 pass/3 fail 503 (5971
 
 ### R7 — Đổi/hủy và final link — khoảng 4 giờ
 
+Cập nhật: adapter Nguyên tại bookings/work-sync.js đã triển khai theo contract 773d34c. Booked đổi/hủy đồng bộ đúng bảng owner trong cùng transaction; 17/17 mục tiêu/helper và 22/22 hồi quy liên quan đạt. [Evidence](../../checks/pa4/nguyen/r7-booked-2026-12-22.md). Các ô phụ thuộc gallery/receive và nghiệm thu bản ghép vẫn để mở; không còn chờ Tân viết adapter phía booking.
+
 Phase 1 đã có pending reschedule/cancel, clash rollback booking và final-link/permission, 6/6 test mục tiêu và 72/72 hồi quy trước SMTP config. Chưa hoàn tất các mục bên dưới vì booked work-sync, gallery và nhận ảnh còn cần tích hợp thật. Không coi lỗi 503 bảo toàn dữ liệu là booked mutation thành công.
 
-- [ ] `PATCH /api/bookings/{id}/schedule`: kiểm tra lại R1, trùng trả lý do và giữ nguyên dữ liệu cũ.
-- [ ] Đổi giờ thành công cập nhật lịch, công việc và lời nhắc qua giao diện phối hợp.
-- [ ] `POST /api/bookings/{id}/cancel`: chuyển trạng thái hợp lệ, giải phóng người/phòng và cập nhật dữ liệu liên quan.
+- [x] `PATCH /api/bookings/{id}/schedule`: kiểm lại R1, clash giữ booking/jobs/reminders; tested cả booked/pending.
+- [x] Đổi giờ thành công đồng bộ jobs/reminders theo schema Tân; offset mới, resource.user_id, makeup removal/restoration và cạnh tranh lịch đã kiểm. Peer integration/review chưa xong.
+- [x] `POST /api/bookings/{id}/cancel`: booked/pending hợp lệ, giải phóng lịch và hủy work đúng booking; lặp 409, booking khác nguyên vẹn.
 - [ ] `PATCH /api/bookings/{id}/final-link`: kiểm tra quyền, dữ liệu và điều kiện; gallery khách đọc được link.
 - [ ] Chỉ thao tác nhận ảnh đủ điều kiện mới hoàn thành booking; lưu link đơn thuần không hoàn thành.
 

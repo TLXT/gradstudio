@@ -1876,3 +1876,10 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Asked/Tool:** Tôi yêu cầu hoàn thiện R7. Codex đọc Git/diff, service/test/contract hiện có và schema/work.js Tân tại 01faaec bằng GitHub API.
 - **Kept/Changed:** Tôi giữ module Tân; Codex bổ sung contract adapter phía booking của tôi: transaction/lock, jobs assignee theo resource.user_id, reschedule reset pending và tính nhắc theo offset mới, cancel work đúng booking, rollback khi lỗi. Chưa viết test hoặc implementation adapter.
 - **Rejected/Checks:** Không ghi Tân đã review; helper owner vẫn chỉ tạo mới. Chưa chạy kiểm runtime cho phần mới, không nhận R7 hoàn thành. Contract được lưu riêng trước consumer/code.
+
+### 2026-12-22 · PA4-N · Triển khai booked R7
+
+- **Tool/Asked:** Tôi dùng Codex, Git, Node/PostgreSQL tạm để hoàn thiện R7 theo yêu cầu trực tiếp đã lưu trong brief.
+- **Kept/Changed:** Contract 773d34c trước test 940d472. Codex thêm work-sync.js và nối service booking: đồng bộ jobs/reminders, giữ transaction/lock, assignee từ resource.user_id, offset settings mới, cancel work/giải phóng slot. Không sửa module Tân hoặc ghi Supabase. Schema test lấy nguyên owner 01faaec.
+- **Rejected:** Không tạo adapter giả hoặc bỏ kiểm quyền. Lượt đầu 0/6 do guard; sau implementation 5/6 vì test dùng Admin thay Superadmin cho settings. Codex sửa duy nhất token prerequisite ở commit 62a0450, giữ API authorization/expected và lưu TAP lỗi. Không coi peer integration/review hoặc gallery receive đã đạt.
+- **Checks:** Nhóm R7/pending/helpers 17/17, 20723.3366 ms; R1/G11/R9 22/22, 23567.3148 ms, exit/PG stop 0/0. Có TAP/JSON và report r7-booked-2026-12-22.md. Fault injection PostgreSQL trigger kiểm rollback booking/jobs/reminders; concurrency một thành công/một 409, makeup bỏ/thêm và resource alias đều đạt. 39 ca là kiểm liên quan, không ghi full suite 102/102. Chưa kiểm UI/module owner production.
