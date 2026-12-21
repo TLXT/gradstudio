@@ -1,0 +1,236 @@
+TAP version 13
+# Subtest: AUTH login: each of the 7 demo accounts gets a JWT and its own user; a wrong password does not
+ok 1 - AUTH login: each of the 7 demo accounts gets a JWT and its own user; a wrong password does not
+  ---
+  duration_ms: 1006.3217
+  type: 'test'
+  ...
+# Subtest: AUTH login: e-mail is trimmed and case-insensitive; the password is not trimmed
+ok 2 - AUTH login: e-mail is trimmed and case-insensitive; the password is not trimmed
+  ---
+  duration_ms: 118.4517
+  type: 'test'
+  ...
+# Subtest: AUTH login: wrong password and unknown e-mail give the very same 401
+ok 3 - AUTH login: wrong password and unknown e-mail give the very same 401
+  ---
+  duration_ms: 114.7464
+  type: 'test'
+  ...
+# Subtest: AUTH login: bad bodies get 400 with a message per field, never 500
+ok 4 - AUTH login: bad bodies get 400 with a message per field, never 500
+  ---
+  duration_ms: 8.5833
+  type: 'test'
+  ...
+# Subtest: AUTH login: the role comes from the account, never from the request body
+ok 5 - AUTH login: the role comes from the account, never from the request body
+  ---
+  duration_ms: 60.4059
+  type: 'test'
+  ...
+# Subtest: AUTH login and me: other methods get 405 with Allow
+ok 6 - AUTH login and me: other methods get 405 with Allow
+  ---
+  duration_ms: 3.2266
+  type: 'test'
+  ...
+# Subtest: AUTH me: a valid token returns that user; a query that tries to read someone else is refused
+ok 7 - AUTH me: a valid token returns that user; a query that tries to read someone else is refused
+  ---
+  duration_ms: 3.9044
+  type: 'test'
+  ...
+# Subtest: AUTH me: no token, malformed header, other secret, alg none, expired, edited payload and a deleted user all get 401
+ok 8 - AUTH me: no token, malformed header, other secret, alg none, expired, edited payload and a deleted user all get 401
+  ---
+  duration_ms: 11.9225
+  type: 'test'
+  ...
+# Subtest: AUTH requireAuth sets req.user from the token only; requireRole allows the listed roles and refuses the rest with 403
+ok 9 - AUTH requireAuth sets req.user from the token only; requireRole allows the listed roles and refuses the rest with 403
+  ---
+  duration_ms: 15.3165
+  type: 'test'
+  ...
+# Subtest: S2 server refuses to start without JWT_SECRET, and starts with it
+ok 10 - S2 server refuses to start without JWT_SECRET, and starts with it
+  ---
+  duration_ms: 377.0117
+  type: 'test'
+  ...
+# Subtest: BOOT server listens on PORT from the environment
+ok 11 - BOOT server listens on PORT from the environment
+  ---
+  duration_ms: 315.9173
+  type: 'test'
+  ...
+# Subtest: VALIDATE body: a valid request is stored shape-checked, an invalid one gets a message per field
+ok 12 - VALIDATE body: a valid request is stored shape-checked, an invalid one gets a message per field
+  ---
+  duration_ms: 45.0888
+  type: 'test'
+  ...
+# Subtest: VALIDATE body: wrong type, too long and empty values are refused field by field
+ok 13 - VALIDATE body: wrong type, too long and empty values are refused field by field
+  ---
+  duration_ms: 6.0884
+  type: 'test'
+  ...
+# Subtest: VALIDATE body: an unknown field is refused and never reaches the handler
+ok 14 - VALIDATE body: an unknown field is refused and never reaches the handler
+  ---
+  duration_ms: 5.2376
+  type: 'test'
+  ...
+# Subtest: VALIDATE body: null, array and scalar bodies fail on the key "body"
+ok 15 - VALIDATE body: null, array and scalar bodies fail on the key "body"
+  ---
+  duration_ms: 11.7002
+  type: 'test'
+  ...
+# Subtest: VALIDATE query and params: values are checked and converted, a bad one gets 400
+ok 16 - VALIDATE query and params: values are checked and converted, a bad one gets 400
+  ---
+  duration_ms: 18.2725
+  type: 'test'
+  ...
+# Subtest: ERR broken JSON gets 400 INVALID_JSON in the one error shape
+ok 17 - ERR broken JSON gets 400 INVALID_JSON in the one error shape
+  ---
+  duration_ms: 8.9072
+  type: 'test'
+  ...
+# Subtest: ERR unknown path gets 404 NOT_FOUND, a known path still works
+ok 18 - ERR unknown path gets 404 NOT_FOUND, a known path still works
+  ---
+  duration_ms: 2.0262
+  type: 'test'
+  ...
+# Subtest: ERR a real path with an unsupported method gets 405 with an Allow header
+ok 19 - ERR a real path with an unsupported method gets 405 with an Allow header
+  ---
+  duration_ms: 2.053
+  type: 'test'
+  ...
+# Subtest: ERR a JSON body above 64 KiB gets 413 PAYLOAD_TOO_LARGE
+ok 20 - ERR a JSON body above 64 KiB gets 413 PAYLOAD_TOO_LARGE
+  ---
+  duration_ms: 3.1558
+  type: 'test'
+  ...
+# Subtest: ERR a JSON endpoint refuses another Content-Type with 415
+ok 21 - ERR a JSON endpoint refuses another Content-Type with 415
+  ---
+  duration_ms: 3.4174
+  type: 'test'
+  ...
+# Subtest: ERR an AppError keeps its status, code and extra fields such as conflicts
+ok 22 - ERR an AppError keeps its status, code and extra fields such as conflicts
+  ---
+  duration_ms: 1.2627
+  type: 'test'
+  ...
+# Unhandled error on GET /api/_t/boom: Error: secret-internal-detail
+#     at D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\errors.test.js:46:40
+#     at Layer.handleRequest (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\layer.js:169:33)
+#     at next (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\route.js:163:13)
+#     at Route.dispatch (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\route.js:123:3)
+#     at handle (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:449:11)
+#     at Layer.handleRequest (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\layer.js:169:33)
+#     at D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:309:15
+#     at processParams (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:619:12)
+#     at next (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:305:5)
+#     at Function.handle (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:187:3)
+# Unhandled error on GET /api/_t/async-boom: Error: secret-internal-detail
+#     at D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\errors.test.js:47:52
+#     at Layer.handleRequest (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\layer.js:169:33)
+#     at next (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\route.js:163:13)
+#     at Route.dispatch (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\route.js:123:3)
+#     at handle (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:449:11)
+#     at Layer.handleRequest (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\layer.js:169:33)
+#     at D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:309:15
+#     at processParams (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:619:12)
+#     at next (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:305:5)
+#     at Function.handle (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:187:3)
+# Subtest: ERR an unexpected exception gets 500 INTERNAL_ERROR with no stack trace or internal detail
+ok 23 - ERR an unexpected exception gets 500 INTERNAL_ERROR with no stack trace or internal detail
+  ---
+  duration_ms: 3.0961
+  type: 'test'
+  ...
+# Subtest: ERR API responses are not cacheable (Cache-Control: no-store), errors included
+ok 24 - ERR API responses are not cacheable (Cache-Control: no-store), errors included
+  ---
+  duration_ms: 1.6075
+  type: 'test'
+  ...
+# Subtest: HELPERS startApp serves the real app over HTTP, and close() stops it
+ok 25 - HELPERS startApp serves the real app over HTTP, and close() stops it
+  ---
+  duration_ms: 68.0347
+  type: 'test'
+  ...
+# Subtest: HELPERS api(token) sends the bearer token and a JSON body, and returns status, headers and body
+ok 26 - HELPERS api(token) sends the bearer token and a JSON body, and returns status, headers and body
+  ---
+  duration_ms: 23.054
+  type: 'test'
+  ...
+# Subtest: HELPERS tokenFor signs a JWT for each demo account with JWT_SECRET, and can make bad tokens
+ok 27 - HELPERS tokenFor signs a JWT for each demo account with JWT_SECRET, and can make bad tokens
+  ---
+  duration_ms: 4.6548
+  type: 'test'
+  ...
+# Subtest: HELPERS resetDb empties the database, so each test file starts from nothing
+ok 28 - HELPERS resetDb empties the database, so each test file starts from nothing
+  ---
+  duration_ms: 287.1644
+  type: 'test'
+  ...
+# Subtest: HELPERS db.query takes parameters, and db.tx commits on success and rolls back on error
+ok 29 - HELPERS db.query takes parameters, and db.tx commits on success and rolls back on error
+  ---
+  duration_ms: 12.3948
+  type: 'test'
+  ...
+# Subtest: SEED resetDb() loads the 7 demo accounts with the ids, roles and e-mails of docs/api/01-auth.md
+ok 30 - SEED resetDb() loads the 7 demo accounts with the ids, roles and e-mails of docs/api/01-auth.md
+  ---
+  duration_ms: 476.4781
+  type: 'test'
+  ...
+# Subtest: SEED passwords are stored as bcrypt hashes, never as plain text
+ok 31 - SEED passwords are stored as bcrypt hashes, never as plain text
+  ---
+  duration_ms: 1208.9109
+  type: 'test'
+  ...
+# Subtest: SEED seedAll() can run twice: no duplicates, and demo rows go back to their seed values
+ok 32 - SEED seedAll() can run twice: no duplicates, and demo rows go back to their seed values
+  ---
+  duration_ms: 1243.6674
+  type: 'test'
+  ...
+# Subtest: SEED the schema refuses a duplicate e-mail and an unknown role
+ok 33 - SEED the schema refuses a duplicate e-mail and an unknown role
+  ---
+  duration_ms: 467.7751
+  type: 'test'
+  ...
+# Subtest: SEED npm run seed (node src/seed.js) works on an empty database and again on a seeded one; it reads APP_NOW
+ok 34 - SEED npm run seed (node src/seed.js) works on an empty database and again on a seeded one; it reads APP_NOW
+  ---
+  duration_ms: 1281.2045
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8227.8747

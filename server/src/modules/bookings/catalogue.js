@@ -20,4 +20,18 @@ async function readPackage(client, id, { quote = false } = {}) {
   return row;
 }
 
-module.exports = { readPackage };
+async function validateOpeningChoices(client, request) {
+  const tables = (await client.query(`select to_regclass('public.catalogue_shoot_types') as types,
+    to_regclass('public.catalogue_extras') as extras`)).rows[0];
+  if (!tables.types || !tables.extras) {
+    throw new AppError(503, 'CATALOGUE_UNAVAILABLE', 'Danh mục dịch vụ chưa được kết nối. Vui lòng thử lại sau.');
+  }
+  const type = (await client.query('select id from catalogue_shoot_types where id=$1 for share', [request.shootTypeId])).rows[0];
+  const extras = (await client.query('select id from catalogue_extras where id=any($1::text[]) for share', [request.extraIds])).rows;
+  const errors = Object.create(null);
+  if (!type) errors['message.request.shootTypeId'] = 'Chọn loại buổi chụp có trong danh mục.';
+  if (extras.length !== request.extraIds.length) errors['message.request.extraIds'] = 'Chọn dịch vụ thêm có trong danh mục.';
+  if (Object.keys(errors).length) throw new AppError(400, 'VALIDATION_ERROR', 'Dữ liệu không hợp lệ.', errors);
+}
+
+module.exports = { readPackage, validateOpeningChoices };

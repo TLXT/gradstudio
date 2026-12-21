@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: N7 customer and Admin chat consumers read the same persisted text thread and enforce ownership
+ok 1 - N7 customer and Admin chat consumers read the same persisted text thread and enforce ownership
+  ---
+  duration_ms: 1629.2395
+  type: 'test'
+  ...
+# Subtest: N7 scheduling consumer reads resources, free/conflicting checks and structured field errors
+ok 2 - N7 scheduling consumer reads resources, free/conflicting checks and structured field errors
+  ---
+  duration_ms: 1225.8402
+  type: 'test'
+  ...
+# Subtest: N7 booking consumer reschedules and cancels pending booking and saves a ready final link
+ok 3 - N7 booking consumer reschedules and cancels pending booking and saves a ready final link
+  ---
+  duration_ms: 1165.0432
+  type: 'test'
+  ...
+# Subtest: N3 chat lists seeded conversations by ownership and reads an empty thread
+ok 4 - N3 chat lists seeded conversations by ownership and reads an empty thread
+  ---
+  duration_ms: 543.6651
+  type: 'test'
+  ...
+# Subtest: N3 chat creates a text conversation without a package and both parties read the persisted message
+ok 5 - N3 chat creates a text conversation without a package and both parties read the persisted message
+  ---
+  duration_ms: 487.4315
+  type: 'test'
+  ...
+# Subtest: N3 chat replies are ordered and the first Admin reply changes unanswered to advising
+ok 6 - N3 chat replies are ordered and the first Admin reply changes unanswered to advising
+  ---
+  duration_ms: 486.769
+  type: 'test'
+  ...
+# Subtest: N3 chat filters reflect the stored state, support an empty list and reject unsupported query values
+ok 7 - N3 chat filters reflect the stored state, support an empty list and reject unsupported query values
+  ---
+  duration_ms: 479.5248
+  type: 'test'
+  ...
+# Subtest: N3 chat validates nested fields and Unicode length without inserting partial conversations or messages
+ok 8 - N3 chat validates nested fields and Unicode length without inserting partial conversations or messages
+  ---
+  duration_ms: 497.5367
+  type: 'test'
+  ...
+# Subtest: N3 chat survives application restart and concurrent replies are not lost
+ok 9 - N3 chat survives application restart and concurrent replies are not lost
+  ---
+  duration_ms: 523.9721
+  type: 'test'
+  ...
+# Subtest: R2 decision accepts an owned pending proposal, is idempotent and rejects an opposite decision
+ok 10 - R2 decision accepts an owned pending proposal, is idempotent and rejects an opposite decision
+  ---
+  duration_ms: 477.3803
+  type: 'test'
+  ...
+# Subtest: R2 decision rejects a superseded proposal, records a decline and validates decisions
+ok 11 - R2 decision rejects a superseded proposal, records a decline and validates decisions
+  ---
+  duration_ms: 476.1324
+  type: 'test'
+  ...
+# Subtest: S4 chat and decision routes enforce ownership and role on reads and writes
+ok 12 - S4 chat and decision routes enforce ownership and role on reads and writes
+  ---
+  duration_ms: 506.1723
+  type: 'test'
+  ...
+# Subtest: N3 booking list and detail serialize persisted snapshots, labels and payment states without exposing final links to customers
+ok 13 - N3 booking list and detail serialize persisted snapshots, labels and payment states without exposing final links to customers
+  ---
+  duration_ms: 468.7942
+  type: 'test'
+  ...
+# Subtest: N3 booking filters and errors match the contract and another customer has an empty list
+ok 14 - N3 booking filters and errors match the contract and another customer has an empty list
+  ---
+  duration_ms: 470.2271
+  type: 'test'
+  ...
+# Subtest: S4 booking reads hide another customer entity and require the proper role
+ok 15 - S4 booking reads hide another customer entity and require the proper role
+  ---
+  duration_ms: 468.8821
+  type: 'test'
+  ...
+# Subtest: G3 selected-package text conversation binds a real package and rejects an unknown ID without partial writes
+ok 16 - G3 selected-package text conversation binds a real package and rejects an unknown ID without partial writes
+  ---
+  duration_ms: 597.9426
+  type: 'test'
+  ...
+# Subtest: G3 booking request persists catalogue IDs and fixed date/time for both roles and across restart
+ok 17 - G3 booking request persists catalogue IDs and fixed date/time for both roles and across restart
+  ---
+  duration_ms: 575.1356
+  type: 'test'
+  ...
+# Subtest: G3 invalid date/time, catalogue IDs, duplicate extras and nested unknown fields leave conversation count unchanged
+ok 18 - G3 invalid date/time, catalogue IDs, duplicate extras and nested unknown fields leave conversation count unchanged
+  ---
+  duration_ms: 564.8734
+  type: 'test'
+  ...
+# Subtest: G3 missing owner catalogue keeps plain-text chat usable but rejects package/form requests without saving them
+ok 19 - G3 missing owner catalogue keeps plain-text chat usable but rejects package/form requests without saving them
+  ---
+  duration_ms: 547.0575
+  type: 'test'
+  ...
+# Subtest: R3 prerequisite: real Vinh catalogue schema/seed supplies the fixed Premium quote
+ok 20 - R3 prerequisite: real Vinh catalogue schema/seed supplies the fixed Premium quote
+  ---
+  duration_ms: 603.9101
+  type: 'test'
+  ...
+# Subtest: R2 creates one pending booking only after current agreement and preserves decline/stale/idempotency rules
+ok 21 - R2 creates one pending booking only after current agreement and preserves decline/stale/idempotency rules
+  ---
+  duration_ms: 625.6581
+  type: 'test'
+  ...
+# Subtest: R2 Admin proposal rechecks R1 and a clash leaves active proposal and message history unchanged
+ok 22 - R2 Admin proposal rechecks R1 and a clash leaves active proposal and message history unchanged
+  ---
+  duration_ms: 558.9253
+  type: 'test'
+  ...
+# Subtest: R2 concurrent booking creates serialize to one 201 and one 409 without holding a pending slot
+ok 23 - R2 concurrent booking creates serialize to one 201 and one 409 without holding a pending slot
+  ---
+  duration_ms: 592.2142
+  type: 'test'
+  ...
+# Subtest: R3 pricing and quota come from catalogue DB and booking snapshots survive later price changes and restart
+ok 24 - R3 pricing and quota come from catalogue DB and booking snapshots survive later price changes and restart
+  ---
+  duration_ms: 568.0131
+  type: 'test'
+  ...
+# Subtest: R3 create rejects injected price/customer/package fields and then accepts the unchanged valid agreement
+ok 25 - R3 create rejects injected price/customer/package fields and then accepts the unchanged valid agreement
+  ---
+  duration_ms: 560.2232
+  type: 'test'
+  ...
+# Subtest: R2 proposal binds a valid catalogue package to an unassigned conversation and rejects unknown package atomically
+ok 26 - R2 proposal binds a valid catalogue package to an unassigned conversation and rejects unknown package atomically
+  ---
+  duration_ms: 553.5184
+  type: 'test'
+  ...
+# Subtest: S4 proposal and create require Admin, while another customer cannot decide the proposal
+ok 27 - S4 proposal and create require Admin, while another customer cannot decide the proposal
+  ---
+  duration_ms: 564.8953
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18817.0826

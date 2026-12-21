@@ -43,7 +43,9 @@ Commit tài liệu/contract đã được xác minh ở `5e73837`. Lượt N2 ti
 
 ### Chat — khoảng 6 giờ
 
-- [ ] `GET/POST /api/conversations` và `GET /api/conversations/{id}`.
+Cập nhật G3: handler selected package/booking_request đã đạt 4/4 test giữ nguyên từ 98ca45a; hồi quy chia ba DB tạm đạt 96/96. [Evidence](../../checks/pa4/nguyen/n3-opening-2026-12-22.md). Chưa tích hợp catalogue production hoặc nghiệm thu toàn UI; các ghi nhận RED phía dưới giữ làm lịch sử.
+
+- [x] `GET/POST /api/conversations` và `GET /api/conversations/{id}`. G3 text/package/form đã kiểm HTTP với schema/seed catalogue owner trong DB tạm; production/UI còn chờ tích hợp.
 - [x] `POST /api/conversations/{id}/messages`, lưu đúng hội thoại và đọc được từ hai phía. N3 kiểm cả thứ tự, concurrent replies và restart app.
 - [x] Admin gửi proposal; khách sở hữu accept/decline qua endpoint decision. Đã kiểm HTTP với catalogue owner schema/seed trong DB tạm; chưa nghiệm thu production/UI.
 - [x] Lọc và cập nhật trạng thái hội thoại theo contract; không giả phản hồi khách ở Admin. Đã kiểm unanswered/advising/confirmed và filter empty; completed lifecycle còn chờ tích hợp giao ảnh.

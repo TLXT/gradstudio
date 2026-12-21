@@ -2,8 +2,8 @@
 const { randomUUID } = require('node:crypto');
 const { AppError } = require('../../errors');
 const config = require('../../config/env');
-const { studioTime, checkSchedule, validateSchedule } = require('../schedule/service');
-const { readPackage } = require('../bookings/catalogue');
+const { studioTime, checkSchedule, validateSchedule, validDate } = require('../schedule/service');
+const { readPackage, validateOpeningChoices } = require('../bookings/catalogue');
 
 const fail = fields => new AppError(400, 'VALIDATION_ERROR', 'Dữ liệu không hợp lệ.', fields);
 const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -13,20 +13,42 @@ function fields(value, allowed, prefix) {
   for (const key of Object.keys(value)) if (!allowed.includes(key)) errors[prefix ? `${prefix}.${key}` : key] = 'Trường không được hỗ trợ.';
   if (Object.keys(errors).length) throw fail(errors);
 }
-function opening(input) {
+async function opening(client, input) {
   fields(input, ['message', 'packageId'], '');
   fields(input.message, ['type', 'text', 'request'], 'message');
   if (!['text', 'booking_request'].includes(input.message.type)) throw fail({ 'message.type': 'Chọn loại tin hợp lệ.' });
   if (input.packageId != null && (typeof input.packageId !== 'string' || !input.packageId.trim() || input.packageId.length > 64)) {
     throw fail({ packageId: 'Chọn mã gói hợp lệ.' });
   }
-  if (input.message.type === 'booking_request' || input.packageId != null) {
-    throw new AppError(503, 'CATALOGUE_UNAVAILABLE', 'Danh mục dịch vụ chưa được kết nối. Vui lòng thử lại sau.');
+  const packageId = input.packageId ?? null;
+  if (input.message.type === 'text') {
+    fields(input.message, ['type', 'text'], 'message');
+    const text = typeof input.message.text === 'string' ? input.message.text.trim() : '';
+    if (!text || [...text].length > 3000) throw fail({ 'message.text': 'Nhập từ 1 đến 3.000 ký tự.' });
+    if (packageId !== null) await readPackage(client, packageId);
+    return { packageId, kind: 'text', text };
   }
-  fields(input.message, ['type', 'text'], 'message');
-  const text = typeof input.message.text === 'string' ? input.message.text.trim() : '';
-  if (!text || [...text].length > 3000) throw fail({ 'message.text': 'Nhập từ 1 đến 3.000 ký tự.' });
-  return text;
+  fields(input.message, ['type', 'request'], 'message');
+  fields(input.message.request, ['shootTypeId', 'preferredDate', 'preferredTime', 'extraIds'], 'message.request');
+  const request = input.message.request;
+  const errors = Object.create(null);
+  const validId = value => typeof value === 'string' && value.trim().length > 0 && [...value].length <= 64;
+  if (!validId(request.shootTypeId)) errors['message.request.shootTypeId'] = 'Chọn loại buổi chụp hợp lệ.';
+  if (!validDate(request.preferredDate)) errors['message.request.preferredDate'] = 'Nhập ngày hợp lệ theo YYYY-MM-DD.';
+  if (typeof request.preferredTime !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(request.preferredTime)) {
+    errors['message.request.preferredTime'] = 'Nhập giờ hợp lệ theo HH:mm.';
+  }
+  if (!Array.isArray(request.extraIds) || request.extraIds.some(id => !validId(id))
+    || new Set(request.extraIds).size !== request.extraIds.length) {
+    errors['message.request.extraIds'] = 'Chọn danh sách mã dịch vụ thêm hợp lệ, không trùng lặp.';
+  }
+  if (Object.keys(errors).length) throw fail(errors);
+  if (packageId !== null) await readPackage(client, packageId);
+  await validateOpeningChoices(client, request);
+  return { packageId, kind: 'booking_request', request: {
+    shootTypeId: request.shootTypeId, preferredDate: request.preferredDate,
+    preferredTime: request.preferredTime, extraIds: [...request.extraIds],
+  } };
 }
 function summary(row) {
   return { id: row.id, customer: { id: row.customer_id, name: row.customer_name },
@@ -94,11 +116,14 @@ async function append(client, id, user, text) {
   return messageView(rows[0]);
 }
 async function create(client, user, input) {
-  const text = opening(input);
+  const message = await opening(client, input);
   const id = `conv-${randomUUID()}`;
   await client.query(`insert into conversations (id,customer_id,package_id,status,created_at,updated_at)
-    values ($1,$2,null,'unanswered',$3,$3)`, [id, user.id, config.now()]);
-  await append(client, id, user, text);
+    values ($1,$2,$3,'unanswered',$4,$4)`, [id, user.id, message.packageId, config.now()]);
+  if (message.kind === 'text') await append(client, id, user, message.text);
+  else await client.query(`insert into messages (id,conversation_id,author_id,kind,request_data,created_at)
+    values ($1,$2,$3,'booking_request',$4,$5)`,
+  [`msg-${randomUUID()}`, id, user.id, JSON.stringify(message.request), config.now()]);
   return detail(client, id, user);
 }
 async function reply(client, id, user, text) {

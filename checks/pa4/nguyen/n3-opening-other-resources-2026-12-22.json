@@ -1,0 +1,20 @@
+{
+  "scope": "Targeted tests and verification on a newly initialized PostgreSQL cluster",
+  "postgres": "C:\\Program Files\\PostgreSQL\\18\\bin",
+  "database": "gradstudio_nguyen_test",
+  "host": "127.0.0.1",
+  "port": 65107,
+  "cluster": "D:\\2026-2027\\First\\Web\\gradstudio\\tmp\\pa4-nguyen-pg-9zg0vzfn",
+  "existing_database_touched": false,
+  "test_exit_code": 0,
+  "test_files": [
+    "test\\r1-schedule.test.js",
+    "test\\n4-booking-mutations.test.js",
+    "test\\n5-superadmin.test.js",
+    "test\\r9-reminders.test.js",
+    "..\\checks\\pa4\\nguyen\\verify-n2-helpers.cjs",
+    "..\\checks\\pa4\\nguyen\\verify-superadmin-client.cjs"
+  ],
+  "stop_exit_code": 0,
+  "temporary_server_stopped": true
+}

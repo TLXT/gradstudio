@@ -257,3 +257,13 @@ R2/R3 8/8 pass (10174.9229 ms); hồi quy 11 file test + verify-n2-helpers/verif
 Chuẩn bị n3-opening-requests.test.js trước khi sửa opening handler: 4 ca, 1 pass/3 fail 503 (5971.511 ms), cluster dừng. Có text 201 và owner catalogue DB làm control trong mỗi ca; selected package/form bị handler hiện tại từ chối. Không phải 404/module test hỏng; chưa chạy các ca validation sau control G3 fail. Chưa viết G3 implementation. Không lấy 92/92 trước file mới làm kết quả toàn suite mới.
 
 Commit code xanh: `feat(pa4-n): implement proposals and catalogue-priced booking creation` (5 file production và hồ sơ cập nhật). Commit riêng consumer tiếp theo: `test(pa4-n): cover catalogue-backed chat opening requests` (n3-opening-requests.test.js). Không tự commit/push trong lượt triển khai này.
+
+### Mở hội thoại từ catalogue — 22/12/2026
+
+Code R2/R3 đã lưu tại cf67bba, test G3 tại 98ca45a, trước implementation mở hội thoại. Sửa chat/service.js và read adapter bookings/catalogue.js: text có packageId được kiểm tồn tại; booking_request kiểm loại buổi chụp/dịch vụ thêm trong DB, ngày thực/giờ/duplicate/unknown fields, lưu JSON yêu cầu và hội thoại cùng transaction. Giữ ngày story cố định, text chưa chọn gói vẫn hoạt động khi thiếu catalogue. Không sửa module/frontend của Vinh hoặc Tân.
+
+4/4 test G3 giữ nguyên đạt (3646.629 ms). Hai nhóm hồi quy đã đạt: consumers 27/27 (18817.0826 ms), nền 34/34 (8227.8747 ms), có TAP/JSON tại checks/pa4/nguyen/n3-opening-{consumers,foundation}-2026-12-22.*. Lượt full dài trước đó bị ngắt và chỉ có TAP dở tới ca 69, không có summary; không tính pass. Nhóm other-resources đang chạy khi ghi đoạn này. Catalogue production, R7 booked work-sync, review và UI đầy đủ vẫn chưa nghiệm thu.
+
+Kết quả cuối: other-resources 35/35 (56044.3969 ms), exit/PG stop 0/0. Tổng 96/96 qua ba DB tạm độc lập, không phải một lượt full liên tục. Báo cáo checks/pa4/nguyen/n3-opening-2026-12-22.md liên kết phạm vi evidence và giới hạn còn lại.
+
+Rà TAP dở thấy concurrency assertion lỗi, PostgreSQL XX000 và Node out-of-memory; chưa xác định chính xác nguyên nhân assertion. Giữ nguyên log lỗi (gồm trailing whitespace raw stack trace), không coi lượt đó là PASS hoặc chỉ mất handle. Chi tiết trong báo cáo G3.
