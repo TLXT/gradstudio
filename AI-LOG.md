@@ -1778,3 +1778,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed** — Cập nhật nhật ký và bàn giao cho commit cục bộ.
 - **Rejected** — Để riêng thay đổi có sẵn ở `client/dist`. Không push.
 - **Checks** — Đã đọc trạng thái và diff từ mốc `01faaec`. Trước T53 không có file staged.
+
+### 22/12/2026 · PA#4 · T54 · Rà bản T52, sửa sổ giật chiều cao (#35)
+
+- **Tool** — Claude Code (Opus 5.5), trình duyệt trong Claude Code, Vite.
+- **Asked** — Tân nhờ chạy bản mới nhất (`a2f6436`), nhận xét, sửa và kiểm lần cuối.
+- **Kept** — Toàn bộ thay đổi T52: phiếu đầu trang, cuộn phim có Hôm nay và ngày có lịch tiếp theo, sổ bốn trang lưu theo phiếu, Góc studio toàn màn hình, máy ảnh in preview thật.
+- **Changed** — Sổ bốn trang cao khác nhau (461–560 px ở 1280 px) nên phần dưới giật khi lật: bốn trang giờ nằm chung một ô lưới, trang không mở dùng `visibility: hidden` và `inert`, nên chiều cao cố định. Bọc `setPointerCapture` trong try ở `DateFilm.jsx` và `mountStudio.js` để nhả tay quá nhanh không ném lỗi.
+- **Rejected** — Không đổi thiết kế hay câu chữ T52 vì đo không thấy lỗi; không sửa file chung.
+- **Checks** — Build đạt, `npm test` client 10/10. 1280 px: sổ 560 px ở cả bốn trang, lật hai chiều quanh gáy trái, focus vào tiêu đề trang mới; toàn màn hình mở 1280×800, đóng thì focus về nút. 360 px: `/bookings`, chi tiết GS-1030/GS-1031, thư viện GS-1031, `/account/reminders` không tràn, một h1, không trùng id, không nút dưới 44 px. Khung cuộn phim khớp ô ngày (lệch dưới 1 px). Console lần tải mới không có lỗi ngoài 404 `/api/catalogue` đã biết. NOT RUN: W3C (máy chủ 503/502), điện thoại thật, PostgreSQL thật.

@@ -139,7 +139,7 @@ export function DateFilm({ date, today, bookings, onDate }) {
     if (!start.active) {
       if (Math.abs(distance) < 6 || Math.abs(distance) <= Math.abs(event.clientY - start.y)) return;
       start.active = true;
-      event.currentTarget.setPointerCapture(event.pointerId);
+      try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* Pointer already released. */ }
       viewport.current.dataset.apDragging = 'true';
     }
     const offset = offsetFor(start, event.clientX);

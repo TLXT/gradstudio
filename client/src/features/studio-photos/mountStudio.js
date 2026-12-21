@@ -680,7 +680,7 @@ export function mountStudio(root, frames, storageKey) {
         lastY: event.clientY, time: now(), active: false, grip, radius, hangingAngle,
         before: photos.map(p => ({ ...p })), intended: { x: photos[i].x, y: photos[i].y },
         samples: [{ t: now(), x: event.clientX, y: event.clientY }] };
-      if (typeof object.setPointerCapture === 'function') object.setPointerCapture(event.pointerId);
+      try { object.setPointerCapture?.(event.pointerId); } catch { /* Pointer already released. */ }
     });
     const movePointer = event => {
       if (!drag || drag.i !== i || drag.id !== event.pointerId) return;

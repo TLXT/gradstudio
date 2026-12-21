@@ -118,11 +118,11 @@ export function Notebook({ name, booking, book, catalogue, detail }) {
         <summary className="appointments-notebook-cover"><span>Sổ chuẩn bị của {name}</span><span>{booking.id} · {formatDay(shoot.startsAt).slice(0, 5)}</span></summary>
         <div className="appointments-notebook-pages" ref={pages}>
           {titles.map((title, index) => (
-            <div className="appointments-notebook-page" key={title} hidden={index !== page && index !== turn}
+            <div className="appointments-notebook-page" key={title} data-ap-away={index !== page && index !== turn || undefined}
               data-leaf={turn !== null && index === Math.min(turn, page) || undefined} inert={index !== page}>
               <p className="appointments-kicker">0{index + 1} / 04</p>
               <h2 tabIndex={-1}>{title}</h2>
-              {(index === page || index === turn) && content[index]}
+              {content[index]}
             </div>
           ))}
         </div>

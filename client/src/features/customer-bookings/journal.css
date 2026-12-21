@@ -124,6 +124,8 @@ button > .ap-marks { position: absolute; inset-block-end: 7px; }
 .ap-month-grid button > .ap-marks { bottom: 3px; }
 .appointments-page--react .appointments-notebook-page[data-leaf] { z-index: 1; transform-origin: left center; backface-visibility: hidden; }
 .appointments-page--react .appointments-notebook-page { min-block-size: 21rem; }
+/* All four pages share one grid cell, so the tallest sets the height and turning never jumps the page below. */
+.appointments-page--react .appointments-notebook-page[data-ap-away] { visibility: hidden; }
 .appointments-page--react .appointments-notebook-page h2 { margin: 0 0 var(--ap-3); }
 .ap-layout .appointments-section-heading h2 { text-wrap: balance; }
 .ap-tabs { gap: .25rem; padding: var(--ap-2); font-size: .875rem; }
