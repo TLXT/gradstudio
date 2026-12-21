@@ -32,3 +32,6 @@ create unique index if not exists proposal_one_active on proposals(conversation_
 alter table conversations enable row level security;
 alter table messages enable row level security;
 alter table proposals enable row level security;
+-- Stable message order even with APP_NOW fixed and simultaneous requests.
+alter table messages add column if not exists ordinal bigint generated always as identity;
+create index if not exists messages_thread_order on messages(conversation_id, ordinal);

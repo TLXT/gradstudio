@@ -1735,3 +1735,14 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Tạo server/.env local từ example khi chưa có, sinh JWT_SECRET riêng bằng secrets, để DATABASE_URL trống; xác minh file được Git ignore và không hiển thị secret. Thêm checker chỉ đọc `checks/pa4/nguyen/check-db-connection.cjs` và hướng dẫn điền kết nối project; ghi prompt/AI log.
 - **Rejected:** Không có yêu cầu bị từ chối. Không dùng anon/service_role key thay PostgreSQL URL, không đoán host/password, không seed/reset hoặc ghi dữ liệu lên Supabase.
 - **Checks:** Chưa có DATABASE_URL nên kết nối Supabase **NOT RUN**. Cú pháp và nhánh cấu hình thiếu được kiểm riêng, không coi là kết nối thành công. Test backend N2 không chạy lại vì chưa thay source/backend hay test; 48/48 là bằng chứng lượt trước, không phải kết quả kiểm cloud.
+
+<a id="pa4-nguyen-n3-implementation"></a>
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Tiếp tục N3
+
+- **Tool:** Tôi sử dụng Codex, PowerShell, Git chỉ đọc, Node và PostgreSQL tạm để triển khai phần N3 độc lập.
+- **Asked:** Tôi yêu cầu Codex tiếp tục phần việc kế tiếp theo plan sau khi bộ test N3 đã được commit. [Prompt nguyên văn](brief.md#pa4-nguyen-n3-implementation).
+- **Kept:** Tôi giữ bộ test tại commit 9e21954, contract hiện có, dữ liệu Supabase và phạm vi của Vinh/Tân. Codex không tự commit/push và không sửa test để làm code qua.
+- **Changed:** Codex thêm chat service/router cho danh sách, tạo hội thoại văn bản chưa chọn gói, chi tiết, gửi tin và quyết định proposal; thêm GET list/detail booking có phân quyền và serialization. Messages có ordinal identity để giữ thứ tự khi APP_NOW cố định và có request đồng thời. Router chung được bổ sung đúng hai module. Tôi chưa nhận phần tạo proposal, form G3 phụ thuộc danh mục hoặc POST booking/tính giá R3 hoàn thành; request cần catalogue hiện báo 503 CATALOGUE_UNAVAILABLE thay vì dùng giá/ID giả.
+- **Rejected:** Chưa có phương án triển khai nào được thực hiện rồi loại bỏ trong lượt này. Phần lấy giá từ catalogue DB vẫn cần giao diện dữ liệu của Vinh; tôi không ghi phần đó là đã hoàn thành.
+- **Checks:** Tôi có kết quả thực tế từ Codex: riêng 12 test N3 đạt 12/12 (13865.6441 ms); hồi quy 34 nền + 9 R1/S4 + 12 N3 + 5 verification helper đạt 60/60, 0 fail/skip (33842.2084 ms). Hai lượt dùng runner --no-evidence, chỉ trả console, không sinh TAP/JSON mới; cluster tạm đã dừng, không dùng DB cloud. Diff server/test rỗng. Đã kiểm restart app, tin nhắn đồng thời, Unicode 3000 ký tự, quyền sở hữu, decision idempotent/stale và không lộ final link cho khách. Build/UI, migration Supabase và toàn luồng tạo booking R2/R3 **NOT RUN**; không dùng 60 test để nhận toàn issue đã xong. HEAD vẫn 9e21954, code N3 chưa commit.

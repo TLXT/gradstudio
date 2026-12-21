@@ -44,9 +44,9 @@ Commit tài liệu/contract đã được xác minh ở `5e73837`. Lượt N2 ti
 ### Chat — khoảng 6 giờ
 
 - [ ] `GET/POST /api/conversations` và `GET /api/conversations/{id}`.
-- [ ] `POST /api/conversations/{id}/messages`, lưu đúng hội thoại và đọc được từ hai phía.
+- [x] `POST /api/conversations/{id}/messages`, lưu đúng hội thoại và đọc được từ hai phía. N3 kiểm cả thứ tự, concurrent replies và restart app.
 - [ ] Admin gửi proposal; khách sở hữu accept/decline qua endpoint decision.
-- [ ] Lọc và cập nhật trạng thái hội thoại theo contract; không giả phản hồi khách ở Admin.
+- [x] Lọc và cập nhật trạng thái hội thoại theo contract; không giả phản hồi khách ở Admin. Đã kiểm unanswered/advising/confirmed và filter empty; completed lifecycle còn chờ tích hợp giao ảnh.
 
 ### R1 — Kiểm tra lịch — khoảng 6 giờ
 
@@ -64,7 +64,7 @@ Commit tài liệu/contract đã được xác minh ở `5e73837`. Lượt N2 ti
 - [ ] `POST /api/bookings`: chưa có agreement trả 409; sau accept tạo booking gắn đúng hội thoại, trạng thái chờ cọc.
 - [ ] Chặn proposal đã bị từ chối/hết hiệu lực và request tạo lặp theo contract.
 - [ ] Server lấy giá gói, tính tổng/cọc/còn lại: 1.800.000/540.000/1.260.000 VND cho Premium; dữ liệu tiền từ client bị từ chối hoặc bỏ qua theo contract.
-- [ ] `GET /api/bookings` và `GET /api/bookings/{id}` trả đúng dữ liệu và payment status.
+- [x] `GET /api/bookings` và `GET /api/bookings/{id}` trả đúng dữ liệu và payment status. Đọc snapshot DB, không nhận đây là R3 tính giá từ catalogue.
 - [ ] Export helper chuyển trạng thái; Tân không tự nhân bản nguồn trạng thái booking.
 
 ### R7 — Đổi/hủy và final link — khoảng 4 giờ

@@ -151,3 +151,15 @@ await db.tx(async client => {
 Test trước source ở ec2b267: 9 fail 404 hạ tầng, không hợp thức hóa thành business RED. Hiện tại 9 HTTP giữ nguyên đạt, toàn kiểm thử 48/48; 5 verification sau code không thay bằng chứng test-first. [Báo cáo](../../checks/pa4/nguyen/n2-implementation-2026-12-19.md).
 
 [Prompt](../../brief.md#pa4-nguyen-n2-implementation) · [AI log](../../AI-LOG.md#pa4-nguyen-n2-implementation).
+
+### N3 độc lập — 22/12/2026, code chưa commit
+
+Source thêm: `server/src/modules/chat/service.js`, `chat/routes.js`, `bookings/routes.js`; sửa chat/schema.sql thêm messages.ordinal identity và index để thứ tự tin ổn định. routes.js chung đăng ký chat/bookings, không thay auth/schedule.
+
+Đã có GET/POST conversations (POST chỉ text chưa gắn gói), GET conversation detail, POST messages, POST proposal decision, GET bookings và GET booking detail. JSON/quyền theo contract, mutation dùng DB transaction và khóa conversation. Không đưa finalFileUrl vào response khách/list. Seed/core/test/package không thay.
+
+Phần chưa có: POST Admin proposal; G3 booking_request/package validation bằng catalogue; POST bookings/R3; R7; G11; email. Nhánh create cần catalogue trả 503 CATALOGUE_UNAVAILABLE, không ghi partial conversation. Chưa có catalogue adapter thật từ Vinh; không dùng mock RAM làm fallback.
+
+Test: `python checks/pa4/nguyen/run-isolated-baseline.py --test-file n3-chat-booking.test.js --no-evidence` đạt 12/12. Hồi quy cùng 5 file nền, r1-schedule và verify-n2-helpers đạt 60/60; chỉ có kết quả console, không TAP/JSON mới. Test đã commit giữ nguyên; trước implementation là 404 hạ tầng, không được đổi thành bằng chứng RED nghiệp vụ. Supabase/build/UI chưa kiểm và không có migration remote ở lượt này.
+
+Mốc cần tiếp theo: người dùng commit code xanh N3 độc lập, sau đó chuẩn bị test cho phần tiếp theo; catalogue của Vinh và adapter Tân vẫn là dependency. [Prompt](../../brief.md#pa4-nguyen-n3-implementation) · [AI log](../../AI-LOG.md#pa4-nguyen-n3-implementation).
