@@ -1,0 +1,163 @@
+TAP version 13
+# Subtest: R7 booked reschedule synchronizes owner jobs/reminders with latest offset and leaves other bookings intact
+not ok 1 - R7 booked reschedule synchronizes owner jobs/reminders with latest offset and leaves other bookings intact
+  ---
+  duration_ms: 1172.5719
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r7-booked-work.test.js:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"FORBIDDEN","message":"Bạn không có quyền thực hiện thao tác này.","fieldErrors":{}}}
+    
+    403 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 403
+  operator: 'strictEqual'
+  stack: |-
+    status (D:\2026-2027\First\Web\gradstudio\server\test\r7-booked-work.test.js:18:52)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r7-booked-work.test.js:47:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: R7 booked clash and real reminder write failure roll back booking/jobs/reminders together
+not ok 2 - R7 booked clash and real reminder write failure roll back booking/jobs/reminders together
+  ---
+  duration_ms: 1065.8033
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r7-booked-work.test.js:67:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"BOOKING_WORK_UNAVAILABLE","message":"Chưa kết nối bộ đồng bộ công việc và nhắc lịch. Booking được giữ nguyên.","fieldErrors":{}}}
+    
+    503 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 503
+  operator: 'strictEqual'
+  stack: |-
+    status (D:\2026-2027\First\Web\gradstudio\server\test\r7-booked-work.test.js:18:52)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r7-booked-work.test.js:68:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R7 booked cancel releases resources and cancels only its work, preserves sent history and rejects repeat
+not ok 3 - R7 booked cancel releases resources and cancels only its work, preserves sent history and rejects repeat
+  ---
+  duration_ms: 963.6467
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r7-booked-work.test.js:81:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"BOOKING_WORK_UNAVAILABLE","message":"Chưa kết nối bộ đồng bộ công việc và nhắc lịch. Booking được giữ nguyên.","fieldErrors":{}}}
+    
+    503 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 503
+  operator: 'strictEqual'
+  stack: |-
+    status (D:\2026-2027\First\Web\gradstudio\server\test\r7-booked-work.test.js:18:52)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r7-booked-work.test.js:82:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R7 makeup removal/restoration and actual resource user mapping synchronize without duplicating jobs
+not ok 4 - R7 makeup removal/restoration and actual resource user mapping synchronize without duplicating jobs
+  ---
+  duration_ms: 1035.1291
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r7-booked-work.test.js:96:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"BOOKING_WORK_UNAVAILABLE","message":"Chưa kết nối bộ đồng bộ công việc và nhắc lịch. Booking được giữ nguyên.","fieldErrors":{}}}
+    
+    503 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 503
+  operator: 'strictEqual'
+  stack: |-
+    status (D:\2026-2027\First\Web\gradstudio\server\test\r7-booked-work.test.js:18:52)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r7-booked-work.test.js:97:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R7 two booked reschedules competing for the same slot commit only one aggregate
+not ok 5 - R7 two booked reschedules competing for the same slot commit only one aggregate
+  ---
+  duration_ms: 1289.4449
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r7-booked-work.test.js:109:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   503,
+    +   503
+    -   200,
+    -   409
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 200
+    1: 409
+  actual:
+    0: 503
+    1: 503
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r7-booked-work.test.js:111:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R7 missing work schema returns 503 and wrong role cannot mutate the aggregate
+not ok 6 - R7 missing work schema returns 503 and wrong role cannot mutate the aggregate
+  ---
+  duration_ms: 1155.7491
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\r7-booked-work.test.js:116:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"BOOKING_WORK_UNAVAILABLE","message":"Chưa kết nối bộ đồng bộ công việc và nhắc lịch. Booking được giữ nguyên.","fieldErrors":{}}}
+    
+    503 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 503
+  operator: 'strictEqual'
+  stack: |-
+    status (D:\2026-2027\First\Web\gradstudio\server\test\r7-booked-work.test.js:18:52)
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\server\test\r7-booked-work.test.js:117:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7634.4278
