@@ -120,6 +120,8 @@ Người dùng đã cho phép Nodemailer 10.6.10 và SMTP config. Worker đọc 
 - [ ] Kiểm toàn luồng: khách hỏi → đề xuất → từ chối/đồng ý → tạo booking → cọc → đổi/hủy hoặc hoàn tất thanh toán/giao ảnh.
 - [ ] Kiểm R7 với công việc/lời nhắc thật; R9 với dữ liệu reminders thật và SMTP kiểm thử.
 - [ ] Kiểm G4/G5/G10/G11 từ client build trên server thật; lỗi nghiệp vụ từ server hiện rõ ở UI.
+
+Kiểm bổ sung N7 ngày 22/12: `npm ci --ignore-scripts --no-audit --no-fund` cài 24 package theo lockfile client, không sửa package/lock. `npm run build` đạt (133 modules); cảnh báo JS chunk 524.50 kB. Build tạo cùng nội dung hai assets đã tracked, chỉ chuẩn hóa lại CRLF của working tree sau đối chiếu byte đã bỏ CRLF; không sửa source/dist nội dung. `verify-superadmin-client.cjs` kiểm API client chung và feature Superadmin thật qua Express/DB tạm, 2/2 đạt (3359.4457 ms), gồm create/refetch/login/duplicate và settings/save/nested errors/role. Đây không render React hoặc kiểm trình duyệt, nên chưa tick mục toàn bộ client build/UI.
 - [ ] Sửa UI thuộc phần Nguyên khi thiếu; kiểm responsive/bàn phím/trạng thái bị ảnh hưởng, không sửa màn đồng đội ngoài phạm vi.
 - [ ] Kiểm seed trên DB rỗng và seed lại; bản cài sạch theo quy trình nhóm.
 

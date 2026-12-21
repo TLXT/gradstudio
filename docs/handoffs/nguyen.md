@@ -213,3 +213,11 @@ Khóa booking rồi reminder, recheck booked/due/channel/status; chỉ ghi email
 7/7 test R9 giữ nguyên đạt (5978.6332 ms), PostgreSQL tạm đã dừng, SMTP thu thư cục bộ thực sự nhận thư. Đây không phải xác nhận SMTP bên ngoài, reminders API/UI, hoặc booked reschedule/cancel đã tích hợp. Tái hiện và giới hạn xem mục R9 của BACKEND.md. Không ghi Supabase, không gửi email cho hộp thư thật.
 
 Hồi quy cuối bao gồm 10 file test và verify-n2-helpers.cjs: 79/79 pass, 0 fail/skip, 69177.6892 ms; cluster tạm đã dừng exit 0. Giữ nguyên test commit d56b8fd. Commit code xanh đề nghị: `feat(pa4-n): implement SMTP reminder email worker`. R3/catalogue, booked work-sync, API reminders và tích hợp UI/review vẫn chưa hoàn thành.
+
+### N7 kiểm client API Superadmin — 22/12/2026
+
+Đã xác minh người dùng commit worker tại 455fc3e. Remote main vẫn 07482cc, nhánh Tân vẫn 29157bf; chưa có catalogue production trên main. Không tự merge nhánh hoặc coi module đồng đội đã tích hợp.
+
+Build client ban đầu thiếu vite vì chưa cài node_modules; npm ci --ignore-scripts theo lockfile đã có cài 24 package, npm run build sau đó đạt (133 modules, chunk JS 524.50 kB có warning). Không sửa dependency/lockfile. Hai file dist build có nội dung giống HEAD sau chuẩn hóa newline, đã đưa working tree về CRLF, không để lại thay đổi nội dung dist.
+
+Thêm verify-superadmin-client.cjs, verification sau code chứ không nhận test-first: import API client chung và Superadmin feature thực, gọi HTTP vào Express/DB tạm, kiểm create/refetch/login/error/permission và settings. 2/2 pass, 3359.4457 ms, cluster dừng exit 0. Không sửa server/test hoặc production source. Browser/DOM/auth navigation/responsive vẫn NOT RUN. Commit đề nghị: `test(pa4-n): verify Superadmin client against real API`.

@@ -104,3 +104,15 @@ Helper CommonJS export từ bookings/service.js: checkClash, applyBookingTransit
 - Review đồng đội, PR/integration, kiểm bản sạch, evidence cuối và ZIP chung do nhóm điều phối.
 
 Không đánh dấu issue #34 hoàn thành khi những mục trên chưa có bằng chứng phù hợp. [Plan](docs/plans/pa4-nguyen-plan.md) và [checklist](docs/plans/pa4-nguyen-checklist.md) giữ phạm vi công việc đầy đủ.
+
+## Kiểm tích hợp client hiện có — 22/12/2026
+
+Worker R9 đã được người dùng commit tại 455fc3e. Client cài đúng lockfile bằng npm ci --ignore-scripts --no-audit --no-fund (24 packages), rồi npm run build đạt, 133 modules; cảnh báo JavaScript chunk 524.50 kB. Lần build đầu thiếu node_modules nên báo vite không tìm thấy; không sửa/nâng dependency để vượt lỗi. Nội dung dist sau build trùng bản tracked; không đưa thay đổi chỉ do line ending vào bàn giao.
+
+`checks/pa4/nguyen/verify-superadmin-client.cjs` là verification sau implementation, dùng chính createApiClient và createSuperadminApi của client với fetch HTTP thật tới Express và PostgreSQL tạm. Hai ca đạt: tạo Admin/refetch/login/duplicate field error; đọc/lưu settings/nested field error/giữ dữ liệu/role. Lệnh tái hiện từ root:
+
+```sh
+python checks/pa4/nguyen/run-isolated-baseline.py --check-file verify-superadmin-client.cjs --no-evidence
+```
+
+Kết quả 2/2 pass, 0 fail/skip, 3359.4457 ms; cluster đã dừng. Không gộp thành kết quả suite hồi quy mới hoặc dùng thay bằng chứng DOM/browser, direct route/F5, responsive, bàn phím, validator hay tích hợp nhắc liên gói. Các mục này vẫn chưa kiểm.
