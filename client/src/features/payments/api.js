@@ -18,7 +18,7 @@ export function submitGatewayResult(request, paymentId, params, signal) {
 export function gatewayDestination(session) {
   try {
     const url = new URL(session.targetUrl);
-    if (url.protocol === 'https:' && url.hostname === 'sandbox.vnpayment.vn') return url.href;
+    if (url.protocol === 'https:' && ['sandbox.vnpaytest.vn', 'sandbox.vnpayment.vn'].includes(url.hostname)) return url.href;
   } catch {
     // A missing or invalid URL is handled by the caller.
   }

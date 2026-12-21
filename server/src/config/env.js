@@ -33,7 +33,7 @@ const config = Object.freeze({
   vnpay: Object.freeze({
     tmnCode: process.env.VNP_TMN_CODE || '',
     hashSecret: process.env.VNP_HASH_SECRET || '',
-    url: process.env.VNP_URL || 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html',
+    url: process.env.VNP_URL || 'https://sandbox.vnpaytest.vn/paymentv2/vpcpay.html',
     returnUrl: process.env.VNP_RETURN_URL || '',
   }),
   // "Today" for the app: APP_NOW when set (the brief's story is in October 2026), else the real clock.
