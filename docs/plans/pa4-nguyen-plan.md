@@ -203,3 +203,9 @@ Người dùng đã yêu cầu thực hiện plan ở prompt tiếp theo; giới
 Người dùng xác nhận đã commit; Git xác minh `5e73837 docs(pa4-n): prepare contracts and verify foundation baseline`, working tree sạch. Đã chuyển sang bước viết test N2: 9 test HTTP R1/S4, runner chọn file riêng và không ghi đè evidence baseline. Kết quả trước implementation là 9 lỗi prerequisite 404, **chưa được tính RED nghiệp vụ**. [Báo cáo](../../checks/pa4/nguyen/n2-r1-preimplementation-2026-12-19.md).
 
 Chờ lưu mốc test consumer riêng trước khi code, không ghi N2 xong hoặc coi tất cả test requirement đã được đáp ứng. Test/implementation/ghi nhận business RED cần lịch sử thật; không chỉnh expected/seed hoặc viết handler sai có chủ đích để làm đẹp quá trình.
+
+### Sau commit ec2b267 — N2 implementation
+
+Đã xác minh commit test và working tree sạch. N2 có hai API lịch, schema/seed bốn module làm foundation, ba helper dùng chung cộng lockBookingResources. HTTP R1/S4 giữ nguyên đạt 9/9; hồi quy nền và verification helper/RLS bổ sung đạt 48/48. [Báo cáo triển khai](../../checks/pa4/nguyen/n2-implementation-2026-12-19.md).
+
+H1 có source/export để Tân review, chưa có consumer/review được xác nhận. Lịch sử 404 RED không được tính RED nghiệp vụ và chưa đạt phần yêu cầu đó. Chưa có API chat/bookings/G11 hoặc R3 giá catalogue. Bước kế tiếp là commit code N2 xanh của người dùng trước lượt AI tiếp; N3 cần interface catalogue Vinh và test consumer riêng. Supabase mới organization, xem [bước tạo project](pa4-nguyen-supabase.md), chưa dùng thay test cluster.

@@ -1712,3 +1712,26 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Rejected:** Không có yêu cầu bị từ chối. Không đổi expected thành 404, không skip hoặc ghi PASS để che endpoint chưa triển khai; không tính 404 là RED nghiệp vụ hợp lệ.
 - **Checks:** `node --check server/test/r1-schedule.test.js` đạt. Runner chạy test R1 riêng trong cluster mới: 9 test, 0 pass, 9 fail ở HTTP prerequisite expected 200/actual 404; duration 8818.5034 ms, exit 1. Core/app/DB seed users/auth chạy; schedule route chưa có. PostgreSQL tạm dừng thành công (stop exit 0). Chưa có RED nghiệp vụ hoặc code N2 để nghiệm thu; R4 concurrency/helper booking/N3–N7 NOT RUN. Cần commit test consumer riêng trước bước implementation theo plan; không dựng lại lịch sử hoặc cố ý làm sai handler để tạo RED.
 - **Kiểm cuối lượt:** Python kiểm prompt nguyên văn trong entry mới, anchor/link hợp lệ, TAP đủ 9 lỗi prerequisite 404 và metadata exit/stop; port instance tạm đã đóng. Baseline TAP/JSON N0 giữ nguyên so với HEAD, runner parse thành công, diff server/src/package/lock rỗng. `git diff --check` không có lỗi whitespace (có cảnh báo LF→CRLF). Đã chạy `git diff -- server/test`; file test mới còn untracked nên được kiểm cú pháp/nội dung riêng và hiển thị trong git status, không dùng diff rỗng để nói chưa thêm test.
+
+<a id="pa4-nguyen-n2-implementation"></a>
+
+### 2026-12-19 · PA4-N · Nguyên · N2 implementation và trạng thái Supabase
+
+- **Tool:** Codex, PowerShell, Git chỉ đọc, apply_patch, Node, Python/PostgreSQL tạm và web đọc tài liệu chính thức Supabase.
+- **Asked:** Người dùng xác nhận commit test và mới lập workspace Supabase; trả lời tiếp là mới có workspace/organization. Tiếp tục nhiệm vụ theo plan. [Hai thông điệp nguyên văn](brief.md#pa4-nguyen-n2-implementation).
+- **Kept:** Xác minh HEAD ec2b267 và working tree sạch trước sửa. Giữ nguyên toàn bộ server/test đã commit, package/lock, auth/config/db, seed runner chung và frontend/mock PA3. Không tự commit/push/merge hoặc ghi lên Supabase.
+- **Changed:** Thêm schedule schema/seed/service/routes; chat schema/seed phục vụ FK foundation; bookings schema/seed/service với checkClash/applyBookingTransition/getReminderOffsetHours và lockBookingResources; settings schema/seed/getter. Chỉ thêm schedule vào routes chung. Bật RLS cho 7 bảng mới; chưa sửa users của Vinh. Thêm verification helper sau code, runner chọn check-file, [báo cáo N2](checks/pa4/nguyen/n2-implementation-2026-12-19.md), hướng dẫn Supabase, cập nhật checklist/plan/handoff/brief.
+- **Rejected:** Không có yêu cầu bị từ chối. Không dùng DB remote cho resetDb, không đưa Supabase API key vào client hoặc tạo catalogue/adapter Tân giả để nhận hoàn thành. Không coi 404 trước implementation là RED nghiệp vụ; không sửa lịch sử hoặc test để làm đẹp kết quả.
+- **Checks:** Lần implementation đầu 9/9 R1/S4 pass, exit 0 (10918.6277 ms). Sau RLS/verification: 34 nền + 9 R1/S4 không sửa + 5 verification bổ sung đạt 48/48, 0 fail, 0 skipped, exit 0 (36746.3333 ms). Kiểm helper read-only, offset, clash/step gate/delivery gate, hai booking tranh lịch chỉ một booked, rollback, seed lặp và RLS cho role non-owner. PostgreSQL mới tạo trong tmp/ cho mỗi lượt, stop exit 0; không dùng DB người dùng. Verification viết sau code được gắn nhãn, không thay RED evidence. H1 chưa peer-review; payment/jobs/reminders Tân, R3 catalogue, chat/bookings/G11 HTTP, SMTP, UI/build và Supabase thật NOT RUN.
+- **Kiểm cuối lượt:** Cú pháp toàn bộ JS mới và parse Python đạt; file server/test giữ nguyên so với ec2b267, không đổi package/lock hoặc tạo .env. Python đối chiếu TAP/metadata, port hai instance tạm đều đóng, prompt/phản hồi đúng một lần và link nội bộ mới hợp lệ. Checklist 16 mục xong/53 chờ. `git diff --check` không lỗi whitespace (cảnh báo LF→CRLF), `git diff -- server/test` rỗng. Phần dùng chung chỉ thêm một schedule router; hồi quy auth/core/seed đã nằm trong 48 test. Chưa commit code xanh, chờ mốc Git người dùng theo plan trước lượt AI tiếp theo.
+
+<a id="pa4-nguyen-supabase-project"></a>
+
+### 2026-12-20 · PA4-N · Nguyên · Chuẩn bị kết nối project Supabase
+
+- **Tool:** Codex, PowerShell, Git chỉ đọc, Python secrets, Node, apply_patch và tài liệu chính thức Supabase.
+- **Asked:** Người dùng xác nhận đã tạo project. [Nguyên văn](brief.md#pa4-nguyen-supabase-project).
+- **Kept:** HEAD ec2b267 và toàn bộ thay đổi N2 chưa commit. Không suy rằng người dùng đã commit N2 từ thông báo tạo project; không viết tiếp feature sau mốc commit code xanh còn thiếu.
+- **Changed:** Tạo server/.env local từ example khi chưa có, sinh JWT_SECRET riêng bằng secrets, để DATABASE_URL trống; xác minh file được Git ignore và không hiển thị secret. Thêm checker chỉ đọc `checks/pa4/nguyen/check-db-connection.cjs` và hướng dẫn điền kết nối project; ghi prompt/AI log.
+- **Rejected:** Không có yêu cầu bị từ chối. Không dùng anon/service_role key thay PostgreSQL URL, không đoán host/password, không seed/reset hoặc ghi dữ liệu lên Supabase.
+- **Checks:** Chưa có DATABASE_URL nên kết nối Supabase **NOT RUN**. Cú pháp và nhánh cấu hình thiếu được kiểm riêng, không coi là kết nối thành công. Test backend N2 không chạy lại vì chưa thay source/backend hay test; 48/48 là bằng chứng lượt trước, không phải kết quả kiểm cloud.

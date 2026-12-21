@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: R1 roster comes from persisted resources and a free check returns an empty conflict list
+ok 1 - R1 roster comes from persisted resources and a free check returns an empty conflict list
+  ---
+  duration_ms: 1215.5718
+  type: 'test'
+  ...
+# Subtest: R1 Mai conflict explains 08:00–12:00 and every offered alternative passes the same HTTP checker
+ok 2 - R1 Mai conflict explains 08:00–12:00 and every offered alternative passes the same HTTP checker
+  ---
+  duration_ms: 1214.2136
+  type: 'test'
+  ...
+# Subtest: R1 uses half-open intervals and compares equivalent timestamps with different offsets
+ok 3 - R1 uses half-open intervals and compares equivalent timestamps with different offsets
+  ---
+  duration_ms: 1010.5347
+  type: 'test'
+  ...
+# Subtest: R1 rejects malformed calendar dates, offsets, reversed intervals, resources and unknown fields
+ok 4 - R1 rejects malformed calendar dates, offsets, reversed intervals, resources and unknown fields
+  ---
+  duration_ms: 1129.7389
+  type: 'test'
+  ...
+# Subtest: R1 pending and cancelled bookings do not hold resources, while booked blocks the persisted schedule
+ok 5 - R1 pending and cancelled bookings do not hold resources, while booked blocks the persisted schedule
+  ---
+  duration_ms: 1133.8297
+  type: 'test'
+  ...
+# Subtest: R1 reads staff and room busy intervals from the database rather than hardcoding the story
+ok 6 - R1 reads staff and room busy intervals from the database rather than hardcoding the story
+  ---
+  duration_ms: 1093.7307
+  type: 'test'
+  ...
+# Subtest: R1 opening hours from settings reject out-of-hours intervals but accept an interval ending at closing
+ok 7 - R1 opening hours from settings reject out-of-hours intervals but accept an interval ending at closing
+  ---
+  duration_ms: 1079.0166
+  type: 'test'
+  ...
+# Subtest: R1 read-only checks do not create bookings, change booking states or add held busy intervals
+ok 8 - R1 read-only checks do not create bookings, change booking states or add held busy intervals
+  ---
+  duration_ms: 1026.7712
+  type: 'test'
+  ...
+# Subtest: S4 schedule routes require Admin on both list and check, with a successful Admin request as control
+ok 9 - S4 schedule routes require Admin on both list and check, with a successful Admin request as control
+  ---
+  duration_ms: 1161.6765
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10918.6277

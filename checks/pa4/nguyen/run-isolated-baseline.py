@@ -20,6 +20,8 @@ def main():
     parser.add_argument('--bin-dir', default=r'C:\Program Files\PostgreSQL\18\bin')
     parser.add_argument('--test-file', action='append', default=[],
                         help='Path relative to server/test; repeat for a targeted suite')
+    parser.add_argument('--check-file', action='append', default=[],
+                        help='Additional verification file relative to checks/pa4/nguyen')
     parser.add_argument('--evidence-prefix', default='n0-foundation-isolated',
                         help='New report name; old evidence is never overwritten')
     args = parser.parse_args()
@@ -32,14 +34,19 @@ def main():
     report = evidence / args.evidence_prefix
     if report.with_suffix('.tap').exists() or report.with_suffix('.json').exists():
         raise SystemExit('Evidence already exists; choose a new --evidence-prefix')
-    names = args.test_file or ['auth.test.js', 'boot.test.js', 'errors.test.js',
-                              'helpers.test.js', 'seed.test.js']
+    names = args.test_file if args.test_file or args.check_file else [
+        'auth.test.js', 'boot.test.js', 'errors.test.js', 'helpers.test.js', 'seed.test.js']
     tests = []
     for name in names:
         path = (root / 'server' / 'test' / name).resolve()
         if not path.is_relative_to((root / 'server' / 'test').resolve()) or not path.is_file():
             raise SystemExit(f'Invalid or missing test file: {name}')
         tests.append(str(path.relative_to(root / 'server')))
+    for name in args.check_file:
+        path = (evidence / name).resolve()
+        if not path.is_relative_to(evidence) or not path.is_file():
+            raise SystemExit(f'Invalid or missing verification file: {name}')
+        tests.append(os.path.relpath(path, root / 'server'))
     for name in ('initdb', 'postgres', 'pg_isready', 'createdb', 'pg_ctl'):
         if not (binaries / (name + '.exe')).is_file():
             raise SystemExit(f'Missing PostgreSQL binary: {name}')
@@ -65,7 +72,7 @@ def main():
     server = subprocess.Popen([str(binaries / 'postgres.exe'), '-D', str(cluster / 'data'),
                                '-h', '127.0.0.1', '-p', str(port)],
                               stdout=server_log, stderr=subprocess.STDOUT, creationflags=flags)
-    summary = {'scope': 'Targeted HTTP tests on a newly initialized PostgreSQL cluster' if args.test_file
+    summary = {'scope': 'Targeted tests and verification on a newly initialized PostgreSQL cluster' if args.test_file or args.check_file
                        else 'Existing 34 foundation tests; no PA4-N business-rule implementation',
                'postgres': str(binaries), 'database': 'gradstudio_nguyen_test',
                'host': '127.0.0.1', 'port': port, 'cluster': str(cluster),

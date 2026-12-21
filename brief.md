@@ -3237,3 +3237,31 @@ Thời điểm kiểm tra trạng thái: 23:36 ICT (UTC+7), không phải timest
 ~~~~text
 Đã commit 
 ~~~~
+
+<a id="pa4-nguyen-n2-implementation"></a>
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · 19/12/2026 · Commit test và triển khai N2
+
+Thời điểm kiểm tra trạng thái: 23:43 ICT (UTC+7), không phải timestamp gửi prompt.
+
+~~~~text
+Đã commit, và tôi đã lập một Supabase workspace
+~~~~
+
+### PA4-N · 19/12/2026 · Phản hồi về Supabase
+
+Trả lời câu hỏi Supabase đã có project database hay mới có workspace/organization. Không có timestamp gửi chính xác.
+
+~~~~text
+Mới có workspace/organization
+~~~~
+
+<a id="pa4-nguyen-supabase-project"></a>
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · 20/12/2026 · Project Supabase đã tạo
+
+Thời điểm kiểm tra repo: 00:03 ICT (UTC+7), không phải timestamp gửi prompt.
+
+~~~~text
+Đã tạo project
+~~~~

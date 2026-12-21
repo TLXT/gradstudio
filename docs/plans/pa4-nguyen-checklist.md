@@ -26,7 +26,7 @@ Nguồn: [tracking #38](https://github.com/TLXT/gradstudio/issues/38), [nền #3
 
 ## 2. Contract, test trước code và điểm nối với Tân
 
-- [ ] Đối chiếu thay đổi cần thiết; ghi `## Changes`, commit contract trước code khi contract đổi.
+- [x] Đối chiếu thay đổi cần thiết; ghi `## Changes`, commit contract trước code khi contract đổi. Contract PA4 đã commit tại 5e73837 trước test ec2b267 và implementation N2; còn review giao diện với đồng đội.
 - [ ] Viết test HTTP có tên bắt đầu bằng R1, R2, R3, R7, R9 và S4 cho phạm vi Nguyên.
 - [ ] Mỗi test có cả request hợp lệ phải thành công và ca bị chặn; xác minh test đỏ đúng nguyên nhân, không chỉ vì endpoint trả 404.
 - [ ] Người dùng commit test đỏ trước khi triển khai code; giữ lịch sử thực, không dựng lại thứ tự commit.
@@ -50,12 +50,14 @@ Commit tài liệu/contract đã được xác minh ở `5e73837`. Lượt N2 ti
 
 ### R1 — Kiểm tra lịch — khoảng 6 giờ
 
-- [ ] `GET /api/schedule/resources?date=` và `POST /api/schedule/check`.
-- [ ] Xung đột 24/10/2026: phương án 09:00 báo Mai bận 08:00–12:00 bằng chữ, có gợi ý giờ rảnh.
-- [ ] Phương án makeup Mai 13:00–14:00, chụp Tuấn/Phòng B 14:00–16:00 hợp lệ.
-- [ ] Booking đã đặt chặn người/phòng; chờ cọc chưa chiếm lịch.
-- [ ] Thiết kế transaction/khóa phù hợp để hai request đồng thời không cùng giữ tài nguyên.
+- [x] `GET /api/schedule/resources?date=` và `POST /api/schedule/check`.
+- [x] Xung đột 24/10/2026: phương án 09:00 báo Mai bận 08:00–12:00 bằng chữ, có gợi ý giờ rảnh.
+- [x] Phương án makeup Mai 13:00–14:00, chụp Tuấn/Phòng B 14:00–16:00 hợp lệ.
+- [x] Booking đã đặt chặn người/phòng; chờ cọc chưa chiếm lịch.
+- [x] Thiết kế transaction/khóa phù hợp để hai request đồng thời không cùng giữ tài nguyên. Kiểm helper thực tế cho hai booking tranh lịch; payment R4 của Tân chưa tích hợp.
 - [ ] Export helper kiểm tra lịch để Tân tái sử dụng ở R4, kiểm lại sau tích hợp.
+
+Đã export helper và kiểm cục bộ; mục cuối còn chờ consumer Tân/review. [Kết quả N2](../../checks/pa4/nguyen/n2-implementation-2026-12-19.md): 9 HTTP R1/S4 đạt, tổng 48/48 gồm nền và verification bổ sung. Test cũ giữ nguyên; RED ban đầu do 404 vẫn không được tính RED nghiệp vụ hợp lệ.
 
 ### R2/R3 — Tạo, đọc booking và tính tiền — khoảng 7 giờ
 
@@ -98,9 +100,9 @@ Commit tài liệu/contract đã được xác minh ở `5e73837`. Lượt N2 ti
 
 ### Schema và seed — khoảng 2 giờ
 
-- [ ] Thêm `schema.sql` + `seed.js` vào `server/src/modules/{chat,schedule,bookings,settings}/` và các module riêng thực sự cần dùng; không tạo file rỗng.
+- [x] Thêm `schema.sql` + `seed.js` vào `server/src/modules/{chat,schedule,bookings,settings}/` và các module riêng thực sự cần dùng; không tạo file rỗng. Chat seed hỗ trợ FK booking foundation, chưa có HTTP chat.
 - [ ] Đăng ký router vào nền chung; query có tham số và dùng validate/AppError/auth của #33.
-- [ ] Seed đúng story Linh/Mai/Tuấn/Phòng B và hội thoại customer2, chạy lại không tạo bản ghi trùng.
+- [x] Seed đúng story Linh/Mai/Tuấn/Phòng B và hội thoại customer2, chạy lại không tạo bản ghi trùng. Đã kiểm seed lặp booking/resources trong verification N2; chưa có catalogue FK hoặc dữ liệu jobs/gallery của Tân.
 - [ ] Kiểm tra thứ tự schema/seed và khóa ngoại với module catalogue/users của Vinh, module của Tân.
 
 ## 4. Tích hợp và kiểm thử
@@ -142,6 +144,7 @@ Commit tài liệu/contract đã được xác minh ở `5e73837`. Lượt N2 ti
 | 19/12/2026 | Lập kế hoạch chi tiết N0–N7, đối chiếu AGENTS, contract và code nền | [Plan](pa4-nguyen-plan.md), [Brief](../../brief.md#pa4-nguyen-detailed-plan), [AI log](../../AI-LOG.md#pa4-nguyen-detailed-plan) | Chưa chạy baseline/triển khai PA4-N; rubric, catalogue và điểm nối Tân cần xác minh |
 | 19/12/2026 | N0: 15 test không DB rồi 34/34 test nền trên PostgreSQL tạm đạt; chuẩn bị N1/data model/test matrix và bổ sung 5 contract PA4 | [N0](../../checks/pa4/nguyen/n0-baseline-2026-12-19.md), [N1](pa4-nguyen-n1-design.md), [AI log](../../AI-LOG.md#pa4-nguyen-start-n0-n1) | Chờ commit contract; chưa code backend/test rule, chưa review giao diện với đồng đội hoặc đọc rubric gốc |
 | 19/12/2026 | Xác minh commit 5e73837; thêm 9 test R1/S4 HTTP, chạy ra 404 hạ tầng | [N2](../../checks/pa4/nguyen/n2-r1-preimplementation-2026-12-19.md), [AI log](../../AI-LOG.md#pa4-nguyen-n2-tests) | Chờ commit test consumer trước implementation; chưa có RED nghiệp vụ hợp lệ hoặc endpoint lịch |
+| 19/12/2026 | Xác minh ec2b267; triển khai lịch, schema/seed foundation và helper; 48/48 kiểm thử/verification đạt | [N2 implementation](../../checks/pa4/nguyen/n2-implementation-2026-12-19.md), [AI log](../../AI-LOG.md#pa4-nguyen-n2-implementation) | Chờ commit code xanh, review helper Tân, catalogue Vinh và N3; Supabase mới organization, chưa nối |
 
 ## 8. Kiểm tra tài liệu lượt chuẩn bị
 

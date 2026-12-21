@@ -116,3 +116,38 @@ Ngày 19/12/2026. Thêm `server/test/r1-schedule.test.js`, 8 test R1 và 1 S4 sc
 Kết quả: 9 fail do HTTP 404 ở prerequisite, không tính RED nghiệp vụ; DB tạm đã dừng. Chờ người dùng commit test consumer trước implementation. [Báo cáo/TAP/metadata](../../checks/pa4/nguyen/n2-r1-preimplementation-2026-12-19.md). R4 và test cạnh tranh payment chưa chạy, không lấy SQL setup trạng thái booking của R1 thay bằng chứng payment.
 
 [Prompt](../../brief.md#pa4-nguyen-n2-tests) · [AI log](../../AI-LOG.md#pa4-nguyen-n2-tests).
+
+### H1 draft — source/helper N2 sau commit test ec2b267
+
+Ngày 19/12/2026. Source mới dưới server/src/modules/schedule, bookings, chat, settings; schedule/router được đăng ký vào server/src/routes.js. [Manifest và kiểm thử](../../checks/pa4/nguyen/n2-implementation-2026-12-19.md) ghi file/trách nhiệm/giới hạn. Chưa có peer review hoặc tích hợp payment Tân; không coi H1 đã nghiệm thu.
+
+| Điểm dùng | Giao diện thực tế |
+| --- | --- |
+| Express routes G5 | GET /api/schedule/resources?date=YYYY-MM-DD, POST /api/schedule/check; chỉ Admin; JSON theo 04 |
+| Shared exports | CommonJS require server/src/modules/bookings/service.js → checkClash, applyBookingTransition, getReminderOffsetHours, lockBookingResources, scheduleFromBooking |
+| Khóa | `await lockBookingResources(client)` lấy pg_advisory_xact_lock(24120394,1024) trước mọi booking row lock; client phải thuộc db.tx đang mở. Transition cũng tự lấy lock và recheck khi booked |
+| Read-only helper | `await checkClash(client, {bookingId, excludeBookingId=bookingId})`; [] hoặc conflicts theo 04, thiếu booking 404; không ghi hoặc tự giữ slot |
+| Transition | `await applyBookingTransition(bookingId, to, client)` trả row; pending→booked/cancelled, booked→completed/cancelled, bước khác 409; completed còn kiểm đủ tiền/ảnh/link. Không tự ghi payment/jobs/reminders |
+| Offset | `await getReminderOffsetHours(client)` đọc studio_settings, mặc định 24 nếu chưa có row; thiếu bảng vẫn báo lỗi |
+| Seed | GS-1024 và GS-1030 pending, GS-1031/32/33 booked; đúng fixture trong thiết kế N1. Tiền/quota là seed snapshot, chưa R3 từ catalogue. Có FK thật tới users/resources/conversations/proposals |
+| Cần phối hợp | Tân dùng cùng lock/transaction, cập nhật payment/jobs/reminders atomic. Vinh bàn giao catalogue schema/query/FK, quyền users khi đưa lên Supabase; chat và settings HTTP chưa viết |
+
+Ví dụ nội bộ (không phải public endpoint và không tự nhận giao dịch thật):
+
+```js
+const booking = require('./src/modules/bookings/service');
+await db.tx(async client => {
+  await booking.lockBookingResources(client); // trước SELECT booking FOR UPDATE của caller
+  const conflicts = await booking.checkClash(client, { bookingId });
+  // Caller xác minh gateway và xử lý conflict, không tin query của browser.
+  // applyBookingTransition cũng recheck dưới lock trước khi ghi booked.
+  if (conflicts.length) throw new AppError(409, 'RESOURCE_CONFLICT', conflicts[0].reason, {}, { conflicts });
+  const row = await booking.applyBookingTransition(bookingId, 'booked', client);
+  // Caller ghi payment/jobs/reminders bằng cùng client trước khi db.tx commit.
+  return row;
+});
+```
+
+Test trước source ở ec2b267: 9 fail 404 hạ tầng, không hợp thức hóa thành business RED. Hiện tại 9 HTTP giữ nguyên đạt, toàn kiểm thử 48/48; 5 verification sau code không thay bằng chứng test-first. [Báo cáo](../../checks/pa4/nguyen/n2-implementation-2026-12-19.md).
+
+[Prompt](../../brief.md#pa4-nguyen-n2-implementation) · [AI log](../../AI-LOG.md#pa4-nguyen-n2-implementation).
