@@ -3474,3 +3474,25 @@ Làm nhóm 4
 ~~~~text
 /goal làm hết tất cả các task từ đầu đến cuối để cải tiến UI và chạy ok
 ~~~~
+
+#### 2026-12-22 01:07 · PA#4 · Tân · Prompt T48
+
+~~~~text
+W3C là gì z
+~~~~
+
+#### 2026-12-22 01:08 · PA#4 · Tân · Prompt T49
+
+Tân gửi ảnh chụp màn hình `https://validator.w3.org/nu/#file` báo "503 Service Unavailable", không kèm chữ.
+
+#### 2026-12-22 01:08 · PA#4 · Tân · Prompt T50
+
+~~~~text
+bạn chạy bằng máy ảo giúp tôi đc ko
+~~~~
+
+#### 2026-12-22 01:10 · PA#4 · Tân · Prompt T51
+
+~~~~text
+cái cuốn số ghi chú gì lật siêu kì
+~~~~

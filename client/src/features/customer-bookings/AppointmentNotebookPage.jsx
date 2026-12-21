@@ -182,25 +182,44 @@ export function AppointmentTicket({ booking, request, retry, detail = false }) {
 
 function Notebook({ name, booking }) {
   const [page, setPage] = useState(1);
-  const [turned, setTurned] = useState(false);
+  const [flipping, setFlipping] = useState(false);
+  const leaf = useRef(null);
+  const flip = useRef(null);
   const [checked, setChecked] = useState([false, false, false]);
   const next = useRef(null);
   const studioTitle = useRef(null);
   const tasks = ['Kiểm tra lại các mốc giờ trong lịch hẹn.', 'Chuẩn bị trang phục đã thống nhất.',
     booking ? `Lên kế hoạch đến trước 10 phút, lúc ${formatTime(arrival(booking))}.` : 'Lên kế hoạch đến trước giờ hẹn 10 phút.'];
   const count = checked.filter(Boolean).length;
+  // Like a real notebook bound on the left: page 1 is the leaf that turns over the binding.
+  // Forward, it lifts off and turns away to show page 2 under it; back, it turns down over page 2.
   function turn(target) {
-    setPage(target);
-    setTurned(true);
-    requestAnimationFrame(() => (target === 2 ? studioTitle : next).current?.focus());
+    if (flip.current || target === page) return;
+    const focus = () => requestAnimationFrame(() => (target === 2 ? studioTitle : next).current?.focus());
+    const element = leaf.current;
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (still || typeof element?.animate !== 'function') { setPage(target); focus(); return; }
+    const open = { transform: 'perspective(1400px) rotateY(0deg)', filter: 'brightness(1)', boxShadow: '0 0 0 transparent' };
+    const lifted = { transform: 'perspective(1400px) rotateY(-55deg)', filter: 'brightness(.93)', boxShadow: '18px 8px 28px rgb(38 43 40 / 28%)', offset: 0.55 };
+    const away = { transform: 'perspective(1400px) rotateY(-92deg)', filter: 'brightness(.82)', boxShadow: '4px 4px 10px rgb(38 43 40 / 12%)', opacity: 0 };
+    const frames = target === 2 ? [open, lifted, away] : [away, { ...lifted, offset: 0.45 }, open];
+    setFlipping(true);
+    if (target === 1) setPage(1);
+    flip.current = element.animate(frames, { duration: 560, easing: 'cubic-bezier(.45, .05, .25, 1)' });
+    flip.current.finished.catch(() => {}).then(() => {
+      flip.current = null;
+      setFlipping(false);
+      if (target === 2) setPage(2);
+      focus();
+    });
   }
 
   return (
     <aside className="appointments-preparation" id="ap-preparation">
-      <details className="appointments-notebook" open data-ap-page={page} data-ap-turning={turned}>
+      <details className="appointments-notebook" open data-ap-page={page} data-ap-flipping={flipping || undefined}>
         <summary className="appointments-notebook-cover"><span>Sổ chuẩn bị của {name}</span><span aria-hidden="true">{booking && shortDate(shootDate(booking))}</span></summary>
         <div className="appointments-notebook-pages">
-          <div className="appointments-notebook-page" data-ap-notebook-page="1" inert={page !== 1}>
+          <div className="appointments-notebook-page" data-ap-notebook-page="1" inert={page !== 1} ref={leaf}>
             <p className="appointments-kicker">01 / Một chút chuẩn bị</p><h2>Mang theo tâm trạng thật vui.</h2>
             <p>Góc chuẩn bị dành cho một buổi chụp nhẹ nhàng.</p>
             <div className="appointments-progress"><p><strong>{count}</strong>/{tasks.length} việc đã sẵn sàng</p>

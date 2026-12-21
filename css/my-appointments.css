@@ -586,6 +586,10 @@
 .appointments-notebook[data-ap-page] [data-ap-notebook-page="2"] { display: flex; flex-direction: column; align-items: start; }
 .appointments-notebook-back { margin-block-start: auto; }
 .appointments-notebook-back svg { transform: rotate(180deg); }
+/* While a page turns both pages show: page 1 is the leaf on top, page 2 lies under it.
+   The leaf pivots on the binding at the left edge. */
+.appointments-notebook[data-ap-flipping] .appointments-notebook-page { visibility: visible; }
+.appointments-notebook[data-ap-flipping] [data-ap-notebook-page="1"] { z-index: 1; transform-origin: left center; backface-visibility: hidden; }
 .appointments-notebook[data-ap-page="1"][data-ap-turning="true"] [data-ap-notebook-page="1"] {
   --ap-page-fold: -38deg;
   transform-origin: right center;
