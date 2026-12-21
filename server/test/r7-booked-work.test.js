@@ -44,7 +44,7 @@ after(async () => { if (app) await app.close(); await db.close(); });
 
 test('R7 booked reschedule synchronizes owner jobs/reminders with latest offset and leaves other bookings intact', async () => {
   const other = await snapshot('GS-1033');
-  status(await admin().put('/settings', { openingHours: { opensAt: '08:00', closesAt: '19:00' }, reminderOffsetHours: 48 }));
+  status(await api(tokenFor('superadmin')).put('/settings', { openingHours: { opensAt: '08:00', closesAt: '19:00' }, reminderOffsetHours: 48 }));
   const initial = await snapshot();
   assert.equal(initial.reminders[0].milestone_at - initial.reminders[0].scheduled_at, 24*3600000);
   status(await change());
