@@ -31,6 +31,8 @@ Backend phần Nguyên đã có R1, chat và form yêu cầu, proposal/agreement
 
 ## Còn thiếu / điểm tích hợp cần review
 
+Cập nhật R7 tại fe05d1c: adapter `bookings/work-sync.js` phía Nguyên đã triển khai booked đổi/hủy atomic với jobs/reminders. 17/17 mục tiêu/helper + 22/22 R1/G11/R9 đạt. Evidence: `checks/pa4/nguyen/r7-booked-2026-12-22.md`. Không còn chờ Tân viết adapter phía booking; cần Tân review policy/schema và kiểm trên module/API production. Các ghi chú phụ thuộc trước đây về thiếu adapter bên dưới được thay thế bởi cập nhật này. Thiếu bảng owner vẫn 503/rollback; gallery final-link/receive chưa kiểm tích hợp.
+
 ### Đang chờ phần việc của ai?
 
 | Người / phạm vi | Cần bàn giao hoặc phối hợp | Ảnh hưởng đến PR này |
