@@ -158,7 +158,7 @@ export function AppointmentTicket({ booking, request, retry, detail = false }) {
         <p className="appointments-balance-note">{payment.balanceStatus === 'paid' ? 'Đã thanh toán khoản còn lại.' : 'Khoản còn lại thanh toán sau buổi chụp.'}</p>
         {payment.depositStatus === 'paid' && <p>Đã thanh toán cọc.</p>}
         {booking.status === 'pending_deposit' && payment.depositStatus === 'pending' &&
-          <PaymentStart request={request} bookingId={booking.id} kind="deposit" onRecheck={retry} />}
+          <PaymentStart request={request} bookingId={booking.id} kind="deposit" amount={payment.depositAmount} onRecheck={retry} />}
       </div>
       {printing && createPortal(
         <section className="appointments-page appointments-page--react appointments-receipt" aria-label="Phiếu hẹn">
@@ -332,7 +332,12 @@ function Schedule({ bookings, initialDate, request, retry, name }) {
   const [filter, setFilter] = useState('all');
   const date = chosen ?? initialDate;
   const options = bookings.some(item => item.status === 'cancelled') ? filters : filters.slice(0, -1);
-  const visible = bookings.filter(item => dateOf(item) === date && (filter === 'all' || item.status === filter));
+  const matching = bookings.filter(item => filter === 'all' || item.status === filter);
+  const onDay = matching.filter(item => dateOf(item) === date);
+  // An empty day keeps the nearest booked day on screen instead of wiping the list.
+  const nearest = onDay.length || !matching.length ? null
+    : matching.map(dateOf).sort((a, b) => Math.abs(Date.parse(a) - Date.parse(date)) - Math.abs(Date.parse(b) - Date.parse(date)))[0];
+  const visible = nearest ? matching.filter(item => dateOf(item) === nearest) : onDay;
 
   return (
     <>
@@ -349,6 +354,14 @@ function Schedule({ bookings, initialDate, request, retry, name }) {
         ))}
         <DateFilm date={date} bookings={bookings} onDate={setChosen} />
         <div className="appointments-result">
+          {nearest && (
+            <p className="appointments-nearest" role="status">
+              <span>Không có lịch ngày {formatDay(date)}. Đang hiện lịch gần nhất, ngày {formatDay(nearest)}.</span>
+              <button type="button" className="appointments-button appointments-button-secondary" onClick={() => setChosen(nearest)}>
+                Đến ngày {formatDay(nearest)}
+              </button>
+            </p>
+          )}
           {visible.length ? visible.map(booking => <AppointmentTicket key={booking.id} booking={booking} request={request} retry={retry} />)
             : <div className="appointments-empty">
               <h3>Chưa có lịch chụp nào ở mục này.</h3>

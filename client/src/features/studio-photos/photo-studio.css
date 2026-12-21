@@ -46,3 +46,16 @@
   .appointments-receipt dl > div { display: grid; grid-template-columns: 1fr 2fr; padding-block: var(--ap-2); }
   .appointments-receipt dd { margin: 0; }
 }
+/* An empty day shows the nearest booked day, with a note and a way to jump there. */
+.appointments-page--react .appointments-nearest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ap-2) var(--ap-4);
+  margin: 0;
+  padding: var(--ap-3) var(--ap-4);
+  border: 1px dashed var(--ap-control-border);
+  border-radius: 0.625rem;
+  color: var(--ap-muted);
+}

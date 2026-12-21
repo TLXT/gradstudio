@@ -7,6 +7,7 @@ import { useMutation, useResource } from '../customer-bookings/g7-state.js';
 import { BookingStatus, CustomerRoute, G7Page, MutationError, ReadState } from '../customer-bookings/g7-ui.jsx';
 import { customerGalleryPath, galleryApiPath } from '../customer-gallery/api.js';
 import { bookingHelpPath } from '../customer-chat/paths.js';
+import './payment-result.css';
 import {
   gatewayDestination, paymentApiPath, paymentKindLabel, paymentResultRoute, paymentTestRoute, submitGatewayResult,
 } from './api.js';
@@ -17,10 +18,16 @@ const sessionStatuses = new Map([
   ['failed', 'Thanh toán thử thất bại'],
 ]);
 
+// The ink stamp pressed on the receipt once the gateway has answered.
+const stamps = { deposit: 'Đã đặt lịch', balance: 'Đã thanh toán' };
+
 function SessionSummary({ session, result = false }) {
   const hasReceipt = result && session.kind === 'deposit' && session.status === 'succeeded';
+  const stamp = !result || session.status === 'pending' ? null
+    : session.status === 'succeeded' ? stamps[session.kind] : 'Chưa thành công';
   return (
-    <section className={hasReceipt ? 'g7-card payment-receipt' : 'g7-card'}>
+    <section className={hasReceipt ? 'g7-card payment-receipt' : 'g7-card payment-summary'}>
+      {stamp && <p className="payment-stamp" data-state={session.status}>{stamp}</p>}
       <h2>{sessionStatuses.get(session.status) ?? 'Chưa rõ kết quả thanh toán'}</h2>
       <dl className={hasReceipt ? 'g7-facts payment-receipt-stub' : 'g7-facts'}>
         <div><dt>Mã booking</dt><dd>{session.bookingId}</dd></div>
@@ -81,11 +88,13 @@ function GatewayConfirm({ request, session, onDone }) {
 function BackToBooking({ session }) {
   const balance = session?.kind === 'balance';
   const path = session ? (balance ? customerGalleryPath(session.bookingId) : bookingRoute(session.bookingId)) : bookingsRoute;
-  const label = session ? (balance ? 'Về thư viện ảnh' : 'Về lịch chụp') : 'Về danh sách lịch chụp';
+  const label = session ? (balance ? 'Về thư viện ảnh' : `Về cuộc hẹn ${session.bookingId}`) : 'Về danh sách lịch chụp';
+  // Once the gateway has answered, going back is the main next step.
+  const answered = session && session.status !== 'pending';
 
   return (
     <div className="g7-actions">
-      <Link className="g7-button g7-button--secondary" to={path}>{label}</Link>
+      <Link className={answered ? 'g7-button' : 'g7-button g7-button--secondary'} to={path}>{label}</Link>
       {balance && <Link className="g7-button g7-button--secondary" to={bookingRoute(session.bookingId)}>Về lịch chụp</Link>}
     </div>
   );

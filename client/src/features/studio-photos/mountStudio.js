@@ -23,7 +23,8 @@ export function mountStudio(root, frames) {
   let paintedCount, paintedBusy;
   let visible = true, drag = null, canceledPointer = null, suppressedClick = null;
   let busy = false, printing = null, serial = 0, cameraEpoch = 0;
-  let frame = null, motionEpoch = 0, motionStart = 0, lastFrame = 0, quietFrames = 0;
+  let frame = null, motionEpoch = 0, motionStart = 0, lastFrame = 0, quietFrames = 0, accumulator = 0;
+  const STEP = 1 / 120;
   const now = () => typeof performance !== 'undefined' ? performance.now() : Date.now();
   const dialogsOpen = () => Boolean(document.querySelector('dialog[open]'));
   const canMove = () => !media.matches && visible && !document.hidden && !dialogsOpen();
@@ -281,7 +282,11 @@ export function mountStudio(root, frames) {
   }
   function needsRestLayout() {
     const loose = free().map(rect);
-    return loose.some((a, i) => a.y - a.ry < basketTop || loose.slice(i + 1).some(b =>
+    const floor = height - 12;
+    // A photo rests on the floor or on another photo; anything else was left in the air.
+    const resting = a => a.y + a.ry >= floor - 2 || loose.some(b => b !== a
+      && Math.abs(a.x - b.x) < a.rx + b.rx && Math.abs(b.y - b.ry - (a.y + a.ry)) < 4);
+    return loose.some((a, i) => a.y - a.ry < basketTop || !resting(a) || loose.slice(i + 1).some(b =>
       Math.abs(a.x - b.x) < a.rx + b.rx - 0.75 && Math.abs(a.y - b.y) < a.ry + b.ry - 0.75));
   }
   function stopMotion(settle = false) {
@@ -297,20 +302,24 @@ export function mountStudio(root, frames) {
     if (!canMove() || typeof window.requestAnimationFrame !== 'function') { stopMotion(true); return; }
     motionStart = now(); quietFrames = 0;
     if (frame !== null) return;
-    lastFrame = now(); const epoch = ++motionEpoch;
+    lastFrame = now(); accumulator = 0; const epoch = ++motionEpoch;
     const tick = time => {
       if (epoch !== motionEpoch) return;
       frame = null;
       if (!canMove()) { stopMotion(true); return; }
-      const dt = Math.min(1 / 30, Math.max(1 / 240, (time - lastFrame) / 1000 || 1 / 60));
+      // Fixed 1/120 s steps: a slow or throttled screen simulates the same real time, not less.
+      const elapsed = Math.min(0.1, Math.max(0, (time - lastFrame) / 1000 || 1 / 60));
+      const dt = Math.min(elapsed, 1 / 30) || 1 / 60;
       lastFrame = time;
+      accumulator += elapsed;
       const before = photos.map(p => ({ x: p.x, y: p.y, angle: p.angle }));
       if (gripTurning()) {
         const p = photos[drag.i];
         const rest = drag.hangingAngle;
         placeHeld(drag, rest + (p.angle - rest) * Math.exp(-dt / 0.045));
       }
-      step(dt / 2); step(dt / 2); draw();
+      while (accumulator >= STEP) { step(STEP); accumulator -= STEP; }
+      draw();
       const moving = free().some(i => Math.hypot(photos[i].x - before[i].x, photos[i].y - before[i].y) > 0.25
         || Math.abs(photos[i].angle - before[i].angle) > 0.15);
       quietFrames = moving ? 0 : quietFrames + 1;
@@ -507,7 +516,8 @@ export function mountStudio(root, frames) {
       const hangingAngle = Math.max(-76, Math.min(76, photos[i].angle + Math.max(-70, Math.min(70, turn)) * leverage));
       drag = { i, id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX,
         lastY: event.clientY, time: now(), active: false, grip, radius, hangingAngle,
-        before: photos.map(p => ({ ...p })), intended: { x: photos[i].x, y: photos[i].y } };
+        before: photos.map(p => ({ ...p })), intended: { x: photos[i].x, y: photos[i].y },
+        samples: [{ t: now(), x: event.clientX, y: event.clientY }] };
       if (typeof object.setPointerCapture === 'function') object.setPointerCapture(event.pointerId);
     });
     const movePointer = event => {
@@ -526,6 +536,8 @@ export function mountStudio(root, frames) {
       const target = Math.max(-76, Math.min(76, drag.hangingAngle + sway));
       const angle = canMove() ? target + (p.angle - target) * Math.exp(-elapsed / 0.028) : drag.hangingAngle;
       drag.lastX = event.clientX; drag.lastY = event.clientY; drag.time = now();
+      drag.samples.push({ t: drag.time, x: event.clientX, y: event.clientY });
+      while (drag.samples.length > 2 && drag.time - drag.samples[0].t > 100) drag.samples.shift();
       p.placement = 'dragging'; p.slot = null;
       placeHeld(drag, angle);
       draw(); wake();
@@ -548,7 +560,13 @@ export function mountStudio(root, frames) {
         hang(i, near.slot, current.before[i].slot, original >= 0 ? original : owner(near.slot));
       } else {
         const p = photos[i], momentum = Math.max(0, 1 - (now() - current.time) / 140);
-        release(i, p.vx * 0.7 * momentum, Math.max(-320, Math.min(420, p.vy * 0.55 * momentum)));
+        // Average over the last 80 ms so one jittery event does not decide the throw.
+        const recent = current.samples.filter(sample => current.time - sample.t <= 80);
+        const first = recent[0] ?? current.samples[0], last = current.samples.at(-1);
+        const span = Math.max(1 / 120, (last.t - first.t) / 1000);
+        const vx = Math.max(-900, Math.min(900, (last.x - first.x) / span));
+        const vy = Math.max(-900, Math.min(900, (last.y - first.y) / span));
+        release(i, vx * 0.7 * momentum, Math.max(-320, Math.min(420, vy * 0.55 * momentum)));
         p.spin = (p.angle - current.before[i].angle) * 1.4 * momentum;
         draw(); wake();
       }
