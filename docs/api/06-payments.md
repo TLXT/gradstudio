@@ -284,3 +284,5 @@ Content-Type: application/json
   - R4. Cọc thành công mới recheck người và phòng bằng `checkClash`. Còn trống: booking sang `booked` (Đã lịch), gán nhân viên, tạo job, tạo lời nhắc ở [07-reminders](07-reminders.md). Bị chiếm: `409 RESOURCE_CONFLICT` kèm `conflicts`, phiên `pending`, booking giữ Chờ cọc 30%.
   - Biến môi trường (`server/.env.example`): `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `VNP_URL`, `VNP_RETURN_URL`. Giá trị thật chỉ ở `marking.env`, không commit.
   - 20/12/2026 · Thiếu `VNP_TMN_CODE`, `VNP_HASH_SECRET` hoặc `VNP_RETURN_URL` thì tạo phiên trả `503 PAYMENT_GATEWAY_UNAVAILABLE`, không tạo phiên. Lý do: không gửi khách sang cổng khi chưa ký được.
+
+- 21/12/2026 · Tân — #35. Host cổng sandbox đổi sang `https://sandbox.vnpaytest.vn/paymentv2/vpcpay.html` theo email cấp tài khoản của VNPay (21/12). Client chỉ mở trang thanh toán trên host sandbox của VNPay.

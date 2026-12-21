@@ -1,7 +1,7 @@
 # PA4 · #35 · Cổng thanh toán sandbox (R8): VNPay
 
 - **Cổng:** VNPay sandbox, API 2.1.0
-- **Sandbox host:** `https://sandbox.vnpayment.vn/paymentv2/vpcpay.html`
+- **Sandbox host:** `https://sandbox.vnpaytest.vn/paymentv2/vpcpay.html`
 - **Xác nhận kết quả:** VNPay chuyển trình duyệt về `VNP_RETURN_URL/{paymentId}` kèm tham số `vnp_*` đã ký. Trang gửi nguyên các tham số lên `POST /api/payments/{paymentId}/gateway-result`. Server tính lại `vnp_SecureHash` (HMAC-SHA512), đối chiếu mã phiên, số tiền, mã merchant rồi mới đổi trạng thái. Không dùng IPN/webhook.
 - **Thẻ test thành công:** NCB `9704198526191432198`, `NGUYEN VAN A`, ngày phát hành `07/15`, OTP `123456`
 - **Thẻ test không đủ số dư:** NCB `9704195798459170488`, cùng tên và ngày phát hành
