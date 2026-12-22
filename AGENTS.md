@@ -1,4 +1,31 @@
-# Quy tắc làm việc cho GradStudio PA03
+# Quy tắc làm việc cho GradStudio
+
+## PA#4 — Back end (quy tắc hiện hành)
+
+Cập nhật ngày 23/12/2026. Mục này là quy tắc hiện hành cho `server/`; các mục
+PA03 bên dưới vẫn áp dụng cho `client/`.
+
+**Stack:** Node 22, Express 5 (CommonJS), PostgreSQL 17 qua `pg` (chỉ dùng
+`DATABASE_URL`), `jsonwebtoken`, `bcryptjs`, `multer`, `nodemailer`. Code ở
+`server/src` (modules, middleware, db); chỉ `config/env.js` đọc `process.env`.
+Contract ở `docs/api/`.
+
+**Thứ tự làm:** contract và `## Changes`, commit → test đỏ, commit → code, commit.
+
+**Kiểm xong:** `npm ci --ignore-scripts`, `npm test`, seed mới, contract-check và
+các check trong `BACKEND.md`. `npm test` và `npm run seed` xóa toàn bộ dữ liệu
+trong `DATABASE_URL`, chỉ dùng database local tên kết thúc bằng `_test`.
+
+**Never:**
+
+- commit `.env`, `marking.env`, file upload hoặc secret; không đặt giá trị dự phòng cho secret;
+- dùng `cors()` không cấu hình hoặc `Access-Control-Allow-Origin: *`;
+- ghép chuỗi vào câu SQL;
+- sửa test, contract hoặc seed chỉ để test qua; dùng `.skip`, `.only`, `todo`;
+- thêm package có install script;
+- chạy test hoặc seed trên database cloud.
+
+---
 
 Cập nhật ngày 02/12/2026 theo yêu cầu P01 của Lê Thái Vinh (24120157),
 M01 / issue #25. Phần PA03 dưới đây là quy tắc hiện hành. Phần

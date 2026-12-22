@@ -3,6 +3,7 @@ const express = require('express');
 const { AppError } = require('./errors');
 const { errorHandler, notFoundHandler } = require('./middleware/errorHandler');
 const { corsAllowList } = require('./middleware/cors');
+const { rejectNul } = require('./middleware/rejectNul');
 
 const JSON_LIMIT = '64kb'; // 64 KiB, docs/api/README.md (413)
 // strict:false lets null/array/scalar bodies through the parser, so validateBody answers them with
@@ -27,7 +28,7 @@ function createApp({ routers = require('./routes') } = {}) {
   const app = express();
   app.disable('x-powered-by');
 
-  app.use('/api', corsAllowList(), noStore, requireJsonBody, express.json({ limit: JSON_LIMIT, strict: false }));
+  app.use('/api', corsAllowList(), noStore, requireJsonBody, express.json({ limit: JSON_LIMIT, strict: false }), rejectNul);
   for (const router of routers) app.use('/api', router);
 
   app.use(notFoundHandler(routers));

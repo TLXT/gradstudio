@@ -109,3 +109,7 @@ Các mode và phạm vi mock xem [mock README](../../mock/README.md). Lượt ki
 - 02/12/2026 · Lượt sửa sau audit PA3. Chuẩn hóa envelope lỗi chung trên mọi endpoint và lỗi đọc body. Bổ sung body M02 ở bảy ca checker, thêm tên tài nguyên đề xuất, updatedAt booking và styleFrames catalogue. Giữ method/path và role.
 
 - 17/12/2026 · Vinh — PA#4/S3. Thêm mục CORS: chỉ origin trong `CORS_ORIGIN`, không `*`, không phản chiếu Origin, preflight 204. Không đổi endpoint, schema hay envelope lỗi; ghi trước code theo quy ước contract trước.
+
+- 23/12/2026 · Vinh — PA#4. Chuỗi chứa ký tự NUL trong body, query hoặc path trả 400 `VALIDATION_ERROR` (trước đó trả 500). Không đổi endpoint, schema hay envelope lỗi; ghi trước test và code.
+
+- 23/12/2026 · Vinh — PA#4/S2. Ghi nhận commit a624278 đã nới test S2 history: chuỗi kết nối loopback (127.0.0.1, localhost) có user nhưng không có mật khẩu không bị coi là secret. Không đổi server hay contract HTTP.
