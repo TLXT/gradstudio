@@ -27,7 +27,8 @@ const config = Object.freeze({
   port,
   databaseUrl: process.env.DATABASE_URL || '',
   jwtSecret,
-  corsOrigin: process.env.CORS_ORIGIN || '',
+  // CORS_ORIGIN: one or more origins separated by commas; empty means no origin is allowed.
+  corsOrigins: (process.env.CORS_ORIGIN || '').split(',').map((o) => o.trim()).filter((o) => o !== ''),
   uploadDir: process.env.UPLOAD_DIR || './uploads',
   // "Today" for the app: APP_NOW when set (the brief's story is in October 2026), else the real clock.
   now: () => (rawNow ? new Date(rawNow) : new Date()),
