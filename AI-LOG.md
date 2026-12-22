@@ -2119,3 +2119,51 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Yêu cầu ghi theo AGENTS.md.
 - **Kept/Changed:** Thêm Prompt 51–59 vào brief.md và các mục nhật ký ở trên.
 - **Rejected/Checks:** Lấy prompt và giờ gửi từ bản ghi phiên; quét phần mới thêm để tìm mật khẩu và chuỗi kết nối.
+
+### 2026-12-23 — PA#4 · Chấm kỹ thuật toàn repo trước khi nộp (Vinh)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Chỉ kiểm tra và báo cáo tiến độ so với rubric PA#4 trên bản clone sạch, database tạm, không sửa gì.
+- **Kept:** Danh sách lỗi theo điểm có nguy cơ mất và phân công; repo không đổi trong lượt này.
+- **Changed:** Không sửa file. Trợ lý chạy `npm test` (154/154), contract-check (44/81), request thật cho R1–R9 và S1–S5, đi G1–G11 bằng trình duyệt.
+- **Rejected:** Trợ lý đã đọc `server/.env` thật để xem tên biến và đối chiếu lịch sử git, dù prompt yêu cầu không đụng file đó; không sửa, không in giá trị, và đã báo lại cho Vinh. Lượt chấm thấy lỗi mà test không bắt được: `client/dist` còn là bản PA#3, contract lệch server, seed và NUL (hai mục dưới).
+
+### 2026-12-23 — PA#4 · Seed đưa database về đúng trạng thái gốc (Vinh)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Sửa `npm run seed` để cho cùng một trạng thái trên database rỗng và database đã dùng, test đỏ trước.
+- **Kept:** `server/test/seed-reset.test.js` và bước `truncate` trong `server/src/seed.js`.
+- **Changed:** Test đỏ `8 !== 7` (c98b9ca), sau khi sửa `npm test` 155/155 (e876c09). Không sửa test cũ.
+- **Rejected:** Cách seed chỉ upsert mà trợ lý viết trước đó: request thật cọc GS-1024, seed lại, cọc lại trả 500 (`payments_one_success`), và Admin tạo qua API vẫn còn. Đã yêu cầu xóa sạch bảng trước khi nạp. Đề nghị để trợ lý tự commit không được dùng; Vinh tự commit.
+
+### 2026-12-23 — PA#4 · Chặn ký tự NUL (Vinh)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Trả 400 thay cho 500 khi body, query hoặc path có ký tự NUL; contract trước, rồi test đỏ, rồi code.
+- **Kept:** Dòng `## Changes` (853b45f), `server/test/nul-input.test.js` (28b028d), `middleware/rejectNul.js` (b1a9198).
+- **Changed:** So với bản hướng dẫn, test kiểm thêm tên field, query và `POST /bookings`. `npm test` 156/156.
+- **Rejected:** Validate cũ của trợ lý để NUL đi tới PostgreSQL và trả 500; lượt gửi dữ liệu xấu khi chấm bài bắt được.
+
+### 2026-12-23 — PA#4 · Thông báo khi cổng đã bị chiếm (Vinh)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Sửa `server.js` để báo rõ khi không nghe được cổng.
+- **Kept:** Callback `listen` xử lý lỗi (3bdd281).
+- **Changed:** Kiểm bằng cách chiếm một cổng rồi khởi động: in `EADDRINUSE`, mã thoát 1. Không thêm test. `npm test` 156/156.
+- **Rejected:** Đoạn `server.on('error')` cũ: Express 5 gọi callback `listen` cả khi lỗi nên văng `TypeError`.
+
+### 2026-12-23 — PA#4 · Rules file và ghi chú nới test S2 (Vinh)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Thêm quy tắc PA#4 (stack server, danh sách never) vào `AGENTS.md` và ghi việc nới test S2 vào `## Changes`.
+- **Kept:** Mục PA#4 trong `AGENTS.md`, dòng S2 trong `docs/api/README.md` (b1c5691).
+- **Changed:** Chỉ tài liệu, không chạy lại test.
+- **Rejected:** `AGENTS.md` trước đó chỉ có quy tắc PA02/PA03. Commit a624278 nới assertion S2 mà `## Changes` không ghi; đã ghi bổ sung, không viết lại lịch sử.
+
+### 2026-12-23 — PA#4 · BACKEND.md phần của Vinh, brief.md, AI-LOG.md (Vinh)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Viết Team, How to run, Demo accounts, Sign-in, Data model tài khoản và danh mục, S1–S3 trong `BACKEND.md`; ghi nhật ký theo template của môn.
+- **Kept:** Các mục mới ở đầu `BACKEND.md`; phần của Nguyên và Tân giữ nguyên.
+- **Changed:** Request S1–S3 được chạy lại trên server local trước khi ghi. Prompt trong `brief.md` lấy nguyên văn và giờ gửi từ bản ghi phiên.
+- **Rejected:** Chưa xử lý: các mục "Chưa xong" và "Not done" cũ trong `BACKEND.md` đã lỗi thời, người phụ trách cần cập nhật.
