@@ -85,7 +85,7 @@ Contract booking nhận `conversationId` và `proposalId`, kiểm tra lại quy�
 
 ## Ví dụ HTTP cho checker
 
-Chuỗi ví dụ bắt đầu từ `conv-linh-01`, có tin nhắn hỏi 09:00 của Linh và gói `graduation-premium`. Hội thoại bắt đầu ở `unanswered` với `activeProposal: null` và `bookingId: null`. Để các ca chạy nối tiếp, seed hoặc cách cấp ID phải cho hai đề xuất của hội thoại này lần lượt là `proposal-01` và `proposal-02`. Dùng tài khoản demo `thao` và `linh` trong `FRONTEND.md`. Các ca lỗi xác minh trạng thái và body theo index API chung.
+Chuỗi ví dụ bắt đầu từ `conv-linh-create-pa4`, chưa có tin nhắn, gắn sẵn gói `graduation-premium`. Hội thoại bắt đầu ở `unanswered` với `activeProposal: null` và `bookingId: null`. Để các ca chạy nối tiếp, seed hoặc cách cấp ID phải cho hai đề xuất của hội thoại này lần lượt là `proposal-01` và `proposal-02`. Dùng tài khoản demo `thao` và `linh` trong `FRONTEND.md`. Các ca lỗi xác minh trạng thái và body theo index API chung.
 
 ### Đọc danh sách chưa trả lời
 
@@ -117,7 +117,7 @@ Content-Type: application/json
 ### Admin trả lời Linh
 
 ```http
-POST /api/conversations/conv-linh-01/messages
+POST /api/conversations/conv-linh-create-pa4/messages
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
@@ -146,7 +146,7 @@ Content-Type: application/json
 ### Admin gửi đề xuất thứ nhất
 
 ```http
-POST /api/conversations/conv-linh-01/proposals
+POST /api/conversations/conv-linh-create-pa4/proposals
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
@@ -196,7 +196,7 @@ Content-Type: application/json
 ### Linh từ chối đề xuất thứ nhất
 
 ```http
-POST /api/conversations/conv-linh-01/proposals/proposal-01/decision
+POST /api/conversations/conv-linh-create-pa4/proposals/proposal-01/decision
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
@@ -234,7 +234,7 @@ Content-Type: application/json
 ### Admin gửi đề xuất mới
 
 ```http
-POST /api/conversations/conv-linh-01/proposals
+POST /api/conversations/conv-linh-create-pa4/proposals
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
@@ -284,7 +284,7 @@ Content-Type: application/json
 ### Linh thử phản hồi đề xuất đã hết hiệu lực
 
 ```http
-POST /api/conversations/conv-linh-01/proposals/proposal-01/decision
+POST /api/conversations/conv-linh-create-pa4/proposals/proposal-01/decision
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
@@ -303,7 +303,7 @@ Content-Type: application/json
 ### Linh đồng ý đề xuất hiện tại
 
 ```http
-POST /api/conversations/conv-linh-01/proposals/proposal-02/decision
+POST /api/conversations/conv-linh-create-pa4/proposals/proposal-02/decision
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
@@ -341,7 +341,7 @@ Content-Type: application/json
 ### Admin đọc hội thoại đã chốt lịch
 
 ```http
-GET /api/conversations/conv-linh-01
+GET /api/conversations/conv-linh-create-pa4
 Authorization: Bearer {{token:thao}}
 ```
 
@@ -350,7 +350,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "id": "conv-linh-01",
+  "id": "conv-linh-create-pa4",
   "customer": {
     "id": "customer-linh",
     "name": "Nguyễn Thùy Linh"
@@ -379,86 +379,13 @@ Content-Type: application/json
       }
     }
   },
-  "messages": [
-    {
-      "id": "…",
-      "type": "text",
-      "sender": {
-        "id": "customer-linh",
-        "role": "customer",
-        "name": "Linh"
-      },
-      "text": "Dạ gói tốt nghiệp có makeup còn lịch lúc 09:00 ngày 24/10 không ạ?",
-      "createdAt": "…"
-    },
-    {
-      "id": "…",
-      "type": "text",
-      "sender": {
-        "id": "…",
-        "role": "admin",
-        "name": "…"
-      },
-      "text": "Để mình kiểm tra lịch cho bạn nhé.",
-      "createdAt": "…"
-    },
-    {
-      "id": "…",
-      "type": "proposal",
-      "sender": {
-        "id": "…",
-        "role": "admin",
-        "name": "…"
-      },
-      "proposalId": "proposal-01",
-      "createdAt": "…",
-      "resourceLabels": { "makeupStaff": "Mai", "photographer": "Tuấn", "room": "Phòng B" },
-      "schedule": {
-        "makeup": {
-          "staffId": "staff-mai",
-          "startsAt": "2026-10-24T13:00:00+07:00",
-          "endsAt": "2026-10-24T14:00:00+07:00"
-        },
-        "shoot": {
-          "staffId": "staff-tuan",
-          "roomId": "room-b",
-          "startsAt": "2026-10-24T14:00:00+07:00",
-          "endsAt": "2026-10-24T16:00:00+07:00"
-        }
-      }
-    },
-    {
-      "id": "…",
-      "type": "proposal",
-      "sender": {
-        "id": "…",
-        "role": "admin",
-        "name": "…"
-      },
-      "proposalId": "proposal-02",
-      "createdAt": "…",
-      "resourceLabels": { "makeupStaff": "Mai", "photographer": "Tuấn", "room": "Phòng B" },
-      "schedule": {
-        "makeup": {
-          "staffId": "staff-mai",
-          "startsAt": "2026-10-24T13:00:00+07:00",
-          "endsAt": "2026-10-24T14:00:00+07:00"
-        },
-        "shoot": {
-          "staffId": "staff-tuan",
-          "roomId": "room-b",
-          "startsAt": "2026-10-24T14:00:00+07:00",
-          "endsAt": "2026-10-24T16:00:00+07:00"
-        }
-      }
-    }
-  ]
+  "messages": […]
 }
 ```
 
 ### G3 · Khách tạo hội thoại từ tin nhắn
 
-Hai ca G3 chạy sau chuỗi chat từ seed phía trên. Mỗi ca tạo một hội thoại mới và dùng ID do API trả. `conv-linh-01` giữ agreement để ví dụ booking chạy tiếp ở file 05.
+Hai ca G3 chạy sau chuỗi chat từ seed phía trên. Mỗi ca tạo một hội thoại mới và dùng ID do API trả. `conv-linh-create-pa4` giữ agreement để ví dụ booking chạy tiếp ở file 05.
 
 ```http
 POST /api/conversations
@@ -606,3 +533,5 @@ Bổ sung PA4 giữ method/path, payload và shape response PA3 ở trên; khôn
 - Fixtures PA4 có GS-1024 chờ cọc ngay từ seed cho Tân. Luồng kiểm thử create dùng `conv-linh-create-pa4` chưa có booking, lấy proposal/booking ID từ response; không tái dùng premise GS-1024 chưa tồn tại của chuỗi examples PA3. Profile seed và quy tắc đối chiếu rubric còn chờ review.
 
 Schema, trường dùng chung, test matrix và điểm chưa chốt ở [thiết kế N1](../plans/pa4-nguyen-n1-design.md). Đây là bổ sung draft cho review/commit trước code, chưa chứng nhận handler PA4 đã tồn tại.
+
+- 23/12/2026 · Nguyên — PA#4. Ví dụ dùng hội thoại seed `conv-linh-create-pa4` thay `conv-linh-01` (không có trong seed PA#4). ID đề xuất do server cấp theo thứ tự `proposal-01`, `proposal-02`.

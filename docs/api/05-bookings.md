@@ -47,7 +47,24 @@ Mỗi booking trong danh sách cũng có `updatedAt`, chuỗi ISO 8601. Lịch c
 
 ## Ví dụ HTTP cho checker
 
-Chạy sau `03-chat.md` và `04-schedule.md`. Chuỗi chat để lại `conv-linh-01` đã đồng ý `proposal-02`. Seed dành riêng `conv-check-pending` có gói hợp lệ và proposal `proposal-check-pending` chưa quyết định. Hai booking seed `GS-1026` và `GS-1027` dùng cho G10 để giữ nguyên GS-1024 cho G7–G9.
+Chạy trên seed mới. Bốn ví dụ đầu tự tạo đề xuất và lời đồng ý qua API.
+
+### Admin gửi đề xuất
+
+```http
+POST /api/conversations/conv-linh-create-pa4/proposals
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{"schedule": {"makeup": {"staffId": "staff-mai", "startsAt": "2026-10-24T13:00:00+07:00", "endsAt": "2026-10-24T14:00:00+07:00"}, "shoot": {"staffId": "staff-tuan", "roomId": "room-b", "startsAt": "2026-10-24T14:00:00+07:00", "endsAt": "2026-10-24T16:00:00+07:00"}}}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"id":"proposal-01","status":"pending",…}
+```
 
 ### Chặn tạo booking khi chưa có agreement
 
@@ -56,99 +73,65 @@ POST /api/bookings
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
-{
-  "conversationId": "conv-check-pending",
-  "proposalId": "proposal-check-pending"
-}
+{"conversationId": "conv-linh-create-pa4", "proposalId": "proposal-01"}
 ```
 
 ```http
 HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{"error":{"code":"CONFLICT","message":"Cần Khách đồng ý với đề xuất hiện tại.","fieldErrors":{}}}
+{"error":{"code":"CONFLICT","message":"…","fieldErrors":{}}}
 ```
 
-### Tạo GS-1024 sau agreement
+### Linh đồng ý
+
+```http
+POST /api/conversations/conv-linh-create-pa4/proposals/proposal-01/decision
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{"decision": "accept"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"id":"proposal-01","status":"accepted",…}
+```
+
+### Tạo booking sau agreement
 
 ```http
 POST /api/bookings
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
-{
-  "conversationId": "conv-linh-01",
-  "proposalId": "proposal-02"
-}
+{"conversationId": "conv-linh-create-pa4", "proposalId": "proposal-01"}
 ```
 
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{
-  "id": "GS-1024",
-  "conversationId": "conv-linh-01",
-  "proposalId": "proposal-02",
-  "customer": {
-    "id": "customer-linh",
-    "name": "Nguyễn Thùy Linh"
-  },
-  "package": {
-    "id": "graduation-premium",
-    "name": "Tốt nghiệp Premium"
-  },
-  "status": "pending_deposit",
-  "schedule": {
-    "makeup": {
-      "staffId": "staff-mai",
-      "startsAt": "2026-10-24T13:00:00+07:00",
-      "endsAt": "2026-10-24T14:00:00+07:00"
-    },
-    "shoot": {
-      "staffId": "staff-tuan",
-      "roomId": "room-b",
-      "startsAt": "2026-10-24T14:00:00+07:00",
-      "endsAt": "2026-10-24T16:00:00+07:00"
-    }
-  },
-  "resourceLabels": {
-    "makeupStaff": "Mai",
-    "photographer": "Tuấn",
-    "room": "Phòng B"
-  },
-  "payment": {
-    "currency": "VND",
-    "totalAmount": 1800000,
-    "depositAmount": 540000,
-    "balanceAmount": 1260000,
-    "depositStatus": "pending",
-    "balanceStatus": "pending"
-  },
-  "finalFileUrl": null,
-  "createdAt": "…",
-  "updatedAt": "…"
-}
+{"id":"…","conversationId":"conv-linh-create-pa4","status":"pending_deposit","payment":{"currency":"VND","totalAmount":1800000,"depositAmount":540000,"balanceAmount":1260000,…},…}
 ```
 
-### Từ chối tạo lặp cho cùng hội thoại
+### Từ chối tạo lặp
 
 ```http
 POST /api/bookings
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
-{
-  "conversationId": "conv-linh-01",
-  "proposalId": "proposal-02"
-}
+{"conversationId": "conv-linh-create-pa4", "proposalId": "proposal-01"}
 ```
 
 ```http
 HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{"error":{"code":"CONFLICT","message":"Hội thoại đã có booking.","fieldErrors":{}}}
+{"error":{"code":"CONFLICT","message":"…","fieldErrors":{}}}
 ```
 
 ### Admin đọc các booking Chờ cọc 30%
@@ -162,44 +145,7 @@ Authorization: Bearer {{token:thao}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-[
-  {
-    "id": "…",
-    "updatedAt": "…",
-    "customer": {
-      "id": "…",
-      "name": "…"
-    },
-    "package": {
-      "id": "…",
-      "name": "…"
-    },
-    "status": "pending_deposit",
-    "schedule": {
-      "makeup": "…",
-      "shoot": {
-        "staffId": "…",
-        "roomId": "…",
-        "startsAt": "…",
-        "endsAt": "…"
-      }
-    },
-    "resourceLabels": {
-      "makeupStaff": "…",
-      "photographer": "…",
-      "room": "…"
-    },
-    "payment": {
-      "currency": "…",
-      "totalAmount": "…",
-      "depositAmount": "…",
-      "balanceAmount": "…",
-      "depositStatus": "…",
-      "balanceStatus": "…"
-    }
-  },
-  …
-]
+[{"id":"…","status":"pending_deposit",…},…]
 ```
 
 ### Linh đọc booking của mình
@@ -213,48 +159,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{
-  "id": "GS-1024",
-  "conversationId": "conv-linh-01",
-  "proposalId": "proposal-02",
-  "customer": {
-    "id": "customer-linh",
-    "name": "Nguyễn Thùy Linh"
-  },
-  "package": {
-    "id": "graduation-premium",
-    "name": "Tốt nghiệp Premium"
-  },
-  "status": "pending_deposit",
-  "schedule": {
-    "makeup": {
-      "staffId": "staff-mai",
-      "startsAt": "2026-10-24T13:00:00+07:00",
-      "endsAt": "2026-10-24T14:00:00+07:00"
-    },
-    "shoot": {
-      "staffId": "staff-tuan",
-      "roomId": "room-b",
-      "startsAt": "2026-10-24T14:00:00+07:00",
-      "endsAt": "2026-10-24T16:00:00+07:00"
-    }
-  },
-  "resourceLabels": {
-    "makeupStaff": "Mai",
-    "photographer": "Tuấn",
-    "room": "Phòng B"
-  },
-  "payment": {
-    "currency": "VND",
-    "totalAmount": 1800000,
-    "depositAmount": 540000,
-    "balanceAmount": 1260000,
-    "depositStatus": "pending",
-    "balanceStatus": "pending"
-  },
-  "createdAt": "…",
-  "updatedAt": "…"
-}
+{"id":"GS-1024","status":"pending_deposit","payment":{"currency":"VND","totalAmount":1800000,"depositAmount":540000,"balanceAmount":1260000,…},…}
 ```
 
 ## Cọc, đổi lịch, hủy và giao ảnh
@@ -264,30 +169,14 @@ Content-Type: application/json
 - **Hủy.** Draft cho phép hủy booking `pending_deposit` hoặc `booked`. Lưu trạng thái hủy, giải phóng slot nếu có và cập nhật công việc liên quan trong cùng lượt ghi. Tân và Nguyên chốt trạng thái công việc và cách API payment xử lý một booking đã hủy. Giao dịch hoàn tiền cần quy tắc riêng nếu rubric yêu cầu.
 - **Lưu link ảnh.** Admin lưu link khi đã hoàn tất thanh toán và ảnh đã sẵn sàng. Chốt với Tân các trường API chứng minh hai điều kiện này. `finalFileUrl` là chuỗi bắt buộc, sau khi trim dài 1–2.048 ký tự, là đường dẫn cùng origin bắt đầu bằng một dấu `/` hoặc URL `https` hợp lệ. Giá trị sai trả `400` theo trường. Dữ liệu chấm dùng đường dẫn cục bộ và cần có tài nguyên tương ứng trong bản build. Sau khi lưu, gallery đọc link từ booking. Chỉ thao tác **Nhận ảnh** của khách đủ điều kiện theo G9 mới cập nhật `completed`. [Final brief · Main flow](../pa3/requirements/GradStudio-final-project-brief.pdf) · [Link ảnh · Issue #15](https://github.com/TLXT/gradstudio/issues/15) · [Nhận ảnh · Issue #22](https://github.com/TLXT/gradstudio/issues/22)
 
-### Chặn đổi lịch sang khung 09:00 bị trùng
-
-Seed `GS-1026` là booking đã cọc, giữ slot ở ngày khác trước khi checker chạy. Ca 09:00 trùng giờ bận của Mai. Ca 15:00 phía dưới cần slot trống trên seed.
+### Chặn đổi lịch sang khung 09:00 bị trùng (GS-1031 đã cọc)
 
 ```http
-PATCH /api/bookings/GS-1026/schedule
+PATCH /api/bookings/GS-1031/schedule
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
-{
-  "schedule": {
-    "makeup": {
-      "staffId": "staff-mai",
-      "startsAt": "2026-10-24T08:00:00+07:00",
-      "endsAt": "2026-10-24T09:00:00+07:00"
-    },
-    "shoot": {
-      "staffId": "staff-tuan",
-      "roomId": "room-b",
-      "startsAt": "2026-10-24T09:00:00+07:00",
-      "endsAt": "2026-10-24T11:00:00+07:00"
-    }
-  }
-}
+{"schedule": {"makeup": {"staffId": "staff-mai", "startsAt": "2026-10-24T08:00:00+07:00", "endsAt": "2026-10-24T09:00:00+07:00"}, "shoot": {"staffId": "staff-tuan", "roomId": "room-b", "startsAt": "2026-10-24T09:00:00+07:00", "endsAt": "2026-10-24T11:00:00+07:00"}}}
 ```
 
 ```http
@@ -300,55 +189,24 @@ Content-Type: application/json
 ### Đổi lịch sang khung trống 15:00
 
 ```http
-PATCH /api/bookings/GS-1026/schedule
+PATCH /api/bookings/GS-1031/schedule
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
-{
-  "schedule": {
-    "makeup": {
-      "staffId": "staff-mai",
-      "startsAt": "2026-10-24T14:00:00+07:00",
-      "endsAt": "2026-10-24T15:00:00+07:00"
-    },
-    "shoot": {
-      "staffId": "staff-tuan",
-      "roomId": "room-b",
-      "startsAt": "2026-10-24T15:00:00+07:00",
-      "endsAt": "2026-10-24T17:00:00+07:00"
-    }
-  }
-}
+{"schedule": {"makeup": {"staffId": "staff-mai", "startsAt": "2026-10-24T14:00:00+07:00", "endsAt": "2026-10-24T15:00:00+07:00"}, "shoot": {"staffId": "staff-tuan", "roomId": "room-b", "startsAt": "2026-10-24T15:00:00+07:00", "endsAt": "2026-10-24T17:00:00+07:00"}}}
 ```
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{
-  "id": "GS-1026",
-  "status": "booked",
-  "schedule": {
-    "makeup": {
-      "staffId": "staff-mai",
-      "startsAt": "2026-10-24T14:00:00+07:00",
-      "endsAt": "2026-10-24T15:00:00+07:00"
-    },
-    "shoot": {
-      "staffId": "staff-tuan",
-      "roomId": "room-b",
-      "startsAt": "2026-10-24T15:00:00+07:00",
-      "endsAt": "2026-10-24T17:00:00+07:00"
-    }
-  },
-  …
-}
+{"id":"GS-1031","status":"booked",…}
 ```
 
 ### Hủy booking thử sau khi đổi lịch
 
 ```http
-POST /api/bookings/GS-1026/cancel
+POST /api/bookings/GS-1031/cancel
 Authorization: Bearer {{token:thao}}
 ```
 
@@ -356,37 +214,26 @@ Authorization: Bearer {{token:thao}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{
-  "id": "GS-1026",
-  "status": "cancelled",
-  …
-}
+{"id":"GS-1031","status":"cancelled",…}
 ```
+
+Seed `GS-1032` đã trả đủ và ảnh đã sẵn sàng.
 
 ### Admin lưu link ảnh cuối
 
-Seed `GS-1027` đã trả đủ, ảnh đã sẵn sàng và lịch của booking nằm ở ngày khác với 24/10. Ảnh mẫu nằm trong [thư mục public của Vite](../../client/public/demo/gs-1027-final.webp) để dùng cục bộ khi kiểm thử G9/G10. Booking vẫn ở `booked` sau khi lưu link.
-
 ```http
-PATCH /api/bookings/GS-1027/final-link
+PATCH /api/bookings/GS-1032/final-link
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
-{
-  "finalFileUrl": "/demo/gs-1027-final.webp"
-}
+{"finalFileUrl": "/demo/gs-1027-final.webp"}
 ```
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{
-  "id": "GS-1027",
-  "status": "booked",
-  "finalFileUrl": "/demo/gs-1027-final.webp",
-  …
-}
+{"id":"GS-1032","status":"booked","finalFileUrl":"/demo/gs-1027-final.webp",…}
 ```
 
 ## Lỗi và ca kiểm tra theo thứ tự
@@ -471,3 +318,5 @@ Giữ method/path, role và JSON response trên. Dữ liệu lưu DB thật; cre
 Theo fixture bàn giao Tân, GS-1024 có sẵn pending_deposit sau seed. Test create dùng hội thoại riêng `conv-linh-create-pa4`, gửi proposal mới, khách accept rồi dùng các ID response để POST booking. Booking mới được cấp mã chưa có; không khẳng định sẽ lại là GS-1024. Các ví dụ PA3 ở trên giữ ngữ cảnh mock PA3, không dùng nguyên trạng làm bằng chứng PA4 trên seed khác. Việc rubric có cần profile khởi đầu chưa booking còn cần đối chiếu PDF gốc.
 
 Schema/cột của bookings, fixture GS-1030–GS-1033, ownership và helper ở [N1](../plans/pa4-nguyen-n1-design.md). Chưa có xác nhận review của Tân/Vinh; đây là tài liệu sẵn sàng review/commit trước triển khai.
+
+- 23/12/2026 · Nguyên — PA#4. Ví dụ chạy độc lập trên seed PA#4: tự tạo đề xuất và agreement qua API; dùng `GS-1031` cho đổi/hủy và `GS-1032` cho link ảnh thay `GS-1026`, `GS-1027`. Không đổi endpoint.
