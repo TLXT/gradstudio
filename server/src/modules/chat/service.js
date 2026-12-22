@@ -151,6 +151,13 @@ async function decide(client, id, proposalId, user, decision) {
     [id, status === 'accepted' ? 'confirmed' : 'advising', config.now()]);
   return proposalView(client, updated.rows[0]);
 }
+// Readable ids (proposal-01, ...) so the contract examples can name them. The lock serializes the counting.
+async function nextProposalId(client) {
+  await client.query('select pg_advisory_xact_lock($1::integer, $2::integer)', [24120394, 1]);
+  const { rows } = await client.query(
+    "select coalesce(max(substring(id from '^proposal-([0-9]+)$')::integer), 0) + 1 as n from proposals");
+  return `proposal-${String(rows[0].n).padStart(2, '0')}`;
+}
 async function propose(client, id, user, input) {
   const row = await conversation(client, id, user, true);
   if (row.booking_id) throw new AppError(409, 'CONFLICT', 'Hội thoại đã có booking. Hãy dùng thao tác đổi lịch.');
@@ -164,7 +171,7 @@ async function propose(client, id, user, input) {
   if (conflicts.length) throw new AppError(409, 'RESOURCE_CONFLICT', conflicts[0].reason, {}, { conflicts });
   const now = config.now();
   await client.query("update proposals set is_active=false,status='superseded' where conversation_id=$1 and is_active", [id]);
-  const proposalId = `proposal-${randomUUID()}`;
+  const proposalId = await nextProposalId(client);
   const saved = (await client.query(`insert into proposals
     (id,conversation_id,package_id,schedule,status,is_active,created_at,decided_at)
     values ($1,$2,$3,$4,'pending',true,$5,null) returning *`,
