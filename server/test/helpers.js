@@ -76,8 +76,30 @@ function api(token) {
   };
 }
 
+// Tests drop every table, so they only run against a disposable database on this machine:
+// host localhost, 127.0.0.1 or [::1] and a database name ending in _test.
+const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
+
+function assertDisposableDb(databaseUrl = config.databaseUrl) {
+  let url = null;
+  try {
+    url = new URL(databaseUrl);
+  } catch {
+    // reported below, without printing the value: it may hold a password
+  }
+  // "?host=" would override the host of the URL, so it is refused too
+  const ok = url !== null && LOCAL_HOSTS.includes(url.hostname) && url.pathname.endsWith('_test')
+    && !url.searchParams.has('host');
+  if (!ok) {
+    throw new Error('Tests delete all data, so DATABASE_URL must point to a local database (localhost, '
+      + '127.0.0.1 or [::1]) whose name ends in _test. Set DATABASE_URL in server/.env to your '
+      + 'gradstudio_test database (see server/.env.example).');
+  }
+}
+
 // Empties the database (drops every table), then seeds it unless { seed: false }.
 async function resetDb({ seed = true } = {}) {
+  assertDisposableDb();
   await db.query('DROP SCHEMA IF EXISTS public CASCADE');
   await db.query('CREATE SCHEMA public');
   if (seed) {
@@ -86,4 +108,4 @@ async function resetDb({ seed = true } = {}) {
   }
 }
 
-module.exports = { startApp, api, tokenFor, resetDb };
+module.exports = { startApp, api, tokenFor, resetDb, assertDisposableDb };

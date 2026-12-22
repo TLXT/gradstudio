@@ -1,0 +1,514 @@
+TAP version 13
+# Subtest: N7 customer and Admin chat consumers read the same persisted text thread and enforce ownership
+ok 1 - N7 customer and Admin chat consumers read the same persisted text thread and enforce ownership
+  ---
+  duration_ms: 893.3599
+  type: 'test'
+  ...
+# Subtest: N7 scheduling consumer reads resources, free/conflicting checks and structured field errors
+ok 2 - N7 scheduling consumer reads resources, free/conflicting checks and structured field errors
+  ---
+  duration_ms: 523.1897
+  type: 'test'
+  ...
+# Subtest: N7 booking consumer reschedules and cancels pending booking and saves a ready final link
+ok 3 - N7 booking consumer reschedules and cancels pending booking and saves a ready final link
+  ---
+  duration_ms: 561.1201
+  type: 'test'
+  ...
+# Subtest: N2 verification: helper checks read persisted schedules without writing and read settings in the same transaction
+ok 4 - N2 verification: helper checks read persisted schedules without writing and read settings in the same transaction
+  ---
+  duration_ms: 952.7306
+  type: 'test'
+  ...
+# Subtest: N2 verification: transition gate rechecks clash, excludes its own held slots, rejects skipped steps and gates delivery
+ok 5 - N2 verification: transition gate rechecks clash, excludes its own held slots, rejects skipped steps and gates delivery
+  ---
+  duration_ms: 708.388
+  type: 'test'
+  ...
+# Subtest: N2 verification: concurrent claims on distinct bookings serialize and only one keeps the resource
+not ok 6 - N2 verification: concurrent claims on distinct bookings serialize and only one keeps the resource
+  ---
+  duration_ms: 594.6074
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\checks\\pa4\\nguyen\\verify-n2-helpers.cjs:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\checks\pa4\nguyen\verify-n2-helpers.cjs:62:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# \#
+# \# Fatal process out of memory: Zone
+# \#
+# ----- Native stack trace -----
+# Subtest: N2 verification: caller rollback undoes a transition; seed reruns restore the same booking/resource data
+not ok 7 - N2 verification: caller rollback undoes a transition; seed reruns restore the same booking/resource data
+  ---
+  duration_ms: 32.2606
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\checks\\pa4\\nguyen\\verify-n2-helpers.cjs:68:1'
+  failureType: 'hookFailed'
+  error: 'could not create file "base/16384/17712": Invalid argument'
+  code: 'XX000'
+  name: 'error'
+  stack: |-
+    D:\2026-2027\First\Web\gradstudio\server\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async D:\2026-2027\First\Web\gradstudio\server\src\seed.js:20:38
+    async Object.tx (D:\2026-2027\First\Web\gradstudio\server\src\db.js:31:20)
+    async seedAll (D:\2026-2027\First\Web\gradstudio\server\src\seed.js:16:3)
+    async resetDb (D:\2026-2027\First\Web\gradstudio\server\test\helpers.js:85:5)
+    async TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\checks\pa4\nguyen\verify-n2-helpers.cjs:14:3)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Test.runHook (node:internal/test_runner/test:965:9)
+    async Test.run (node:internal/test_runner/test:1022:9)
+  ...
+# Subtest: N2 verification: new tables deny direct Data API roles without explicit RLS policies
+not ok 8 - N2 verification: new tables deny direct Data API roles without explicit RLS policies
+  ---
+  duration_ms: 4.1916
+  type: 'test'
+  location: 'D:\\2026-2027\\First\\Web\\gradstudio\\checks\\pa4\\nguyen\\verify-n2-helpers.cjs:82:1'
+  failureType: 'hookFailed'
+  error: 'could not create file "base/16384/17714": Invalid argument'
+  code: 'XX000'
+  name: 'error'
+  stack: |-
+    D:\2026-2027\First\Web\gradstudio\server\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async D:\2026-2027\First\Web\gradstudio\server\src\seed.js:20:38
+    async Object.tx (D:\2026-2027\First\Web\gradstudio\server\src\db.js:31:20)
+    async seedAll (D:\2026-2027\First\Web\gradstudio\server\src\seed.js:16:3)
+    async resetDb (D:\2026-2027\First\Web\gradstudio\server\test\helpers.js:85:5)
+    async TestContext.<anonymous> (D:\2026-2027\First\Web\gradstudio\checks\pa4\nguyen\verify-n2-helpers.cjs:14:3)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Test.runHook (node:internal/test_runner/test:965:9)
+    async Test.run (node:internal/test_runner/test:1022:9)
+  ...
+#  1: 00007FF6239B70F7 
+#  2: 00007FF62388B6EF 
+#  3: 00007FF624B85076 
+#  4: 00007FF62450BAE1 
+#  5: 00007FF623FEE4EB 
+#  6: 00007FF624D16940 
+#  7: 00007FF624D183E2 
+#  8: 00007FF624D17F8C 
+#  9: 00007FF624D16D10 
+# 10: 00007FF624CD4258 
+# 11: 00007FF624CD4A0E 
+# 12: 00007FF624CD46F2 
+# 13: 00007FF624CAA203 
+# 14: 00007FF624CA0F63 
+# 15: 00007FF624BB4603 
+# 16: 00007FF623E886B5 
+# 17: 00007FF623E87BCA 
+# 18: 00007FF623E632ED 
+# 19: 00007FF623E68ADF 
+# 20: 00007FF624710926 
+# 21: 00007FF62388E490 
+# 22: 00007FF623A16063 
+# 23: 00007FF625299FFB 
+# 24: 00007FFA76BBDDA7 BaseThreadInitThunk+23
+# 25: 00007FFA78719C6C RtlUserThreadStart+44
+# Subtest: N7 G11 frontend API creates an Admin, refetches the list and logs the new account into real auth
+ok 9 - N7 G11 frontend API creates an Admin, refetches the list and logs the new account into real auth
+  ---
+  duration_ms: 851.9431
+  type: 'test'
+  ...
+# Subtest: N7 G11 frontend API reads and saves settings, maps nested field errors and preserves saved state after rejection
+ok 10 - N7 G11 frontend API reads and saves settings, maps nested field errors and preserves saved state after rejection
+  ---
+  duration_ms: 500.42
+  type: 'test'
+  ...
+# Subtest: AUTH login: each of the 7 demo accounts gets a JWT and its own user; a wrong password does not
+ok 11 - AUTH login: each of the 7 demo accounts gets a JWT and its own user; a wrong password does not
+  ---
+  duration_ms: 1160.9672
+  type: 'test'
+  ...
+# Subtest: AUTH login: e-mail is trimmed and case-insensitive; the password is not trimmed
+ok 12 - AUTH login: e-mail is trimmed and case-insensitive; the password is not trimmed
+  ---
+  duration_ms: 143.2934
+  type: 'test'
+  ...
+# Subtest: AUTH login: wrong password and unknown e-mail give the very same 401
+ok 13 - AUTH login: wrong password and unknown e-mail give the very same 401
+  ---
+  duration_ms: 136.6094
+  type: 'test'
+  ...
+# Subtest: AUTH login: bad bodies get 400 with a message per field, never 500
+ok 14 - AUTH login: bad bodies get 400 with a message per field, never 500
+  ---
+  duration_ms: 11.7289
+  type: 'test'
+  ...
+# Subtest: AUTH login: the role comes from the account, never from the request body
+ok 15 - AUTH login: the role comes from the account, never from the request body
+  ---
+  duration_ms: 76.5419
+  type: 'test'
+  ...
+# Subtest: AUTH login and me: other methods get 405 with Allow
+ok 16 - AUTH login and me: other methods get 405 with Allow
+  ---
+  duration_ms: 4.6231
+  type: 'test'
+  ...
+# Subtest: AUTH me: a valid token returns that user; a query that tries to read someone else is refused
+ok 17 - AUTH me: a valid token returns that user; a query that tries to read someone else is refused
+  ---
+  duration_ms: 4.6488
+  type: 'test'
+  ...
+# Subtest: AUTH me: no token, malformed header, other secret, alg none, expired, edited payload and a deleted user all get 401
+ok 18 - AUTH me: no token, malformed header, other secret, alg none, expired, edited payload and a deleted user all get 401
+  ---
+  duration_ms: 15.1243
+  type: 'test'
+  ...
+# Subtest: AUTH requireAuth sets req.user from the token only; requireRole allows the listed roles and refuses the rest with 403
+ok 19 - AUTH requireAuth sets req.user from the token only; requireRole allows the listed roles and refuses the rest with 403
+  ---
+  duration_ms: 19.6703
+  type: 'test'
+  ...
+# Subtest: S2 server refuses to start without JWT_SECRET, and starts with it
+ok 20 - S2 server refuses to start without JWT_SECRET, and starts with it
+  ---
+  duration_ms: 395.6464
+  type: 'test'
+  ...
+# Subtest: BOOT server listens on PORT from the environment
+ok 21 - BOOT server listens on PORT from the environment
+  ---
+  duration_ms: 324.7518
+  type: 'test'
+  ...
+# Subtest: VALIDATE body: a valid request is stored shape-checked, an invalid one gets a message per field
+ok 22 - VALIDATE body: a valid request is stored shape-checked, an invalid one gets a message per field
+  ---
+  duration_ms: 43.5894
+  type: 'test'
+  ...
+# Subtest: VALIDATE body: wrong type, too long and empty values are refused field by field
+ok 23 - VALIDATE body: wrong type, too long and empty values are refused field by field
+  ---
+  duration_ms: 6.4106
+  type: 'test'
+  ...
+# Subtest: VALIDATE body: an unknown field is refused and never reaches the handler
+ok 24 - VALIDATE body: an unknown field is refused and never reaches the handler
+  ---
+  duration_ms: 4.9166
+  type: 'test'
+  ...
+# Subtest: VALIDATE body: null, array and scalar bodies fail on the key "body"
+ok 25 - VALIDATE body: null, array and scalar bodies fail on the key "body"
+  ---
+  duration_ms: 11.6254
+  type: 'test'
+  ...
+# Subtest: VALIDATE query and params: values are checked and converted, a bad one gets 400
+ok 26 - VALIDATE query and params: values are checked and converted, a bad one gets 400
+  ---
+  duration_ms: 7.9479
+  type: 'test'
+  ...
+# Subtest: ERR broken JSON gets 400 INVALID_JSON in the one error shape
+ok 27 - ERR broken JSON gets 400 INVALID_JSON in the one error shape
+  ---
+  duration_ms: 2.57
+  type: 'test'
+  ...
+# Subtest: ERR unknown path gets 404 NOT_FOUND, a known path still works
+ok 28 - ERR unknown path gets 404 NOT_FOUND, a known path still works
+  ---
+  duration_ms: 1.816
+  type: 'test'
+  ...
+# Subtest: ERR a real path with an unsupported method gets 405 with an Allow header
+ok 29 - ERR a real path with an unsupported method gets 405 with an Allow header
+  ---
+  duration_ms: 1.8073
+  type: 'test'
+  ...
+# Subtest: ERR a JSON body above 64 KiB gets 413 PAYLOAD_TOO_LARGE
+ok 30 - ERR a JSON body above 64 KiB gets 413 PAYLOAD_TOO_LARGE
+  ---
+  duration_ms: 4.0987
+  type: 'test'
+  ...
+# Subtest: ERR a JSON endpoint refuses another Content-Type with 415
+ok 31 - ERR a JSON endpoint refuses another Content-Type with 415
+  ---
+  duration_ms: 3.8989
+  type: 'test'
+  ...
+# Subtest: ERR an AppError keeps its status, code and extra fields such as conflicts
+ok 32 - ERR an AppError keeps its status, code and extra fields such as conflicts
+  ---
+  duration_ms: 1.2244
+  type: 'test'
+  ...
+# Unhandled error on GET /api/_t/boom: Error: secret-internal-detail
+#     at D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\errors.test.js:46:40
+#     at Layer.handleRequest (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\layer.js:169:33)
+#     at next (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\route.js:163:13)
+#     at Route.dispatch (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\route.js:123:3)
+#     at handle (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:449:11)
+#     at Layer.handleRequest (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\layer.js:169:33)
+#     at D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:309:15
+#     at processParams (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:619:12)
+#     at next (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:305:5)
+#     at Function.handle (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:187:3)
+# Unhandled error on GET /api/_t/async-boom: Error: secret-internal-detail
+#     at D:\\2026-2027\\First\\Web\\gradstudio\\server\\test\\errors.test.js:47:52
+#     at Layer.handleRequest (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\layer.js:169:33)
+#     at next (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\route.js:163:13)
+#     at Route.dispatch (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\route.js:123:3)
+#     at handle (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:449:11)
+#     at Layer.handleRequest (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\lib\\layer.js:169:33)
+#     at D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:309:15
+#     at processParams (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:619:12)
+#     at next (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:305:5)
+#     at Function.handle (D:\\2026-2027\\First\\Web\\gradstudio\\server\\node_modules\\router\\index.js:187:3)
+# Subtest: ERR an unexpected exception gets 500 INTERNAL_ERROR with no stack trace or internal detail
+ok 33 - ERR an unexpected exception gets 500 INTERNAL_ERROR with no stack trace or internal detail
+  ---
+  duration_ms: 3.7739
+  type: 'test'
+  ...
+# Subtest: ERR API responses are not cacheable (Cache-Control: no-store), errors included
+ok 34 - ERR API responses are not cacheable (Cache-Control: no-store), errors included
+  ---
+  duration_ms: 2.0303
+  type: 'test'
+  ...
+# Subtest: HELPERS startApp serves the real app over HTTP, and close() stops it
+ok 35 - HELPERS startApp serves the real app over HTTP, and close() stops it
+  ---
+  duration_ms: 37.9569
+  type: 'test'
+  ...
+# Subtest: HELPERS api(token) sends the bearer token and a JSON body, and returns status, headers and body
+ok 36 - HELPERS api(token) sends the bearer token and a JSON body, and returns status, headers and body
+  ---
+  duration_ms: 21.5281
+  type: 'test'
+  ...
+# Subtest: HELPERS tokenFor signs a JWT for each demo account with JWT_SECRET, and can make bad tokens
+ok 37 - HELPERS tokenFor signs a JWT for each demo account with JWT_SECRET, and can make bad tokens
+  ---
+  duration_ms: 4.805
+  type: 'test'
+  ...
+# Subtest: HELPERS resetDb empties the database, so each test file starts from nothing
+ok 38 - HELPERS resetDb empties the database, so each test file starts from nothing
+  ---
+  duration_ms: 79.2822
+  type: 'test'
+  ...
+# Subtest: HELPERS db.query takes parameters, and db.tx commits on success and rolls back on error
+ok 39 - HELPERS db.query takes parameters, and db.tx commits on success and rolls back on error
+  ---
+  duration_ms: 12.8761
+  type: 'test'
+  ...
+# Subtest: N3 chat lists seeded conversations by ownership and reads an empty thread
+ok 40 - N3 chat lists seeded conversations by ownership and reads an empty thread
+  ---
+  duration_ms: 555.7561
+  type: 'test'
+  ...
+# Subtest: N3 chat creates a text conversation without a package and both parties read the persisted message
+ok 41 - N3 chat creates a text conversation without a package and both parties read the persisted message
+  ---
+  duration_ms: 498.9124
+  type: 'test'
+  ...
+# Subtest: N3 chat replies are ordered and the first Admin reply changes unanswered to advising
+ok 42 - N3 chat replies are ordered and the first Admin reply changes unanswered to advising
+  ---
+  duration_ms: 510.819
+  type: 'test'
+  ...
+# Subtest: N3 chat filters reflect the stored state, support an empty list and reject unsupported query values
+ok 43 - N3 chat filters reflect the stored state, support an empty list and reject unsupported query values
+  ---
+  duration_ms: 483.0195
+  type: 'test'
+  ...
+# Subtest: N3 chat validates nested fields and Unicode length without inserting partial conversations or messages
+ok 44 - N3 chat validates nested fields and Unicode length without inserting partial conversations or messages
+  ---
+  duration_ms: 504.3663
+  type: 'test'
+  ...
+# Subtest: N3 chat survives application restart and concurrent replies are not lost
+ok 45 - N3 chat survives application restart and concurrent replies are not lost
+  ---
+  duration_ms: 519.4284
+  type: 'test'
+  ...
+# Subtest: R2 decision accepts an owned pending proposal, is idempotent and rejects an opposite decision
+ok 46 - R2 decision accepts an owned pending proposal, is idempotent and rejects an opposite decision
+  ---
+  duration_ms: 488.3526
+  type: 'test'
+  ...
+# Subtest: R2 decision rejects a superseded proposal, records a decline and validates decisions
+ok 47 - R2 decision rejects a superseded proposal, records a decline and validates decisions
+  ---
+  duration_ms: 476.9484
+  type: 'test'
+  ...
+# Subtest: S4 chat and decision routes enforce ownership and role on reads and writes
+ok 48 - S4 chat and decision routes enforce ownership and role on reads and writes
+  ---
+  duration_ms: 500.959
+  type: 'test'
+  ...
+# Subtest: N3 booking list and detail serialize persisted snapshots, labels and payment states without exposing final links to customers
+ok 49 - N3 booking list and detail serialize persisted snapshots, labels and payment states without exposing final links to customers
+  ---
+  duration_ms: 472.6743
+  type: 'test'
+  ...
+# Subtest: N3 booking filters and errors match the contract and another customer has an empty list
+ok 50 - N3 booking filters and errors match the contract and another customer has an empty list
+  ---
+  duration_ms: 480.4398
+  type: 'test'
+  ...
+# Subtest: S4 booking reads hide another customer entity and require the proper role
+ok 51 - S4 booking reads hide another customer entity and require the proper role
+  ---
+  duration_ms: 492.485
+  type: 'test'
+  ...
+# Subtest: G3 selected-package text conversation binds a real package and rejects an unknown ID without partial writes
+ok 52 - G3 selected-package text conversation binds a real package and rejects an unknown ID without partial writes
+  ---
+  duration_ms: 609.2928
+  type: 'test'
+  ...
+# Subtest: G3 booking request persists catalogue IDs and fixed date/time for both roles and across restart
+ok 53 - G3 booking request persists catalogue IDs and fixed date/time for both roles and across restart
+  ---
+  duration_ms: 596.4957
+  type: 'test'
+  ...
+# Subtest: G3 invalid date/time, catalogue IDs, duplicate extras and nested unknown fields leave conversation count unchanged
+ok 54 - G3 invalid date/time, catalogue IDs, duplicate extras and nested unknown fields leave conversation count unchanged
+  ---
+  duration_ms: 585.2981
+  type: 'test'
+  ...
+# Subtest: G3 missing owner catalogue keeps plain-text chat usable but rejects package/form requests without saving them
+ok 55 - G3 missing owner catalogue keeps plain-text chat usable but rejects package/form requests without saving them
+  ---
+  duration_ms: 561.8311
+  type: 'test'
+  ...
+# Subtest: R7 reschedules a pending booking without holding the new slot and both roles read the new schedule
+ok 56 - R7 reschedules a pending booking without holding the new slot and both roles read the new schedule
+  ---
+  duration_ms: 630.3854
+  type: 'test'
+  ...
+# Subtest: R7 rejects a clash without partial booking updates after a valid reschedule control
+ok 57 - R7 rejects a clash without partial booking updates after a valid reschedule control
+  ---
+  duration_ms: 486.5254
+  type: 'test'
+  ...
+# Subtest: R7 cancels a pending booking once and rejects further schedule/cancel changes
+ok 58 - R7 cancels a pending booking once and rejects further schedule/cancel changes
+  ---
+  duration_ms: 475.8881
+  type: 'test'
+  ...
+# Subtest: R7 final-link validates URLs and unknown fields, and saving alone never completes the booking
+ok 59 - R7 final-link validates URLs and unknown fields, and saving alone never completes the booking
+  ---
+  duration_ms: 481.0035
+  type: 'test'
+  ...
+# Subtest: R7 final-link requires both payments and ready photos and preserves unrelated bookings
+ok 60 - R7 final-link requires both payments and ready photos and preserves unrelated bookings
+  ---
+  duration_ms: 469.4781
+  type: 'test'
+  ...
+# Subtest: S4 booking mutations require Admin and reject missing entities without modifying data
+ok 61 - S4 booking mutations require Admin and reject missing entities without modifying data
+  ---
+  duration_ms: 497.8004
+  type: 'test'
+  ...
+# Subtest: S4 G11 Superadmin creates an Admin in the shared user store and the new account can log in
+ok 62 - S4 G11 Superadmin creates an Admin in the shared user store and the new account can log in
+  ---
+  duration_ms: 786.306
+  type: 'test'
+  ...
+# Subtest: S4 G11 validates account fields and refuses role injection without creating a partial account
+ok 63 - S4 G11 validates account fields and refuses role injection without creating a partial account
+  ---
+  duration_ms: 757.0715
+  type: 'test'
+  ...
+# Subtest: S4 G11 duplicate normalized emails and concurrent creates yield one account and a field conflict
+ok 64 - S4 G11 duplicate normalized emails and concurrent creates yield one account and a field conflict
+  ---
+  duration_ms: 1003.4768
+  type: 'test'
+  ...
+# Subtest: G11 settings persist atomically, survive restart and supply the shared offset helper
+ok 65 - G11 settings persist atomically, survive restart and supply the shared offset helper
+  ---
+  duration_ms: 781.931
+  type: 'test'
+  ...
+# Subtest: G11 invalid settings and unknown fields leave both groups unchanged
+ok 66 - G11 invalid settings and unknown fields leave both groups unchanged
+  ---
+  duration_ms: 705.5946
+  type: 'test'
+  ...
+# Subtest: S4 G11 only Superadmin may list/create Admins or read/update settings
+ok 67 - S4 G11 only Superadmin may list/create Admins or read/update settings
+  ---
+  duration_ms: 660.9985
+  type: 'test'
+  ...
+# Subtest: R1 roster comes from persisted resources and a free check returns an empty conflict list
+ok 68 - R1 roster comes from persisted resources and a free check returns an empty conflict list
+  ---
+  duration_ms: 828.9962
+  type: 'test'
+  ...
+# Subtest: R1 Mai conflict explains 08:00–12:00 and every offered alternative passes the same HTTP checker
+ok 69 - R1 Mai conflict explains 08:00–12:00 and every offered alternative passes the same HTTP checker
+  ---
+  duration_ms: 632.2505
+  type: 'test'
+  ...

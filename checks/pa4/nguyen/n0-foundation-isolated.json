@@ -1,0 +1,19 @@
+{
+  "scope": "Existing 34 foundation tests; no PA4-N business-rule implementation",
+  "postgres": "C:\\Program Files\\PostgreSQL\\18\\bin",
+  "database": "gradstudio_nguyen_test",
+  "host": "127.0.0.1",
+  "port": 56249,
+  "cluster": "D:\\2026-2027\\First\\Web\\gradstudio\\tmp\\pa4-nguyen-pg-gyhy6fv1",
+  "existing_database_touched": false,
+  "test_exit_code": 0,
+  "test_files": [
+    "test\\auth.test.js",
+    "test\\boot.test.js",
+    "test\\errors.test.js",
+    "test\\helpers.test.js",
+    "test\\seed.test.js"
+  ],
+  "stop_exit_code": 0,
+  "temporary_server_stopped": true
+}

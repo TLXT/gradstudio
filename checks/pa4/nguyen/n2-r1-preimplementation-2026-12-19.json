@@ -1,0 +1,15 @@
+{
+  "scope": "Targeted HTTP tests on a newly initialized PostgreSQL cluster",
+  "postgres": "C:\\Program Files\\PostgreSQL\\18\\bin",
+  "database": "gradstudio_nguyen_test",
+  "host": "127.0.0.1",
+  "port": 56643,
+  "cluster": "D:\\2026-2027\\First\\Web\\gradstudio\\tmp\\pa4-nguyen-pg-uor5szo6",
+  "existing_database_touched": false,
+  "test_exit_code": 1,
+  "test_files": [
+    "test\\r1-schedule.test.js"
+  ],
+  "stop_exit_code": 0,
+  "temporary_server_stopped": true
+}

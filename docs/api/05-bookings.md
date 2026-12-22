@@ -441,3 +441,33 @@ Rubric yêu cầu mỗi endpoint có ít nhất một cặp ví dụ `http`. B�
 | 30/11/2026 | Nối ví dụ link ảnh GS-1027 tới file WebP cục bộ để kiểm thử mà không cần mạng. |
 
 - 02/12/2026 · Lượt sửa sau audit PA3. Thêm updatedAt vào response danh sách. Bổ sung ba ví dụ body lỗi tạo và đổi lịch.
+
+- 19/12/2026 · PA4-N draft trước code: bổ sung DB/unique agreement, tiền server tính, giao diện transition với Tân, rollback đổi/hủy và tách seed fixture PA4 khỏi examples PA3. Chưa commit/review hoặc kiểm thử handler PA4.
+
+## PA4 — R2, R3, R7 và transition
+
+### R7 booked work-sync — 22/12/2026
+
+Theo yêu cầu trực tiếp hoàn thiện R7, Nguyên triển khai adapter tại `bookings/work-sync.js`, không sửa schema/handler Tân. Giao diện nội bộ `syncBookingWork(client, previous, next)` dùng cùng transaction của mutation, sau khóa studio → booking; adapter khóa jobs theo id rồi reminders theo id. Schema đối chiếu nhánh Tân commit `01faaec389caee9771d833c48eaebe8638820b2c`. Đây là contract triển khai phía Nguyên để review, chưa xác nhận Tân đã duyệt.
+
+- Chỉ booked change/cancel cần adapter; pending không tạo hoặc sửa jobs/reminders. Thiếu bảng jobs/reminders trả 503 BOOKING_WORK_UNAVAILABLE và không ghi dở.
+- Đổi lịch thành công cập nhật/đảm bảo makeup và shoot jobs theo tài nguyên hiện hành (assignee lấy studio_resources.user_id, không suy resource ID là user ID). Giữ ID job hiện có; job cho lịch/assignment mới đặt pending. Bỏ makeup hủy makeup job; thêm lại makeup khôi phục job canonical. Edit job giữ nguyên khi chỉ đổi lịch, không xóa preview/payment/gallery.
+- Nhắc của booking đổi lịch lấy mốc sớm nhất và offset settings mới nhất, cập nhật message, scheduled_at/milestone_at; đặt email_status pending, sent_at null cho lịch mới. Giữ ID/channels và các booking khác; nếu thiếu bản ghi canonical thì tạo. Đổi settings riêng không dời nhắc đã lập.
+- Hủy booked chuyển booking cancelled, hủy mọi job và mọi reminder của đúng booking, giữ dữ liệu ảnh/payment và lịch sử sent_at. Email worker khóa booking trước reminder, nên hủy/đổi và gửi email được tuần tự hóa; thư đã SMTP accept không thu hồi được.
+- Clash 409 xảy ra trước đồng bộ. Bất kỳ lỗi ghi work/reminder nào khiến transaction rollback cả booking, jobs và reminders; lỗi adapter trả 503, không báo thành công từng phần. Hai booked mutations tranh cùng tài nguyên chỉ một request thành công dưới studio lock.
+
+Changes 22/12/2026: bổ sung contract adapter R7 phía Nguyên trước test/implementation, vì helper planBookingWork của Tân chỉ INSERT ON CONFLICT DO NOTHING nên không đồng bộ đổi/hủy. Nghiệm thu code phía booking bằng schema owner thật trong DB tạm không thay review/integration của owner.
+
+Giữ method/path, role và JSON response trên. Dữ liệu lưu DB thật; create chỉ nhận conversationId/proposalId. Unknown fields, kể cả trường tiền/client customerId/role, trả 400 theo field; không nhận số tiền từ client.
+
+- Giá và quota lấy từ catalogue DB của Vinh, snapshot vào booking. Tổng là integer VND hợp lệ; cọc đề xuất `Math.round(total * 30 / 100)`, còn lại `total - deposit`, Premium 1800000/540000/1260000. Tên bảng/query catalogue chưa được bàn giao ở baseline, không thay bằng giá hardcode trong service.
+- Create kiểm accepted proposal hiện hành đúng hội thoại trong transaction, unique conversation/proposal ngăn tạo đôi. Thành công pending_deposit, chưa giữ slot; create lặp trả 409.
+- Helper đề xuất cho Tân: `applyBookingTransition(bookingId, to, client)` trả row sau cập nhật; chỉ cho pending_deposit→booked, booked→completed, pending_deposit/booked→cancelled. Trạng thái nguồn khác trả 409. Helper dùng transaction của caller, không tự commit; cọc phải recheck R1 dưới cơ chế khóa chung trước khi booked.
+- Change/cancel chỉ ở pending_deposit/booked; cancel lặp trả 409. G10 kiểm lại tài nguyên, cập nhật booking/jobs/reminders cùng transaction. Chưa có adapter backend của Tân thì mutation cần adapter trả 503 BOOKING_WORK_UNAVAILABLE và rollback, không giả đồng bộ thành công.
+- Final link chỉ lưu khi đã trả đủ và photos_ready=true; sai field/URL trả 400, chưa đủ điều kiện trả 409. Không complete booking chỉ vì thêm link. Khách đọc link qua gallery theo điều kiện G9.
+
+### Seed PA4 và ví dụ tạo booking
+
+Theo fixture bàn giao Tân, GS-1024 có sẵn pending_deposit sau seed. Test create dùng hội thoại riêng `conv-linh-create-pa4`, gửi proposal mới, khách accept rồi dùng các ID response để POST booking. Booking mới được cấp mã chưa có; không khẳng định sẽ lại là GS-1024. Các ví dụ PA3 ở trên giữ ngữ cảnh mock PA3, không dùng nguyên trạng làm bằng chứng PA4 trên seed khác. Việc rubric có cần profile khởi đầu chưa booking còn cần đối chiếu PDF gốc.
+
+Schema/cột của bookings, fixture GS-1030–GS-1033, ownership và helper ở [N1](../plans/pa4-nguyen-n1-design.md). Chưa có xác nhận review của Tân/Vinh; đây là tài liệu sẵn sàng review/commit trước triển khai.

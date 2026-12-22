@@ -3,4 +3,9 @@
 module.exports = [
   require('./modules/auth/routes'),
   require('./modules/catalogue/routes'),
+  require('./modules/schedule/routes'),
+  require('./modules/chat/routes'),
+  require('./modules/bookings/routes'),
+  require('./modules/admins/routes'),
+  require('./modules/settings/routes'),
 ];

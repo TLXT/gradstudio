@@ -144,9 +144,10 @@ test('S2 .gitignore blocks .env, marking.env and uploads/, and none of them is t
 
 // ---- git history -----------------------------------------------------------------------
 
-// Connection strings found in history are allowed only when the password is a placeholder, or the
-// address is a port that nothing listens on (127.0.0.1:1, used by boot.test.js to start without a DB).
-const SAFE_URL = /^postgres(?:ql)?:\/\/(?:USER:PASSWORD@|[^@]*@127\.0\.0\.1:1\/)/;
+// Connection strings found in history are allowed only when the password is a placeholder, the
+// address is a port that nothing listens on (127.0.0.1:1, used by boot.test.js to start without a DB),
+// or it is a loopback address with a user name and no password (the isolated test runners).
+const SAFE_URL = /^postgres(?:ql)?:\/\/(?:USER:PASSWORD@|[^@]*@127\.0\.0\.1:1\/|[^:@/?]+@(?:127\.0\.0\.1|localhost)[:/][^?]*$)/;
 
 test('S2 history: git log -p --all has no secret file, connection string with a password, JWT or private key', () => {
   const names = git(['log', '--all', '--name-only', '--pretty=format:']);

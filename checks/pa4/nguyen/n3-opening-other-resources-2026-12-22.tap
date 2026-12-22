@@ -1,0 +1,220 @@
+TAP version 13
+# Subtest: N2 verification: helper checks read persisted schedules without writing and read settings in the same transaction
+ok 1 - N2 verification: helper checks read persisted schedules without writing and read settings in the same transaction
+  ---
+  duration_ms: 1279.6323
+  type: 'test'
+  ...
+# Subtest: N2 verification: transition gate rechecks clash, excludes its own held slots, rejects skipped steps and gates delivery
+ok 2 - N2 verification: transition gate rechecks clash, excludes its own held slots, rejects skipped steps and gates delivery
+  ---
+  duration_ms: 1213.9455
+  type: 'test'
+  ...
+# Subtest: N2 verification: concurrent claims on distinct bookings serialize and only one keeps the resource
+ok 3 - N2 verification: concurrent claims on distinct bookings serialize and only one keeps the resource
+  ---
+  duration_ms: 1257.6303
+  type: 'test'
+  ...
+# Subtest: N2 verification: caller rollback undoes a transition; seed reruns restore the same booking/resource data
+ok 4 - N2 verification: caller rollback undoes a transition; seed reruns restore the same booking/resource data
+  ---
+  duration_ms: 3106.8529
+  type: 'test'
+  ...
+# Subtest: N2 verification: new tables deny direct Data API roles without explicit RLS policies
+ok 5 - N2 verification: new tables deny direct Data API roles without explicit RLS policies
+  ---
+  duration_ms: 1155.8067
+  type: 'test'
+  ...
+# Subtest: N7 G11 frontend API creates an Admin, refetches the list and logs the new account into real auth
+ok 6 - N7 G11 frontend API creates an Admin, refetches the list and logs the new account into real auth
+  ---
+  duration_ms: 1928.003
+  type: 'test'
+  ...
+# Subtest: N7 G11 frontend API reads and saves settings, maps nested field errors and preserves saved state after rejection
+ok 7 - N7 G11 frontend API reads and saves settings, maps nested field errors and preserves saved state after rejection
+  ---
+  duration_ms: 1236.3606
+  type: 'test'
+  ...
+# Subtest: R7 reschedules a pending booking without holding the new slot and both roles read the new schedule
+ok 8 - R7 reschedules a pending booking without holding the new slot and both roles read the new schedule
+  ---
+  duration_ms: 1435.4832
+  type: 'test'
+  ...
+# Subtest: R7 rejects a clash without partial booking updates after a valid reschedule control
+ok 9 - R7 rejects a clash without partial booking updates after a valid reschedule control
+  ---
+  duration_ms: 1281.9447
+  type: 'test'
+  ...
+# Subtest: R7 cancels a pending booking once and rejects further schedule/cancel changes
+ok 10 - R7 cancels a pending booking once and rejects further schedule/cancel changes
+  ---
+  duration_ms: 1160.0763
+  type: 'test'
+  ...
+# Subtest: R7 final-link validates URLs and unknown fields, and saving alone never completes the booking
+ok 11 - R7 final-link validates URLs and unknown fields, and saving alone never completes the booking
+  ---
+  duration_ms: 1211.5722
+  type: 'test'
+  ...
+# Subtest: R7 final-link requires both payments and ready photos and preserves unrelated bookings
+ok 12 - R7 final-link requires both payments and ready photos and preserves unrelated bookings
+  ---
+  duration_ms: 1173.9976
+  type: 'test'
+  ...
+# Subtest: S4 booking mutations require Admin and reject missing entities without modifying data
+ok 13 - S4 booking mutations require Admin and reject missing entities without modifying data
+  ---
+  duration_ms: 1300.2016
+  type: 'test'
+  ...
+# Subtest: S4 G11 Superadmin creates an Admin in the shared user store and the new account can log in
+ok 14 - S4 G11 Superadmin creates an Admin in the shared user store and the new account can log in
+  ---
+  duration_ms: 1633.3198
+  type: 'test'
+  ...
+# Subtest: S4 G11 validates account fields and refuses role injection without creating a partial account
+ok 15 - S4 G11 validates account fields and refuses role injection without creating a partial account
+  ---
+  duration_ms: 1327.2318
+  type: 'test'
+  ...
+# Subtest: S4 G11 duplicate normalized emails and concurrent creates yield one account and a field conflict
+ok 16 - S4 G11 duplicate normalized emails and concurrent creates yield one account and a field conflict
+  ---
+  duration_ms: 1827.3848
+  type: 'test'
+  ...
+# Subtest: G11 settings persist atomically, survive restart and supply the shared offset helper
+ok 17 - G11 settings persist atomically, survive restart and supply the shared offset helper
+  ---
+  duration_ms: 1314.8727
+  type: 'test'
+  ...
+# Subtest: G11 invalid settings and unknown fields leave both groups unchanged
+ok 18 - G11 invalid settings and unknown fields leave both groups unchanged
+  ---
+  duration_ms: 1147.3505
+  type: 'test'
+  ...
+# Subtest: S4 G11 only Superadmin may list/create Admins or read/update settings
+ok 19 - S4 G11 only Superadmin may list/create Admins or read/update settings
+  ---
+  duration_ms: 1099.698
+  type: 'test'
+  ...
+# Subtest: R1 roster comes from persisted resources and a free check returns an empty conflict list
+ok 20 - R1 roster comes from persisted resources and a free check returns an empty conflict list
+  ---
+  duration_ms: 1264.3262
+  type: 'test'
+  ...
+# Subtest: R1 Mai conflict explains 08:00–12:00 and every offered alternative passes the same HTTP checker
+ok 21 - R1 Mai conflict explains 08:00–12:00 and every offered alternative passes the same HTTP checker
+  ---
+  duration_ms: 1189.7277
+  type: 'test'
+  ...
+# Subtest: R1 uses half-open intervals and compares equivalent timestamps with different offsets
+ok 22 - R1 uses half-open intervals and compares equivalent timestamps with different offsets
+  ---
+  duration_ms: 1089.0227
+  type: 'test'
+  ...
+# Subtest: R1 rejects malformed calendar dates, offsets, reversed intervals, resources and unknown fields
+ok 23 - R1 rejects malformed calendar dates, offsets, reversed intervals, resources and unknown fields
+  ---
+  duration_ms: 1173.7143
+  type: 'test'
+  ...
+# Subtest: R1 pending and cancelled bookings do not hold resources, while booked blocks the persisted schedule
+ok 24 - R1 pending and cancelled bookings do not hold resources, while booked blocks the persisted schedule
+  ---
+  duration_ms: 1297.9587
+  type: 'test'
+  ...
+# Subtest: R1 reads staff and room busy intervals from the database rather than hardcoding the story
+ok 25 - R1 reads staff and room busy intervals from the database rather than hardcoding the story
+  ---
+  duration_ms: 1092.2559
+  type: 'test'
+  ...
+# Subtest: R1 opening hours from settings reject out-of-hours intervals but accept an interval ending at closing
+ok 26 - R1 opening hours from settings reject out-of-hours intervals but accept an interval ending at closing
+  ---
+  duration_ms: 1062.8456
+  type: 'test'
+  ...
+# Subtest: R1 read-only checks do not create bookings, change booking states or add held busy intervals
+ok 27 - R1 read-only checks do not create bookings, change booking states or add held busy intervals
+  ---
+  duration_ms: 1052.6275
+  type: 'test'
+  ...
+# Subtest: S4 schedule routes require Admin on both list and check, with a successful Admin request as control
+ok 28 - S4 schedule routes require Admin on both list and check, with a successful Admin request as control
+  ---
+  duration_ms: 1067.1265
+  type: 'test'
+  ...
+# Subtest: R9 test harness receives a real Nodemailer SMTP message over loopback
+ok 29 - R9 test harness receives a real Nodemailer SMTP message over loopback
+  ---
+  duration_ms: 1222.5801
+  type: 'test'
+  ...
+# Subtest: R9 sends a due reminder to the booking owner with booking code, local time and location
+ok 30 - R9 sends a due reminder to the booking owner with booking code, local time and location
+  ---
+  duration_ms: 1752.4125
+  type: 'test'
+  ...
+# Subtest: R9 repeated runs do not resend and a settings change does not retime an existing reminder
+ok 31 - R9 repeated runs do not resend and a settings change does not retime an existing reminder
+  ---
+  duration_ms: 2059.8059
+  type: 'test'
+  ...
+# Subtest: R9 skips future reminders and cancelled bookings rather than sending or marking them sent
+ok 32 - R9 skips future reminders and cancelled bookings rather than sending or marking them sent
+  ---
+  duration_ms: 2095.5319
+  type: 'test'
+  ...
+# Subtest: R9 records a failed SMTP delivery without sent_at and allows a later successful retry
+ok 33 - R9 records a failed SMTP delivery without sent_at and allows a later successful retry
+  ---
+  duration_ms: 2942.4159
+  type: 'test'
+  ...
+# Subtest: R9 concurrent workers send only one email for the same due reminder
+ok 34 - R9 concurrent workers send only one email for the same due reminder
+  ---
+  duration_ms: 1715.8253
+  type: 'test'
+  ...
+# Subtest: R9 does not send an account-only reminder through SMTP
+ok 35 - R9 does not send an account-only reminder through SMTP
+  ---
+  duration_ms: 2033.1523
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56044.3969
