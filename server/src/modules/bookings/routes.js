@@ -5,9 +5,6 @@ const { AppError } = require('../../errors');
 const { requireAuth, requireRole } = require('../../middleware/auth');
 const { validateParams, validateQuery, validateBody } = require('../../middleware/validate');
 const { scheduleFromBooking, rescheduleBooking, cancelPendingBooking, saveFinalLink, createBooking } = require('./service');
-const select = `select b.*,u.name as customer_name,m.name as makeup_name,p.name as photographer_name,r.name as room_name
-  from bookings b join users u on u.id=b.customer_id left join studio_resources m on m.id=b.makeup_id
-  join studio_resources p on p.id=b.photographer_id join studio_resources r on r.id=b.room_id`;
 function view(row) {
   return { id: row.id, customer: { id: row.customer_id, name: row.customer_name },
     package: { id: row.package_id, name: row.package_name }, status: row.status,
@@ -19,12 +16,18 @@ function view(row) {
 router.get('/bookings', requireAuth, requireRole('admin', 'customer'),
   validateQuery({ status: { type: 'string', enum: ['pending_deposit', 'booked', 'completed', 'cancelled'] } }),
   async (req, res) => {
-    const { rows } = await db.query(select + ` where ($1='admin' or b.customer_id=$2)
+    const { rows } = await db.query(`select b.*,u.name as customer_name,m.name as makeup_name,p.name as photographer_name,r.name as room_name
+      from bookings b join users u on u.id=b.customer_id left join studio_resources m on m.id=b.makeup_id
+      join studio_resources p on p.id=b.photographer_id join studio_resources r on r.id=b.room_id
+      where ($1='admin' or b.customer_id=$2)
       and ($3::text is null or b.status=$3) order by b.updated_at desc,b.id`, [req.user.role, req.user.id, req.valid.query.status || null]);
     res.json(rows.map(view));
   });
 async function detail(client, id, user) {
-  const { rows } = await client.query(select + ` where b.id=$1 and ($2='admin' or b.customer_id=$3)`, [id, user.role, user.id]);
+  const { rows } = await client.query(`select b.*,u.name as customer_name,m.name as makeup_name,p.name as photographer_name,r.name as room_name
+    from bookings b join users u on u.id=b.customer_id left join studio_resources m on m.id=b.makeup_id
+    join studio_resources p on p.id=b.photographer_id join studio_resources r on r.id=b.room_id
+    where b.id=$1 and ($2='admin' or b.customer_id=$3)`, [id, user.role, user.id]);
   const row = rows[0];
   if (!row) throw new AppError(404, 'NOT_FOUND', 'Không tìm thấy booking.');
   return { ...view(row), conversationId: row.conversation_id, proposalId: row.proposal_id,

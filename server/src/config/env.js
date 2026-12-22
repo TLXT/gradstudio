@@ -46,7 +46,7 @@ const config = Object.freeze({
     port: smtpPort,
     secure: rawSmtpSecure === undefined ? smtpPort === 465 : rawSmtpSecure === 'true',
     user: process.env.SMTP_USER || '',
-    pass: process.env.SMTP_PASS || '',
+    pass: process.env.SMTP_PASS,
     from: process.env.MAIL_FROM || 'GradStudio <no-reply@gradstudio.test>',
   }),
   // "Today" for the app: APP_NOW when set (the brief's story is in October 2026), else the real clock.

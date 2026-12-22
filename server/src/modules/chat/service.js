@@ -56,10 +56,14 @@ function summary(row) {
     updatedAt: new Date(row.updated_at).toISOString() };
 }
 async function conversation(client, id, user, lock = false) {
-  const sql = `select c.*,u.name as customer_name,b.id as booking_id from conversations c
-    join users u on u.id=c.customer_id left join bookings b on b.conversation_id=c.id
-    where c.id=$1 and ($2='admin' or c.customer_id=$3)`;
-  const { rows } = await client.query(lock ? sql + ' for update of c' : sql, [id, user.role, user.id]);
+  const params = [id, user.role, user.id];
+  const { rows } = lock
+    ? await client.query(`select c.*,u.name as customer_name,b.id as booking_id from conversations c
+      join users u on u.id=c.customer_id left join bookings b on b.conversation_id=c.id
+      where c.id=$1 and ($2='admin' or c.customer_id=$3) for update of c`, params)
+    : await client.query(`select c.*,u.name as customer_name,b.id as booking_id from conversations c
+      join users u on u.id=c.customer_id left join bookings b on b.conversation_id=c.id
+      where c.id=$1 and ($2='admin' or c.customer_id=$3)`, params);
   if (!rows[0]) throw new AppError(404, 'NOT_FOUND', 'Không tìm thấy hội thoại.');
   return rows[0];
 }
