@@ -4,7 +4,7 @@
 // R3 price calculation and proposal creation await Vinh's actual catalogue DB.
 const { test, before, beforeEach, after } = require('node:test');
 const assert = require('node:assert/strict');
-const { startApp, resetDb, api, tokenFor } = require('./helpers');
+const { startApp, resetDb, api, tokenFor, assertDisposableDb } = require('./helpers');
 const db = require('../src/db');
 const config = require('../src/config/env');
 
@@ -45,11 +45,7 @@ async function pendingProposal(id = 'proposal-n3-pending', conversationId = 'con
 }
 
 before(async () => {
-  // npm test must never point these destructive fixture resets at Supabase.
-  // The isolated runner creates this exact disposable loopback database.
-  const url = new URL(config.databaseUrl);
-  assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname), 'N3 fixture resets require a local disposable DB');
-  assert.equal(url.pathname, '/gradstudio_nguyen_test', 'Use the isolated PostgreSQL runner');
+  assertDisposableDb();
   app = await startApp();
 });
 beforeEach(async () => {

@@ -4,7 +4,7 @@ const { test, before, beforeEach, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { startApp, resetDb, api, tokenFor } = require('./helpers');
+const { startApp, resetDb, api, tokenFor, assertDisposableDb } = require('./helpers');
 const config = require('../src/config/env');
 const db = require('../src/db');
 let app;
@@ -22,8 +22,7 @@ async function snapshot(id = 'GS-1031') {
     reminders: (await db.query('select * from reminders where booking_id=$1 order by id', [id])).rows };
 }
 before(async () => {
-  const url = new URL(config.databaseUrl);
-  assert.equal(url.hostname, '127.0.0.1'); assert.equal(url.pathname, '/gradstudio_nguyen_test');
+  assertDisposableDb();
   app = await startApp();
 });
 beforeEach(async () => {

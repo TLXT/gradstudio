@@ -8,13 +8,36 @@ Backend trong `server/`, Node >=22, Express/CommonJS và PostgreSQL qua node-pos
 
 `npm start` trong server khởi động API, không có nghĩa React đã được chuyển khỏi mock. `npm run seed` ghi schema/dữ liệu mẫu vào DATABASE_URL đang chọn; chỉ thực hiện trên DB dev đã được nhóm xác định. Supabase hiện mới kiểm tra kết nối đọc với TLS; chưa thực hiện seed/migration hoặc kiểm giao diện cloud trong phần Nguyên.
 
-Kiểm thử dùng [runner PostgreSQL tạm](checks/pa4/nguyen/run-isolated-baseline.py), không dùng `.env` cloud để chạy resetDb. Runner tự tạo DB local, inject env cho process con và dừng instance sau chạy. Thư mục cluster ở tmp/ bị ignore. Có thể chọn file và `--no-evidence` để chỉ xem console:
+### Chạy test
+
+Mọi máy chạy theo cùng một cách, không cần đặt biến môi trường bằng tay:
+
+1. Tạo database `gradstudio_test` trên PostgreSQL của máy mình (chỉ làm một lần; thay `USER` bằng role của bạn).
+
+   PostgreSQL trên Windows, cổng 5432:
+
+   ```powershell
+   createdb -h localhost -p 5432 -U postgres -O USER gradstudio_test
+   ```
+
+   PostgreSQL trong WSL, ví dụ cổng 5433 (`pg_lsclusters` trong WSL cho biết cổng thật):
+
+   ```powershell
+   wsl -- sudo -u postgres createdb -p 5433 -O USER gradstudio_test
+   ```
+
+2. Copy `server/.env.example` thành `server/.env`, điền user, mật khẩu và cổng trong `DATABASE_URL`.
+3. Trong `server/`, chạy `npm ci` rồi `npm test`.
+
+**Cảnh báo:** `npm test` xóa toàn bộ dữ liệu trong database ở `DATABASE_URL`. `npm start` và `npm run seed` cũng dùng biến này, nên sau khi test hãy chạy `npm run seed` nếu muốn có lại dữ liệu mẫu. Test chỉ chạy khi host là `localhost`, `127.0.0.1` hoặc `[::1]` và tên database kết thúc bằng `_test` (chốt `assertDisposableDb` trong `server/test/helpers.js`).
+
+Ngoài `npm test`, có thể dùng [runner PostgreSQL tạm](checks/pa4/nguyen/run-isolated-baseline.py), không dùng `.env` cloud để chạy resetDb. Runner tự tạo DB local, inject env cho process con và dừng instance sau chạy. Thư mục cluster ở tmp/ bị ignore. Có thể chọn file và `--no-evidence` để chỉ xem console:
 
 ```powershell
 python checks/pa4/nguyen/run-isolated-baseline.py --test-file n5-superadmin.test.js --no-evidence
 ```
 
-Để chạy toàn bộ phần hiện có, truyền các file auth, boot, errors, helpers, seed, r1-schedule, n3-chat-booking, n5-superadmin và `--check-file verify-n2-helpers.cjs`. Danh sách test có thể thay đổi ở các mốc sau; không lấy kết quả cũ cho code mới. `npm test` đọc `.env` và helper nền xóa schema public, nên không chạy lệnh đó với DATABASE_URL Supabase.
+Để chạy toàn bộ phần hiện có, truyền các file auth, boot, errors, helpers, seed, r1-schedule, n3-chat-booking, n5-superadmin và `--check-file verify-n2-helpers.cjs`. Danh sách test có thể thay đổi ở các mốc sau; không lấy kết quả cũ cho code mới. Không trỏ `DATABASE_URL` tới Supabase khi chạy test.
 
 ## Data model và ownership
 

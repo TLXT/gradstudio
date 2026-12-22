@@ -6,8 +6,7 @@ const { test, before, beforeEach, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { startApp, resetDb, api, tokenFor } = require('./helpers');
-const config = require('../src/config/env');
+const { startApp, resetDb, api, tokenFor, assertDisposableDb } = require('./helpers');
 const db = require('../src/db');
 const catalogue = path.resolve(__dirname, '../../checks/pa4/nguyen/fixtures/vinh-catalogue');
 const conversationId = 'conv-linh-create-pa4';
@@ -36,9 +35,7 @@ async function accepted() {
   return value;
 }
 before(async () => {
-  const url = new URL(config.databaseUrl);
-  assert.equal(url.hostname, '127.0.0.1');
-  assert.equal(url.pathname, '/gradstudio_nguyen_test');
+  assertDisposableDb();
   app = await startApp();
 });
 beforeEach(async () => {

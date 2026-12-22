@@ -3,8 +3,7 @@
 // mock reminders. A missing route is infrastructure RED, not business RED.
 const { test, before, beforeEach, after } = require('node:test');
 const assert = require('node:assert/strict');
-const { startApp, resetDb, api, tokenFor } = require('./helpers');
-const config = require('../src/config/env');
+const { startApp, resetDb, api, tokenFor, assertDisposableDb } = require('./helpers');
 const db = require('../src/db');
 const { getReminderOffsetHours } = require('../src/modules/bookings/service');
 let app;
@@ -20,9 +19,7 @@ function field(response, name) {
   assert.equal(typeof response.body.error.fieldErrors[name], 'string');
 }
 before(async () => {
-  const url = new URL(config.databaseUrl);
-  assert.ok(['localhost', '127.0.0.1', '[::1]'].includes(url.hostname));
-  assert.equal(url.pathname, '/gradstudio_nguyen_test', 'Use the isolated runner; never reset Supabase');
+  assertDisposableDb();
   app = await startApp();
 });
 beforeEach(async () => { if (app) await resetDb(); });

@@ -8,8 +8,7 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const nodemailer = require('nodemailer');
 const { smtpCapture, messageText } = require('./fixtures/smtp-capture');
-const { startApp, resetDb, api, tokenFor } = require('./helpers');
-const config = require('../src/config/env');
+const { startApp, resetDb, api, tokenFor, assertDisposableDb } = require('./helpers');
 const db = require('../src/db');
 const serverDir = path.resolve(__dirname, '..');
 const due = '2026-10-26T13:00:00+07:00';
@@ -41,9 +40,7 @@ function success(result) {
 }
 const row = async () => (await db.query('select * from reminders where id=$1', ['rem-r9'])).rows[0];
 before(async () => {
-  const url = new URL(config.databaseUrl);
-  assert.ok(['localhost', '127.0.0.1', '[::1]'].includes(url.hostname));
-  assert.equal(url.pathname, '/gradstudio_nguyen_test', 'Never reset a remote project');
+  assertDisposableDb();
   app = await startApp();
   smtp = await smtpCapture();
 });

@@ -1902,3 +1902,45 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Kept/Changed:** Không sửa source/UI để né server. Thêm báo cáo n7-admin-browser-2026-12-22.md và nguyen-completion-audit.md, cập nhật tài liệu. Dùng demo Thảo trong tab riêng, từ chối lưu password, logout rồi đóng tab. Không đọc/gửi hội thoại thật hoặc ghi Supabase.
 - **Checks:** G4 reply xuất hiện, trạng thái advising; G5 conflict Mai 08–12, chọn makeup13–14/shoot14–16 rồi checker báo Khung giờ còn trống; G10 save clash hiện server alert, cancel qua confirm rồi F5 còn Đã hủy. Fixture 1/1 (chỉ serving/cleanup), 226597.3165 ms, exit/PG stop 0/0. Native click offscreen được xử lý bằng cuộn/quan sát mới; navigation đầu chưa chạy được nhập lại sau kiểm focus. Không lưu PNG hoặc nhận đã validator/responsive toàn sản phẩm.
 - **Rejected/Audit:** Rà requirement issue #34 theo evidence, giữ rõ ngoại lệ lịch sử RED 404 và các lỗi setup/OOМ đã ghi, không tái dựng history hoặc chứng nhận toàn rubric. Các phần còn lại là integration/review/nghiệm thu chung; theo điều kiện mới, đề nghị chốt goal cá nhân và giữ PR/issue mở. Hai patch hồ sơ có context sai bị từ chối nguyên khối; đã sửa context, không ảnh hưởng code/evidence.
+
+### 2026-12-22 · PA#4 · Kế hoạch merge #41 và #40 (Prompt 17–21)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Hỏi cách merge các nhánh còn lại bằng GitHub web và Desktop; ở side chat hỏi tên và nội dung PR cho #36.
+- **Kept/Changed:** Trợ lý soạn tên và mô tả cho PR của #36; đề xuất merge #41 trước, #40 sau vì module bookings trong #40 là bản tạm.
+- **Rejected/Checks:** Chỉ đọc repo/PR và giả lập merge: #41 và #40 xung đột với main; hai bản schema bookings không khớp. Lúc này chưa sửa, merge hay chạy test.
+
+### 2026-12-22 · PA#4 · Cấu hình PostgreSQL trên máy (Prompt 22–37)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Ở các side chat, nhờ kiểm database test, giải thích psql, đổi mật khẩu và cổng, rồi đọc kết quả test.
+- **Kept/Changed:** Vinh tự chạy các lệnh: chuyển PostgreSQL trong WSL sang cổng 5433 và sửa server/.env. Trợ lý hướng dẫn và kiểm kết nối; không ghi mật khẩu vào repo.
+- **Rejected/Checks:** Lúc đầu đăng nhập cổng 5432 thất bại vì trùng cổng với PostgreSQL trên Windows. Trợ lý từng hướng dẫn tạo role trên bản Windows khi chưa đọc kế hoạch dùng WSL, sau đó đính chính. Sau khi đổi cổng, kết nối đúng database gradstudio_test.
+
+### 2026-12-22 · PA#4 · Chạy test bản ghép #41 và sửa 3 lỗi (Prompt 38–43, 45)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Chạy test trên bản ghép main với #41, giải thích lỗi, hỏi về cấu hình database, rồi sửa 3 lỗi.
+- **Kept/Changed:** Tạo database test gradstudio_nguyen_test. Sửa SQL thành chuỗi literal trong bookings/routes.js và chat/service.js; bỏ fallback SMTP_PASS trong config/env.js; nới SAFE_URL của test S2 cho chuỗi loopback không có mật khẩu. Commit a624278.
+- **Rejected/Checks:** Bản ghép thử: 68/120 với database gradstudio_test, 117/120 với gradstudio_nguyen_test; main riêng 61/62. Sau khi sửa 120/120. Chưa thử giao diện ở bước này.
+
+### 2026-12-22 · PA#4 · Soạn prompt thống nhất database test (Prompt 44, 46–47)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Xin prompt để mọi máy chạy npm test như nhau, và hỏi nên làm trước hay sau khi merge #41.
+- **Kept/Changed:** Trợ lý soạn prompt, đề xuất làm trên feature/34-pa4-nguyen trước khi merge #41.
+- **Rejected/Checks:** Chỉ đọc repo; chưa sửa file ở bước này.
+
+### 2026-12-22 · PA#4 · Thống nhất database test (Prompt 48)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Yêu cầu: mọi máy chạy `npm test` bằng `server/.env` với database `gradstudio_test`, có một chốt an toàn chung.
+- **Kept/Changed:** Thêm `assertDisposableDb` trong `server/test/helpers.js` (host local, tên kết thúc `_test`, từ chối `?host=`), `resetDb` gọi chốt. Bảy file test n3/n4/n5/r2-r3/r7/r9 thay assert tên/host riêng bằng chốt này; không đổi nội dung nghiệp vụ. Cập nhật `server/.env.example` và mục "Chạy test" trong `BACKEND.md`. Không sửa `server/.env` hoặc báo cáo cũ.
+- **Rejected/Checks:** `npm test` với `server/.env` 120/120; với `.env` dựng từ example (chỉ điền DATABASE_URL) 120/120; runner PostgreSQL tạm chạy mọi file test, exit 0. Database giả không có `_test` và host `db.invalid`: 96 test dừng ở chốt, 24 test còn lại đạt, bảng đánh dấu còn nguyên. Chưa kiểm: máy khác, máy chưa có database, các bước `createdb` trong tài liệu, giao diện.
+
+### 2026-12-22 · PA#4 · Kiểm createdb và giao diện (Prompt 49)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Ở side chat, nhờ kiểm hai lệnh createdb trong BACKEND.md và giao diện.
+- **Kept/Changed:** Không sửa repo; client chạy từ bản sao với database gradstudio_nguyen_test.
+- **Rejected/Checks:** createdb bản Windows chạy đúng trên cụm tạm (cổng 55432); lệnh WSL chưa chạy vì sudo cần mật khẩu. Luồng chọn gói, yêu cầu, đề xuất, đồng ý, tạo booking chạy được. Chưa kiểm thanh toán, ảnh, nhắc lịch, makeup, đổi/hủy, Superadmin, mobile và client/dist.
+
+### 2026-12-22 · PA#4 · Ghi brief.md và AI-LOG.md (Prompt 50)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Yêu cầu ghi theo AGENTS.md.
+- **Kept/Changed:** Bổ sung Prompt 17–50 vào brief.md theo giờ gửi và các mục nhật ký ngày 22/12; thay giờ ước lượng của prompt thống nhất database test bằng giờ trong bản ghi phiên.
+- **Rejected/Checks:** Không đối chiếu các phiên khác sau Prompt 16; không suy đoán công việc của các phiên đó.

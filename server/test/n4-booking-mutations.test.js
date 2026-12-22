@@ -4,8 +4,7 @@
 // still requires Tan's real modules, NOT fabricated tables or adapters.
 const { test, before, beforeEach, after } = require('node:test');
 const assert = require('node:assert/strict');
-const { startApp, resetDb, api, tokenFor } = require('./helpers');
-const config = require('../src/config/env');
+const { startApp, resetDb, api, tokenFor, assertDisposableDb } = require('./helpers');
 const db = require('../src/db');
 let app;
 const admin = () => api(tokenFor('thao'));
@@ -20,9 +19,7 @@ function status(response, expected = 200) {
 }
 const snapshot = async id => (await db.query('select * from bookings where id=$1', [id])).rows[0];
 before(async () => {
-  const url = new URL(config.databaseUrl);
-  assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname));
-  assert.equal(url.pathname, '/gradstudio_nguyen_test');
+  assertDisposableDb();
   app = await startApp();
 });
 beforeEach(async () => { if (app) await resetDb(); });
