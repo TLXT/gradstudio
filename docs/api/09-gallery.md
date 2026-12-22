@@ -265,6 +265,31 @@ Content-Type: application/json
 {"bookingId":"GS-1033","selectedPhotoIds":[],"canPayBalance":false,…}
 ```
 
+### File ảnh xem trước chỉ mở cho người được phép
+
+```http
+GET /api/previews/preview-GS-1031-1/file
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{"error":{"code":"UNAUTHENTICATED","message":"…","fieldErrors":{}}}
+```
+
+```http
+GET /api/previews/preview-GS-1031-1/file
+Authorization: Bearer {{token:customer2}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{"error":{"code":"NOT_FOUND","message":"…","fieldErrors":{}}}
+```
+
 ## Changes
 
 | Ngày | Thay đổi |
@@ -279,3 +304,5 @@ Content-Type: application/json
 - 20/12/2026 · Tân — #35. Preview của booking seed (GS-1031 đến GS-1033) không có file tải lên, `/api/previews/{id}/file` trả ảnh PNG minh họa dựng sẵn trên server.
 
 - 23/12/2026 · Tân — PA#4/R5, R6. Phần đầu ví dụ dùng `GS-1031` thay `GS-1024` (chưa cọc trên seed mới).
+
+- 23/12/2026 · Tân — PA#4/S4. Thêm ví dụ cho `GET /api/previews/{previewId}/file`: thành công trả ảnh `image/*` với `nosniff`, thiếu token `401`, người khác `404`.
