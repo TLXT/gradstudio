@@ -1,29 +1,35 @@
-# Self-assessment — PA#3 GradStudio
+# Self-assessment — PA#4
 
-| MSSV | Thành viên |
-| --- | --- |
-| 24120136 | Trần Lê Xuân Tân |
-| 24120157 | Lê Thái Vinh |
-| 24120394 | Nguyễn Đặng Khôi Nguyên |
+Submitted by (group work):
 
-**Điểm tự chấm: 100/100.**
+- 24120136 — Trần Lê Xuân Tân
+- 24120157 — Lê Thái Vinh
+- 24120394 — Nguyễn Đặng Khôi Nguyên
 
-| Tiêu chí | Tối đa | Điểm đề xuất | Mức rubric | Bằng chứng |
-| --- | ---: | ---: | --- | --- |
-| 1. Toàn bộ luồng React | 25 | 25 | 22–25 | G1–G11 qua UI. GS-1024 đúng người, phòng, giờ và giá. Khách thấy tên tài nguyên và nhận ảnh, booking Hoàn thành. [Luồng UI](checks/pa3/integration/fixes-1b6f907-browser.txt) · [Ảnh GS-1024](checks/pa3/integration/screens/fixes-1b6f907-g9-gs-1024-nhan-anh-1280.png) |
-| 2. Routing, đăng nhập và state chung | 10 | 10 | 9–10 | Direct/F5 tại ba chiều rộng, giữ URL sau đăng nhập, Back và chặn sai quyền. Bốn vai trò dùng chung AuthContext và Bearer. [Routing](checks/pa3/integration/fixes-1b6f907-browser.json) · [Forms/direct payment](checks/pa3/integration/fixes-1b6f907-forms.txt) |
-| 3. Dữ liệu API, loading/error/Retry/empty | 10 | 10 | 9–10 | Bốn mode, loading, Retry cùng tab và empty với ảnh lấy từ API. Staff empty không hiện form thiếu MIME. [Kết quả mode](checks/pa3/integration/fixes-1b6f907-browser.txt) · [Empty](checks/pa3/integration/screens/fixes-1b6f907-empty-catalogue.png) |
-| 4. Forms | 10 | 10 | 9–10 | Kiểm 400 theo field, giữ input, ngăn gửi lặp, chặn ảnh sai loại hoặc quá 5 MiB. [Form log](checks/pa3/integration/fixes-1b6f907-forms.txt) · [Luồng và upload](checks/pa3/integration/fixes-1b6f907-browser.txt) |
-| 5. Contract và mock | 15 | 15 | 14–15 | Một envelope lỗi, API index đầy đủ, Changes cập nhật. Checker strict đạt 81/81 ví dụ và 32/32 endpoint trên seed mới. [Checker](checks/pa3/integration/fixes-1b6f907-checker.txt) |
-| 6. Responsive, semantic và HTML | 5 | 5 | 5 | 105 ca đỗ ở 360/768/1280, kiểm 44 px và không cuộn ngang. 22 DOM có 0 lỗi, 0 warnings Nu. [Ma trận](checks/pa3/integration/fixes-1b6f907-browser.json) · [Nu](checks/pa3/integration/fixes-1b6f907-w3c.txt) |
-| 7. Brief và rules file | 10 | 10 | 9–10 | Prompt thực tế theo lượt, quy tắc PA3 và yêu cầu nghiệm thu trên artifact. [Quy tắc PA3 ở base](https://github.com/TLXT/gradstudio/blob/1b6f907/AGENTS.md) · [Biên bản](checks/pa3/integration/fixes-1b6f907.md) |
-| 8. AI-LOG.md | 10 | 10 | 9–10 | Ghi lỗi AI có bằng chứng, phép kiểm và cách sửa, gồm ví dụ 403 lệch và img thiếu nguồn trong Góc studio. [Checker trước](checks/pa3/integration/fixes-1b6f907-checker-first.txt) · [Nu trước](checks/pa3/integration/audit-1b6f907-w3c.txt) · [Nu sau](checks/pa3/integration/fixes-1b6f907-w3c.txt) |
-| 9. Lịch sử commit | 5 | 5 | 2–4 | Có chuỗi đúng ở M01 và M03. M02 ad1405a chứa mock cùng frontend và các lượt cuối thiếu checkpoint trước prompt. [Git](checks/pa3/integration/fixes-1b6f907-published.txt) |
+**Total I claim: 85 / 100**
+
+| Criterion | Max | I claim | Evidence |
+| --- | ---: | ---: | --- |
+| 1. The contract, served | 15 | 13 | `tools/contract-check.mjs`: mọi ví dụ của `docs/api/01`–`11` đạt khi chạy từng file trên seed mới; test `errors`, `nul-input` |
+| 2. The rules R1–R9 | 15 | 13 | `BACKEND.md` mục Rules and checks; `server/test/r1-*` đến `r9-*` |
+| 3. The whole flow on the real API | 10 | 8 | G1–G11 trên `client/dist` (commit 568c089) ở 360 và 1280 px; thanh toán giả lập bằng khóa giữ chỗ |
+| 4. Structure, database and seed | 5 | 5 | `server/src/modules/`, `config/env.js`, `seed.js`; `test/seed.test.js`, `test/seed-reset.test.js` |
+| 5. Sign-in, JWT and roles | 10 | 9 | `middleware/auth.js`, `test/auth.test.js`; `BACKEND.md` mục Sign-in |
+| 6. The five security flaws S1–S5 | 15 | 14 | `test/s1-*`, `s2-*`, `s3-*`, `s4-*`, `s5-*`; `BACKEND.md` mục S1–S5 |
+| 7. Tests | 10 | 8 | `npm test` 158/158; commit test đỏ e996968..71e4f25, ec2b267, 564aabf, 61b1177 |
+| 8. The brief and the rules file | 5 | 3 | `brief.md` mục PA#4; `AGENTS.md` mục PA#4 |
+| 9. AI-LOG.md | 10 | 9 | `AI-LOG.md` mục PA#4 |
+| 10. Commit history | 5 | 3 | `git log`: contract và test trước code ở phần lớn các rule |
 
 ## What we did not manage
 
-None.
+- Thanh toán trên sandbox VNPay chưa được thử lại trên bản tích hợp cuối; lần cọc thật duy nhất là ngày 21/12 trên nhánh của Tân. Khoản 70% chưa trả thật. R8 cần `marking.env` nộp kèm.
+- Test của S1 được viết sau code nên không đỏ lúc commit. Nhiều test R1–R6, S4, S5 đỏ vì endpoint chưa có.
+- Test S2 history đã được nới ở commit a624278 (chuỗi kết nối loopback không mật khẩu), ghi trong `## Changes`.
+- Một số commit gộp nhiều rule (7b5e572, 233c618). Một phần sửa ngày 23/12 của Nguyên và Tân do Vinh commit cùng trợ lý.
+- Chưa chạy trên `node:22-slim` và `postgres:17`. Chưa chạy lại W3C validator.
+- Booking tạo từ chat có mã `GS-<uuid>`, không phải `GS-1024`.
 
 ## What we would do differently
 
-Chốt contract, mock và frontend ở từng mốc riêng từ đầu, rồi kiểm bản build của từng mốc trước khi chuyển sang bước tiếp theo.
+Chạy contract-check và build `dist` sau mỗi lần merge, không để đến ngày nộp.

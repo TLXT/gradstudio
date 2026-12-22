@@ -5676,3 +5676,79 @@ Gửi lúc 02:49:05 (UTC+7).
 ~~~~text
 đã commit, thực hiện bước 5,6, bước cập nhật AI log phải theo template
 ~~~~
+
+### 2026-12-23 · PA#4 · Prompt 72 — Làm phần của các thành viên còn lại (sau đó được thay bằng prompt 73)
+
+Gửi lúc 02:54:29 (UTC+7).
+
+~~~~text
+Tiếp tục làm các phần của các thành viên còn lại
+~~~~
+
+### 2026-12-23 · PA#4 · Prompt 73 — Hướng dẫn phần của các thành viên còn lại
+
+Gửi lúc 02:55:08 (UTC+7).
+
+~~~~text
+Tiếp tục sửa các phần của các thành viên còn lại,  hướng dẫn từng bước, in ra chat
+~~~~
+
+### 2026-12-23 · PA#4 · Prompt 74 — Gửi lại yêu cầu hướng dẫn
+
+Gửi lúc 03:02:07 (UTC+7).
+
+~~~~text
+Tiếp tục sửa các phần của các thành viên còn lại,  hướng dẫn từng bước, in ra chat
+~~~~
+
+### 2026-12-23 · PA#4 · Prompt 75 — Thực hiện các việc của Nguyên, Tân và phần chung
+
+Gửi lúc 03:21:03 (UTC+7).
+
+~~~~text
+<!-- reply 1 -->
+> Phần của Nguyên
+> 
+> Pull main mới, tạo nhánh fix/pa4-nguyen. Các lệnh git apply chạy ở thư mục gốc repo, thay <thư-mục> bằng nơi bạn lưu patch.
+> 
+> N1. Contract (03, 05)
+> 
+> git apply --whitespace=nowarn <thư-mục>\nguyen-1-contract.patch
+> 
+> Ví dụ giờ dùng hội thoại có sẵn trong seed, và tự tạo đề xuất, lời đồng ý qua API.
+> 
+> Commit: docs(api): chat and booking examples run on a fresh PA4 seed
+> 
+> N2. Test đỏ
+> 
+> git apply --whitespace=nowarn <thư-mục>\nguyen-2-test.patch
+> cd server; node --env-file=.env --test --test-concurrency=1 test/proposal-ids.test.js test/settings-errors.test.js
+> 
+> Phải fail cả 2: mã đề xuất đang là UUID, và lỗi closesAt bị thiếu.
+> 
+> Commit: test(server): red tests for proposal ids and settings errors
+> 
+> N3. Code
+> 
+> git apply --whitespace=nowarn <thư-mục>\nguyen-3-code.patch
+> cd server; npm test
+> 
+> Phải đạt 158/158. Patch đổi mã đề xuất thành proposal-01, proposal-02…, và trả hai lỗi settings cùng lúc.
+> 
+> Commit: fix(server): sequential proposal ids, report all settings errors
+> 
+> Phần của Tân
+> 
+> Pull main, tạo nhánh fix/pa4-tan. Hai patch của Tân không phụ thuộc phần của Nguyên.
+> 
+> T1. Contract (README, 06–09)
+> 
+> git apply --whitespace=nowarn <thư-mục>\tan-1-contract.patch
+> - Thay test-result bằng gateway-result.
+> - 06 chỉ minh họa các lần bị từ chối, vì kết quả thành công cần chữ ký VNPay (rubric cho phép).
+> - 07 và 08 tạo dữ liệu bằng cách đổi lịch GS-1031. Với server hiện tại, đổi lịch đưa việc chụp đã hoàn thành về pending; bạn nên biết vì có thể bị hỏi.
+> 
+> Commit: docs(api): payment, reminder,…
+
+Thực hiện tất cả những việc này, in kết quả thực hiện ra chat
+~~~~

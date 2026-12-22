@@ -2167,3 +2167,35 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Kept:** Các mục mới ở đầu `BACKEND.md`; phần của Nguyên và Tân giữ nguyên.
 - **Changed:** Request S1–S3 được chạy lại trên server local trước khi ghi. Prompt trong `brief.md` lấy nguyên văn và giờ gửi từ bản ghi phiên.
 - **Rejected:** Chưa xử lý: các mục "Chưa xong" và "Not done" cũ trong `BACKEND.md` đã lỗi thời, người phụ trách cần cập nhật.
+
+### 2026-12-23 — PA#4 · Ví dụ chat, booking và lỗi settings (phần #34, Vinh yêu cầu)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Sửa để ví dụ `03`, `05`, `11` chạy đúng trên seed mới, contract trước, test đỏ, rồi code.
+- **Kept:** Contract (085f011), test `proposal-ids` và `settings-errors` (61b1177), code (155a795).
+- **Changed:** Test đỏ 2/2, sau code `npm test` 158/158. Mã đề xuất đổi từ UUID sang `proposal-01`; hai lỗi settings trả cùng lúc.
+- **Rejected:** Phương án đầu là thêm fixture vào seed: bỏ vì test hiện có đếm đúng số booking và sẽ phải sửa assertion.
+
+### 2026-12-23 — PA#4 · Ví dụ thanh toán, nhắc lịch, công việc, thư viện ảnh (phần #35, Vinh yêu cầu)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Sửa `06`–`09` và bảng endpoint cho khớp server; sửa tràn ngang ở 360 px.
+- **Kept:** Contract (3ccfa5f, ca56fff), CSS (917c171).
+- **Changed:** Contract-check mỗi file trên seed mới đạt hết. Mã booking dài trên bìa sổ được xuống dòng.
+- **Rejected:** Contract cũ do trợ lý viết còn `test-result` đã gỡ, và bảng thiếu `GET /api/previews/{previewId}/file`; checker chạy trên các check của `BACKEND.md` bắt được lỗi sau. Ví dụ không thể cho thấy cọc thành công vì cần chữ ký cổng.
+
+### 2026-12-23 — PA#4 · Build lại client/dist (Vinh yêu cầu)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Build `dist` từ source hiện tại và commit.
+- **Kept:** Bản build mới (568c089).
+- **Changed:** Đi G1–G11 ở 360 và 1280 px bằng script trong trình duyệt, kết quả cọc và 70% giả lập bằng khóa giữ chỗ; đổi `JWT_SECRET` thì về đăng nhập kèm thông báo.
+- **Rejected:** `dist` trước đó là bản PA#3 và `client/.gitignore` bỏ qua `dist/`, nên file mới phải `git add -f`.
+
+### 2026-12-23 — PA#4 · BACKEND.md, báo cáo tự chấm, nhật ký (Vinh yêu cầu)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Hoàn thiện `BACKEND.md`, viết `SELF_ASSESSMENT_REPORT.md` cho PA#4, ghi nhật ký và prompt.
+- **Kept:** Các check R1–R9, S1–S5 trong `BACKEND.md`; báo cáo tự chấm.
+- **Changed:** Mỗi mục check chạy trên seed mới bằng contract-check; R9 gửi 1 thư rồi 0 với Mailpit. Viết lại `BACKEND.md`, bỏ các đoạn trạng thái cũ đã sai (còn trong lịch sử Git).
+- **Rejected:** Không thử được VNPay sandbox trên máy này (không có khóa): ghi NOT RUN. Commit mang tên Vinh vì làm trên máy của Vinh; Nguyên và Tân chưa xem lại.
