@@ -23,11 +23,21 @@ if (rawNow && Number.isNaN(Date.parse(rawNow))) {
   fail('APP_NOW is not a valid date-time, for example 2026-10-23T14:00:00+07:00.');
 }
 
+const smtpPort = Number(process.env.SMTP_PORT || '1025');
+if (!Number.isInteger(smtpPort) || smtpPort < 1 || smtpPort > 65535) {
+  fail('SMTP_PORT must be an integer between 1 and 65535.');
+}
+const rawSmtpSecure = process.env.SMTP_SECURE;
+if (rawSmtpSecure !== undefined && !['true', 'false'].includes(rawSmtpSecure)) {
+  fail('SMTP_SECURE must be true or false.');
+}
+
 const config = Object.freeze({
   port,
   databaseUrl: process.env.DATABASE_URL || '',
   jwtSecret,
-  corsOrigin: process.env.CORS_ORIGIN || '',
+  // CORS_ORIGIN: one or more origins separated by commas; empty means no origin is allowed.
+  corsOrigins: (process.env.CORS_ORIGIN || '').split(',').map((o) => o.trim()).filter((o) => o !== ''),
   uploadDir: process.env.UPLOAD_DIR || './uploads',
   // VNPay sandbox (R8). Not required at boot: the payment module refuses to start a payment when these are empty.
   // The hash secret has no fallback (S2): unset stays undefined, and vnpay.sign() refuses to sign without it.
@@ -36,6 +46,16 @@ const config = Object.freeze({
     hashSecret: process.env.VNP_HASH_SECRET,
     url: process.env.VNP_URL || 'https://sandbox.vnpaytest.vn/paymentv2/vpcpay.html',
     returnUrl: process.env.VNP_RETURN_URL || '',
+  }),
+  // SMTP is configured here only. Worker code must never print this object,
+  // because it includes credentials. No SMTP connection is opened at boot.
+  smtp: Object.freeze({
+    host: process.env.SMTP_HOST || 'localhost',
+    port: smtpPort,
+    secure: rawSmtpSecure === undefined ? smtpPort === 465 : rawSmtpSecure === 'true',
+    user: process.env.SMTP_USER || '',
+    pass: process.env.SMTP_PASS,
+    from: process.env.MAIL_FROM || 'GradStudio <no-reply@gradstudio.test>',
   }),
   // "Today" for the app: APP_NOW when set (the brief's story is in October 2026), else the real clock.
   now: () => (rawNow ? new Date(rawNow) : new Date()),

@@ -128,3 +128,15 @@ Các ví dụ đã chạy qua checker M02. Preview đã kiểm tra form G11. Ki�
 | 30/11/2026 | Áp dụng mặc định 08:00–19:00 hằng ngày. Giữ nhắc lịch khi đổi offset và tính lại theo offset mới nhất khi đổi booking. |
 
 - 02/12/2026 · Lượt sửa sau audit PA3. Bổ sung body 400 gắn lỗi giờ đóng cửa và số giờ nhắc với đúng field.
+
+- 19/12/2026 · PA4-N draft trước code: chuyển lưu settings sang DB, giữ mặc định/semantics hiện có, đề xuất helper đọc offset dùng transaction với Tân. Chưa commit/review hoặc kiểm API PA4.
+
+## PA4 — Settings và R9
+
+GET/PUT vẫn chỉ Superadmin. Giữ openingHours 08:00–19:00 hằng ngày, offset mặc định 24 giờ, integer 1–168, timeZone Asia/Ho_Chi_Minh; PUT không nhận timeZone/role hoặc field dư. Chỉ ghi cả hai nhóm khi toàn bộ request hợp lệ; lỗi không đổi một phần. Server thật lưu PostgreSQL và không reset khi restart.
+
+Export đề xuất `getReminderOffsetHours(client)` qua bookings/service.js để Tân dùng chung transaction khi lập nhắc ở R4; implementation thuộc settings dùng cùng DB/config, không tạo bản settings riêng. Không đổi nhắc đã lập khi PUT offset; đổi lịch booking thành công mới tính lại theo setting hiện tại. Thiếu bảng settings là lỗi tích hợp, không silently fallback để che migration thiếu.
+
+R9 dự kiến chạy lệnh `npm run reminders`, dùng config.now() và SMTP config tập trung. Bảng reminders/GET me/reminders do Tân sở hữu; Nguyên chỉ cập nhật trạng thái gửi theo schema đã chốt. Chỉ sent sau SMTP chấp nhận; lỗi có trạng thái thật, không báo đã gửi nếu mới ghi DB. Chống hai runner cùng gửi và ghi rõ giới hạn process chết giữa SMTP accept/DB commit. Các tên trạng thái claim/retry, schema và dependency SMTP cần chốt trước code, không sửa bảng Tân tự phát.
+
+Xem [N1](../plans/pa4-nguyen-n1-design.md). Phần PA4 này là draft, không thay kết quả checker/mock PA3 và không xác nhận đã gửi email thật.

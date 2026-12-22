@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: S4 G11 Superadmin creates an Admin in the shared user store and the new account can log in
+ok 1 - S4 G11 Superadmin creates an Admin in the shared user store and the new account can log in
+  ---
+  duration_ms: 1561.6601
+  type: 'test'
+  ...
+# Subtest: S4 G11 validates account fields and refuses role injection without creating a partial account
+ok 2 - S4 G11 validates account fields and refuses role injection without creating a partial account
+  ---
+  duration_ms: 1224.8752
+  type: 'test'
+  ...
+# Subtest: S4 G11 duplicate normalized emails and concurrent creates yield one account and a field conflict
+ok 3 - S4 G11 duplicate normalized emails and concurrent creates yield one account and a field conflict
+  ---
+  duration_ms: 1749.4709
+  type: 'test'
+  ...
+# Subtest: G11 settings persist atomically, survive restart and supply the shared offset helper
+ok 4 - G11 settings persist atomically, survive restart and supply the shared offset helper
+  ---
+  duration_ms: 1191.0534
+  type: 'test'
+  ...
+# Subtest: G11 invalid settings and unknown fields leave both groups unchanged
+ok 5 - G11 invalid settings and unknown fields leave both groups unchanged
+  ---
+  duration_ms: 1209.8676
+  type: 'test'
+  ...
+# Subtest: S4 G11 only Superadmin may list/create Admins or read/update settings
+ok 6 - S4 G11 only Superadmin may list/create Admins or read/update settings
+  ---
+  duration_ms: 1162.5321
+  type: 'test'
+  ...
+# Subtest: R1 roster comes from persisted resources and a free check returns an empty conflict list
+ok 7 - R1 roster comes from persisted resources and a free check returns an empty conflict list
+  ---
+  duration_ms: 1276.5848
+  type: 'test'
+  ...
+# Subtest: R1 Mai conflict explains 08:00–12:00 and every offered alternative passes the same HTTP checker
+ok 8 - R1 Mai conflict explains 08:00–12:00 and every offered alternative passes the same HTTP checker
+  ---
+  duration_ms: 1215.6445
+  type: 'test'
+  ...
+# Subtest: R1 uses half-open intervals and compares equivalent timestamps with different offsets
+ok 9 - R1 uses half-open intervals and compares equivalent timestamps with different offsets
+  ---
+  duration_ms: 1143.4078
+  type: 'test'
+  ...
+# Subtest: R1 rejects malformed calendar dates, offsets, reversed intervals, resources and unknown fields
+ok 10 - R1 rejects malformed calendar dates, offsets, reversed intervals, resources and unknown fields
+  ---
+  duration_ms: 1131.6532
+  type: 'test'
+  ...
+# Subtest: R1 pending and cancelled bookings do not hold resources, while booked blocks the persisted schedule
+ok 11 - R1 pending and cancelled bookings do not hold resources, while booked blocks the persisted schedule
+  ---
+  duration_ms: 1124.3987
+  type: 'test'
+  ...
+# Subtest: R1 reads staff and room busy intervals from the database rather than hardcoding the story
+ok 12 - R1 reads staff and room busy intervals from the database rather than hardcoding the story
+  ---
+  duration_ms: 647.4833
+  type: 'test'
+  ...
+# Subtest: R1 opening hours from settings reject out-of-hours intervals but accept an interval ending at closing
+ok 13 - R1 opening hours from settings reject out-of-hours intervals but accept an interval ending at closing
+  ---
+  duration_ms: 473.0118
+  type: 'test'
+  ...
+# Subtest: R1 read-only checks do not create bookings, change booking states or add held busy intervals
+ok 14 - R1 read-only checks do not create bookings, change booking states or add held busy intervals
+  ---
+  duration_ms: 468.1267
+  type: 'test'
+  ...
+# Subtest: S4 schedule routes require Admin on both list and check, with a successful Admin request as control
+ok 15 - S4 schedule routes require Admin on both list and check, with a successful Admin request as control
+  ---
+  duration_ms: 474.0705
+  type: 'test'
+  ...
+# Subtest: R9 test harness receives a real Nodemailer SMTP message over loopback
+ok 16 - R9 test harness receives a real Nodemailer SMTP message over loopback
+  ---
+  duration_ms: 555.5682
+  type: 'test'
+  ...
+# Subtest: R9 sends a due reminder to the booking owner with booking code, local time and location
+ok 17 - R9 sends a due reminder to the booking owner with booking code, local time and location
+  ---
+  duration_ms: 659.0965
+  type: 'test'
+  ...
+# Subtest: R9 repeated runs do not resend and a settings change does not retime an existing reminder
+ok 18 - R9 repeated runs do not resend and a settings change does not retime an existing reminder
+  ---
+  duration_ms: 923.9972
+  type: 'test'
+  ...
+# Subtest: R9 skips future reminders and cancelled bookings rather than sending or marking them sent
+ok 19 - R9 skips future reminders and cancelled bookings rather than sending or marking them sent
+  ---
+  duration_ms: 796.922
+  type: 'test'
+  ...
+# Subtest: R9 records a failed SMTP delivery without sent_at and allows a later successful retry
+ok 20 - R9 records a failed SMTP delivery without sent_at and allows a later successful retry
+  ---
+  duration_ms: 1028.6664
+  type: 'test'
+  ...
+# Subtest: R9 concurrent workers send only one email for the same due reminder
+ok 21 - R9 concurrent workers send only one email for the same due reminder
+  ---
+  duration_ms: 669.9122
+  type: 'test'
+  ...
+# Subtest: R9 does not send an account-only reminder through SMTP
+ok 22 - R9 does not send an account-only reminder through SMTP
+  ---
+  duration_ms: 820.051
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23567.3148

@@ -218,3 +218,15 @@ Các cặp HTTP dùng ID seed và giữ nguyên `schedule` từ gợi ý sang ch
 | 30/11/2026 | Thêm checklist riêng cho Vinh và Tân, dẫn chiếu contract booking. |
 | 30/11/2026 | Đổi ví dụ roster, clash và check gợi ý sang cặp HTTP theo trình tự checker. |
 | 30/11/2026 | Ghi thêm kiểm tra giờ mở cửa, giờ kết thúc makeup và cách chuẩn hóa múi giờ. |
+
+| 19/12/2026 | PA4-N draft trước code: giữ endpoint, dùng DB cho lịch bận/booking; bổ sung hợp đồng kiểm tra và khóa dùng chung với payment, phân biệt check chỉ đọc với giữ tài nguyên. Chưa commit/review hoặc kiểm HTTP PA4. |
+
+## PA4 — R1 và giao diện dùng chung
+
+Giữ quyền Admin, payload và response ở trên. Khoảng được so theo thời điểm dưới dạng `[start,end)`, timestamp phải hợp lệ và có offset; các khoảng nối tiếp không xung đột. Kiểm tra staff hỗ trợ đúng loại việc, phòng tồn tại, makeup kết thúc không sau lúc chụp và khung nằm trong giờ mở cửa.
+
+Lịch bận đến từ DB, bao gồm lịch bận cố định và booking đã giữ lịch; pending_deposit/cancelled không chiếm tài nguyên. GET tài nguyên và POST check không ghi hoặc giữ slot. Gợi ý phải qua cùng bộ kiểm tra, giữ tài nguyên và thời lượng, không phải mảng giờ hardcode.
+
+Helper đề xuất để Tân review: `checkClash(client, { bookingId, excludeBookingId = bookingId })`, export cùng các helper booking tại `server/src/modules/bookings/service.js`; trả conflict array như schema hiện có hoặc `[]`. Đây là helper nội bộ, không phải API endpoint mới. Hàm theo schedule trực tiếp dùng cho check/proposal/G10 được tách bên schedule, không ghi booking tạm để kiểm tra.
+
+Check read-only không đủ chống race. Trước khi xác nhận cọc/đổi lịch, caller và transition cần dùng cùng transaction và cùng cơ chế khóa tài nguyên trước khi kiểm lại. Đề xuất khóa ghi theo studio trước booking row để thống nhất thứ tự khóa với Tân; chi tiết phải được review ở [N1](../plans/pa4-nguyen-n1-design.md) và bàn giao H1, chưa coi phần Tân đã tích hợp. Không nuốt lỗi thiếu bảng/module thành `available: true`.

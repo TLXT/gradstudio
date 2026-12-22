@@ -116,3 +116,13 @@ Các ví dụ đã chạy qua checker M02. G11 đã thử trên preview, còn ch
 | 30/11/2026 | Soạn contract list/create Admin, yêu cầu role Superadmin và ví dụ `http` cho checker. |
 
 - 02/12/2026 · Lượt sửa sau audit PA3. Bổ sung body 409 email trùng và 403 sai quyền để checker kiểm cả schema.
+
+- 19/12/2026 · PA4-N draft trước code: giữ contract G11, dùng users PostgreSQL và password hash của nền auth, duy trì dữ liệu sau restart. Chưa commit/review hoặc kiểm API PA4.
+
+## PA4 — User store và phân quyền
+
+GET/POST giữ quyền Superadmin, fields/limits và response bốn trường đã mô tả. Không tạo bảng admins thứ hai; thêm tài khoản vào users của nền #33, mật khẩu được hash bằng bcryptjs. Không trả hash, không log password/body đăng nhập. Admin mới phải đăng nhập được qua auth thật sau khi tạo.
+
+Email được trim/lowercase và unique ở DB; hai request cùng email chỉ tạo một tài khoản, request còn lại trả 409 cùng fieldErrors.email. Trường role trong body tiếp tục trả 400 như contract PA3 (server tự gán admin), không thể nâng quyền bằng cách gửi role. Sai role 403 và thiếu/sai token 401 áp dụng trên cả GET/POST.
+
+Server thật giữ tài khoản sau restart; seed là thao tác chủ động theo quy trình môi trường, không reset khi server khởi động. Test cần kiểm login tài khoản mới và request hợp lệ bên cạnh ca bị chặn. Xem [thiết kế N1](../plans/pa4-nguyen-n1-design.md); chưa coi G11 backend đã triển khai.

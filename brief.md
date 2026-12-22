@@ -3646,4 +3646,1880 @@ hướng dẫn chạy w3c
 
 ~~~~text
 Làm giúp tôi
+
+<a id="pa4-nguyen-remote-analysis"></a>
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Đọc remote và phân tích phân công
+
+Prompt đã gửi trước lượt tạo nhánh ngày 19/12/2026; không có timestamp gửi chính xác trong dữ liệu phiên. Ghi bổ sung theo đúng thứ tự trao đổi, không suy đoán giờ gửi.
+
+~~~~text
+Đọc repo trên remote và phân tích các task được giao cho Khôi Nguyên 
+~~~~
+
+<a id="pa4-nguyen-branch-checklist"></a>
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · 19/12/2026 · Tạo nhánh và checklist #34
+
+Thời điểm ghi nhận thao tác: 23:08 ICT (UTC+7), không phải timestamp gửi prompt.
+
+~~~~text
+Trước hết là tạo một branch mới cho tôi. Các nhiệm vụ của bạn cần ghi lại vào [brief.md](brief.md) là nguyên văn prompt của tôi. Còn trong AI-LOG.md hãy đọc các file trước và tham khảo việc ghi log.
+Bạn tạo một file .md checklist các nhiệm vụ cần hoàn thành để theo dõi tiến độ nhé.
+~~~~
+
+<a id="pa4-nguyen-detailed-plan"></a>
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · 19/12/2026 · Kế hoạch chi tiết #34
+
+Thời điểm đọc trạng thái và chuẩn bị kế hoạch: 23:14 ICT (UTC+7), không phải timestamp gửi prompt.
+
+~~~~text
+Căn cứ vào checklist đã lên và [AGENTS.md](AGENTS.md) , hãy lập một plan chi tiết để thực hiện hoàn thành công việc 
+~~~~
+
+<a id="pa4-nguyen-start-n0-n1"></a>
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · 19/12/2026 · Bắt đầu thực hiện plan
+
+Thời điểm đọc trạng thái trước thực hiện: 23:27 ICT (UTC+7), không phải timestamp gửi prompt.
+
+~~~~text
+Căn cứ vào [pa4-nguyen-plan.md](docs/plans/pa4-nguyen-plan.md) và [pa4-nguyen-checklist.md](docs/plans/pa4-nguyen-checklist.md) hãy hoàn thành nhiệm vụ theo plan
+~~~~
+
+### PA4-N · 19/12/2026 · Phản hồi về cấu hình DB test
+
+Trả lời câu hỏi về việc chuẩn bị DATABASE_URL cho DB chỉ dùng kiểm thử; không có timestamp gửi chính xác. Đây là phản hồi thực tế, không phải xác nhận DB đã sẵn sàng.
+
+~~~~text
+Tạm thời chưa he
+~~~~
+
+<a id="pa4-nguyen-n2-tests"></a>
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · 19/12/2026 · Xác nhận commit và tiếp tục N2
+
+Thời điểm kiểm tra trạng thái: 23:36 ICT (UTC+7), không phải timestamp gửi prompt.
+
+~~~~text
+Đã commit 
+~~~~
+
+<a id="pa4-nguyen-n2-implementation"></a>
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · 19/12/2026 · Commit test và triển khai N2
+
+Thời điểm kiểm tra trạng thái: 23:43 ICT (UTC+7), không phải timestamp gửi prompt.
+
+~~~~text
+Đã commit, và tôi đã lập một Supabase workspace
+~~~~
+
+### PA4-N · 19/12/2026 · Phản hồi về Supabase
+
+Trả lời câu hỏi Supabase đã có project database hay mới có workspace/organization. Không có timestamp gửi chính xác.
+
+~~~~text
+Mới có workspace/organization
+~~~~
+
+<a id="pa4-nguyen-supabase-project"></a>
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · 20/12/2026 · Project Supabase đã tạo
+
+Thời điểm kiểm tra repo: 00:03 ICT (UTC+7), không phải timestamp gửi prompt.
+
+~~~~text
+Đã tạo project
+~~~~
+
+<a id="pa4-nguyen-n3-implementation"></a>
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · 22/12/2026 · Tiếp tục N3
+
+Ghi bổ sung prompt đã gửi trước lượt chỉnh cách ghi log; không có timestamp gửi chính xác. Không ghi các thông điệp yêu cầu chỉnh log vào nội dung prompt này.
+
+~~~~text
+Tiếp tục phần việc kế
+~~~~
+
+### PA4-N · 22/12/2026 · Đồng ý dependency và cấu hình SMTP
+
+Phản hồi thực tế cho câu hỏi cho phép thêm Nodemailer 10.6.10 và mở rộng SMTP config; không có timestamp gửi chính xác. Không chứa bí mật SMTP.
+
+~~~~text
+Cho phép thêm Nodemailer và cấu hình SMTP
+~~~~
+
+<a id="pa4-nguyen-draft-pr-wait"></a>
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · M02 · 22/12/2026 · PR trước khi chờ phụ thuộc
+
+Phản hồi thực tế cho câu hỏi về catalogue của Vinh và adapter đổi/hủy jobs–reminders của Tân. Ghi nhận trong phiên ngày 22/12 theo giờ Việt Nam; không có timestamp gửi chính xác, không suy đoán giờ gửi.
+
+~~~~text
+Nếu cần đợi thì tạo PR trước để đợi
+~~~~
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · M02 · 22/12/2026 · Publish và ghi phụ thuộc trong PR
+
+Prompt thực tế; không có timestamp gửi chính xác để ghi giờ Việt Nam, không suy đoán giờ gửi.
+
+~~~~text
+publish và tạo PR đi, note trong PR còn đợi task của ai
+~~~~
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · 22/12/2026 · Hoàn thiện R7
+
+Prompt thực tế; không có timestamp gửi chính xác, không suy đoán giờ gửi.
+
+~~~~text
+Vậy tranh thủ xong R7 đi
+~~~~
+
+### PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · 22/12/2026 · Điều kiện kết thúc goal
+
+Prompt thực tế; không có timestamp gửi chính xác.
+
+~~~~text
+Nếu chỉ còn nghiệm thu của đồng đội thì coi như xong goal
+~~~~
+
+Prompt 17 trở đi: Lê Thái Vinh (24120157), PA4-V / M01. Lấy từ bản ghi phiên Claude Code ngày 22/12/2026, gồm cả side chat. Các phiên khác sau Prompt 16 (nếu có) chưa được đối chiếu.
+
+### 2026-12-22 · PA#4 · Prompt 17 — Cách merge các nhánh (lần gửi đầu)
+
+Gửi lúc 21:28:25 (UTC+7).
+
+~~~~text
+tôi đã thực hiện xong #33 và #36, các thành viên còn lại cũng đã làm #34 và #35 trong issues
+và đã tạo PR. Tiếp theo tôi là người thực hiện merge. Tôi nên bắt đầu từ đâu và như thế nào
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 18 — Tên và nội dung PR (side chat)
+
+Gửi lúc 21:33:29 (UTC+7).
+
+~~~~text
+<!-- attach -->
+> #36 chưa xong hết. Trên nhánh của bạn đã có catalogue và S1–S3, nhưng chưa thấy phần chuyển client sang API thật, BACKEND.md, brief.md và AGENTS.md. Vì vậy PR ghi Refs #36, không ghi Closes.
+
+nên tạo PR tên gì và nội dung gì
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 19 — Cách merge các nhánh (gửi lại)
+
+Gửi lúc 21:38:09 (UTC+7).
+
+~~~~text
+tôi đã thực hiện xong #33 và #36, các thành viên còn lại cũng đã làm #34 và #35 trong issues
+và đã tạo PR. Tiếp theo tôi là người thực hiện merge. Tôi nên bắt đầu từ đâu và như thế nào
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 20 — Cách merge các nhánh vào main
+
+Gửi lúc 21:43:04 (UTC+7).
+
+~~~~text
+tôi đã thực hiện xong #33 và #36, các thành viên còn lại cũng đã làm #34 và #35 trong issues
+và đã tạo PR. Tiếp theo tôi là người thực hiện merge các nhánh còn lại vào main. Tôi nên bắt đầu từ đâu và như thế nào
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 21 — Merge bằng GitHub web và Desktop
+
+Gửi lúc 21:46:17 (UTC+7).
+
+~~~~text
+tôi đã thực hiện xong #33 và #36, các thành viên còn lại cũng đã làm #34 và #35 trong issues
+và đã tạo PR. Tiếp theo tôi là người thực hiện merge các nhánh còn lại vào main. Tôi nên bắt đầu từ đâu và như thế nào. Hướng dẫn tôi sd github trên bản web kết hợp với desktop
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 22 — Kiểm database test (side chat)
+
+Gửi lúc 21:56:32 (UTC+7).
+
+~~~~text
+<!-- attach -->
+> Test xóa sạch database mà DATABASE_URL trỏ tới. server/.env của bạn đang trỏ localhost; hãy chắc đó là database trống dành cho test, và đừng đổi sang Supabase.
+
+Kiểm tra cho tôi
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 23 — Kết quả đăng nhập psql (side chat)
+
+Gửi lúc 22:00:52 (UTC+7).
+
+~~~~text
+<pasted_content id="09d6">
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -h localhost
+Password for user postgres: 
+
+psql (18.7)
+WARNING: Console code page (437) differs from Windows code page (1252)
+         8-bit characters might not work correctly. See psql reference
+         page "Notes for Windows users" for details.
+Type "help" for help.
+
+postgres=#
+</pasted_content id="09d6">
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 24 — Hỏi về thông báo psql (side chat)
+
+Gửi lúc 22:02:44 (UTC+7).
+
+~~~~text
+thông báo hiện lên nói điều gì, có phải tôi nhập sai mật khẩu hay gì không
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 25 — Sửa mật khẩu cho khớp .env (side chat)
+
+Gửi lúc 22:05:12 (UTC+7).
+
+~~~~text
+tôi muốn sửa mật khẩu lại cho khớp  với file env hiện tại
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 26 — Danh sách role trong psql (side chat)
+
+Gửi lúc 22:06:55 (UTC+7).
+
+~~~~text
+<pasted_content id="d8d5">
+postgres=# \du
+                             List of roles                                                                                              
+ Role name |                         Attributes                         
+-----------+------------------------------------------------------------
+ postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS
+
+
+postgres=#
+</pasted_content id="d8d5">
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 27 — PostgreSQL Windows hay WSL (side chat)
+
+Gửi lúc 22:07:58 (UTC+7).
+
+~~~~text
+khoan theo kế hoạch ban đầu thì postgres này ở windown hay ở wsl
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 28 — Chọn mật khẩu trong .env (side chat)
+
+Gửi lúc 22:10:35 (UTC+7).
+
+~~~~text
+env là của máy cá nhân nên tôi muốn đặt mk của mình sao cũng được đúng chứ
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 29 — Kiểm database test (side chat khác)
+
+Gửi lúc 22:11:14 (UTC+7).
+
+~~~~text
+<!-- attach -->
+> Test xóa sạch database mà DATABASE_URL trỏ tới. server/.env của bạn đang trỏ localhost; hãy chắc đó là database trống dành cho test, và đừng đổi sang Supabase.
+
+kiểm tra cho tôi
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 30 — Kiểm database test trong WSL (side chat)
+
+Gửi lúc 22:13:41 (UTC+7).
+
+~~~~text
+<!-- attach -->
+> Test xóa sạch database mà DATABASE_URL trỏ tới. server/.env của bạn đang trỏ localhost; hãy chắc đó là database trống dành cho test, và đừng đổi sang Supabase.
+
+kiểm tra cho tôi, postg được mở ở wsl
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 31 — Lệnh chạy nhầm trong PowerShell (side chat)
+
+Gửi lúc 22:15:51 (UTC+7).
+
+~~~~text
+<pasted_content id="22e9">
+PS C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio> sudo pg_conftool 18 main set port 5433
+>> sudo systemctl restart postgresql
+>> sudo -u postgres psql -p 5433 -c '\du' -c '\l'
+Sudo is disabled on this machine. To enable it, go to the Developer Settings page in the Settings app
+Sudo is disabled on this machine. To enable it, go to the Developer Settings page in the Settings app
+error: unexpected argument '-u' found
+
+  tip: to pass '-u' as a value, use '-- -u'
+
+Usage: sudo.exe [OPTIONS] [COMMANDLINE]... [COMMAND]
+
+For more information, try 'help'.
+PS C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio>
+</pasted_content id="22e9">
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 32 — Kết quả đổi cổng PostgreSQL WSL (side chat)
+
+Gửi lúc 22:16:55 (UTC+7).
+
+~~~~text
+<pasted_content id="22e9">
+$ sudo pg_conftool 18 main set port 5433
+sudo systemctl restart postgresql
+sudo -u postgres psql -p 5433 -c '\du' -c '\l'
+[sudo: authenticate] Password:           
+                              List of roles
+ Role name  |                         Attributes                         
+------------+------------------------------------------------------------
+ gradstudio | Create DB
+ postgres   | Superuser, Create role, Create DB, Replication, Bypass RLS
+
+                                                     List of databases
+      Name       |   Owner    | Encoding | Locale Provider | Collate |  Ctype  | Locale | ICU Rules |   Access privileges   
+-----------------+------------+----------+-----------------+---------+---------+--------+-----------+-----------------------
+ gradstudio_dev  | gradstudio | UTF8     | libc            | C.UTF-8 | C.UTF-8 |        |           | 
+ gradstudio_test | gradstudio | UTF8     | libc            | C.UTF-8 | C.UTF-8 |        |           | 
+ postgres        | postgres   | UTF8     | libc            | C.UTF-8 | C.UTF-8 |        |           | 
+ template0       | postgres   | UTF8     | libc            | C.UTF-8 | C.UTF-8 |        |           | =c/postgres          +
+                 |            |          |                 |         |         |        |           | postgres=CTc/postgres
+ template1       | postgres   | UTF8     | libc            | C.UTF-8 | C.UTF-8 |        |           | =c/postgres          +
+                 |            |          |                 |         |         |        |           | postgres=CTc/postgres
+(5 rows)
+</pasted_content id="22e9">
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 33 — Báo đã xong (side chat)
+
+Gửi lúc 22:18:02 (UTC+7).
+
+~~~~text
+Xong
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 34 — Vì sao .env để cổng 5432 (side chat)
+
+Gửi lúc 22:19:49 (UTC+7).
+
+~~~~text
+tại sao file của tôi hiện tại lại để là 5432
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 35 — Báo đã xong lần nữa (side chat)
+
+Gửi lúc 22:20:20 (UTC+7).
+
+~~~~text
+Xong
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 36 — Supabase là gì (side chat)
+
+Gửi lúc 22:23:49 (UTC+7).
+
+~~~~text
+<!-- attach -->
+> Supabase.
+
+là gì
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 37 — Kết quả test dán vào (side chat)
+
+Gửi lúc 22:26:21 (UTC+7).
+
+~~~~text
+<pasted_content id="22e9">
+at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n3-chat-booking.test.js:47:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n3-opening-requests.test.js:40:1
+✖ G3 selected-package text conversation binds a real package and rejects an unknown ID without partial writes (0.2729ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n3-opening-requests.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n3-opening-requests.test.js:23:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n3-opening-requests.test.js:58:1
+✖ G3 booking request persists catalogue IDs and fixed date/time for both roles and across restart (0.0446ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n3-opening-requests.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n3-opening-requests.test.js:23:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n3-opening-requests.test.js:76:1
+✖ G3 invalid date/time, catalogue IDs, duplicate extras and nested unknown fields leave conversation count unchanged (0.0303ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n3-opening-requests.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n3-opening-requests.test.js:23:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n3-opening-requests.test.js:98:1
+✖ G3 missing owner catalogue keeps plain-text chat usable but rejects package/form requests without saving them (0.0286ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n3-opening-requests.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n3-opening-requests.test.js:23:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n4-booking-mutations.test.js:31:1
+✖ R7 reschedules a pending booking without holding the new slot and both roles read the new schedule (0.2926ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n4-booking-mutations.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n4-booking-mutations.test.js:22:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n4-booking-mutations.test.js:45:1
+✖ R7 rejects a clash without partial booking updates after a valid reschedule control (0.0386ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n4-booking-mutations.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n4-booking-mutations.test.js:22:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n4-booking-mutations.test.js:56:1
+✖ R7 cancels a pending booking once and rejects further schedule/cancel changes (0.0357ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n4-booking-mutations.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n4-booking-mutations.test.js:22:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n4-booking-mutations.test.js:65:1
+✖ R7 final-link validates URLs and unknown fields, and saving alone never completes the booking (0.0378ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n4-booking-mutations.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n4-booking-mutations.test.js:22:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n4-booking-mutations.test.js:82:1
+✖ R7 final-link requires both payments and ready photos and preserves unrelated bookings (0.0421ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n4-booking-mutations.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n4-booking-mutations.test.js:22:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n4-booking-mutations.test.js:91:1
+✖ S4 booking mutations require Admin and reject missing entities without modifying data (0.0306ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n4-booking-mutations.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n4-booking-mutations.test.js:22:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n5-superadmin.test.js:31:1
+✖ S4 G11 Superadmin creates an Admin in the shared user store and the new account can log in (0.4575ms)
+  AssertionError [ERR_ASSERTION]: Use the isolated runner; never reset Supabase
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n5-superadmin.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n5-superadmin.test.js:22:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n5-superadmin.test.js:52:1
+✖ S4 G11 validates account fields and refuses role injection without creating a partial account (0.7184ms)
+  AssertionError [ERR_ASSERTION]: Use the isolated runner; never reset Supabase
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n5-superadmin.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n5-superadmin.test.js:22:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n5-superadmin.test.js:64:1
+✖ S4 G11 duplicate normalized emails and concurrent creates yield one account and a field conflict (0.0399ms)
+  AssertionError [ERR_ASSERTION]: Use the isolated runner; never reset Supabase
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n5-superadmin.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n5-superadmin.test.js:22:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n5-superadmin.test.js:79:1
+✖ G11 settings persist atomically, survive restart and supply the shared offset helper (0.0451ms)
+  AssertionError [ERR_ASSERTION]: Use the isolated runner; never reset Supabase
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n5-superadmin.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n5-superadmin.test.js:22:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n5-superadmin.test.js:91:1
+✖ G11 invalid settings and unknown fields leave both groups unchanged (0.0424ms)
+  AssertionError [ERR_ASSERTION]: Use the isolated runner; never reset Supabase
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n5-superadmin.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n5-superadmin.test.js:22:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\n5-superadmin.test.js:110:1
+✖ S4 G11 only Superadmin may list/create Admins or read/update settings (0.0249ms)
+  AssertionError [ERR_ASSERTION]: Use the isolated runner; never reset Supabase
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n5-superadmin.test.js:25:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\n5-superadmin.test.js:22:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r2-r3-create-booking.test.js:54:1
+✖ R3 prerequisite: real Vinh catalogue schema/seed supplies the fixed Premium quote (0.3027ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:40:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:38:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r2-r3-create-booking.test.js:64:1
+✖ R2 creates one pending booking only after current agreement and preserves decline/stale/idempotency rules (0.0407ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:40:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:38:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r2-r3-create-booking.test.js:92:1
+✖ R2 Admin proposal rechecks R1 and a clash leaves active proposal and message history unchanged (0.028ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:40:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:38:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r2-r3-create-booking.test.js:104:1
+✖ R2 concurrent booking creates serialize to one 201 and one 409 without holding a pending slot (0.0349ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:40:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:38:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r2-r3-create-booking.test.js:112:1
+✖ R3 pricing and quota come from catalogue DB and booking snapshots survive later price changes and restart (0.0352ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:40:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:38:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r2-r3-create-booking.test.js:129:1
+✖ R3 create rejects injected price/customer/package fields and then accepts the unchanged valid agreement (0.0309ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:40:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:38:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r2-r3-create-booking.test.js:141:1
+✖ R2 proposal binds a valid catalogue package to an unassigned conversation and rejects unknown package atomically (0.0301ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:40:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:38:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r2-r3-create-booking.test.js:158:1
+✖ S4 proposal and create require Admin, while another customer cannot decide the proposal (0.0252ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:40:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r2-r3-create-booking.test.js:38:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r7-booked-work.test.js:45:1
+✖ R7 booked reschedule synchronizes owner jobs/reminders with latest offset and leaves other bookings intact (0.2677ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r7-booked-work.test.js:26:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r7-booked-work.test.js:24:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r7-booked-work.test.js:67:1
+✖ R7 booked clash and real reminder write failure roll back booking/jobs/reminders together (0.0396ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r7-booked-work.test.js:26:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r7-booked-work.test.js:24:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r7-booked-work.test.js:81:1
+✖ R7 booked cancel releases resources and cancels only its work, preserves sent history and rejects repeat (0.0297ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r7-booked-work.test.js:26:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r7-booked-work.test.js:24:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r7-booked-work.test.js:96:1
+✖ R7 makeup removal/restoration and actual resource user mapping synchronize without duplicating jobs (0.0332ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r7-booked-work.test.js:26:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r7-booked-work.test.js:24:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r7-booked-work.test.js:109:1
+✖ R7 two booked reschedules competing for the same slot commit only one aggregate (0.0351ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r7-booked-work.test.js:26:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r7-booked-work.test.js:24:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r7-booked-work.test.js:116:1
+✖ R7 missing work schema returns 503 and wrong role cannot mutate the aggregate (0.0251ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual expected
+  
+  'localhost127.0.0.1'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r7-booked-work.test.js:26:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r7-booked-work.test.js:24:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'localhost',
+    expected: '127.0.0.1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r9-reminders.test.js:67:1
+✖ R9 test harness receives a real Nodemailer SMTP message over loopback (0.7812ms)
+  AssertionError [ERR_ASSERTION]: Never reset a remote project
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:46:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:43:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r9-reminders.test.js:77:1
+✖ R9 sends a due reminder to the booking owner with booking code, local time and location (0.0976ms)
+  AssertionError [ERR_ASSERTION]: Never reset a remote project
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:46:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:43:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r9-reminders.test.js:91:1
+✖ R9 repeated runs do not resend and a settings change does not retime an existing reminder (0.097ms)
+  AssertionError [ERR_ASSERTION]: Never reset a remote project
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:46:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:43:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r9-reminders.test.js:104:1
+✖ R9 skips future reminders and cancelled bookings rather than sending or marking them sent (0.0685ms)
+  AssertionError [ERR_ASSERTION]: Never reset a remote project
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:46:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:43:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r9-reminders.test.js:116:1
+✖ R9 records a failed SMTP delivery without sent_at and allows a later successful retry (0.1103ms)
+  AssertionError [ERR_ASSERTION]: Never reset a remote project
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:46:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:43:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r9-reminders.test.js:133:1
+✖ R9 concurrent workers send only one email for the same due reminder (0.0678ms)
+  AssertionError [ERR_ASSERTION]: Never reset a remote project
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:46:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:43:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\r9-reminders.test.js:141:1
+✖ R9 does not send an account-only reminder through SMTP (0.0576ms)
+  AssertionError [ERR_ASSERTION]: Never reset a remote project
+  actual expected
+  
+  '/gradstudio_nguyen_test'
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:46:10)
+      at TestHook.runInAsyncScope (node:async_hooks:228:14)
+      at TestHook.run (node:internal/test_runner/test:1118:25)
+      at TestHook.run (node:internal/test_runner/test:1442:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Test.createHook (node:internal/test_runner/test:929:33)
+      at node:internal/test_runner/harness:397:12
+      at Object.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\r9-reminders.test.js:43:1)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/gradstudio_test',
+    expected: '/gradstudio_nguyen_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\s1-sql-injection.test.js:131:1
+✖ S1 scan: no query in server/src/ is built from a template string or a + join (4.6597ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'modules\\bookings\\routes.js:22 query text is not a plain literal',
+  +   'modules\\bookings\\routes.js:27 query text is not a plain literal',
+  +   'modules\\chat\\service.js:62 query text is not a plain literal'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\s1-sql-injection.test.js:135:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'modules\\bookings\\routes.js:22 query text is not a plain literal', 'modules\\bookings\\routes.js:27 query text is not a plain literal', 'modules\\chat\\service.js:62 query text is not a plain literal' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\s2-secrets.test.js:72:1
+✖ S2 scan: server/src/ has no fallback for a secret and no secret written as a literal (9.0834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'config\\env.js:49 fallback value for a secret'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\s2-secrets.test.js:76:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'config\\env.js:49 fallback value for a secret' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\s2-secrets.test.js:151:1
+✖ S2 history: git log -p --all has no secret file, connection string with a password, JWT or private key (2850.5965ms)
+  AssertionError [ERR_ASSERTION]: connection string with a password in history
+  + actual - expected
+  
+  + [
+  +   'postgres://pa4_nguyen_test@127.0.0.1:{port}/gradstudio_nguyen_test'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\s2-secrets.test.js:165:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'postgres://pa4_nguyen_test@127.0.0.1:{port}/gradstudio_nguyen_test' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+</pasted_content id="22e9">
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 38 — Chạy test bước 1.7
+
+Gửi lúc 22:29:11 (UTC+7).
+
+~~~~text
+Thực hiện chạy test kiểm tra ở bước 1.7 cho tôi, postg đang ở wsl. Nếu có lỗi thì tổng hợp lại in ra chat và lý do vì sao lỗi
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 39 — Kết quả npm test (side chat)
+
+Gửi lúc 22:40:47 (UTC+7).
+
+~~~~text
+<!-- attach -->
+> Thay <mật khẩu> bằng mật khẩu trong server/.env, chạy trong thư mục server:
+
+<pasted_content id="8b4b">
+npm test   
+
+> gradstudio-server@1.0.0 test
+> node --env-file-if-exists=.env --test --test-concurrency=1 "test/**/*.test.js"
+
+✔ AUTH login: each of the 7 demo accounts gets a JWT and its own user; a wrong password does not (955.4089ms)
+✔ AUTH login: e-mail is trimmed and case-insensitive; the password is not trimmed (100.0719ms)
+✔ AUTH login: wrong password and unknown e-mail give the very same 401 (99.9515ms)
+✔ AUTH login: bad bodies get 400 with a message per field, never 500 (5.8337ms)
+✔ AUTH login: the role comes from the account, never from the request body (53.5024ms)
+✔ AUTH login and me: other methods get 405 with Allow (2.3397ms)
+✔ AUTH me: a valid token returns that user; a query that tries to read someone else is refused (4.4283ms)
+✔ AUTH me: no token, malformed header, other secret, alg none, expired, edited payload and a deleted user all get 401 (10.9718ms)
+✔ AUTH requireAuth sets req.user from the token only; requireRole allows the listed roles and refuses the rest with 403 (13.9882ms)
+✔ S2 server refuses to start without JWT_SECRET, and starts with it (405.9988ms)
+✔ BOOT server listens on PORT from the environment (337.8655ms)
+✔ CAT GET /api/catalogue is public and returns exactly the contract example (581.3374ms)
+✔ CAT a wrong or expired Bearer token does not block the public catalogue (14.2017ms)
+✔ CAT every reference in the answer points to a row that exists (4.7415ms)
+✔ CAT the files the catalogue points to exist in assets/ (5.9402ms)
+✔ CAT an unknown query parameter gets 400 VALIDATION_ERROR at query.<name>, a valid request still works (9.2861ms)
+✔ CAT a GET with a body gets 400 at "body" (12.9055ms)
+✔ CAT other methods get 405 with Allow: GET, and the catalogue cannot be written (14.3997ms)
+✔ CAT the seed can run twice and the answer is the same; the data is in the database (824.5787ms)
+✔ CAT the answer comes from the database, not from a file read at request time (452.0699ms)
+✔ VALIDATE body: a valid request is stored shape-checked, an invalid one gets a message per field (35.7343ms)
+✔ VALIDATE body: wrong type, too long and empty values are refused field by field (7.4109ms)
+✔ VALIDATE body: an unknown field is refused and never reaches the handler (2.6949ms)
+✔ VALIDATE body: null, array and scalar bodies fail on the key "body" (11.3724ms)
+✔ VALIDATE query and params: values are checked and converted, a bad one gets 400 (6.535ms)
+✔ ERR broken JSON gets 400 INVALID_JSON in the one error shape (2.6501ms)
+✔ ERR unknown path gets 404 NOT_FOUND, a known path still works (2.5741ms)
+✔ ERR a real path with an unsupported method gets 405 with an Allow header (1.8026ms)
+✔ ERR a JSON body above 64 KiB gets 413 PAYLOAD_TOO_LARGE (3.5096ms)
+✔ ERR a JSON endpoint refuses another Content-Type with 415 (1.4929ms)
+✔ ERR an AppError keeps its status, code and extra fields such as conflicts (0.8507ms)
+Unhandled error on GET /api/_t/boom: Error: secret-internal-detail
+    at C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\errors.test.js:46:40
+    at Layer.handleRequest (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\lib\layer.js:169:33)
+    at next (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\lib\route.js:163:13)
+    at Route.dispatch (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\lib\route.js:123:3)
+    at handle (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\index.js:449:11)
+    at Layer.handleRequest (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\lib\layer.js:169:33)
+    at C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\index.js:309:15
+    at processParams (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\index.js:619:12)
+    at next (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\index.js:305:5)
+    at router.handle (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\index.js:187:3)
+Unhandled error on GET /api/_t/async-boom: Error: secret-internal-detail
+    at C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\errors.test.js:47:52
+    at Layer.handleRequest (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\lib\layer.js:169:33)
+    at next (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\lib\route.js:163:13)
+    at Route.dispatch (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\lib\route.js:123:3)
+    at handle (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\index.js:449:11)
+    at Layer.handleRequest (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\lib\layer.js:169:33)
+    at C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\index.js:309:15
+    at processParams (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\index.js:619:12)
+    at next (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\index.js:305:5)
+    at router.handle (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\node_modules\router\index.js:187:3)
+✔ ERR an unexpected exception gets 500 INTERNAL_ERROR with no stack trace or internal detail (2.5789ms)
+✔ ERR API responses are not cacheable (Cache-Control: no-store), errors included (1.5361ms)
+✔ HELPERS startApp serves the real app over HTTP, and close() stops it (39.6101ms)
+✔ HELPERS api(token) sends the bearer token and a JSON body, and returns status, headers and body (16.1182ms)
+✔ HELPERS tokenFor signs a JWT for each demo account with JWT_SECRET, and can make bad tokens (3.4523ms)
+✔ HELPERS resetDb empties the database, so each test file starts from nothing (49.9524ms)
+✔ HELPERS db.query takes parameters, and db.tx commits on success and rolls back on error (11.295ms)
+✔ N3 chat lists seeded conversations by ownership and reads an empty thread (514.29ms)
+✔ N3 chat creates a text conversation without a package and both parties read the persisted message (491.2581ms)
+✔ N3 chat replies are ordered and the first Admin reply changes unanswered to advising (497.7366ms)
+✔ N3 chat filters reflect the stored state, support an empty list and reject unsupported query values (466.858ms)
+✔ N3 chat validates nested fields and Unicode length without inserting partial conversations or messages (472.3174ms)
+✔ N3 chat survives application restart and concurrent replies are not lost (475.8342ms)
+✔ R2 decision accepts an owned pending proposal, is idempotent and rejects an opposite decision (465.1669ms)
+✔ R2 decision rejects a superseded proposal, records a decline and validates decisions (453.6126ms)
+✔ S4 chat and decision routes enforce ownership and role on reads and writes (472.41ms)
+✔ N3 booking list and detail serialize persisted snapshots, labels and payment states without exposing final links to customers (471.0798ms)
+✔ N3 booking filters and errors match the contract and another customer has an empty list (464.4701ms)
+✔ S4 booking reads hide another customer entity and require the proper role (467.55ms)
+✔ G3 selected-package text conversation binds a real package and rejects an unknown ID without partial writes (519.3108ms)
+✔ G3 booking request persists catalogue IDs and fixed date/time for both roles and across restart (510.5022ms)
+✔ G3 invalid date/time, catalogue IDs, duplicate extras and nested unknown fields leave conversation count unchanged (513.1245ms)
+✔ G3 missing owner catalogue keeps plain-text chat usable but rejects package/form requests without saving them (469.4179ms)
+✔ R7 reschedules a pending booking without holding the new slot and both roles read the new schedule (516.8532ms)
+✔ R7 rejects a clash without partial booking updates after a valid reschedule control (457.2324ms)
+✔ R7 cancels a pending booking once and rejects further schedule/cancel changes (429.0445ms)
+✔ R7 final-link validates URLs and unknown fields, and saving alone never completes the booking (468.2324ms)
+✔ R7 final-link requires both payments and ready photos and preserves unrelated bookings (442.2278ms)
+✔ S4 booking mutations require Admin and reject missing entities without modifying data (464.3358ms)
+✔ S4 G11 Superadmin creates an Admin in the shared user store and the new account can log in (608.8683ms)
+✔ S4 G11 validates account fields and refuses role injection without creating a partial account (481.7799ms)
+✔ S4 G11 duplicate normalized emails and concurrent creates yield one account and a field conflict (735.5361ms)
+✔ G11 settings persist atomically, survive restart and supply the shared offset helper (482.5284ms)
+✔ G11 invalid settings and unknown fields leave both groups unchanged (483.2442ms)
+✔ S4 G11 only Superadmin may list/create Admins or read/update settings (457.9028ms)
+✔ R1 roster comes from persisted resources and a free check returns an empty conflict list (523.6459ms)
+✔ R1 Mai conflict explains 08:00–12:00 and every offered alternative passes the same HTTP checker (486.918ms)
+✔ R1 uses half-open intervals and compares equivalent timestamps with different offsets (457.0477ms)
+✔ R1 rejects malformed calendar dates, offsets, reversed intervals, resources and unknown fields (534.6324ms)
+✔ R1 pending and cancelled bookings do not hold resources, while booked blocks the persisted schedule (464.7833ms)
+✔ R1 reads staff and room busy intervals from the database rather than hardcoding the story (459.6174ms)
+✔ R1 opening hours from settings reject out-of-hours intervals but accept an interval ending at closing (478.9857ms)
+✔ R1 read-only checks do not create bookings, change booking states or add held busy intervals (457.0856ms)
+✔ S4 schedule routes require Admin on both list and check, with a successful Admin request as control (471.8101ms)
+✔ R3 prerequisite: real Vinh catalogue schema/seed supplies the fixed Premium quote (502.7256ms)
+✔ R2 creates one pending booking only after current agreement and preserves decline/stale/idempotency rules (557.7483ms)
+✔ R2 Admin proposal rechecks R1 and a clash leaves active proposal and message history unchanged (512.8452ms)
+✔ R2 concurrent booking creates serialize to one 201 and one 409 without holding a pending slot (476.2954ms)
+✔ R3 pricing and quota come from catalogue DB and booking snapshots survive later price changes and restart (500.7152ms)
+✔ R3 create rejects injected price/customer/package fields and then accepts the unchanged valid agreement (517.4278ms)
+✔ R2 proposal binds a valid catalogue package to an unassigned conversation and rejects unknown package atomically (510.5947ms)
+✔ S4 proposal and create require Admin, while another customer cannot decide the proposal (510.0354ms)
+✔ R7 booked reschedule synchronizes owner jobs/reminders with latest offset and leaves other bookings intact (578.0374ms)
+✔ R7 booked clash and real reminder write failure roll back booking/jobs/reminders together (472.3566ms)
+✔ R7 booked cancel releases resources and cancels only its work, preserves sent history and rejects repeat (471.1658ms)
+✔ R7 makeup removal/restoration and actual resource user mapping synchronize without duplicating jobs (510.3343ms)
+✔ R7 two booked reschedules competing for the same slot commit only one aggregate (499.5459ms)
+✔ R7 missing work schema returns 503 and wrong role cannot mutate the aggregate (512.9008ms)
+✔ R9 test harness receives a real Nodemailer SMTP message over loopback (503.9668ms)
+✔ R9 sends a due reminder to the booking owner with booking code, local time and location (603.3254ms)
+✔ R9 repeated runs do not resend and a settings change does not retime an existing reminder (740.9882ms)
+✔ R9 skips future reminders and cancelled bookings rather than sending or marking them sent (724.0886ms)
+✔ R9 records a failed SMTP delivery without sent_at and allows a later successful retry (952.2091ms)
+✔ R9 concurrent workers send only one email for the same due reminder (637.7264ms)
+✔ R9 does not send an account-only reminder through SMTP (737.1688ms)
+✔ S1 sign-in: injection text in e-mail or password never signs in and never gives a 5xx; the right password still works (990.3702ms)
+✔ S1 catalogue: injection text in any query parameter is refused with 400, not 500, and the list is not widened (44.7752ms)
+✔ S1 token: injection text in the Authorization header is just a bad token (401), never a 5xx (6.4339ms)
+✖ S1 scan: no query in server/src/ is built from a template string or a + join (4.3524ms)
+✔ S1 scan: sort and filter names come from a fixed list, never straight from the request (2.1388ms)
+✔ S1 scan: the scanner itself catches bad code and accepts good code (2.3091ms)
+✔ S2 an empty or blank JWT_SECRET stops the server just like a missing one; a real one lets it load (137.2323ms)
+✖ S2 scan: server/src/ has no fallback for a secret and no secret written as a literal (8.8273ms)
+✔ S2 scan: the scanner itself catches bad code and accepts good code (0.2183ms)
+✔ S2 .env.example lists every variable the server reads, and holds placeholders only (3.1635ms)
+✔ S2 .gitignore blocks .env, marking.env and uploads/, and none of them is tracked (245.4779ms)
+✖ S2 history: git log -p --all has no secret file, connection string with a password, JWT or private key (2155.0299ms)
+✔ S3 an allowed origin gets exactly its own origin back, with Vary: Origin, and never "*" (557.0103ms)
+✔ S3 Origin: http://attacker.example and look-alikes get no Access-Control header; the request itself is unchanged (37.6265ms)
+✔ S3 preflight from an allowed origin: 204 with the allowed methods and headers (1.7976ms)
+✔ S3 preflight from another origin gets no Access-Control header (4.0823ms)
+✔ S3 with CORS_ORIGIN empty or missing, no origin gets a CORS header (a listed origin works only when configured) (1123.0177ms)
+✔ S3 scan: server/src/ has no bare cors(), no "*" origin and no echoed Origin (3.8602ms)
+✔ S3 scan: the scanner itself catches open CORS and accepts a closed one (0.1566ms)
+✔ SEED resetDb() loads the 7 demo accounts with the ids, roles and e-mails of docs/api/01-auth.md (472.6898ms)
+✔ SEED passwords are stored as bcrypt hashes, never as plain text (1058.3676ms)
+✔ SEED seedAll() can run twice: no duplicates, and demo rows go back to their seed values (1204.0147ms)
+✔ SEED the schema refuses a duplicate e-mail and an unknown role (440.8852ms)
+✔ SEED npm run seed (node src/seed.js) works on an empty database and again on a seeded one; it reads APP_NOW (1075.2693ms)
+ℹ tests 120
+ℹ suites 0
+ℹ pass 117
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47124.2175
+
+✖ failing tests:
+
+test at test\s1-sql-injection.test.js:131:1
+✖ S1 scan: no query in server/src/ is built from a template string or a + join (4.3524ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'modules\\bookings\\routes.js:22 query text is not a plain literal',
+  +   'modules\\bookings\\routes.js:27 query text is not a plain literal',
+  +   'modules\\chat\\service.js:62 query text is not a plain literal'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\s1-sql-injection.test.js:135:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'modules\\bookings\\routes.js:22 query text is not a plain literal', 'modules\\bookings\\routes.js:27 query text is not a plain literal', 'modules\\chat\\service.js:62 query text is not a plain literal' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\s2-secrets.test.js:72:1
+✖ S2 scan: server/src/ has no fallback for a secret and no secret written as a literal (8.8273ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'config\\env.js:49 fallback value for a secret'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\s2-secrets.test.js:76:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'config\\env.js:49 fallback value for a secret' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\s2-secrets.test.js:151:1
+✖ S2 history: git log -p --all has no secret file, connection string with a password, JWT or private key (2155.0299ms)
+  AssertionError [ERR_ASSERTION]: connection string with a password in history
+  + actual - expected
+  
+  + [
+  +   'postgres://pa4_nguyen_test@127.0.0.1:{port}/gradstudio_nguyen_test'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\Users\Lenovo\Documents\26_27\HK1\Web\PA04\gradstudio\server\test\s2-secrets.test.js:165:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'postgres://pa4_nguyen_test@127.0.0.1:{port}/gradstudio_nguyen_test' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+</pasted_content id="8b4b">
+
+đây là kết quả khi chạy
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 40 — Sửa ngay hay sau khi merge (side chat)
+
+Gửi lúc 22:41:52 (UTC+7).
+
+~~~~text
+nếu sửa thì tôi sẽ sửa khi merge xong hay sửa ngay trên nhánh của PR 41 hiện tại
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 41 — Cấu hình database là đủ chưa (side chat)
+
+Gửi lúc 22:44:57 (UTC+7).
+
+Một chỗ được thay để test S2 không coi là lộ mật khẩu: phần user và chỗ trống mật khẩu trong chuỗi kết nối được đổi thành `USER:PASSWORD`.
+
+~~~~text
+<!-- attach -->
+> Các file test của Nguyên (n3, n4, n5, r2-r3, r7, r9) chỉ chạy khi database tên đúng là gradstudio_nguyen_test, để tránh xóa nhầm database thật. r7 còn đòi địa chỉ 127.0.0.1 thay vì localhost. Đây là vấn đề cấu hình, và hướng dẫn chạy test trước đó của tôi đã thiếu điểm này.
+
+phần này có cần sửa lại không, hiện tại việc chạy $env:DATABASE_URL = "postgres://USER:PASSWORD@127.0.0.1:5433/gradstudio_nguyen_test"
+trên data này là biểu hiện của việc vấn đề cấu hình đúng chứ
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 42 — Vì sao phải dùng gradstudio_nguyen_test (side chat)
+
+Gửi lúc 22:45:49 (UTC+7).
+
+~~~~text
+nhưng tại sao tôi phải chạy trên dtb gradstudio_nguyen_test trong khi là trên máy cá nhân của tôi
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 43 — Trả lời tiếp về cấu hình (side chat)
+
+Gửi lúc 22:47:07 (UTC+7).
+
+~~~~text
+<!-- reply 1 -->
+> Lý do có chốt chặn này: trước mỗi lượt test, database bị xóa sạch bằng DROP SCHEMA public CASCADE. Test không biết bạn đang chạy trên máy cá nhân hay DATABASE_URL đang trỏ tới Supabase chứa dữ liệu thật (có thông báo lỗi ghi "never reset Supabase"). Vì thế Nguyên chỉ cho chạy trên database dùng riêng để test. Chữ nguyen trong tên là do Nguyên đặt theo môi trường của mình.
+> 
+> Database gradstudio_test của bạn về mặt kỹ thuật vẫn dùng được, chỉ là tên không khớp. Nên sửa điều kiện để mọi database local có tên kết thúc bằng _test đều chạy được:
+> 
+> assert.ok(['localhost', '127.0.0.1'].includes(url.hostname) && url.pathname.endsWith('_test'), 'Use a local test database');
+> 
+> Thay dòng so tên (và dòng so hostname ở r7) trong 6 file n3, n4, n5, r2-r3, r7, r9 (riêng n3 có hai file). Tôi chưa chạy thử cách sửa này. Bạn nên làm ở một commit riêng sau khi #41 đạt test, và báo Nguyên.
+
+việc có sự khai khác này giữa các máy có làm khó triển khai hơn không, và nếu muốn thống nhất thì như thế nào
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 44 — Xin prompt cho agent (side chat)
+
+Gửi lúc 22:49:49 (UTC+7).
+
+~~~~text
+tạo cho tôi 1 câu prompt để tôi nhờ agent xử lý việc này
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 45 — Sửa 3 lỗi
+
+Gửi lúc 22:50:52 (UTC+7).
+
+~~~~text
+Sửa 3 lỗi
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 46 — Prompt thống nhất database test (bị ngắt, gửi lại)
+
+Gửi lúc 22:58:34 (UTC+7).
+
+~~~~text
+Bây giờ tôi muốn thống nhất cấu hình database test để mọi máy đều chạy 'npm test' được như nhau và giống như ban đầu đã làm, tạo cho tôi 1 prompt yêu cầu agent làm
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 47 — Prompt thống nhất database test
+
+Gửi lúc 22:59:05 (UTC+7).
+
+~~~~text
+Bây giờ tôi muốn thống nhất cấu hình database test để mọi máy đều chạy 'npm test' được như nhau và giống như ban đầu đã làm, tạo cho tôi 1 prompt yêu cầu agent làm. Tôi nên làm điều này trước khi merge #41 vào nhánh main hay sau đó, nếu sau đó thì làm trên nhánh nào
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 48 — Thống nhất database test
+
+Gửi lúc 23:01:17 (UTC+7).
+
+~~~~text
+<pasted_content id="0191">
+Bối cảnh: repo GradStudio, nhánh feature/34-pa4-nguyen (PR #41). `npm test` trong
+server/ từng chạy được với DATABASE_URL trong server/.env trỏ tới database
+gradstudio_test. Các test mới của PA4-N lại bắt buộc database tên
+gradstudio_nguyen_test (một số file còn bắt host 127.0.0.1), nên chạy theo cấu
+hình chung bị lỗi 52 test.
+
+Mục tiêu: mọi máy chạy `npm test` theo cùng một cách: copy server/.env.example
+thành server/.env, điền user, mật khẩu, cổng PostgreSQL của máy mình, dùng
+database gradstudio_test, rồi `npm test`. Không cần đặt biến môi trường thủ công.
+
+Yêu cầu:
+1. Đọc AGENTS.md, server/test/helpers.js, các file server/test/*.test.js và
+   server/.env.example trước khi sửa.
+2. Đặt một chốt an toàn dùng chung trong server/test/helpers.js: chỉ cho xóa
+   database khi host là localhost, 127.0.0.1 hoặc [::1] VÀ tên database kết thúc
+   bằng _test. Sai thì dừng với thông báo nói rõ cách sửa. Mọi chỗ xóa schema
+   trong server/test/ phải đi qua chốt này.
+3. Bỏ các assert riêng về tên gradstudio_nguyen_test và host 127.0.0.1 trong
+   server/test/, thay bằng chốt chung. Không đổi nội dung nghiệp vụ của test.
+4. Cập nhật server/.env.example (tên database gradstudio_test, giữ placeholder
+   USER:PASSWORD) và tài liệu hướng dẫn chạy test: cách tạo database, ví dụ
+   cổng 5432 và 5433 (PostgreSQL trong WSL), cảnh báo `npm test` xóa toàn bộ
+   dữ liệu trong database đó.
+5. checks/pa4/nguyen/ là công cụ và bằng chứng cá nhân: không sửa báo cáo cũ.
+   Kiểm tra run-isolated-baseline.py vẫn chạy được với chốt mới, nếu không thì
+   báo lại.
+6. Không ghi mật khẩu hay connection string thật vào file được git theo dõi
+   (test S2 quét cả lịch sử git). Không sửa server/.env nếu chưa hỏi tôi.
+7. Ghi brief.md và AI-LOG.md theo quy định trong AGENTS.md.
+8. Không commit, push, merge hay đổi nhánh.
+
+Nghiệm thu, kèm output thật:
+- `npm test` chỉ dùng server/.env với gradstudio_test: 120/120 đạt.
+- DATABASE_URL trỏ tới database không có đuôi _test, hoặc host không phải local:
+  test dừng trước khi xóa bất kỳ dữ liệu nào. Thử bằng database giả, không dùng
+  database có dữ liệu thật.
+- Liệt kê file đã sửa và những gì chưa kiểm tra.
+</pasted_content id="0191">
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 49 — Kiểm createdb và giao diện (side chat)
+
+Gửi lúc 23:09:15 (UTC+7).
+
+~~~~text
+<!-- attach -->
+> - Hai lệnh createdb trong BACKEND.md.
+> - Giao diện.
+
+Kiểm tra cho tôi
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 50 — Ghi brief.md và AI-LOG.md
+
+Gửi lúc 23:13:20 (UTC+7).
+
+~~~~text
+thực hiện việc AGENTS.md yêu cầu ghi prompt vào brief.md và việc trợ lý đã làm vào AI-LOG.md
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 51 — Tiếp tục #40, được quyền sửa và merge
+
+Gửi lúc 23:36:21 (UTC+7).
+
+~~~~text
+Tiếp tục ở bước 3 #40, làm cùng Tân, tôi được trao quyền sẽ được thay đổi tùy ý, được merge
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 52 — Hướng dẫn giải quyết xung đột #40
+
+Gửi lúc 23:39:59 (UTC+7).
+
+~~~~text
+Tiếp tục ở bước 3 #40, làm cùng Tân, tôi được trao quyền sẽ được thay đổi tùy ý, được merge, hướng dẫn tôi giải quyết conflict
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 53 — Hướng dẫn giải quyết xung đột #40 (gửi lại)
+
+Gửi lúc 23:41:00 (UTC+7).
+
+~~~~text
+Tiếp tục ở bước 3 #40, làm cùng Tân, tôi được trao quyền sẽ được thay đổi tùy ý, được merge, hướng dẫn tôi giải quyết conflict
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 54 — main có mất code không (side chat)
+
+Gửi lúc 23:49:44 (UTC+7).
+
+~~~~text
+<!-- attach -->
+> Chạy trong thư mục gradstudio. Bốn file bị xóa hoặc khôi phục ở đây giống hệt bản trên main, nên không mất gì:
+
+ủa là file main bị mất code hả
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 55 — Code của Tân sau khi hủy merge
+
+Gửi lúc 23:51:12 (UTC+7).
+
+~~~~text
+tức là sau khi hủy lần merge dở thì code của Tân code trước đó (trước khi code của nguyên được merge vào main) sẽ trở về đúng chứ
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 56 — bookings đã có trong main chưa (side chat)
+
+Gửi lúc 23:54:43 (UTC+7).
+
+~~~~text
+<!-- attach -->
+> Module bookings: lấy bản của Nguyên
+
+phần này đã có trong main đúng chứ
+~~~~
+
+### 2026-12-22 · PA#4 · Prompt 57 — Thực hiện bước 4
+
+Gửi lúc 23:57:49 (UTC+7).
+
+~~~~text
+Thực hiện bước 4 cho tôi
+~~~~
+
+### 2026-12-23 · PA#4 · Prompt 58 — Chạy test, chưa commit
+
+Gửi lúc 00:00:59 (UTC+7).
+
+~~~~text
+chạy test, chưa commit
+~~~~
+
+### 2026-12-23 · PA#4 · Prompt 59 — Ghi brief.md và AI-LOG.md cho lượt #40
+
+Gửi lúc 00:04:58 (UTC+7).
+
+~~~~text
+ghi lượt này vào brief.md và AI-LOG.md theo AGENTS.md
 ~~~~

@@ -1805,3 +1805,317 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed** — Lưu lại 5 trang khách từ bản hiện tại. `validator.w3.org` 503 và `validator.nu` 502 nên chạy `vnu.jar` tải từ bản phát hành của W3C trên GitHub (MD5 khớp). Lần đầu 2 error ở vé: `view-transition-name` trong `style` inline mà Nu checker chưa biết. Vé giờ chỉ mang biến `--vt` và `data-vt`, CSS `[data-vt] { view-transition-name: var(--vt); }` trong `skeleton.css`. Điền bảng trong `checks/pa4/tan/pa4-t-checks-2026-12-21.md`.
 - **Rejected** — Cài Java bằng winget: không có gói cài cho người dùng, gói cài cho cả máy cần UAC; dùng bản zip trong thư mục tạm, không đổi cấu hình máy.
 - **Checks** — 7 file: 0 errors, 0 warnings. Chuyển cảnh vé → chi tiết vẫn chạy (`ticket-GS-1030`, `startViewTransition` được gọi 1 lần). Build đạt, `npm test` client 10/10.
+
+<a id="pa4-nguyen-remote-analysis"></a>
+
+### 2026-12-19 · PA4-N · Nguyên · Đọc remote và phân tích phân công (#34)
+
+- **Tool:** Codex, PowerShell, Git chỉ đọc và GitHub REST/raw API; thử đọc bằng web tool nhưng không truy cập được, chuyển sang API. Máy không có GitHub CLI (`gh`).
+- **Asked:** Đọc repo remote và phân tích task giao cho Khôi Nguyên. [Prompt nguyên văn](brief.md#pa4-nguyen-remote-analysis).
+- **Kept:** Source và Git ở lượt phân tích được giữ nguyên; phân biệt task PA3 đã đóng với task PA4 hiện hành.
+- **Changed:** Cung cấp phân tích trong hội thoại về #34, R1/R2/R3/R7/R9/S4, Superadmin, các mốc và phụ thuộc với Vinh/Tân. Entry này ghi bổ sung sau khi người dùng yêu cầu lưu log.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Đọc issue #26, #33–#38, comment #33/#34, PR #39/#40, danh sách nhánh, tree và router server trên remote; đọc đề xuất tạm `docs/plans/pa4-t-decisions.md` ở nhánh Tân. Remote main tại `07482cc299e8d2325b3c8d2abec998a0aab34ce4` mới có backend auth/users; #33 đã đóng, #34 còn mở. Chữ ký helper/schema/seed do Tân đề xuất chưa được Nguyên xác nhận. Một link trong trả lời phân tích dùng anchor `issuecomment-0` không xác định; nguồn đúng để tra cứu là [issue #33](https://github.com/TLXT/gradstudio/issues/33) và `docs/handoffs/vinh.md`. Không chạy backend, DB, test hay UI: **NOT RUN**.
+
+<a id="pa4-nguyen-branch-checklist"></a>
+
+### 2026-12-19 · PA4-N · Nguyên · Tạo nhánh và checklist (#34)
+
+- **Tool:** Codex, PowerShell, Git và apply_patch.
+- **Asked:** Tạo branch mới, lưu nguyên văn prompt vào brief, tham khảo log cũ và tạo checklist Markdown theo dõi nhiệm vụ. [Prompt nguyên văn](brief.md#pa4-nguyen-branch-checklist).
+- **Kept:** Toàn bộ prompt/log lịch sử và source của nhóm. Chỉ đánh dấu hoàn tất các thao tác thực sự đã làm; checklist không chứng nhận chức năng PA4.
+- **Changed:** Fetch `origin main`, tạo và chuyển sang `feature/34-pa4-nguyen` từ `07482cc299e8d2325b3c8d2abec998a0aab34ce4`. Thêm hai prompt thực tế của phiên theo thứ tự vào `brief.md`, hai entry cá nhân dưới PA#4 vào AI log và [checklist PA4-N](docs/plans/pa4-nguyen-checklist.md). Không commit, push hay merge trong lượt này.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Trước thao tác: nhánh `feature/Nguyen_Issue`, working tree sạch. Sau fetch/switch: nhánh mới ở main remote, working tree sạch trước khi viết tài liệu. Đã đọc AGENTS, README, DESIGN và các mẫu brief/AI log trên nhánh mới. `git diff --check` không báo lỗi, diff `server/test` rỗng. Python xác nhận hai prompt nguyên văn, mỗi prompt một lần, anchor duy nhất và link nội bộ mới hợp lệ; checklist có 6 mục xong, 63 mục chờ. Bộ kiểm đầu lỗi encoding khi PowerShell pipe tiếng Việt sang Python; đặt UTF-8 rồi chạy lại đạt, không sửa prompt. Backend, DB, test HTTP và trình duyệt **NOT RUN** vì lượt này chỉ chuẩn bị nhánh và tài liệu.
+
+<a id="pa4-nguyen-detailed-plan"></a>
+
+### 2026-12-19 · PA4-N · Nguyên · Lập kế hoạch thực hiện chi tiết (#34)
+
+- **Tool:** Codex, PowerShell, Git chỉ đọc, apply_patch và Python kiểm tài liệu.
+- **Asked:** Lập plan chi tiết để hoàn thành công việc dựa vào checklist và AGENTS. [Prompt nguyên văn](brief.md#pa4-nguyen-detailed-plan).
+- **Kept:** Checklist làm nguồn tick tiến độ; giữ toàn bộ thay đổi tài liệu chưa commit của lượt trước, log cũ và source của nhóm. Không coi lập plan là đã triển khai rule.
+- **Changed:** Thêm [kế hoạch N0–N7](docs/plans/pa4-nguyen-plan.md), gồm phạm vi, xử lý khác biệt AGENTS PA3/phân công PA4, phụ thuộc, file dự kiến, thứ tự contract/test/code, điều kiện qua bước, test matrix, hai mốc bàn giao, dự toán 37 giờ và lịch đề xuất. Thêm link/nhật ký vào checklist, lưu nguyên văn prompt trong brief.
+- **Rejected:** Không có yêu cầu nào bị từ chối. Các chữ ký/schema đề xuất của Tân vẫn được ghi chưa xác nhận, không biến thành quyết định nhóm.
+- **Checks:** Trước sửa ở `07482cc`, nhánh `feature/34-pa4-nguyen` có brief/AI log đã sửa và checklist chưa tracked. Đã đọc AGENTS, checklist, contract liên quan và code seed/config/db/test helpers/users/router; nhận diện catalogue DB chưa có, config chưa export SMTP và thứ tự seed có thể ảnh hưởng FK. Chưa thấy rubric PA4 trong danh sách docs đã kiểm tra. Python xác nhận prompt nguyên văn đúng một lần, link nội bộ/anchor hợp lệ, đủ N0–N7, ước lượng tổng 37 giờ và tiến độ checklist giữ 6 xong/63 chờ. `git diff --check` không báo lỗi; `git diff -- server/test` rỗng. Backend/DB/SMTP/test HTTP/build/UI **NOT RUN**; chỉ kiểm tài liệu ở lượt này.
+
+<a id="pa4-nguyen-start-n0-n1"></a>
+
+### 2026-12-19 · PA4-N · Nguyên · Thực hiện N0 và chuẩn bị N1 (#34)
+
+- **Tool:** Codex, PowerShell, Git chỉ đọc, GitHub REST/raw API, Node/npm, apply_patch và Python kiểm tài liệu.
+- **Asked:** Hoàn thành công việc theo plan/checklist. [Prompt và phản hồi DB](brief.md#pa4-nguyen-start-n0-n1).
+- **Kept:** HEAD 07482cc và các thay đổi tài liệu sẵn có, source/test nền, mock/React PA3; không tự commit/push/merge. Tôn trọng contract trước code, test đỏ trước implementation và quyền sở hữu của Vinh/Tân.
+- **Changed:** Cài đúng dependency có sẵn qua npm ci --ignore-scripts (không đổi package/lock); chạy 15 test boot/errors không DB. Soạn [thiết kế N1](docs/plans/pa4-nguyen-n1-design.md), bổ sung draft PA4/Changes cho 03-chat, 04-schedule, 05-bookings, 10-admins, 11-settings. Ghi [kết quả N0](checks/pa4/nguyen/n0-baseline-2026-12-19.md), cập nhật checklist/plan và brief. Tách fixture create khỏi GS-1024 đã seed theo đề xuất PA4 để không âm thầm thay premise examples PA3.
+- **Rejected:** Không có yêu cầu nào bị từ chối. Không đoán mật khẩu/DB, không chạy DROP SCHEMA ở DB chưa được xác định là test; đây là giới hạn do thiếu cấu hình, không phải test đạt. Không ghi helper proposal là đã được đồng đội duyệt.
+- **Checks:** Node v22.20.0; npm ci exit 0, 94 packages cài, audit 95, npm báo 0 vulnerabilities tại lần chạy. `node --test --test-concurrency=1 test/boot.test.js test/errors.test.js` trong server với JWT_SECRET test tạm đạt 15/15, exit 0. PostgreSQL Windows service chạy và port 5432 mở; Docker daemon không chạy, WSL không có psql/pg_isready. server/.env chưa có; người dùng trả lời chưa cấu hình được DB test. Đọc lại issue #34/đề xuất Tân và tree main remote, chưa có PDF PA4 hoặc module catalogue DB trên baseline. Toàn suite 34 test, seed/resetDb, rule tests PA4, backend resource Nguyên, SMTP, build/UI **NOT RUN**. Gate commit tài liệu/contract chưa được vượt; chưa viết implementation hay test nghiệp vụ để giả tiến độ.
+- **Kiểm tra tiếp trong cùng lượt:** Tìm thấy binaries PostgreSQL 18 trên Windows, thêm runner `checks/pa4/nguyen/run-isolated-baseline.py` để tự tạo instance mới ở tmp/ bị ignore, bind loopback cổng tạm, seed/resetDb chỉ trong cluster đó. Chạy đủ 5 file nền: 34 pass, 0 fail, 0 skipped, exit 0, duration 16393.3532 ms. pg_ctl stop exit 0, instance tạm đã dừng. [TAP](checks/pa4/nguyen/n0-foundation-isolated.tap) và [metadata](checks/pa4/nguyen/n0-foundation-isolated.json). Vì vậy dòng NOT RUN toàn suite ở bước đầu đã được giải quyết cho baseline; test rule/resource Nguyên/SMTP/UI vẫn NOT RUN. Không cần mật khẩu/DB người dùng để chạy lại cách kiểm này; không sửa server/src, server/test hoặc package/lockfile.
+- **Kiểm tài liệu cuối lượt:** Python xác nhận prompt và phản hồi nguyên văn đúng một lần, anchor duy nhất, phần cũ 5 contract/handoff được giữ nguyên và link nội bộ N0/N1 hợp lệ; parse runner thành công. Xác nhận port PostgreSQL tạm đã đóng, không có server/.env, diff server/src/test/package/lock rỗng. Checklist 8 mục xong/61 chờ. `git diff --check` không có lỗi whitespace, chỉ cảnh báo Git LF→CRLF cho hai file. Chưa commit contract nên dừng trước N2 theo mục 3 của plan và mục 8 AGENTS, chờ người dùng thực hiện commit hoặc yêu cầu Git cụ thể.
+
+<a id="pa4-nguyen-n2-tests"></a>
+
+### 2026-12-19 · PA4-N · Nguyên · N2, test consumer R1/S4 trước implementation
+
+- **Tool:** Codex, Git chỉ đọc, PowerShell, apply_patch, Node test runner, PostgreSQL 18 cluster tạm và Python.
+- **Asked:** Xác nhận đã commit để tiếp tục plan. [Prompt nguyên văn](brief.md#pa4-nguyen-n2-tests).
+- **Kept:** Xác minh HEAD `5e73837`, working tree sạch trước thao tác. Giữ nguyên server/src, package/lock, test nền và contract đã commit; không tự commit/push/merge. Giữ bằng chứng N0 cũ.
+- **Changed:** Thêm `server/test/r1-schedule.test.js` gồm 8 test R1 và 1 S4 schedule, HTTP thật, không router/DB giả. Runner nhận file test/evidence prefix, kiểm path và từ chối ghi đè evidence; mặc định giữ 5 file nền. Lưu [báo cáo N2](checks/pa4/nguyen/n2-r1-preimplementation-2026-12-19.md), TAP/metadata và cập nhật plan/checklist/handoff/brief.
+- **Rejected:** Không có yêu cầu bị từ chối. Không đổi expected thành 404, không skip hoặc ghi PASS để che endpoint chưa triển khai; không tính 404 là RED nghiệp vụ hợp lệ.
+- **Checks:** `node --check server/test/r1-schedule.test.js` đạt. Runner chạy test R1 riêng trong cluster mới: 9 test, 0 pass, 9 fail ở HTTP prerequisite expected 200/actual 404; duration 8818.5034 ms, exit 1. Core/app/DB seed users/auth chạy; schedule route chưa có. PostgreSQL tạm dừng thành công (stop exit 0). Chưa có RED nghiệp vụ hoặc code N2 để nghiệm thu; R4 concurrency/helper booking/N3–N7 NOT RUN. Cần commit test consumer riêng trước bước implementation theo plan; không dựng lại lịch sử hoặc cố ý làm sai handler để tạo RED.
+- **Kiểm cuối lượt:** Python kiểm prompt nguyên văn trong entry mới, anchor/link hợp lệ, TAP đủ 9 lỗi prerequisite 404 và metadata exit/stop; port instance tạm đã đóng. Baseline TAP/JSON N0 giữ nguyên so với HEAD, runner parse thành công, diff server/src/package/lock rỗng. `git diff --check` không có lỗi whitespace (có cảnh báo LF→CRLF). Đã chạy `git diff -- server/test`; file test mới còn untracked nên được kiểm cú pháp/nội dung riêng và hiển thị trong git status, không dùng diff rỗng để nói chưa thêm test.
+
+<a id="pa4-nguyen-n2-implementation"></a>
+
+### 2026-12-19 · PA4-N · Nguyên · N2 implementation và trạng thái Supabase
+
+- **Tool:** Codex, PowerShell, Git chỉ đọc, apply_patch, Node, Python/PostgreSQL tạm và web đọc tài liệu chính thức Supabase.
+- **Asked:** Người dùng xác nhận commit test và mới lập workspace Supabase; trả lời tiếp là mới có workspace/organization. Tiếp tục nhiệm vụ theo plan. [Hai thông điệp nguyên văn](brief.md#pa4-nguyen-n2-implementation).
+- **Kept:** Xác minh HEAD ec2b267 và working tree sạch trước sửa. Giữ nguyên toàn bộ server/test đã commit, package/lock, auth/config/db, seed runner chung và frontend/mock PA3. Không tự commit/push/merge hoặc ghi lên Supabase.
+- **Changed:** Thêm schedule schema/seed/service/routes; chat schema/seed phục vụ FK foundation; bookings schema/seed/service với checkClash/applyBookingTransition/getReminderOffsetHours và lockBookingResources; settings schema/seed/getter. Chỉ thêm schedule vào routes chung. Bật RLS cho 7 bảng mới; chưa sửa users của Vinh. Thêm verification helper sau code, runner chọn check-file, [báo cáo N2](checks/pa4/nguyen/n2-implementation-2026-12-19.md), hướng dẫn Supabase, cập nhật checklist/plan/handoff/brief.
+- **Rejected:** Không có yêu cầu bị từ chối. Không dùng DB remote cho resetDb, không đưa Supabase API key vào client hoặc tạo catalogue/adapter Tân giả để nhận hoàn thành. Không coi 404 trước implementation là RED nghiệp vụ; không sửa lịch sử hoặc test để làm đẹp kết quả.
+- **Checks:** Lần implementation đầu 9/9 R1/S4 pass, exit 0 (10918.6277 ms). Sau RLS/verification: 34 nền + 9 R1/S4 không sửa + 5 verification bổ sung đạt 48/48, 0 fail, 0 skipped, exit 0 (36746.3333 ms). Kiểm helper read-only, offset, clash/step gate/delivery gate, hai booking tranh lịch chỉ một booked, rollback, seed lặp và RLS cho role non-owner. PostgreSQL mới tạo trong tmp/ cho mỗi lượt, stop exit 0; không dùng DB người dùng. Verification viết sau code được gắn nhãn, không thay RED evidence. H1 chưa peer-review; payment/jobs/reminders Tân, R3 catalogue, chat/bookings/G11 HTTP, SMTP, UI/build và Supabase thật NOT RUN.
+- **Kiểm cuối lượt:** Cú pháp toàn bộ JS mới và parse Python đạt; file server/test giữ nguyên so với ec2b267, không đổi package/lock hoặc tạo .env. Python đối chiếu TAP/metadata, port hai instance tạm đều đóng, prompt/phản hồi đúng một lần và link nội bộ mới hợp lệ. Checklist 16 mục xong/53 chờ. `git diff --check` không lỗi whitespace (cảnh báo LF→CRLF), `git diff -- server/test` rỗng. Phần dùng chung chỉ thêm một schedule router; hồi quy auth/core/seed đã nằm trong 48 test. Chưa commit code xanh, chờ mốc Git người dùng theo plan trước lượt AI tiếp theo.
+
+<a id="pa4-nguyen-supabase-project"></a>
+
+### 2026-12-20 · PA4-N · Nguyên · Chuẩn bị kết nối project Supabase
+
+- **Tool:** Codex, PowerShell, Git chỉ đọc, Python secrets, Node, apply_patch và tài liệu chính thức Supabase.
+- **Asked:** Người dùng xác nhận đã tạo project. [Nguyên văn](brief.md#pa4-nguyen-supabase-project).
+- **Kept:** HEAD ec2b267 và toàn bộ thay đổi N2 chưa commit. Không suy rằng người dùng đã commit N2 từ thông báo tạo project; không viết tiếp feature sau mốc commit code xanh còn thiếu.
+- **Changed:** Tạo server/.env local từ example khi chưa có, sinh JWT_SECRET riêng bằng secrets, để DATABASE_URL trống; xác minh file được Git ignore và không hiển thị secret. Thêm checker chỉ đọc `checks/pa4/nguyen/check-db-connection.cjs` và hướng dẫn điền kết nối project; ghi prompt/AI log.
+- **Rejected:** Không có yêu cầu bị từ chối. Không dùng anon/service_role key thay PostgreSQL URL, không đoán host/password, không seed/reset hoặc ghi dữ liệu lên Supabase.
+- **Checks:** Chưa có DATABASE_URL nên kết nối Supabase **NOT RUN**. Cú pháp và nhánh cấu hình thiếu được kiểm riêng, không coi là kết nối thành công. Test backend N2 không chạy lại vì chưa thay source/backend hay test; 48/48 là bằng chứng lượt trước, không phải kết quả kiểm cloud.
+
+<a id="pa4-nguyen-n3-implementation"></a>
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Tiếp tục N3
+
+- **Tool:** Tôi sử dụng Codex, PowerShell, Git chỉ đọc, Node và PostgreSQL tạm để triển khai phần N3 độc lập.
+- **Asked:** Tôi yêu cầu Codex tiếp tục phần việc kế tiếp theo plan sau khi bộ test N3 đã được commit. [Prompt nguyên văn](brief.md#pa4-nguyen-n3-implementation).
+- **Kept:** Tôi giữ bộ test tại commit 9e21954, contract hiện có, dữ liệu Supabase và phạm vi của Vinh/Tân. Codex không tự commit/push và không sửa test để làm code qua.
+- **Changed:** Codex thêm chat service/router cho danh sách, tạo hội thoại văn bản chưa chọn gói, chi tiết, gửi tin và quyết định proposal; thêm GET list/detail booking có phân quyền và serialization. Messages có ordinal identity để giữ thứ tự khi APP_NOW cố định và có request đồng thời. Router chung được bổ sung đúng hai module. Tôi chưa nhận phần tạo proposal, form G3 phụ thuộc danh mục hoặc POST booking/tính giá R3 hoàn thành; request cần catalogue hiện báo 503 CATALOGUE_UNAVAILABLE thay vì dùng giá/ID giả.
+- **Rejected:** Chưa có phương án triển khai nào được thực hiện rồi loại bỏ trong lượt này. Phần lấy giá từ catalogue DB vẫn cần giao diện dữ liệu của Vinh; tôi không ghi phần đó là đã hoàn thành.
+- **Checks:** Tôi có kết quả thực tế từ Codex: riêng 12 test N3 đạt 12/12 (13865.6441 ms); hồi quy 34 nền + 9 R1/S4 + 12 N3 + 5 verification helper đạt 60/60, 0 fail/skip (33842.2084 ms). Hai lượt dùng runner --no-evidence, chỉ trả console, không sinh TAP/JSON mới; cluster tạm đã dừng, không dùng DB cloud. Diff server/test rỗng. Đã kiểm restart app, tin nhắn đồng thời, Unicode 3000 ký tự, quyền sở hữu, decision idempotent/stale và không lộ final link cho khách. Build/UI, migration Supabase và toàn luồng tạo booking R2/R3 **NOT RUN**; không dùng 60 test để nhận toàn issue đã xong. HEAD vẫn 9e21954, code N3 chưa commit.
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Chuẩn bị test N5 độc lập
+
+- **Tool:** Tôi sử dụng Codex, PowerShell, Node và PostgreSQL test tạm.
+- **Asked:** Tôi tiếp tục mục tiêu hoàn thành phần việc theo plan. Trong lúc code xanh N3 còn chờ commit, tôi chuẩn bị test consumer N5 trước implementation, không thay thế mục tiêu bằng việc chỉ làm N3.
+- **Kept:** Tôi giữ code N3 và bộ test đã commit. Codex không tự commit/push, không tạo dữ liệu hoặc reset Supabase, không sửa contract/seed để test qua.
+- **Changed:** Codex thêm `server/test/n5-superadmin.test.js`, gồm 6 ca cho tạo/list Admin, login tài khoản mới, validation và chống nâng quyền, email trùng/request đồng thời, settings atomic/persistence và quyền Superadmin. Chưa viết handler N5; không dùng bảng reminders giả để nhận tích hợp nhắc lịch.
+- **Rejected:** Chưa có phương án bị loại sau thực hiện. Tôi không tính endpoint 404 là test đỏ nghiệp vụ hợp lệ.
+- **Checks:** Cú pháp test đạt; runner `--test-file n5-superadmin.test.js --no-evidence` thực sự chạy 6 ca, 0 pass/6 fail do HTTP prerequisite 404, 0 skipped, exit 1; duration 3124.7935 ms. Instance PostgreSQL test dừng thành công, stop exit 0. Chưa có RED nghiệp vụ hoặc kiểm chứng N5 implementation. Không sinh TAP/JSON mới; chưa chạy lại suite 60 ca vì code N3 không đổi ở lượt chuẩn bị này.
+- **Đối chiếu Git cuối lượt:** Trong khi Codex chuẩn bị test, code N3 đã được commit bên ngoài tại `120c4cf feat(pa4-n): implement chat and booking read APIs`. Tôi ghi nhận trạng thái mới thay vì tiếp tục báo chờ commit N3. Hiện chỉ còn test N5 và phần tài liệu chuẩn bị này chưa commit; assistant không phải bên tạo commit 120c4cf.
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Triển khai API N5
+
+- **Tool:** Tôi sử dụng Codex, PowerShell, Node/PostgreSQL tạm và Git chỉ đọc.
+- **Asked:** Tôi tiếp tục mục tiêu hoàn thành task theo plan sau khi tự lưu mốc test N5; Codex xác minh commit f7ccf4a và working tree sạch trước implementation.
+- **Kept:** Tôi giữ test đã commit, user/auth store của Vinh, dependency hiện có và dữ liệu Supabase. Codex không tự commit/push hoặc sửa test/seed để vượt kiểm tra.
+- **Changed:** Codex thêm GET/POST admins, GET/PUT settings, dùng users chung và bcryptjs, xử lý email normalize/unique/race, validation/role injection và phân quyền Superadmin. Settings ghi cả hai nhóm atomic, giữ getter chung và không cập nhật reminders. Routes chung được thêm hai router; test nền xác minh tác động. Tôi bổ sung BACKEND.md cho phần Nguyên hiện có, checklist và handoff, ghi rõ phần nhóm chưa tích hợp.
+- **Rejected:** Không có phương án bị loại sau kiểm thử. Tôi không ghi getter offset đã đạt vòng đời nhắc lịch, không dùng dữ liệu giả để thay reminders/catalogue của đồng đội và không coi 404 trước code là RED nghiệp vụ hợp lệ.
+- **Checks:** Test N5 mục tiêu đạt 6/6, 0 fail/skip, duration 8660.9752 ms; toàn bộ hồi quy đạt 66/66, 0 fail/skip, duration 55679.4398 ms. Runner --no-evidence chỉ trả console, không sinh TAP/JSON mới; cả hai PostgreSQL tạm dừng thành công. Kiểm đăng nhập Admin mới, restart, duplicate/concurrent email, validation atomic và role của bốn endpoint. Supabase migration, G11 UI, nhắc lịch thật/R7/R9 và create booking R3 **NOT RUN**. Code N5 chưa được commit tại thời điểm cập nhật.
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Chuẩn bị test N4/R7
+
+- **Tool:** Tôi sử dụng Codex, PowerShell, Git chỉ đọc, Node/PostgreSQL tạm và GitHub raw API đọc source Tân.
+- **Asked:** Tôi tiếp tục phần đổi/hủy/link ảnh theo plan trong khi giữ nguyên mốc test trước implementation.
+- **Kept:** Tôi không sửa test đã commit, không tạo bảng jobs/reminders giả, không merge nhánh Tân hoặc ghi lên Supabase. Tôi vẫn tự thực hiện commit qua GitHub Desktop.
+- **Changed:** Codex thêm `server/test/n4-booking-mutations.test.js`, gồm 6 ca cho đổi/hủy pending booking, clash giữ nguyên booking, final-link đủ tiền/ảnh, URL sai và quyền mutation. Codex đã đối chiếu jobs/schema.sql, jobs/work.js và reminders/schema.sql trên nhánh Tân: đã có planBookingWork cho tạo việc/nhắc, chưa có hàm cập nhật/hủy tương đương để nhận R7 tích hợp hoàn tất.
+- **Rejected:** Tôi không dùng test pending booking để nhận booked reschedule/jobs/reminders hoặc nhận ảnh của Tân đã hoàn thành. Chưa có phương án code N4 được thực hiện rồi loại bỏ.
+- **Checks:** Cú pháp test đạt. Runner --test-file n4-booking-mutations.test.js --no-evidence chạy 6 ca, 0 pass/6 fail ở prerequisite HTTP 404, duration 7195.1293 ms, exit 1; đây là lỗi thiếu endpoint, chưa RED nghiệp vụ hợp lệ. Cluster tạm đã dừng (stop exit 0), không có TAP/JSON mới. Git vẫn ở f7ccf4a: code N5 và test N4 chưa commit, nên Codex chưa viết implementation N4. 66/66 trước đó không bao gồm test N4 mới; không ghi suite hiện tại toàn bộ xanh.
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · N4 giai đoạn đầu và chuẩn bị SMTP
+
+- **Tool:** Tôi sử dụng Codex, Git chỉ đọc, Node/PostgreSQL tạm, PowerShell và npm registry.
+- **Asked:** Tôi tiếp tục task sau khi đã lưu code N5 tại 5462d41 và test N4 tại 10e96b1. Tôi cũng cho phép thêm Nodemailer và mở rộng cấu hình SMTP chung; phản hồi nguyên văn được lưu trong brief.
+- **Kept:** Tôi giữ test đã commit, dữ liệu Supabase và phạm vi module của đồng đội. Codex không tự commit/push/merge hoặc gửi email thật.
+- **Changed:** Codex thêm PATCH schedule/POST cancel cho pending booking, kiểm lại R1 dưới khóa chung; thêm PATCH final-link với validation, điều kiện đủ tiền/ảnh và không tự complete. Booked change/cancel còn trả 503 BOOKING_WORK_UNAVAILABLE trước mọi cập nhật cần adapter; tôi chưa nhận toàn R7 đã hoàn tất. Sau khi được tôi cho phép, Codex thêm nodemailer 10.6.10 bằng npm install --save-exact --ignore-scripts, mở rộng config.smtp và env example SMTP_SECURE. Chưa viết email worker.
+- **Rejected:** Tôi không chấp nhận báo đổi/hủy booked thành công nếu chưa đồng bộ jobs/reminders, không thêm bảng Tân giả để làm test qua. Không có lượt test thất bại mới bị sửa expected/seed trong giai đoạn implementation này.
+- **Checks:** N4 mục tiêu 6/6 pass (3248.7189 ms), hồi quy 72/72 pass, 0 fail/skip (50093.0873 ms), cluster tạm đã dừng; kết quả 72 ca là trước thay đổi SMTP config. Sau bổ sung SMTP: dependency load được khi bỏ install scripts; probe xác nhận default port 1025/secure=false và từ chối port 0, 587x, flag maybe; 2/2 boot test đạt (1808.4924 ms). Npm báo 1 package mới, audit 96 và 0 vulnerabilities tại lần cài; không dùng số đó thay review bảo mật. Email/SMTP thật, booked work-sync, gallery receive, UI và Supabase mutation **NOT RUN**. Tôi không ghi smoke/boot SMTP là đã hồi quy đủ 72 ca sau đổi config.
+- **Hồi quy cuối lượt:** Sau thay đổi config và dependency, Codex đã chạy lại đúng suite trên cluster PostgreSQL mới: 72/72 pass, 0 fail/skip, duration 58712.4974 ms, exit 0; instance tạm dừng thành công. Đây là kiểm tra source cuối có SMTP config, vẫn chưa gửi email hoặc chạy trên Supabase. Diff server/test rỗng, không thay test đã commit để nhận GREEN; không có tiến trình test còn chạy.
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Chuẩn bị test R9
+
+- **Tool:** Tôi sử dụng Codex, Node/Nodemailer, SMTP receiver cục bộ cho test, PostgreSQL tạm, Git chỉ đọc và GitHub API lấy schema tham chiếu.
+- **Asked:** Tôi tiếp tục R9 theo mục tiêu hoàn thành task, giữ test consumer trước implementation và tự thực hiện commit.
+- **Kept:** Tôi không sửa schema production của Tân, không dùng transport giả trả thành công, không ghi Supabase hoặc gửi email tới hộp thư thật. Schema reminders được lấy nguyên từ commit 29157bf557ba96fb8ac19a370720c69a34c63680 của Tân, có attribution và chỉ dùng trong DB test; không là fallback production hoặc bằng chứng tích hợp #35.
+- **Changed:** Codex thêm fixtures/smtp-capture.js và r9-reminders.test.js: SMTP TCP thật trên loopback, kiểm worker đến hạn, owner/thời gian/địa điểm, không gửi lặp, giữ nhắc cũ khi đổi setting, future/cancelled/account-only, SMTP lỗi/retry và hai worker đồng thời. Entry point dự kiến server/src/send-reminders.js chưa tạo.
+- **Rejected:** Tôi không lấy ca SMTP harness đạt để nhận worker đã hoạt động; không tính thiếu entrypoint là RED nghiệp vụ. Chưa có code worker được thực hiện rồi loại bỏ. Patch bổ sung tài liệu đầu bị sai chuỗi context và không áp dụng; Codex kiểm lại file rồi sửa patch, không sửa kết quả test.
+- **Checks:** Cú pháp JS đạt. Runner --test-file r9-reminders.test.js --no-evidence chạy 7 ca: 1 pass (SMTP receiver nhận thư Nodemailer), 6 fail ở yêu cầu worker exit 0 khi entrypoint chưa tồn tại, 0 skipped, duration 4079.118 ms, exit 1; PostgreSQL tạm dừng exit 0. Không sinh TAP/JSON mới. Git xác minh 6599c6b lưu N4, 809b18e lưu SMTP config/dependency và schema test tham chiếu; test R9 chưa commit. 72/72 trước đó không bao gồm test R9 mới. Worker, endpoint nhắc của Tân và email end-to-end **NOT RUN**.
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Triển khai worker R9
+
+- **Tool:** Tôi sử dụng Codex, PowerShell, Git chỉ đọc, Node/Nodemailer, SMTP receiver loopback và PostgreSQL tạm.
+- **Asked:** Tôi tiếp tục mục tiêu hoàn thành task; test R9 đã được commit tại d56b8fd, sau dependency/config SMTP đã cho phép. Không ghi thông điệp điều khiển goal nội bộ thành prompt của tôi.
+- **Kept:** Tôi giữ nguyên test consumer và schema Tân, không gửi thư cho người thật hoặc ghi DB Supabase. Codex không tự commit/push/merge.
+- **Changed:** Codex thêm email.js và CLI send-reminders.js, npm run reminders, mô tả TLS trong env example, BACKEND/checklist/handoff. Worker đọc reminders thật, khóa booking rồi reminder, recheck điều kiện, gửi qua Nodemailer và chỉ ghi sent sau SMTP accept. Failed retry ở lượt sau, không retry lặp trong cùng lượt. Không log SMTP credential. Config SMTP vẫn tập trung tại env.js.
+- **Rejected:** Tôi không coi SMTP/DB có atomic commit, không hứa exactly-once khi process chết sau SMTP accept; không coi schema fixture là tích hợp module Tân. Không có implementation thất bại bị loại bỏ trong lượt mục tiêu này. Một lệnh rg dùng glob Windows không hợp lệ trả lỗi path; Codex đọc trực tiếp file cần thiết, không thay test để vượt kiểm tra.
+- **Checks:** Test R9 giữ nguyên đạt 7/7, 0 fail/skip, 5978.6332 ms, exit 0; SMTP TCP cục bộ nhận thư và test đọc DB sau gửi/retry/concurrency. Cluster test dừng exit 0, không sinh TAP/JSON. Hồi quy đầy đủ đang chạy, chưa nhận kết quả ở entry này. SMTP nhà cung cấp, API reminders Tân/UI và đổi/hủy booked liên gói **NOT RUN**.
+- **Kết quả hồi quy cuối:** Codex đã chạy 10 file test cùng verify-n2-helpers.cjs trên cluster mới: 79/79 pass, 0 fail/skip, 69177.6892 ms, exit 0; PostgreSQL tạm dừng exit 0. Cú pháp hai file worker đạt, git diff --check không có lỗi whitespace (chỉ cảnh báo LF/CRLF), git diff -- server/test rỗng. Không thay test/contract/seed sau mốc d56b8fd; không dùng 79 ca để nhận phần tích hợp còn thiếu đã hoàn tất.
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Kiểm tích hợp client G11
+
+- **Tool:** Tôi sử dụng Codex, Git/GitHub API chỉ đọc, npm/Vite, Node và PostgreSQL tạm.
+- **Asked:** Tôi tiếp tục hoàn thành task theo plan. Worker được tôi commit tại 455fc3e trong khi Codex kiểm tra bước tiếp theo; không coi yêu cầu commit trước đó còn đang chờ.
+- **Kept:** Tôi giữ dependency/lockfile, shared config/router/API client và source production. Không dùng Supabase hoặc tự merge module đồng đội. Codex không tự commit/push/merge.
+- **Changed:** Codex thêm verify-superadmin-client.cjs, dùng chính API client chung và feature Superadmin qua HTTP thật; cập nhật BACKEND/checklist/handoff. Build client ghi lại hai assets cùng nội dung tracked; Codex đối chiếu byte sau chuẩn hóa newline rồi khôi phục CRLF working tree, không thay nội dung dist.
+- **Rejected:** Tôi không coi verification sau code là test-first hoặc thay kiểm trình duyệt. Lần build đầu lỗi thiếu vite; Codex cài đúng lockfile bằng npm ci --ignore-scripts, không nâng dependency. Một lệnh rg dùng glob/đường dẫn routes.jsx không tồn tại trả lỗi, được thay bằng rg trên thư mục app thực. Trong khi soạn verification, Codex đối chiếu auth router và sửa URL dự kiến sign-in thành login trước lần chạy đầu; không có test fail bị che bằng sửa expected.
+- **Checks:** npm ci cài 24 package; build đạt 133 modules, cảnh báo JS chunk 524.50 kB. Verification client G11 đạt 2/2, 0 fail/skip, 3359.4457 ms, exit 0; cluster tạm dừng exit 0, không TAP/JSON mới. Kiểm create/list/login/error/role/settings qua HTTP, chưa render React hoặc kiểm browser. Main/Tân trên remote vẫn ở 07482cc/29157bf. Catalogue, booked work-sync, reminders API và UI nghiệm thu đầy đủ còn mở.
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Browser preview G11
+
+- **Tool:** Tôi sử dụng Codex, skill computer-use, cua_repl/Chrome native, PowerShell/Node/Vite và PostgreSQL tạm. Skill đọc tại C:/Users/LENOVO/.codex/plugins/cache/openai-bundled/computer-use/26.1215.41732/skills/computer-use/SKILL.md.
+- **Asked:** Tôi tiếp tục mục tiêu hoàn thành task; bộ verification API được tôi commit tại 6f11dd7 trong lượt kiểm. Codex giữ các thay đổi đã stage trước đó, không tự tạo commit.
+- **Kept:** Tôi giữ source production, dependency và config ứng dụng; dùng DB test riêng thay Supabase. Không lưu mật khẩu demo vào Chrome, không gửi email hoặc tạo tài khoản ngoài môi trường test.
+- **Changed:** Codex thêm fixture preview loopback, tùy chọn timeout runner 1..1800 giây (mặc định giữ 180), báo cáo browser tại checks/pa4/nguyen/n7-superadmin-browser-2026-12-22.md và cập nhật hồ sơ. Đổi offset 24 thành 36 chỉ trong DB tạm bằng UI. Browser fixture có stop file và finally đóng API/Vite; runner dừng PostgreSQL.
+- **Rejected:** Tôi không coi một ca fixture đạt là suite UI hoặc nghiệm thu đầy đủ N7. Browser access host không hoạt động; Codex dùng Chrome native. Chụp ảnh đầu trả no monitor found for window; chọn lại window rồi chụp thành công. Accessibility focus ở browser báo address bar dù screenshot/input phản ánh field; Codex xác minh bằng screenshot trước nhập. Không dùng lỗi hạ tầng đó để sửa source/test expected.
+- **Checks:** Đã quan sát protected direct route → sign-in → về settings, loading → settings/API, lưu offset 36 hiện status thành công, F5 vẫn 36, list Admin Thảo sau loading, Back về settings và logout về sign-in. Đóng tab riêng. Fixture 1/1 pass, 159312.2133 ms, exit 0; PostgreSQL stop exit 0, không còn listener 3001/4173. Sau đó thêm deadline 800 giây vào vòng chờ, node --check đạt; chưa chờ hết deadline để kiểm nhánh timeout. Không tạo TAP/JSON/PNG hoặc rendered HTML mới. Responsive/validator, form lỗi UI, mọi role và G4/G5/G10/liên gói vẫn chưa kiểm đầy đủ; không đánh dấu task hoàn tất.
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Verification M02 và tạo PR trước khi chờ
+
+- **Tool:** Tôi sử dụng Codex, Node/PostgreSQL tạm, PowerShell/Git/GitHub API và skill plugin-management (C:/Users/LENOVO/.codex/plugins/cache/openai-curated-remote/plugin-management/0.1.2-proactive.1/skills/plugin-management/SKILL.md) để kiểm khả năng connector. Không có GitHub connector đang cài hoặc gh CLI; Codex dùng Git/GitHub HTTPS API với credential manager sẵn có, không cài plugin/dependency hoặc in token.
+- **Asked:** Tôi yêu cầu nguyên văn “Nếu cần đợi thì tạo PR trước để đợi” sau câu hỏi về phụ thuộc catalogue và adapter Tân. Prompt được ghi vào brief. Yêu cầu này cho phép công bố các commit đã có để mở PR; tôi vẫn tự commit file đang sửa. Không ghi thông điệp điều khiển goal nội bộ thành prompt người dùng.
+- **Kept:** Tôi giữ source/contract/seed và test consumer đã commit; Codex không auto commit/stage/merge/đổi nhánh hoặc sửa config Git. Không chạm Supabase, không gửi bình luận hoặc yêu cầu review riêng ngoài PR được yêu cầu.
+- **Changed:** Codex thêm verify-m02-clients.cjs, cập nhật hồ sơ và soạn body PR tại docs/plans/pa4-nguyen-pr-draft.md. Sau kiểm tra phần sẽ công bố, Codex push HEAD 6f11dd7 lên đúng nhánh origin/feature/34-pa4-nguyen và tạo Draft PR #41 vào main, Refs #34. Browser checks/M02 verification và hồ sơ đang sửa chưa tự commit hoặc publish theo PR này.
+- **Rejected:** Tôi không nhận phần thiếu phụ thuộc là đã hoàn thành. Khi kiểm nhánh Vinh_issues thay vì chỉ main, Codex thấy catalogue tại 50e3be9; cập nhật blocker thành cần review/tích hợp module đã có, không tiếp tục coi toàn remote thiếu catalogue. Tân 29157bf chỉ có helper tạo work, chưa đủ đổi/hủy. Không tạo dữ liệu/adapter giả để tick R2/R3/R7. Không có test failure bị thay expected hoặc implementation bị che trong lượt verification M02.
+- **Checks:** Verification M02 3/3 pass, 0 fail/skip, 1861.264 ms; cluster dừng exit 0, không TAP/JSON mới. Dùng API client/frontend modules thật kiểm chat/schedule/pending mutation/final link; chưa DOM hoặc create proposal/booking. Quét 60 file tracked với pattern private key/PAT/URL Supabase có password không thấy pattern, `.env` không tracked. Git push thành công; GitHub GET xác nhận PR https://github.com/TLXT/gradstudio/pull/41 open/draft, merged=false, 13 commit/60 file, head 6f11dd7022f3a3ac0e0d3ae4c4f64b5d8665825a, base main, có Refs #34. Không dùng mergeable=true thay review hoặc nghiệm thu. Các phụ thuộc/kiểm chưa xong giữ ở BACKEND/checklist/PR.
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Chuẩn bị test R2/R3 từ catalogue thật
+
+- **Tool:** Tôi sử dụng Codex, Git/GitHub API chỉ đọc, Python/Node và PostgreSQL tạm.
+- **Asked:** Tôi tiếp tục mục tiêu hoàn thành task sau khi PR nháp đã được tạo. Phần adapter Tân còn chờ; Codex chuẩn bị test R2/R3 độc lập theo catalogue Vinh đã tìm thấy, không nhận đã được owner review hoặc tự merge dependency.
+- **Kept:** Tôi giữ nguyên source production, test consumer đã commit và schema/seed của Vinh. Codex không auto commit/stage/push/merge hoặc sửa Git config. PR #41 vẫn là Draft tại head 6f11dd7 khi kiểm lại; không cập nhật PR bằng file chưa commit.
+- **Changed:** Codex thêm r2-r3-create-booking.test.js và snapshot test-only schema.sql/seed.js/data.json từ Vinh_issues commit 50e3be9adac6d369666af0856401dc825e797d11, README ghi nguồn và SHA-256 của bytes tải về. Test reset DB tạm, chạy schema/seed owner thật, không dùng package/price giả hoặc production fallback. Các case hướng tới agreement, clash rollback, concurrency, catalogue pricing/quota/snapshot/restart, injection, package binding và roles.
+- **Rejected:** Tôi không lấy prerequisite catalogue đạt để nhận R3 đã triển khai; 404 proposal là thiếu endpoint, không phải RED nghiệp vụ. Không sửa expected/fixture sau fail để nhận xanh. Một lệnh rg có thêm đường dẫn error-handler.js không tồn tại trả lỗi path; file test R7 hiện có xác nhận conflicts nằm trong error envelope, không sửa contract.
+- **Checks:** Runner --test-file r2-r3-create-booking.test.js --no-evidence: 8 ca, 1 pass prerequisite catalogue, 7 fail ở yêu cầu proposal HTTP 201 nhưng thực tế 404, 0 skipped, 10196.8853 ms, exit 1. Cluster dừng exit 0, không sinh TAP/JSON. Dữ liệu Premium thực có price_vnd 1800000, photo_quota 30, price_unit booking, is_starting_price false; chỉ xác nhận nguồn kiểm thử, chưa phải phép tính booking. Test chưa commit và implementation chưa viết. Không coi suite 79 ca cũ đã bao gồm test mới hoặc goal hoàn tất.
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Triển khai R2/R3 và chuẩn bị G3
+
+- **Tool:** Tôi sử dụng Codex, Git chỉ đọc, Node và PostgreSQL test tạm.
+- **Asked/Kept:** Tôi tiếp tục hoàn thành task theo plan sau mốc test 564aabf. Codex xác minh worktree sạch, giữ nguyên test/contract/seed owner; không ghi lại yêu cầu trước đó đã dặn không log, không tự commit/push thêm hoặc ghi Supabase.
+- **Changed:** Codex thêm readPackage trong bookings/catalogue.js, API/service tạo proposal và booking. Khóa/kiểm agreement/conversation/proposal, unique liên kết, lấy giá/quota từ DB và lưu snapshot pending, không tạo peer work hoặc giữ slot. Thiếu catalogue production trả lỗi rõ, không dùng seed booking thay nguồn giá. Các giới hạn tích hợp/review giữ trong checklist/BACKEND/handoff.
+- **Rejected:** Tôi không nhận snapshot test-only là module production hoặc toàn N3 hoàn tất. Không có lượt test R2/R3 fail trong implementation này bị thay expected/seed; giá 2.000.001 trong test là mutation DB đã có trong consumer commit, không do Codex sửa để nhận xanh. Patch hồ sơ đầu bị từ chối do lặp target BACKEND.md; chưa ghi file nào, Codex gộp patch rồi áp dụng lại.
+- **Checks:** R2/R3 8/8 pass, 10174.9229 ms. Hồi quy 92/92, 0 fail/skip, 65663.0059 ms; cluster dừng exit 0. Cú pháp service/adapter đạt; git diff server/test rỗng tại thời điểm hồi quy. Không chạy trên Supabase hoặc UI create.
+- **Test bước tiếp:** Codex thêm n3-opening-requests.test.js, chưa sửa opening handler. Runner 4 ca: 1 pass/3 fail 503, 5971.511 ms, exit 1, cluster dừng. Các control xác minh text endpoint trả 201 và catalogue DB thật trước khi selected package/form bị handler từ chối; không nhận đây là lỗi 404/DB. Ca thiếu catalogue không lưu dở đạt. Chưa chạy nhánh invalid form sau positive control fail; không có G3 implementation hoặc expected sửa sau thất bại. Kết quả 92/92 không bao gồm test G3 mới; cần commit consumer trước code. Không TAP/JSON mới.
+
+### 2026-12-22 · PA4-N · Nguyễn Đặng Khôi Nguyên (24120394) · Hoàn thiện handler mở hội thoại
+
+- **Tool/Asked:** Tôi sử dụng Codex, Git, Node/PostgreSQL tạm để tiếp tục phần backend chat của tôi theo plan. Không ghi lại câu hỏi bên lề đã yêu cầu không log.
+- **Kept:** Test G3 tại 98ca45a giữ nguyên; contract và seed catalogue owner không sửa. Không ghi Supabase hoặc mở rộng sang chức năng của đồng đội.
+- **Changed:** Codex bổ sung text có package và booking_request, đọc IDs từ catalogue thật, validate date/time/extraIds và lưu hội thoại/message cùng transaction. Thay đổi ở chat/service.js và bookings/catalogue.js, không sửa frontend/module owner. Cập nhật checklist và handoff.
+- **Rejected:** Tôi không coi test-only catalogue là tích hợp production. Lượt hồi quy dài mất handle, kiểm không còn process test và TAP thiếu summary nên không nhận đạt; Codex chạy lại theo nhóm với evidence riêng, không sửa test hoặc expected để bỏ lỗi.
+- **Checks:** G3 4/4 (3646.629 ms); nhóm consumers 27/27 và nền 34/34 đạt, cluster dừng exit 0. Nhóm other-resources còn chạy khi ghi đoạn này. Không có implementation G3 bị loại bỏ hoặc test failure bị che. Code R2/R3 và test G3 đã có commit riêng cf67bba/98ca45a trước sửa handler.
+- **Kết quả cuối:** Nhóm other-resources đạt 35/35, 56044.3969 ms, exit 0/PG stop 0. Tổng 96/96 trên ba DB tạm, có TAP/JSON; không tính bản full bị ngắt. Tôi giữ các mục tích hợp production, booked R7, UI/rubric/review chưa hoàn tất. Commit mốc đề nghị: feat(pa4-n): support catalogue-backed chat opening requests.
+- **Rà evidence trước commit:** TAP full dở có lỗi concurrency expected 409 nhưng error.status undefined, các hook sau lỗi PostgreSQL XX000 không tạo được file và thông báo Node Fatal process out of memory: Zone. Codex giữ nguyên log; chưa xác định nguyên nhân cụ thể của lỗi concurrency, không gọi toàn bộ là chỉ mất handle. Các nhóm chạy lại qua DB mới đạt mà không sửa test/source giữa hai lượt. git diff --check báo trailing whitespace ở raw stack trace trong TAP lỗi; giữ nguyên bằng chứng, không làm sạch nội dung log để giấu lỗi. Source không có lỗi whitespace.
+
+### 2026-12-22 · PA4-N · Cập nhật bàn giao PR
+
+- **Tool/Asked:** Tôi sử dụng Codex, Git và GitHub API để tiếp tục bàn giao phần task của tôi qua PR nháp đã yêu cầu.
+- **Kept/Changed:** Codex giữ test/source, sửa body PR trong docs/plans/pa4-nguyen-pr-draft.md, commit 377e111 và đẩy các commit R2/R3/G3 lên nhánh PR. Không merge/đóng issue hoặc gửi bình luận/review riêng.
+- **Rejected/Checks:** Không nhận catalogue test-only hoặc R7 guard 503 là tích hợp hoàn tất. API xác nhận PR #41 open/draft=true, merged=false, head 377e111b5ae7e24fa55ee03b61e82089076dcf1d sau cập nhật. Body ghi 96/96 theo ba nhóm, log lỗi full cũ và các mục production/UI/review còn thiếu. Không có thay đổi runtime nên không chạy lại tests; credential chỉ dùng trong bộ nhớ, không in/lưu token.
+
+### 2026-12-22 · PA4-N · Publish và nêu người phụ thuộc trong PR
+
+- **Tool/Asked:** Tôi yêu cầu publish/tạo PR và ghi rõ còn đợi phần việc của ai. Codex kiểm Git và GitHub API trước sửa, thấy worktree sạch và Draft PR #41 đang open tại 7c14316; dùng PR hiện có để tránh tạo trùng.
+- **Kept/Changed:** Tôi giữ source/test và trạng thái Draft. Codex bổ sung bảng phụ thuộc vào body PR: Vinh (tích hợp catalogue đã có), Tân (#35/PR #40: interface jobs/reminders và các module liên gói), cùng các việc Nguyên vẫn phải hoàn thiện ở #34. Không ghi đồng đội đã review, không chuyển trách nhiệm R7 phía booking sang họ.
+- **Rejected/Checks:** Không merge hoặc đóng issue, không gửi bình luận/review riêng. Đây là chỉnh tài liệu/PR nên không chạy lại tests; kết quả 96/96 trước đó giữ đúng phạm vi ba nhóm. Kết quả publish/API sẽ đối chiếu sau khi thực hiện.
+
+### 2026-12-22 · PA4-N · Contract R7 booked work-sync
+
+- **Asked/Tool:** Tôi yêu cầu hoàn thiện R7. Codex đọc Git/diff, service/test/contract hiện có và schema/work.js Tân tại 01faaec bằng GitHub API.
+- **Kept/Changed:** Tôi giữ module Tân; Codex bổ sung contract adapter phía booking của tôi: transaction/lock, jobs assignee theo resource.user_id, reschedule reset pending và tính nhắc theo offset mới, cancel work đúng booking, rollback khi lỗi. Chưa viết test hoặc implementation adapter.
+- **Rejected/Checks:** Không ghi Tân đã review; helper owner vẫn chỉ tạo mới. Chưa chạy kiểm runtime cho phần mới, không nhận R7 hoàn thành. Contract được lưu riêng trước consumer/code.
+
+### 2026-12-22 · PA4-N · Triển khai booked R7
+
+- **Tool/Asked:** Tôi dùng Codex, Git, Node/PostgreSQL tạm để hoàn thiện R7 theo yêu cầu trực tiếp đã lưu trong brief.
+- **Kept/Changed:** Contract 773d34c trước test 940d472. Codex thêm work-sync.js và nối service booking: đồng bộ jobs/reminders, giữ transaction/lock, assignee từ resource.user_id, offset settings mới, cancel work/giải phóng slot. Không sửa module Tân hoặc ghi Supabase. Schema test lấy nguyên owner 01faaec.
+- **Rejected:** Không tạo adapter giả hoặc bỏ kiểm quyền. Lượt đầu 0/6 do guard; sau implementation 5/6 vì test dùng Admin thay Superadmin cho settings. Codex sửa duy nhất token prerequisite ở commit 62a0450, giữ API authorization/expected và lưu TAP lỗi. Không coi peer integration/review hoặc gallery receive đã đạt.
+- **Checks:** Nhóm R7/pending/helpers 17/17, 20723.3366 ms; R1/G11/R9 22/22, 23567.3148 ms, exit/PG stop 0/0. Có TAP/JSON và report r7-booked-2026-12-22.md. Fault injection PostgreSQL trigger kiểm rollback booking/jobs/reminders; concurrency một thành công/một 409, makeup bỏ/thêm và resource alias đều đạt. 39 ca là kiểm liên quan, không ghi full suite 102/102. Chưa kiểm UI/module owner production.
+
+### 2026-12-22 · PA4-N · Kiểm vòng đời R7/R9 bổ sung
+
+- **Tool/Asked:** Tôi dùng Codex, Node/PostgreSQL tạm và SMTP loopback để kiểm điểm nối thuộc phần booking/email của tôi.
+- **Kept/Changed:** Không sửa production hoặc consumer đã commit. Codex thêm verification sau implementation: HTTP đổi lịch → CLI SMTP, gửi đúng hạn/lặp/lịch mới/hủy; trigger fault khi cancel và giữ nguyên edit job. Không nhận đây là test-first hoặc peer API integration.
+- **Rejected/Checks:** Lượt đầu 2/3 pass, case edit job lỗi SQL 42601 vì INSERT test thiếu một giá trị task_type. Sửa đúng giá trị edit trong setup, không sửa expected hoặc backend; giữ TAP lỗi. Chạy lại 3/3 pass, PG stop 0; TAP/JSON tại prefix r7-email-lifecycle-corrected-2026-12-22. Không thư bên ngoài/Supabase, không kết luận toàn issue hoàn tất.
+
+### 2026-12-22 · PA4-N · Điều kiện goal và R2/R3 edge verification
+
+- **Asked/Tool:** Tôi cho phép kết thúc khi chỉ còn đồng đội nghiệm thu. Codex đọc lại issue #34/checklist, dùng Node/PostgreSQL tạm để kiểm độc lập.
+- **Kept/Changed:** Không sửa backend/consumer cũ/seed owner. Thêm verification sau code cho accepted proposal bị thay, quote không cố định/thiếu quota và valid control tạo booking. Không nhận đây là test-first hoặc nghiệm thu peer API.
+- **Rejected/Checks:** 2/2 pass, 4657.2753 ms, PG stop 0; TAP/JSON prefix r2-r3-edge-verification-2026-12-22. Patch hồ sơ đầu có hunks ngược thứ tự bị từ chối nguyên khối, đã chỉnh lại. Own UI G4/G5/G10 chưa đủ bằng chứng browser nên chưa đánh goal complete; peer review/merge sẽ không giữ goal mở khi phần tôi đủ kiểm.
+
+### 2026-12-22 · PA4-N · Chốt kiểm UI độc lập và bàn giao
+
+- **Asked/Tool:** Tôi tiếp tục phần kiểm của mình trước khi chốt goal theo điều kiện không chờ peer acceptance. Codex dùng skill computer-use/cua_repl, Chrome native, dist preview/Express thật và PostgreSQL tạm.
+- **Kept/Changed:** Không sửa source/UI để né server. Thêm báo cáo n7-admin-browser-2026-12-22.md và nguyen-completion-audit.md, cập nhật tài liệu. Dùng demo Thảo trong tab riêng, từ chối lưu password, logout rồi đóng tab. Không đọc/gửi hội thoại thật hoặc ghi Supabase.
+- **Checks:** G4 reply xuất hiện, trạng thái advising; G5 conflict Mai 08–12, chọn makeup13–14/shoot14–16 rồi checker báo Khung giờ còn trống; G10 save clash hiện server alert, cancel qua confirm rồi F5 còn Đã hủy. Fixture 1/1 (chỉ serving/cleanup), 226597.3165 ms, exit/PG stop 0/0. Native click offscreen được xử lý bằng cuộn/quan sát mới; navigation đầu chưa chạy được nhập lại sau kiểm focus. Không lưu PNG hoặc nhận đã validator/responsive toàn sản phẩm.
+- **Rejected/Audit:** Rà requirement issue #34 theo evidence, giữ rõ ngoại lệ lịch sử RED 404 và các lỗi setup/OOМ đã ghi, không tái dựng history hoặc chứng nhận toàn rubric. Các phần còn lại là integration/review/nghiệm thu chung; theo điều kiện mới, đề nghị chốt goal cá nhân và giữ PR/issue mở. Hai patch hồ sơ có context sai bị từ chối nguyên khối; đã sửa context, không ảnh hưởng code/evidence.
+
+### 2026-12-22 · PA#4 · Kế hoạch merge #41 và #40 (Prompt 17–21)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Hỏi cách merge các nhánh còn lại bằng GitHub web và Desktop; ở side chat hỏi tên và nội dung PR cho #36.
+- **Kept/Changed:** Trợ lý soạn tên và mô tả cho PR của #36; đề xuất merge #41 trước, #40 sau vì module bookings trong #40 là bản tạm.
+- **Rejected/Checks:** Chỉ đọc repo/PR và giả lập merge: #41 và #40 xung đột với main; hai bản schema bookings không khớp. Lúc này chưa sửa, merge hay chạy test.
+
+### 2026-12-22 · PA#4 · Cấu hình PostgreSQL trên máy (Prompt 22–37)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Ở các side chat, nhờ kiểm database test, giải thích psql, đổi mật khẩu và cổng, rồi đọc kết quả test.
+- **Kept/Changed:** Vinh tự chạy các lệnh: chuyển PostgreSQL trong WSL sang cổng 5433 và sửa server/.env. Trợ lý hướng dẫn và kiểm kết nối; không ghi mật khẩu vào repo.
+- **Rejected/Checks:** Lúc đầu đăng nhập cổng 5432 thất bại vì trùng cổng với PostgreSQL trên Windows. Trợ lý từng hướng dẫn tạo role trên bản Windows khi chưa đọc kế hoạch dùng WSL, sau đó đính chính. Sau khi đổi cổng, kết nối đúng database gradstudio_test.
+
+### 2026-12-22 · PA#4 · Chạy test bản ghép #41 và sửa 3 lỗi (Prompt 38–43, 45)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Chạy test trên bản ghép main với #41, giải thích lỗi, hỏi về cấu hình database, rồi sửa 3 lỗi.
+- **Kept/Changed:** Tạo database test gradstudio_nguyen_test. Sửa SQL thành chuỗi literal trong bookings/routes.js và chat/service.js; bỏ fallback SMTP_PASS trong config/env.js; nới SAFE_URL của test S2 cho chuỗi loopback không có mật khẩu. Commit a624278.
+- **Rejected/Checks:** Bản ghép thử: 68/120 với database gradstudio_test, 117/120 với gradstudio_nguyen_test; main riêng 61/62. Sau khi sửa 120/120. Chưa thử giao diện ở bước này.
+
+### 2026-12-22 · PA#4 · Soạn prompt thống nhất database test (Prompt 44, 46–47)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Xin prompt để mọi máy chạy npm test như nhau, và hỏi nên làm trước hay sau khi merge #41.
+- **Kept/Changed:** Trợ lý soạn prompt, đề xuất làm trên feature/34-pa4-nguyen trước khi merge #41.
+- **Rejected/Checks:** Chỉ đọc repo; chưa sửa file ở bước này.
+
+### 2026-12-22 · PA#4 · Thống nhất database test (Prompt 48)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Yêu cầu: mọi máy chạy `npm test` bằng `server/.env` với database `gradstudio_test`, có một chốt an toàn chung.
+- **Kept/Changed:** Thêm `assertDisposableDb` trong `server/test/helpers.js` (host local, tên kết thúc `_test`, từ chối `?host=`), `resetDb` gọi chốt. Bảy file test n3/n4/n5/r2-r3/r7/r9 thay assert tên/host riêng bằng chốt này; không đổi nội dung nghiệp vụ. Cập nhật `server/.env.example` và mục "Chạy test" trong `BACKEND.md`. Không sửa `server/.env` hoặc báo cáo cũ.
+- **Rejected/Checks:** `npm test` với `server/.env` 120/120; với `.env` dựng từ example (chỉ điền DATABASE_URL) 120/120; runner PostgreSQL tạm chạy mọi file test, exit 0. Database giả không có `_test` và host `db.invalid`: 96 test dừng ở chốt, 24 test còn lại đạt, bảng đánh dấu còn nguyên. Chưa kiểm: máy khác, máy chưa có database, các bước `createdb` trong tài liệu, giao diện.
+
+### 2026-12-22 · PA#4 · Kiểm createdb và giao diện (Prompt 49)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Ở side chat, nhờ kiểm hai lệnh createdb trong BACKEND.md và giao diện.
+- **Kept/Changed:** Không sửa repo; client chạy từ bản sao với database gradstudio_nguyen_test.
+- **Rejected/Checks:** createdb bản Windows chạy đúng trên cụm tạm (cổng 55432); lệnh WSL chưa chạy vì sudo cần mật khẩu. Luồng chọn gói, yêu cầu, đề xuất, đồng ý, tạo booking chạy được. Chưa kiểm thanh toán, ảnh, nhắc lịch, makeup, đổi/hủy, Superadmin, mobile và client/dist.
+
+### 2026-12-22 · PA#4 · Ghi brief.md và AI-LOG.md (Prompt 50)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Yêu cầu ghi theo AGENTS.md.
+- **Kept/Changed:** Bổ sung Prompt 17–50 vào brief.md theo giờ gửi và các mục nhật ký ngày 22/12; thay giờ ước lượng của prompt thống nhất database test bằng giờ trong bản ghi phiên.
+- **Rejected/Checks:** Không đối chiếu các phiên khác sau Prompt 16; không suy đoán công việc của các phiên đó.
+
+### 2026-12-22 · PA#4 · Hướng dẫn merge #40 (Prompt 51–53)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Sau khi #41 đã vào main, nhờ tiếp tục #40 và hướng dẫn giải quyết xung đột; Vinh được trao quyền sửa và merge.
+- **Kept/Changed:** Phiên nhận Prompt 51 đã tự chuyển repo sang nhánh của Tân, chạy git merge --no-commit và bắt đầu sửa file; Vinh ngắt lúc 23:39. Sau đó repo ở trạng thái merge dở, thiếu phần lớn code từ main (chưa rõ vì sao). Trợ lý ở phiên sau hướng dẫn hủy và merge lại.
+- **Rejected/Checks:** Giải thử toàn bộ xung đột trên bản sao: 154/154 test đạt. Không commit hay push.
+
+### 2026-12-22 · PA#4 · Giải thích khi hủy merge (Prompt 54–56)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Hỏi main có mất code không, code của Tân sau khi hủy merge, và bản bookings đã có trong main chưa.
+- **Kept/Changed:** Không sửa file. Trợ lý giải thích main vẫn đủ #41 và #42; hủy merge đưa nhánh của Tân về commit 02f18ec.
+- **Rejected/Checks:** Vinh tự hủy merge, merge lại và lấy bookings từ main.
+
+### 2026-12-23 · PA#4 · Giải quyết xung đột và chạy test (Prompt 57–58)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Nhờ thực hiện bước 4, rồi chạy test và chưa commit.
+- **Kept/Changed:** Ghép AI-LOG.md, BACKEND.md, brief.md, package.json, env.js, routes.js. Thêm findBooking, ownedBooking, paymentOf vào bookings/service.js; khóa tài nguyên trước khóa booking ở payments và gallery; test r7 dùng bảng thật của module jobs/reminders thay cho fixture.
+- **Rejected/Checks:** Lượt đầu 36/154 vì WSL đã tắt (ECONNREFUSED cổng 5433). Bật WSL rồi chạy lại: 154/154. Chưa thử giao diện, build client hay VNPay sandbox thật. Chưa commit.
+
+### 2026-12-23 · PA#4 · Ghi brief.md và AI-LOG.md (Prompt 59)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Yêu cầu ghi theo AGENTS.md.
+- **Kept/Changed:** Thêm Prompt 51–59 vào brief.md và các mục nhật ký ở trên.
+- **Rejected/Checks:** Lấy prompt và giờ gửi từ bản ghi phiên; quét phần mới thêm để tìm mật khẩu và chuỗi kết nối.
