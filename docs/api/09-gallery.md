@@ -35,10 +35,12 @@ Contract M03. Các endpoint yêu cầu Bearer của Khách sở hữu booking. `
 
 ## Ví dụ cho checker
 
-Đọc GS-1024 sau [ví dụ upload Staff](08-jobs.md) và lưu lựa chọn. GS-1031 đã trả 70% qua ví dụ ở `06-payments.md`, dùng để kiểm việc chỉnh ảnh và thêm link G10. GS-1032 đủ điều kiện Nhận ảnh ngay từ seed. GS-1033 có 31 preview và quota 30. Tất cả fixture thuộc Linh. Xem [bảng seed và thao tác](../handoffs/tan.md#thứ-tự-ví-dụ-và-fixture).
+Chạy trên seed mới. `GS-1031` đã cọc, đã chụp, có hai ảnh và đã chọn một; `GS-1032` đủ điều kiện nhận ảnh; `GS-1033` có 31 ảnh, quota 30.
+
+### Đọc thư viện
 
 ```http
-GET /api/bookings/GS-1024/gallery
+GET /api/bookings/GS-1031/gallery
 Authorization: Bearer {{token:linh}}
 ```
 
@@ -46,11 +48,13 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"bookingId":"GS-1024","bookingStatus":"booked","selectionLimit":30,"photos":[{"id":"preview-GS-1024-1","url":"…","alt":"…"},…],"selectedPhotoIds":[],"payment":{"currency":"VND","totalAmount":1800000,"depositAmount":540000,"balanceAmount":1260000,"depositStatus":"paid","balanceStatus":"pending"},"photosReady":false,"canSelect":true,"canPayBalance":false,"canReceive":false,"blockingReasons":{"select":[],"payBalance":[{"code":"SELECTION_REQUIRED","message":"…"}],"receive":[…]},"finalFileUrl":null}
+{"bookingId":"GS-1031","bookingStatus":"booked","selectionLimit":30,"photos":[{"id":"…","url":"…","alt":"…"},…],"selectedPhotoIds":["preview-GS-1031-1"],"payment":{…},"photosReady":false,"canSelect":true,"canPayBalance":true,"canReceive":false,"blockingReasons":{…},"finalFileUrl":null}
 ```
 
+### Chưa đủ điều kiện nhận ảnh
+
 ```http
-POST /api/bookings/GS-1024/receive
+POST /api/bookings/GS-1031/receive
 Authorization: Bearer {{token:linh}}
 ```
 
@@ -61,12 +65,14 @@ Content-Type: application/json
 {"error":{"code":"DELIVERY_NOT_READY","message":"…","fieldErrors":{}}}
 ```
 
+### Chọn trùng ảnh bị từ chối
+
 ```http
-PUT /api/bookings/GS-1024/gallery/selection
+PUT /api/bookings/GS-1031/gallery/selection
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
-{"photoIds":["preview-GS-1024-1","preview-GS-1024-1"]}
+{"photoIds": ["preview-GS-1031-1", "preview-GS-1031-1"]}
 ```
 
 ```http
@@ -76,23 +82,27 @@ Content-Type: application/json
 {"error":{"code":"VALIDATION_ERROR","message":"…","fieldErrors":{"photoIds":"…"}}}
 ```
 
+### Lưu lựa chọn
+
 ```http
-PUT /api/bookings/GS-1024/gallery/selection
+PUT /api/bookings/GS-1031/gallery/selection
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
-{"photoIds":["preview-GS-1024-1"]}
+{"photoIds": ["preview-GS-1031-2"]}
 ```
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"bookingId":"GS-1024","selectedPhotoIds":["preview-GS-1024-1"],"canPayBalance":true,…}
+{"bookingId":"GS-1031","selectedPhotoIds":["preview-GS-1031-2"],"canPayBalance":true,…}
 ```
 
+### Đọc lại lựa chọn
+
 ```http
-GET /api/bookings/GS-1024/gallery
+GET /api/bookings/GS-1031/gallery
 Authorization: Bearer {{token:linh}}
 ```
 
@@ -100,15 +110,17 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"bookingId":"GS-1024","selectedPhotoIds":["preview-GS-1024-1"],"canPayBalance":true,…}
+{"bookingId":"GS-1031","bookingStatus":"booked","selectionLimit":30,"photos":[{"id":"…","url":"…","alt":"…"},…],"selectedPhotoIds":["preview-GS-1031-2"],"payment":{…},"photosReady":false,"canSelect":true,"canPayBalance":true,"canReceive":false,"blockingReasons":{…},"finalFileUrl":null}
 ```
+
+### Staff bắt đầu chỉnh ảnh
 
 ```http
 PATCH /api/jobs/job-GS-1031-edit
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
-{"status":"in_progress"}
+{"status": "in_progress"}
 ```
 
 ```http
@@ -118,34 +130,38 @@ Content-Type: application/json
 {"id":"job-GS-1031-edit","status":"in_progress",…}
 ```
 
+### Chưa trả đủ thì chưa hoàn thành được
+
 ```http
 PATCH /api/jobs/job-GS-1031-edit
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
-{"status":"completed"}
+{"status": "completed"}
 ```
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{"id":"job-GS-1031-edit","status":"completed",…}
+{"error":{"code":"JOB_NOT_EDITABLE","message":"…","fieldErrors":{}}}
 ```
+
+### Chưa trả đủ thì chưa lưu được link
 
 ```http
 PATCH /api/bookings/GS-1031/final-link
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
-{"finalFileUrl":"/demo/gs-1027-final.webp"}
+{"finalFileUrl": "/demo/gs-1027-final.webp"}
 ```
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{"id":"GS-1031","status":"booked","finalFileUrl":"/demo/gs-1027-final.webp",…}
+{"error":{"code":"DELIVERY_NOT_READY","message":"…","fieldErrors":{}}}
 ```
 
 ### Nhận ảnh từ GS-1032 và đọc lại sau khi hoàn thành
@@ -249,6 +265,31 @@ Content-Type: application/json
 {"bookingId":"GS-1033","selectedPhotoIds":[],"canPayBalance":false,…}
 ```
 
+### File ảnh xem trước chỉ mở cho người được phép
+
+```http
+GET /api/previews/preview-GS-1031-1/file
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{"error":{"code":"UNAUTHENTICATED","message":"…","fieldErrors":{}}}
+```
+
+```http
+GET /api/previews/preview-GS-1031-1/file
+Authorization: Bearer {{token:customer2}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{"error":{"code":"NOT_FOUND","message":"…","fieldErrors":{}}}
+```
+
 ## Changes
 
 | Ngày | Thay đổi |
@@ -261,3 +302,7 @@ Content-Type: application/json
 
 - 18/12/2026 · Tân — PA4/#35. `photos[].url` là `/api/previews/{previewId}/file` (xem [08-jobs](08-jobs.md)), cần Bearer. Khách khác (vd. customer2 với GS-1024) nhận `404` ở gallery, selection, receive và file. PUT selection chỉ nhận ID thuộc preview của chính booking, tối đa `selectionLimit` (30), ngoài đó `400` field error `photoIds`.
 - 20/12/2026 · Tân — #35. Preview của booking seed (GS-1031 đến GS-1033) không có file tải lên, `/api/previews/{id}/file` trả ảnh PNG minh họa dựng sẵn trên server.
+
+- 23/12/2026 · Tân — PA#4/R5, R6. Phần đầu ví dụ dùng `GS-1031` thay `GS-1024` (chưa cọc trên seed mới).
+
+- 23/12/2026 · Tân — PA#4/S4. Thêm ví dụ cho `GET /api/previews/{previewId}/file`: thành công trả ảnh `image/*` với `nosniff`, thiếu token `401`, người khác `404`.

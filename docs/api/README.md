@@ -70,7 +70,7 @@ Mọi lỗi dùng cùng envelope. Tên trường lỗi giữ dạng dot path khi
 
 | POST | `/api/bookings/{bookingId}/payments` | customer | [06-payments.md](06-payments.md) | Đã đăng ký trên nhánh test |
 | GET | `/api/payments/{paymentId}` | customer | [06-payments.md](06-payments.md) | Đã đăng ký trên nhánh test |
-| POST | `/api/payments/{paymentId}/test-result` | customer | [06-payments.md](06-payments.md) | Đã đăng ký trên nhánh test |
+| POST | `/api/payments/{paymentId}/gateway-result` | customer | [06-payments.md](06-payments.md) | Đã đăng ký trên nhánh test |
 | GET | `/api/me/reminders` | customer | [07-reminders.md](07-reminders.md) | Đã đăng ký trên nhánh test |
 | GET | `/api/me/jobs` | staff | [08-jobs.md](08-jobs.md) | Đã đăng ký trên nhánh test |
 | GET | `/api/jobs/{jobId}` | staff | [08-jobs.md](08-jobs.md) | Đã đăng ký trên nhánh test |
@@ -79,6 +79,7 @@ Mọi lỗi dùng cùng envelope. Tên trường lỗi giữ dạng dot path khi
 | GET | `/api/bookings/{bookingId}/gallery` | customer | [09-gallery.md](09-gallery.md) | Đã đăng ký trên nhánh test |
 | PUT | `/api/bookings/{bookingId}/gallery/selection` | customer | [09-gallery.md](09-gallery.md) | Đã đăng ký trên nhánh test |
 | POST | `/api/bookings/{bookingId}/receive` | customer | [09-gallery.md](09-gallery.md) | Đã đăng ký trên nhánh test |
+| GET | `/api/previews/{previewId}/file` | khách của booking, staff có việc trên booking, admin | [09-gallery.md](09-gallery.md) | Đã đăng ký trên nhánh test |
 
 ## CORS (PA#4, server Express)
 
@@ -113,3 +114,7 @@ Các mode và phạm vi mock xem [mock README](../../mock/README.md). Lượt ki
 - 23/12/2026 · Vinh — PA#4. Chuỗi chứa ký tự NUL trong body, query hoặc path trả 400 `VALIDATION_ERROR` (trước đó trả 500). Không đổi endpoint, schema hay envelope lỗi; ghi trước test và code.
 
 - 23/12/2026 · Vinh — PA#4/S2. Ghi nhận commit a624278 đã nới test S2 history: chuỗi kết nối loopback (127.0.0.1, localhost) có user nhưng không có mật khẩu không bị coi là secret. Không đổi server hay contract HTTP.
+
+- 23/12/2026 · Tân — PA#4/R8. Bảng endpoint: `gateway-result` thay `test-result` (đã gỡ, xem [06-payments](06-payments.md)).
+
+- 23/12/2026 · Tân — PA#4/S4, S5. Thêm vào bảng endpoint `GET /api/previews/{previewId}/file`; server đã có endpoint này, bảng còn thiếu.

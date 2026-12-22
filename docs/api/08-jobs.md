@@ -28,7 +28,26 @@ Công việc có `id`, `bookingId`, `assigneeId` (string ID của Staff trong au
 
 ## Ví dụ cho checker
 
-G7 đã cọc GS-1024. Trong mock tích hợp, việc có lịch sớm hơn của Tuấn có thể đứng trước GS-1024. Mock cấp ID việc chụp `job-GS-1024-shoot` và ảnh đầu `preview-GS-1024-1` để checker có thể chạy liên tiếp. Cặp upload thành công gửi một PNG có sẵn trong repo để thử transport. Mock gắn URL ảnh preview cục bộ có nguồn rõ ràng theo quy ước của nhóm.
+Chạy trên seed mới. Admin lưu lại lịch `GS-1031` để công việc chụp về trạng thái chờ thực hiện.
+
+### Chuẩn bị công việc
+
+```http
+PATCH /api/bookings/GS-1031/schedule
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{"schedule": {"makeup": {"staffId": "staff-mai", "startsAt": "2026-10-27T13:00:00+07:00", "endsAt": "2026-10-27T14:00:00+07:00"}, "shoot": {"staffId": "staff-tuan", "roomId": "room-b", "startsAt": "2026-10-27T14:00:00+07:00", "endsAt": "2026-10-27T16:00:00+07:00"}}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"id":"GS-1031","status":"booked",…}
+```
+
+### Staff đọc việc của mình
 
 ```http
 GET /api/me/jobs
@@ -39,11 +58,13 @@ Authorization: Bearer {{token:tuan}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-[{"id":"…","bookingId":"…","assigneeId":"staff-tuan","taskType":"shoot","status":"…","location":"Phòng B",…},…]
+[{"id":"…","bookingId":"…","assigneeId":"staff-tuan","taskType":"…","status":"…",…},…]
 ```
 
+### Đọc công việc chụp
+
 ```http
-GET /api/jobs/job-GS-1024-shoot
+GET /api/jobs/job-GS-1031-shoot
 Authorization: Bearer {{token:tuan}}
 ```
 
@@ -51,11 +72,13 @@ Authorization: Bearer {{token:tuan}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"id":"job-GS-1024-shoot","bookingId":"GS-1024","assigneeId":"staff-tuan","taskType":"shoot","status":"pending","startsAt":"2026-10-24T14:00:00+07:00","endsAt":"2026-10-24T16:00:00+07:00","location":"Phòng B","previewUpload":{"allowedMimeTypes":["image/jpeg","image/png"],"maxBytes":5242880,"enabled":false},"selectedPhotos":[],…}
+{"id":"job-GS-1031-shoot","bookingId":"GS-1031","status":"pending",…}
 ```
 
+### Staff khác không thấy
+
 ```http
-GET /api/jobs/job-GS-1024-shoot
+GET /api/jobs/job-GS-1031-shoot
 Authorization: Bearer {{token:mai}}
 ```
 
@@ -66,38 +89,44 @@ Content-Type: application/json
 {"error":{"code":"NOT_FOUND","message":"…","fieldErrors":{}}}
 ```
 
+### Bắt đầu
+
 ```http
-PATCH /api/jobs/job-GS-1024-shoot
+PATCH /api/jobs/job-GS-1031-shoot
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
-{"status":"in_progress"}
+{"status": "in_progress"}
 ```
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"id":"job-GS-1024-shoot","status":"in_progress",…}
+{"id":"job-GS-1031-shoot","status":"in_progress",…}
 ```
 
+### Hoàn thành
+
 ```http
-PATCH /api/jobs/job-GS-1024-shoot
+PATCH /api/jobs/job-GS-1031-shoot
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
-{"status":"completed"}
+{"status": "completed"}
 ```
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"id":"job-GS-1024-shoot","status":"completed",…}
+{"id":"job-GS-1031-shoot","status":"completed",…}
 ```
+
+### File quá lớn
 
 ```sh
-curl -i http://localhost:3001/api/jobs/job-GS-1024-shoot/previews -H "Authorization: Bearer {{token:tuan}}" -F "file=@{{file:too-big.png:6MB}};type=image/png"
+curl -i http://localhost:3001/api/jobs/job-GS-1031-shoot/previews -H "Authorization: Bearer {{token:tuan}}" -F "file=@{{file:too-big.png:6MB}};type=image/png"
 ```
 
 ```http
@@ -107,15 +136,17 @@ Content-Type: application/json
 {"error":{"code":"VALIDATION_ERROR","message":"…","fieldErrors":{"file":"…"}}}
 ```
 
+### Tải ảnh xem trước
+
 ```sh
-curl -i http://localhost:3001/api/jobs/job-GS-1024-shoot/previews -H "Authorization: Bearer {{token:tuan}}" -F "file=@screenshots/my-appointments-360.png;type=image/png"
+curl -i http://localhost:3001/api/jobs/job-GS-1031-shoot/previews -H "Authorization: Bearer {{token:tuan}}" -F "file=@screenshots/my-appointments-360.png;type=image/png"
 ```
 
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"id":"preview-GS-1024-1","url":"…","alt":"…"}
+{"id":"preview-GS-1031-3","url":"…","alt":"…"}
 ```
 
 ## Changes
@@ -129,3 +160,5 @@ Content-Type: application/json
 - 02/12/2026 · Lượt sửa sau audit PA3. Dùng error.fieldErrors bắt buộc trong ví dụ lỗi và áp dụng index API chung. Dùng wildcard cho ID, booking và trạng thái của job đứng đầu danh sách có fixture tích hợp.
 
 - 18/12/2026 · Tân — PA4/#35. Upload preview (S5): server kiểm 8 byte đầu (JPEG `FF D8 FF`, PNG `89 50 4E 47 0D 0A 1A 0A`), không tin tên hoặc `Content-Type` khai báo. File sai nội dung trả `400` với field error `file` và không được lưu. File lưu trong `UPLOAD_DIR` (ngoài `server/src/`) với tên do server đặt. URL `previews[].url` là `/api/previews/{previewId}/file`, đọc cần Bearer của staff được giao, khách sở hữu booking hoặc admin, trả `Content-Type` `image/jpeg` hoặc `image/png` cùng `X-Content-Type-Options: nosniff`, không bao giờ HTML. Người khác hoặc không token: `401`/`404`. Giới hạn giữ 1 byte đến 5 MiB, `image/jpeg`, `image/png`. Staff không được giao job trả `404` ở GET/PATCH/upload.
+
+- 23/12/2026 · Tân — PA#4/R6. Ví dụ dùng `GS-1031` và tự đưa công việc chụp về `pending` qua API, vì `GS-1024` chưa cọc nên không có công việc.

@@ -12,7 +12,7 @@ router.get('/settings', requireAuth, requireRole('superadmin'), validateQuery({}
 
 router.put('/settings', requireAuth, requireRole('superadmin'), validateQuery({}), validateBody({
   openingHours: { type: 'object', required: true },
-  reminderOffsetHours: { type: 'integer', required: true, min: 1, max: 168 },
+  reminderOffsetHours: { type: 'integer', required: true },
 }), async (req, res) => {
   const { openingHours, reminderOffsetHours } = req.valid.body;
   const errors = Object.create(null);
@@ -26,6 +26,8 @@ router.put('/settings', requireAuth, requireRole('superadmin'), validateQuery({}
   if (validTime(openingHours.opensAt) && validTime(openingHours.closesAt) && openingHours.opensAt >= openingHours.closesAt) {
     errors['openingHours.closesAt'] = 'Giờ đóng cửa phải sau giờ mở cửa trong cùng ngày.';
   }
+  // Checked here, not by validateBody, so it is reported together with the opening hours.
+  if (reminderOffsetHours < 1 || reminderOffsetHours > 168) errors.reminderOffsetHours = 'Nhập từ 1 đến 168 giờ.';
   if (Object.keys(errors).length) throw new AppError(400, 'VALIDATION_ERROR', 'Dữ liệu không hợp lệ.', errors);
   res.json(await db.tx(client => saveSettings(client, { openingHours, reminderOffsetHours })));
 });

@@ -19,7 +19,26 @@ Lỗi `401` nếu thiếu/sai token, `403` nếu role khác Khách, `500` ở mo
 
 ## Ví dụ cho checker
 
-Chạy sau cọc GS-1024 thành công qua [payment](06-payments.md). Makeup bắt đầu 13:00 ngày 24/10/2026, nhắc trước 24 giờ.
+Chạy trên seed mới. Admin đổi giờ `GS-1031` để hệ thống lập lời nhắc.
+
+### Admin đổi giờ booking đã đặt
+
+```http
+PATCH /api/bookings/GS-1031/schedule
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{"schedule": {"makeup": {"staffId": "staff-mai", "startsAt": "2026-10-27T14:00:00+07:00", "endsAt": "2026-10-27T15:00:00+07:00"}, "shoot": {"staffId": "staff-tuan", "roomId": "room-b", "startsAt": "2026-10-27T15:00:00+07:00", "endsAt": "2026-10-27T17:00:00+07:00"}}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"id":"GS-1031","status":"booked",…}
+```
+
+### Linh đọc lời nhắc
 
 ```http
 GET /api/me/reminders
@@ -30,8 +49,10 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-[{"id":"…","bookingId":"GS-1024","scheduledAt":"2026-10-23T06:00:00.000Z","milestoneAt":"2026-10-24T13:00:00+07:00","channels":["account","email"],"emailStatus":"pending","message":"…"},…]
+[{"id":"…","bookingId":"GS-1031","scheduledAt":"…","milestoneAt":"…","channels":["account","email"],"emailStatus":"pending","message":"…"},…]
 ```
+
+### Thiếu token
 
 ```http
 GET /api/me/reminders
@@ -43,6 +64,8 @@ Content-Type: application/json
 
 {"error":{"code":"UNAUTHENTICATED","message":"…","fieldErrors":{}}}
 ```
+
+### Sai vai trò
 
 ```http
 GET /api/me/reminders
@@ -67,3 +90,5 @@ Content-Type: application/json
 - 02/12/2026 · Lượt sửa sau audit PA3. Dùng error.fieldErrors bắt buộc trong ví dụ lỗi và áp dụng index API chung.
 
 - 18/12/2026 · Tân — PA4/#35. Chốt bảng `reminders` để Nguyên làm R9 đọc/ghi `emailStatus`: `id` (text, khóa), `booking_id` (text), `scheduled_at` (timestamptz), `milestone_at` (timestamptz), `channels` (text[], `account`/`email`), `email_status` (text: `pending`, `sent`, `failed`, `cancelled`, mặc định `pending`), `message` (text), `sent_at` (timestamptz, null đến khi gửi), `created_at` (timestamptz). Nguyên chỉ cập nhật `email_status` và `sent_at`. `scheduled_at` = `milestone_at` trừ `getReminderOffsetHours()` giờ. Không đổi endpoint hay body.
+
+- 23/12/2026 · Tân — PA#4/R9. Ví dụ tự tạo lời nhắc bằng cách đổi giờ `GS-1031`, chạy được trên seed mới.

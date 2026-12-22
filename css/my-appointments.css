@@ -549,7 +549,7 @@
   cursor: pointer;
 }
 .appointments-notebook-cover::-webkit-details-marker { display: none; }
-.appointments-notebook-cover > span:last-child { font-family: var(--ap-body); font-size: 1rem; white-space: nowrap; }
+.appointments-notebook-cover > span:last-child { font-family: var(--ap-body); font-size: 1rem; min-width: 0; overflow-wrap: anywhere; }
 .appointments-notebook-cover::after {
   position: absolute;
   inset-block-start: calc(50% - var(--ap-1));
