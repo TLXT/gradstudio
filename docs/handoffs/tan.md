@@ -295,3 +295,33 @@ liệu. Mock phục vụ preview giữ nguyên tiến trình và state Bước 6
 Trước khi merge cần hoàn tất G1 catalogue, UI Customer G3/G6 và bổ sung
 các endpoint M03 vào index. Sau đó chạy lại checker trên mock mới và luồng
 trình duyệt từ Customer đến lúc nhận ảnh.
+
+## PA#4 · #35 · 21/12/2026
+
+Nhánh `tan/pa4-t-payments-step1`, PR #40 (chưa merge). Server Node/Express/PostgreSQL thay mock:
+`server/src/modules/payments`, `jobs`, `gallery`, `reminders` và lớp tạm `bookings` (chờ #34 của Nguyên thay).
+Quyết định thay cho phần Nguyên chưa chốt: `docs/plans/pa4-t-decisions.md`. Cổng VNPay: `docs/plans/pa4-t-gateway.md`.
+
+| Cách kiểm | Kết quả |
+| --- | --- |
+| `npm test` trên nhánh | 67/67 pass (PGlite) |
+| Ghép thử với `origin/Vinh_issues` trên bản sao tạm | 95/95 pass sau commit `3478eb4` (S1: câu SQL cố định; S2: bỏ giá trị mặc định của `VNP_HASH_SECRET`) |
+| Thanh toán VNPay sandbox thật qua UI | Thành công, GS-1024 sang Đã đặt lịch, có job Tuấn và lời nhắc |
+| Màn nhân viên 640 px và 360 px | Không tràn ngang, 1 h1, ô nhập có nhãn |
+| W3C Nu trên 7 màn đã render | NOT RUN qua script (Cloudflare chặn); file chờ tải lên ở `checks/pa4/tan/w3c-pages/` |
+
+Khi ghép với `Vinh_issues`: `server/src/routes.js` xung đột, giữ cả router `catalogue` và 5 router M03.
+Chi tiết: [biên bản kiểm 21/12](../../checks/pa4/tan/pa4-t-checks-2026-12-21.md).
+
+Not done: PostgreSQL thật, zoom 200%, W3C (chờ Tân tải lên), `client/dist` build lại sau khi merge.
+
+### T52 · 22/12/2026 · M03 Trần Lê Xuân Tân 24120136 · Refs #35
+
+Mốc trước khi sửa `01faaec`, nhánh `tan/pa4-t-payments-step1`. T53 yêu cầu commit cục bộ phần T52. Chưa tạo PR.
+[Prompt T52](../../brief.md) · [AI log](../../AI-LOG.md) · [Kịch bản và ảnh](../../checks/pa4/tan/t52-journal/report.md).
+
+- Customer G7, G9 ở `/bookings` và `/bookings/:bookingId`. GET `/api/bookings`, chi tiết theo ID, `/api/bookings/:bookingId/gallery`, ảnh preview theo URL cục bộ và `/api/catalogue`. Xem [05](../api/05-bookings.md), [06](../api/06-payments.md), [09](../api/09-gallery.md). Giữ luồng thanh toán hiện có. Nút chọn ảnh theo `canSelect`, thanh toán 70% qua thư viện theo `canPayBalance`.
+- Trong `client/src/features/customer-bookings/`, sửa `AppointmentNotebookPage.jsx`, `DateFilm.jsx`, `routes.jsx`, `g7-state.js`. Thêm `Notebook.jsx` (Notebook, useBook), `personal.js` (khóa theo tài khoản và mã), `journal.css`. `DetailJournal` dùng cùng sổ với danh sách. Query `day`, `booking`, `status` giữ lựa chọn. Hook đọc resource bỏ qua đường dẫn null khi chưa có lịch đã cọc. Header nhỏ chỉ áp dụng ở trang danh sách và khi có chi tiết phiếu.
+- Sửa `payments/payment-start.jsx` thêm prop tùy chọn `label`. Sửa `studio-photos/{PhotoStudio.jsx,useOwnFrames.js,mountStudio.js,photo-studio.css}`. PhotoStudio nhận userId, sourceId và resource gallery dùng chung với trang. Nếu phiếu chưa cọc thì dùng thư viện của một phiếu đã cọc và ghi mã nguồn. Không có ảnh thì dùng minh họa. Lỗi thư viện có Thử lại. Bố cục tách theo tài khoản và nguồn, lưu metadata và lời nhắn trên trình duyệt, không lưu file hay token vào sổ.
+- Bổ sung brief, AI log và checks. Không xóa file, không đổi API, mock, server, dependency hoặc dist. Bản build thử nằm ngoài repo. Đóng góp FRONTEND và tự đánh giá là các đường dẫn, điều kiện và kết quả thực đo trong biên bản, chưa chấm điểm.
+- Cần M01/M02 xác nhận nguồn địa chỉ chính thức nếu muốn tự điền. Hiện sổ nhận địa chỉ do khách nhập. Trang phong cách và bảng ghim phụ thuộc catalogue của Vinh khi ghép PA04. Các trạng thái kiểm thử bằng fixture không xác nhận kết quả tích hợp backend.

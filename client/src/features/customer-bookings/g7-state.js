@@ -6,6 +6,7 @@ export function useResource(request, path) {
   const [snapshot, setSnapshot] = useState(null);
 
   useEffect(() => {
+    if (!path) return;
     const controller = new AbortController();
     const key = { path, request, revision };
 

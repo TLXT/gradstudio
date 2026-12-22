@@ -1655,6 +1655,157 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Rejected:** Chưa có lỗi nào của trợ lý ở mục này; code xanh ngay lần chạy đầu. Hạn chế của test đỏ: cả 9 test cùng đỏ vì thiếu một module, không phân biệt từng hành vi.
 - **Checks:** `npm test` 34 pass 0 fail. Chạy tay server thật cổng 3057: login `thao` → 200 + JWT; `/auth/me` với token → 200; sai mật khẩu → 401 `INVALID_CREDENTIALS`; `/auth/me` không token → 401 `UNAUTHENTICATED`. NOT RUN: `npm ci --ignore-scripts` bản sạch, postgres:17.
 
+### 2026-12-18 đến 2026-12-19 · PA#4 · Bước 1 và phần độc lập (#35)
+
+- **Tool:** Claude Code (Sonnet 5.5), Node, npm, Git Bash; PGlite làm Postgres tạm.
+- **Asked:** Tân yêu cầu làm step 1 của #35 trên branch riêng, làm phần không phụ thuộc #34, quyết thay các mục Nguyên chưa quyết và ghi ra file, hoàn thành step 1 và đăng comment lên #38, #34.
+- **Kept:** Cổng VNPay sandbox, xác nhận bằng chữ ký HMAC-SHA512; contract `06`–`09`; test đỏ R4, R5, R6, R8, S4, S5; module ký/kiểm chữ ký, upload kiểm byte đầu, schema payments/jobs/previews/gallery/reminders; thêm thư viện `multer` (không có install script). Code chưa được thành viên khác review.
+- **Changed:** Theo yêu cầu của Tân, bỏ dòng co-author khỏi các commit đã push (viết lại lịch sử và force-push trước khi merge).
+- **Rejected / lỗi của trợ lý:** (1) Test R4 coi GS-1030 là booking cọc thành công, trong khi theo `docs/handoffs/tan.md` đó là booking bị trùng lịch; trợ lý tự phát hiện khi đối chiếu fixture, sửa test trước khi viết route. (2) Ba test đỏ sai lý do (`TypeError` do dữ liệu chưa có); phát hiện khi chạy test, sửa bằng cách kiểm request đối chứng trước. (3) URL trả về gửi cho VNPay thiếu mã phiên; trợ lý phát hiện khi đối chiếu với contract, không có test nào bắt, đã thêm assert vào `vnpay.test.js`.
+- **Checks:** Test nền 46/46 đạt; test #35: 20 đỏ (route chưa có), 1 xanh; schema chạy hai lần trên PGlite. NOT RUN: PostgreSQL thật, sandbox VNPay thật, `npm ci --ignore-scripts` bản sạch.
+
+### 2026-12-20 · PA#4 · Quy tắc R3–R6, R8, S4, S5 (#35)
+
+- **Tool:** Claude Code, Node, npm, Git Bash, PGlite.
+- **Asked:** Tân yêu cầu trợ lý tự lên kế hoạch và hoàn thành phần việc kịp hạn.
+- **Kept:** Route payments, jobs, gallery, reminders, preview file; seed GS-1031 đến GS-1033; bản tạm của bookings (vì #34 chưa có code). Chưa được thành viên nào review.
+- **Changed:** 20 test đỏ → xanh, không sửa file test.
+- **Rejected:** Chưa ghi nhận lỗi nào bị test bắt ở lượt này.
+- **Checks:** 67/67 test đạt trên PGlite. NOT RUN: PostgreSQL thật, sandbox VNPay thật, màn hình client, `npm ci --ignore-scripts` bản sạch.
+
+### 2026-12-20 · PA#4 · Màn G7–G9 và layout theo Figma (#35)
+
+- **Tool:** Claude Code (Sonnet 5.5), Vite, PGlite, trình duyệt trong Claude Code.
+- **Asked:** Tân yêu cầu làm tiếp cho kịp hạn, và dựa vào Figma để hoàn chỉnh UI.
+- **Kept:** Màn thanh toán chuyển sang trang VNPay sandbox và gửi chữ ký về /gateway-result; ảnh preview tải kèm Bearer; GET /api/bookings (tạm); màn lịch chụp theo màn 3 của prototype PA1 (tab lọc, tuần, mốc giờ, thẻ booking, bản đồ minh họa).
+- **Changed:** Phần đầu kiểu nhật ký ảnh của PA2/PA3 được thay bằng layout Figma, khác quy định kế thừa trong DESIGN.md, theo yêu cầu của Tân. Sổ chuẩn bị, ảnh gợi ý và FAQ giữ bên dưới.
+- **Rejected / lỗi của trợ lý:** Lần dựng đầu số ngày đang chọn bị mất chữ, tiêu đề ngày quá to và giá tràn khung; phát hiện qua ảnh chụp và đã sửa. Không dựng dòng giờ yêu cầu ban đầu (API không có dữ liệu). Figma không có màn thư viện ảnh và nhân viên nên giữ giao diện cũ.
+- **Checks:** Trên máy với PGlite: đặt cọc GS-1024 bằng chữ ký thử chuyển sang Đã đặt lịch; ảnh khách và nhân viên hiện được; /bookings không tràn ngang ở 360 px; build client đạt; test server 67/67. NOT RUN: sandbox VNPay thật, PostgreSQL thật, W3C validator, zoom 200%.
+
+### 2026-12-20 · PA#4 · Thử nốt luồng giao diện và cài sạch (#35)
+
+- **Tool:** Claude Code (Sonnet 5.5), Vite, PGlite, trình duyệt trong Claude Code.
+- **Asked:** Tân yêu cầu làm tiếp các phần còn chưa thử.
+- **Kept:** Không đổi chức năng.
+- **Changed:** Màn lịch chụp dùng h2 thay h3.
+- **Rejected / lỗi của trợ lý:** Layout mới nhảy cấp tiêu đề từ h1 sang h3; phát hiện khi kiểm cấu trúc trang, đã sửa.
+- **Checks:** Trên máy với PGlite: nhân viên upload ảnh (201), khách lưu 2 ảnh, nhận file (GS-1032 Hoàn thành), trả khoản còn lại bằng chữ ký thử, màn nhắc lịch hiện đúng; ở 640 px (tương đương zoom 200%) năm màn khách không tràn ngang, một h1, không trùng id, input có nhãn; bản clone mới: npm ci --ignore-scripts cho server và client, 12 test đơn vị và build đạt. NOT RUN: W3C validator, zoom thật của trình duyệt, màn nhân viên ở 640 px, sandbox VNPay thật, PostgreSQL thật.
+
+### 2026-12-21 · PA#4 · Cấu hình VNPay sandbox và giao dịch thật (#35)
+
+- **Tool:** Claude Code (Sonnet 5.5, sau đó Opus 5.5), PGlite, trình duyệt trong Claude Code.
+- **Asked:** Tân đăng ký merchant sandbox VNPay, nhờ tạo file cấu hình, làm tiếp phần còn lại và bấm giúp các bước trên trang sandbox.
+- **Kept:** `server/.env`, `marking.env` tạo trên máy Tân (git bỏ qua); host cổng đổi sang `sandbox.vnpaytest.vn` theo email VNPay (contract ghi trước code); giờ tạo giao dịch lấy đồng hồ thật.
+- **Changed:** `vnp_CreateDate` trước lấy `APP_NOW` (23/10/2026) nên VNPay báo "Giao dịch đã quá thời gian chờ thanh toán".
+- **Rejected / lỗi của trợ lý:** Trợ lý dùng `config.now()` (ngày giả lập của câu chuyện) cho thời điểm gửi cổng thật. Test không bắt được vì test truyền ngày cố định; lỗi lộ ra khi thử với sandbox thật, đã sửa và chạy lại test.
+- **Checks:** Giao dịch thật trên sandbox VNPay qua giao diện: GS-1024 cọc 540.000đ, thẻ test NCB, OTP 123456 → trang kết quả "Thanh toán thử thành công", booking Đã đặt lịch, có job chụp và 1 lời nhắc. Test server 67/67 trên PGlite. NOT RUN: PostgreSQL thật, máy chấm không có internet.
+
+### 2026-12-21 · PA#4 · Kiểm cuối: ghép thử với nhánh Vinh, 640 px, W3C (#35)
+
+- **Tool:** Claude Code (Opus 5.5), PGlite, trình duyệt trong Claude Code, curl.
+- **Asked:** Tân đồng ý gửi các trang lên W3C và yêu cầu làm hết phần còn lại trong ngày.
+- **Kept:** Ghép thử `tan/pa4-t-payments-step1` với `origin/Vinh_issues` trên bản sao tạm; S1/S2 báo 3 câu SQL dựng bằng template string và giá trị mặc định `|| ''` của `VNP_HASH_SECRET`. Sửa thành câu SQL cố định và bỏ giá trị mặc định (commit `3478eb4`). Bằng chứng ở `checks/pa4/tan/`.
+- **Changed:** Không gửi HTML thẳng từ trang lên W3C được (trình duyệt chặn), nên lưu HTML đã render ra file rồi gửi bằng curl.
+- **Rejected / lỗi của trợ lý:** Lần chạy test thứ hai trên bản ghép, trợ lý chép đè `env.js` của nhánh lên bản ghép nên mất phần CORS của Vinh, 5 test S3 báo lỗi; đã lấy lại file của bản ghép và chỉ sửa dòng `hashSecret`. Không vượt màn kiểm tra chống bot của W3C.
+- **Checks:** Nhánh 67/67; bản ghép 95/95; màn nhân viên 640/360 px không tràn ngang. NOT RUN: W3C (503 rồi 429 + Cloudflare challenge, validator.nu 502, không có Java), PostgreSQL thật, zoom 200%.
+
+### 2026-12-21 · PA#4 · Sửa nhãn thẻ booking khi chạy lại UI (#35)
+
+- **Tool:** Claude Code (Opus 5.5), trình duyệt trong Claude Code.
+- **Asked:** Tân yêu cầu chạy lại app để xem giao diện.
+- **Kept:** Ảnh chụp màn /bookings cho thấy nhãn ở thẻ booking bị ngắt giữa từ ("Ngà/y") vì cột nhãn co về 0. Nhãn giờ giữ độ rộng, giá trị tự xuống dòng (`booking-board.css`).
+- **Rejected / lỗi của trợ lý:** Lỗi có từ lần dựng theo Figma ngày 20/12; lần kiểm trước chỉ đo tràn ngang nên không thấy.
+- **Checks:** Xem lại bằng ảnh chụp ở khung desktop; 360 px không tràn ngang. Build client đạt.
+
+### 2026-12-22 · PA#4 · Trả màn lịch chụp về giao diện FE PA3 (#35)
+
+- **Tool:** Claude Code (Opus 5.5), Vite, PGlite, mock PA3 trên `main`, trình duyệt trong Claude Code.
+- **Asked:** Tân thấy UI không giống bản FE PA3 Tân đã làm, cũng không giống prototype. Khi được hỏi, Tân chọn giữ bản FE PA3.
+- **Kept:** Dựng bản `main` (mock PA3) ở cổng riêng và so từng màn ở 1280×900 với nhánh. Trả `AppointmentNotebookPage.jsx` và `customer-bookings/routes.jsx` về bản `main`, xóa `booking-board.css`. Chức năng mới vẫn giữ vì `PaymentStart` đã chuyển sang VNPay. Ảnh preview của seed dùng ảnh minh họa có giấy phép mà mock dùng; tiêu đề việc bỏ mã booking cho giống mock.
+- **Rejected / lỗi của trợ lý:** Ngày 20/12 trợ lý hiểu "dựa vào figma để hoàn chỉnh UI" thành thay hẳn bố cục PA3 bằng layout Figma, và dựng Figma cũng chưa đúng (font, header, icon, dòng giờ yêu cầu ban đầu). Bản sửa nhãn thẻ booking (`0c29a4d`) không còn tác dụng vì file CSS đó đã bị xóa.
+- **Checks:** /bookings, chi tiết, thư viện ảnh, nhắc lịch, việc nhân viên giống bản `main` khi so ảnh chụp; /bookings ở 360 px không tràn ngang, 1 h1. `npm test` 67/67 trên nhánh; bản ghép với `Vinh_issues` 95/95. 7 trang W3C đã lưu lại. NOT RUN: W3C, PostgreSQL thật.
+
+### 2026-12-22 · PA#4 · Cuộn phim ngày, vật lý ảnh, xác nhận trước VNPay (#35)
+
+- **Tool:** Claude Code (Opus 5.5), Vite, PGlite, trình duyệt trong Claude Code.
+- **Asked:** Tân nhờ nghiên cứu và đề xuất cách làm thanh trượt ngày, việc cầm ảnh và thao tác của khách mượt, thật hơn; sau đó yêu cầu làm theo thứ tự đã đề xuất.
+- **Kept:** Đề xuất ở `docs/plans/pa4-t-ui-proposal.md`; làm nhóm 1–3, giữ giao diện PA3. Cuộn phim: dải 21 ngày trượt theo tay dưới khung đứng yên, lỗ phim chạy cùng, thả tay trượt theo đà (tối đa thêm 3 ngày) rồi hút vào ngày, có lăn ngang và rung nhẹ trên điện thoại. Ngày không có lịch hiện lịch gần nhất kèm nút nhảy tới. Góc ảnh: bước thời gian cố định 1/120 s, lực ném lấy trung bình 80 ms cuối, khung chứa không giãn theo cột bên cạnh, ảnh lơ lửng được xếp lại. Thanh toán: hộp xác nhận `<dialog>` trước khi rời sang VNPay, trang kết quả có con dấu và nút chính về đúng cuộc hẹn.
+- **Changed:** Lần thử đầu, kéo nhanh 2 ô làm phim trượt 7 ngày; giới hạn phần trượt theo đà còn 3 ngày.
+- **Rejected / lỗi của trợ lý:** Không sửa header chung bị đè chữ ở 430 px (file của Vinh), chỉ ghi lại. Các mục lớn (ảnh đung đưa trên dây, va chạm hình chữ nhật xoay, chuyển trang liền mạch) để sau hạn nộp.
+- **Checks:** Build client đạt; `npm test` client 10/10 (server không đổi file). Trên trình duyệt ở 1280 px: kéo chậm 2 ô sang đúng 2 ngày, vuốt nhanh trượt thêm theo đà; phím ← → Home End đổi ngày và focus đi theo; ảnh rơi xuống đáy khung, treo lên kẹp được. Hộp xác nhận có tên, focus vào nút chính, Escape đóng và trả focus. Trang kết quả GS-1031 có con dấu. Ở 360 px /bookings và trang kết quả không tràn ngang, 1 h1. NOT RUN: giả lập giảm chuyển động (chỉ đọc lại CSS/JS), điện thoại thật, W3C, PostgreSQL thật.
+
+### 2026-12-22 · PA#4 · Nhóm 4: cầm ảnh, ảnh treo đung đưa, khung chờ (#35)
+
+- **Tool:** Claude Code (Opus 5.5), Vite, PGlite, trình duyệt trong Claude Code.
+- **Asked:** Tân yêu cầu làm nhóm 4 trong `docs/plans/pa4-t-ui-proposal.md` (B4, B5, B7, C5).
+- **Kept:** Cầm ảnh: ảnh to lên 4,5%, nhấc 4 px, bóng đổ xa và mờ hơn, nghiêng 3D theo hướng kéo rồi về phẳng khi tay dừng. Ảnh treo là con lắc tắt dần quanh kẹp (dùng sẵn wrapper `.appointments-studio-swing`), được đẩy khi vừa treo, khi treo ảnh bên cạnh và khi cuộn trang nhanh. Ảnh rơi có lực cản không khí và lả lướt sang hai bên. Khung chờ hình thẻ cuộc hẹn và lưới ảnh cho /bookings, chi tiết, thư viện, kết quả thanh toán; trình đọc màn hình vẫn nghe "Đang tải…".
+- **Changed:** Bóng đổ lúc đầu tính theo độ nghiêng bằng phép chia đơn vị góc trong `calc()`, đổi sang độ lệch cố định vì chưa chắc mọi trình duyệt hỗ trợ.
+- **Rejected:** Không đẩy ảnh treo khi ảnh khác va vào, vì ảnh đang kéo chạm ảnh treo thì ảnh treo đã bị tháo xuống.
+- **Checks:** Build client đạt, `npm test` client 10/10. Trên trình duyệt: góc ảnh treo dao động 6° → -3° → 2° rồi nhỏ dần; quy tắc CSS khi cầm cho ma trận phóng 1,045 và nhấc 4 px; khung chờ hiện khi làm chậm API 5 giây rồi được thay bằng thẻ thật; 360 px không tràn ngang, 1 h1. Pane trình duyệt bị ẩn khi đo nên nhịp khung hình chậm hơn thực tế. NOT RUN: giả lập giảm chuyển động (chỉ đọc lại code: ảnh không đung đưa, không nhấc, khung chờ không nhấp nháy), điện thoại thật, W3C.
+
+### 2026-12-22 · PA#4 · Các mục UI còn lại: dây võng, va chạm xoay, ảnh thật, chuyển trang, thư viện (#35)
+
+- **Tool:** Claude Code (Opus 5.5), Vite, PGlite, trình duyệt trong Claude Code.
+- **Asked:** Tân đặt mục tiêu làm hết các task cải tiến UI và cho chạy ổn.
+- **Kept:** B6: dây phơi võng thêm theo số ảnh treo, kẹp đi theo đường cong, ảnh treo đi theo kẹp. B8: va chạm dùng định lý trục tách cho hình chữ nhật xoay, ảnh nghiêng xếp chồng khít. B9: khi booking đã cọc có ảnh preview, máy ảnh in ảnh preview thật (tải có Bearer, tối đa 3 ảnh, 2 lượt đọc gallery), nhãn đổi thành "ảnh của bạn". C4: link giữa danh sách, chi tiết, thư viện, kết quả dùng `viewTransition` của React Router; thẻ cuộc hẹn và khung chờ trang chi tiết cùng `view-transition-name`. C6: thanh lưu lựa chọn dính đáy kèm số ảnh, ảnh đã chọn có ghim, ảnh mới có nhãn "Mới" (nhớ trong localStorage, lần đầu không gắn). Lưu lại 5 trang W3C của khách; 2 trang nhân viên không đổi giao diện.
+- **Changed:** React Router đôi khi bỏ lượt chuyển cảnh từ danh sách sang chi tiết và để promise bị từ chối không ai bắt, console báo "Uncaught AbortError". Đã đo: router chỉ phát một lần cập nhật, lỗi lúc có lúc không. Chọn bắt riêng đúng lỗi này trong `g7-ui.jsx`; khi bị bỏ, trang vẫn đổi, chỉ không có hiệu ứng.
+- **Rejected:** Không tự viết lại cơ chế chuyển cảnh thay React Router vì thời điểm React vẽ trang mới khó bảo đảm.
+- **Checks:** Build client đạt; `npm test` client 10/10; server 67/67 trên PGlite mới (cổng 5545, đã tắt sau khi chạy). Trên trình duyệt: dây võng (đường cong 112 → 140), kẹp hạ 3,7/6,5/3,7 px; 7 ảnh nằm nghiêng tới 14,7° mà chồng lấn lớn nhất -1 px; máy ảnh in ảnh blob từ preview; 3 vòng danh sách ↔ chi tiết không còn lỗi console; thư viện GS-1031 có thanh dính, 2 ghim, 1 nhãn "Mới". 360 px: 6 trang không tràn, 1 h1, không nút dưới 44 px; 768 px không tràn. Console lần tải cuối chỉ có 404 `/api/catalogue` (chưa có nhánh Vinh). NOT RUN: W3C (Tân tải lên), giả lập giảm chuyển động, điện thoại thật, PostgreSQL thật.
+
+### 2026-12-22 · PA#4 · W3C vẫn lỗi, sửa cách lật trang sổ chuẩn bị (#35)
+
+- **Tool:** Claude Code (Opus 5.5), trình duyệt trong Claude Code, Vite.
+- **Asked:** Tân mở W3C thì gặp 503, nhờ chạy bằng trình duyệt trong app; sau đó báo cuốn sổ chuẩn bị "lật siêu kì".
+- **Kept:** Thử W3C bằng trình duyệt trong app: `validator.w3.org` 503, `validator.nu` 502, `checker.html5.org` không phản hồi; chưa gửi file nào. Sổ chuẩn bị giờ lật như sổ thật đóng gáy bên trái: trang 1 là tờ giấy xoay quanh gáy (nhấc lên, đổ bóng, tối dần, lật đi để lộ trang 2; lật về thì đè ngược lại), hiệu ứng chạy bằng Web Animations, giảm chuyển động thì đổi trang ngay.
+- **Changed:** Nguyên nhân: lật về trang 1 xoay quanh mép phải (gốc xoay 350 px) dù gáy ở bên trái; trang cũ biến mất ngay còn trang mới mờ rồi xoay vào; hiệu ứng trong `css/my-appointments.css` bị hiệu ứng `notebook-turn` trong `client/src/styles/motion.css` (file chung) đè. Bỏ thuộc tính `data-ap-turning` nên cả hai hiệu ứng CSS cũ không còn chạy; không sửa file của Vinh (quy tắc `notebook-turn` trong `motion.css` giờ không còn dùng, báo Vinh khi tích hợp).
+- **Rejected:** Không cài Java và tải `vnu.jar` khi Tân chưa trả lời.
+- **Checks:** Build client đạt, `npm test` client 10/10. Trên trình duyệt: lật tới góc -15° → -61° → -85° → -91° rồi trang 2, focus vào "Thông tin studio"; lật về trang 1 phẳng lại, focus vào nút "Thông tin studio"; 360 px không tràn ngang. Pane ẩn nên nhịp khung hình chậm hơn thực tế. NOT RUN: W3C, giả lập giảm chuyển động, điện thoại thật.
+
+### 22/12/2026 · PA#4 · T52 · Trần Lê Xuân Tân 24120136 · M03 · Refs #35
+
+- **Tool** — Codex, Vite, Node, mock, Playwright và Edge headless. Mốc đầu `01faaec`.
+- **Asked** — Nâng cấp phần đầu trang, Góc studio, vé và thanh toán, cuộn phim, sổ cá nhân, mobile và câu chữ cho trang lịch chụp.
+- **Kept** — Bố cục nhật ký ảnh, vé, cuộn phim kéo được, mô phỏng vật lý, lật quanh gáy trái, preview, xác nhận trước khi sang cổng thử. Giữ thay đổi dist có sẵn.
+- **Changed** — Đồng bộ phiếu theo URL, chặn thao tác nhầm ngày, đếm ngày Việt Nam, đọc quyền từ gallery, thêm bốn trang sổ và lưu theo tài khoản/phiếu. Góc studio có hướng dẫn, rửa ảnh, ghi lời nhắn, lưu bố cục và mở rộng. Sửa trường hợp chỉ có một ảnh, chồng logo ở 768 px và bỏ qua hiệu ứng sau cuộn nhanh. Sửa quy tắc mobile trong CSS tính năng.
+- **Rejected** — Không ghi cứng ba ngày hay tự gán địa chỉ studio. Khách có thể nhập địa chỉ vào sổ để mở Maps. Không thay hợp đồng API, seed, server hoặc lưu file ảnh vào localStorage.
+- **Checks** — Build, 10/10 test chung, Edge ở 360/768/1024/1280, đổi lịch, sổ, gallery, hiệu ứng, kéo/thả và F5. [Biên bản T52](checks/pa4/tan/t52-journal/report.md) phân biệt mock, fixture và các phần NOT RUN gồm backend PA04, VNPay, zoom 200%, điện thoại thật, W3C.
+
+### 22/12/2026 · PA#4 · T53 · Trần Lê Xuân Tân 24120136 · M03 · Refs #35
+
+- **Tool** — Codex, Git.
+- **Asked** — Tân yêu cầu commit các thay đổi vừa hoàn tất.
+- **Kept** — Source, ảnh kiểm thử và hồ sơ T52 trên nhánh hiện tại.
+- **Changed** — Cập nhật nhật ký và bàn giao cho commit cục bộ.
+- **Rejected** — Để riêng thay đổi có sẵn ở `client/dist`. Không push.
+- **Checks** — Đã đọc trạng thái và diff từ mốc `01faaec`. Trước T53 không có file staged.
+
+### 22/12/2026 · PA#4 · T54 · Rà bản T52, sửa sổ giật chiều cao (#35)
+
+- **Tool** — Claude Code (Opus 5.5), trình duyệt trong Claude Code, Vite.
+- **Asked** — Tân nhờ chạy bản mới nhất (`a2f6436`), nhận xét, sửa và kiểm lần cuối.
+- **Kept** — Toàn bộ thay đổi T52: phiếu đầu trang, cuộn phim có Hôm nay và ngày có lịch tiếp theo, sổ bốn trang lưu theo phiếu, Góc studio toàn màn hình, máy ảnh in preview thật.
+- **Changed** — Sổ bốn trang cao khác nhau (461–560 px ở 1280 px) nên phần dưới giật khi lật: bốn trang giờ nằm chung một ô lưới, trang không mở dùng `visibility: hidden` và `inert`, nên chiều cao cố định. Bọc `setPointerCapture` trong try ở `DateFilm.jsx` và `mountStudio.js` để nhả tay quá nhanh không ném lỗi.
+- **Rejected** — Không đổi thiết kế hay câu chữ T52 vì đo không thấy lỗi; không sửa file chung.
+- **Checks** — Build đạt, `npm test` client 10/10. 1280 px: sổ 560 px ở cả bốn trang, lật hai chiều quanh gáy trái, focus vào tiêu đề trang mới; toàn màn hình mở 1280×800, đóng thì focus về nút. 360 px: `/bookings`, chi tiết GS-1030/GS-1031, thư viện GS-1031, `/account/reminders` không tràn, một h1, không trùng id, không nút dưới 44 px. Khung cuộn phim khớp ô ngày (lệch dưới 1 px). Console lần tải mới không có lỗi ngoài 404 `/api/catalogue` đã biết. NOT RUN: W3C (máy chủ 503/502), điện thoại thật, PostgreSQL thật.
+
+### 22/12/2026 · PA#4 · T55–T56 · VNPay báo quá hạn khi mở lại phiên đang chờ (#35)
+
+- **Tool** — Claude Code (Opus 5.5), node:test, PGlite, trình duyệt trong Claude Code.
+- **Asked** — Tân bấm Đặt cọc thì VNPay báo giao dịch quá thời gian chờ ngay; hỏi có phải dùng lại link lần trước, và muốn mỗi lần bấm tạo mới.
+- **Kept** — Hợp đồng `06-payments.md`: còn phiên `pending` thì POST trả `200` cùng phiên, không tạo phiên thứ hai; `vnp_TxnRef` vẫn là id phiên; R3 số tiền lấy từ phiên/booking.
+- **Changed** — Nguyên nhân: route trả nguyên `gateway_url` đã lưu, mang `vnp_CreateDate` của lần bấm đầu, nên VNPay coi là quá hạn. Giờ mỗi lần bấm server ký lại link mới cho phiên đang chờ và lưu đè `gateway_url`; link có thêm `vnp_ExpireDate` = lúc tạo + 15 phút. Cổng chưa cấu hình thì vẫn trả phiên cũ như trước (không ném 500).
+- **Rejected** — Tạo phiên mới mỗi lần bấm: trái hợp đồng (một phiên chờ cho mỗi booking và khoản) và ràng buộc trong `payments/schema.sql`.
+- **Checks** — Test đỏ trước: `vnpay.test.js` (thiếu `vnp_ExpireDate`) và test mới trong `r8-payments.test.js` (link cũ bị dùng lại); sau sửa 12/12. Cả bộ server trên PGlite mới: 65/68; 3 test helpers/seed lỗi `ECONNRESET` của PGlite, lỗi y hệt trên code chưa sửa (đã stash để so). Trên trình duyệt: hai lần POST cách 2 giây cùng `pay-GS-1030-deposit-1`, `vnp_CreateDate` 02:44:19 rồi 02:44:21, hết hạn sau 15 phút; bấm Đặt cọc → Tiếp tục sang VNPay mở trang "Chọn phương thức thanh toán (Test)", không nhập thẻ. NOT RUN: thanh toán thẻ thử đến cuối, PostgreSQL thật.
+
+### 22/12/2026 · PA#4 · T57–T58 · Kiểm W3C bằng vnu.jar, sửa view-transition-name (#35)
+
+- **Tool** — Claude Code (Opus 5.5), trình duyệt trong Claude Code, vnu.jar 26.12.17, Java Temurin 21 (zip).
+- **Asked** — Tân hỏi cách chạy W3C rồi nhờ làm luôn.
+- **Kept** — 2 trang nhân viên (giao diện không đổi). Link VNPay trong trang kết quả vẫn che `?redacted=1`; quét 7 file không có `vnp_`, chữ ký, token hay giá trị trong `server/.env`.
+- **Changed** — Lưu lại 5 trang khách từ bản hiện tại. `validator.w3.org` 503 và `validator.nu` 502 nên chạy `vnu.jar` tải từ bản phát hành của W3C trên GitHub (MD5 khớp). Lần đầu 2 error ở vé: `view-transition-name` trong `style` inline mà Nu checker chưa biết. Vé giờ chỉ mang biến `--vt` và `data-vt`, CSS `[data-vt] { view-transition-name: var(--vt); }` trong `skeleton.css`. Điền bảng trong `checks/pa4/tan/pa4-t-checks-2026-12-21.md`.
+- **Rejected** — Cài Java bằng winget: không có gói cài cho người dùng, gói cài cho cả máy cần UAC; dùng bản zip trong thư mục tạm, không đổi cấu hình máy.
+- **Checks** — 7 file: 0 errors, 0 warnings. Chuyển cảnh vé → chi tiết vẫn chạy (`ticket-GS-1030`, `startViewTransition` được gọi 1 lần). Build đạt, `npm test` client 10/10.
+
 <a id="pa4-nguyen-remote-analysis"></a>
 
 ### 2026-12-19 · PA4-N · Nguyên · Đọc remote và phân tích phân công (#34)
@@ -1944,3 +2095,27 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Yêu cầu ghi theo AGENTS.md.
 - **Kept/Changed:** Bổ sung Prompt 17–50 vào brief.md theo giờ gửi và các mục nhật ký ngày 22/12; thay giờ ước lượng của prompt thống nhất database test bằng giờ trong bản ghi phiên.
 - **Rejected/Checks:** Không đối chiếu các phiên khác sau Prompt 16; không suy đoán công việc của các phiên đó.
+
+### 2026-12-22 · PA#4 · Hướng dẫn merge #40 (Prompt 51–53)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Sau khi #41 đã vào main, nhờ tiếp tục #40 và hướng dẫn giải quyết xung đột; Vinh được trao quyền sửa và merge.
+- **Kept/Changed:** Phiên nhận Prompt 51 đã tự chuyển repo sang nhánh của Tân, chạy git merge --no-commit và bắt đầu sửa file; Vinh ngắt lúc 23:39. Sau đó repo ở trạng thái merge dở, thiếu phần lớn code từ main (chưa rõ vì sao). Trợ lý ở phiên sau hướng dẫn hủy và merge lại.
+- **Rejected/Checks:** Giải thử toàn bộ xung đột trên bản sao: 154/154 test đạt. Không commit hay push.
+
+### 2026-12-22 · PA#4 · Giải thích khi hủy merge (Prompt 54–56)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Hỏi main có mất code không, code của Tân sau khi hủy merge, và bản bookings đã có trong main chưa.
+- **Kept/Changed:** Không sửa file. Trợ lý giải thích main vẫn đủ #41 và #42; hủy merge đưa nhánh của Tân về commit 02f18ec.
+- **Rejected/Checks:** Vinh tự hủy merge, merge lại và lấy bookings từ main.
+
+### 2026-12-23 · PA#4 · Giải quyết xung đột và chạy test (Prompt 57–58)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Nhờ thực hiện bước 4, rồi chạy test và chưa commit.
+- **Kept/Changed:** Ghép AI-LOG.md, BACKEND.md, brief.md, package.json, env.js, routes.js. Thêm findBooking, ownedBooking, paymentOf vào bookings/service.js; khóa tài nguyên trước khóa booking ở payments và gallery; test r7 dùng bảng thật của module jobs/reminders thay cho fixture.
+- **Rejected/Checks:** Lượt đầu 36/154 vì WSL đã tắt (ECONNREFUSED cổng 5433). Bật WSL rồi chạy lại: 154/154. Chưa thử giao diện, build client hay VNPay sandbox thật. Chưa commit.
+
+### 2026-12-23 · PA#4 · Ghi brief.md và AI-LOG.md (Prompt 59)
+
+- **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Yêu cầu ghi theo AGENTS.md.
+- **Kept/Changed:** Thêm Prompt 51–59 vào brief.md và các mục nhật ký ở trên.
+- **Rejected/Checks:** Lấy prompt và giờ gửi từ bản ghi phiên; quét phần mới thêm để tìm mật khẩu và chuỗi kết nối.

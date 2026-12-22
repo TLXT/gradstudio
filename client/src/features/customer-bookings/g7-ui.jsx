@@ -6,6 +6,38 @@ import {
   formatDay, formatTime, remindersRoute,
 } from './g7-data.js';
 import './g7.css';
+import './skeleton.css';
+
+// React Router sometimes skips a page-change animation it started (the page still changes, just
+// without the animation) and leaves the rejected promise unhandled. Silence only that case.
+if (typeof window !== 'undefined') {
+  window.addEventListener('unhandledrejection', event => {
+    if (event.reason?.name === 'AbortError' && /skipTransition/.test(event.reason.message)) event.preventDefault();
+  });
+}
+
+// Grey shapes in the size of what is loading, so the page does not jump when data arrives.
+// Screen readers hear the status text only.
+export function Skeleton({ shape = 'ticket', count = 1, name }) {
+  if (shape === 'photos') {
+    return (
+      <div className="g7-skeleton g7-skeleton-photos" aria-hidden="true">
+        {Array.from({ length: count }, (_, i) => <span key={i} className="g7-skeleton-photo" />)}
+      </div>
+    );
+  }
+  return (
+    <div className="g7-skeleton g7-skeleton-tickets" aria-hidden="true">
+      {Array.from({ length: count }, (_, i) => (
+        <div key={i} className="g7-skeleton-ticket" data-vt={i === 0 && name ? true : undefined} style={i === 0 && name ? { "--vt": name } : undefined}>
+          <span className="g7-skeleton-block" />
+          <span className="g7-skeleton-lines"><i /><i /><i /><i /></span>
+          <span className="g7-skeleton-lines"><i /><i /><i /></span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function G7Page({ title, children, showNavigation = true }) {
   const id = useId();
@@ -73,8 +105,11 @@ export function BookingStatus({ status }) {
   return <span className="g7-status" data-status={status}>{bookingStatusLabel(status)}</span>;
 }
 
-export function ReadState({ resource, label, empty, children }) {
+export function ReadState({ resource, label, empty, skeleton, children }) {
   if (resource.status === 'loading') {
+    if (skeleton) {
+      return <div role="status"><span className="visually-hidden">Đang tải {label}…</span>{skeleton}</div>;
+    }
     return <p className="g7-notice" role="status">Đang tải {label}…</p>;
   }
   if (resource.status === 'error') {

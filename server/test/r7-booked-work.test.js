@@ -2,8 +2,6 @@
 // Contract 773d34c. Real owner schemas and HTTP; no stub work adapter.
 const { test, before, beforeEach, after } = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
 const { startApp, resetDb, api, tokenFor, assertDisposableDb } = require('./helpers');
 const config = require('../src/config/env');
 const db = require('../src/db');
@@ -27,9 +25,11 @@ before(async () => {
 });
 beforeEach(async () => {
   await resetDb();
-  for (const name of ['jobs', 'reminders']) {
-    await db.query(fs.readFileSync(path.resolve(__dirname, `../../checks/pa4/nguyen/fixtures/tan-r7/${name}.sql`), 'utf8'));
-  }
+  // The jobs and reminders tables now come from the #35 modules; start these bookings without seeded work.
+  await db.query('delete from gallery_selections');
+  await db.query('delete from previews');
+  await db.query('delete from jobs');
+  await db.query('delete from reminders');
   for (const id of ['GS-1031', 'GS-1033']) {
     await db.query(`insert into jobs (id,booking_id,assignee_id,title,task_type,starts_at,ends_at)
       select 'job-'||id||'-shoot',id,'staff-tuan','Chụp ảnh','shoot',shoot_starts_at,shoot_ends_at from bookings where id=$1`, [id]);

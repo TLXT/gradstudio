@@ -39,6 +39,14 @@ const config = Object.freeze({
   // CORS_ORIGIN: one or more origins separated by commas; empty means no origin is allowed.
   corsOrigins: (process.env.CORS_ORIGIN || '').split(',').map((o) => o.trim()).filter((o) => o !== ''),
   uploadDir: process.env.UPLOAD_DIR || './uploads',
+  // VNPay sandbox (R8). Not required at boot: the payment module refuses to start a payment when these are empty.
+  // The hash secret has no fallback (S2): unset stays undefined, and vnpay.sign() refuses to sign without it.
+  vnpay: Object.freeze({
+    tmnCode: process.env.VNP_TMN_CODE || '',
+    hashSecret: process.env.VNP_HASH_SECRET,
+    url: process.env.VNP_URL || 'https://sandbox.vnpaytest.vn/paymentv2/vpcpay.html',
+    returnUrl: process.env.VNP_RETURN_URL || '',
+  }),
   // SMTP is configured here only. Worker code must never print this object,
   // because it includes credentials. No SMTP connection is opened at boot.
   smtp: Object.freeze({

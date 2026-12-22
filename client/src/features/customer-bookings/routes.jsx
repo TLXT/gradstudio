@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
-import { AppointmentJournal, AppointmentNotebookPage, AppointmentTicket } from './AppointmentNotebookPage.jsx';
+import { DetailJournal, AppointmentNotebookPage, AppointmentTicket } from './AppointmentNotebookPage.jsx';
 import { bookingApiPath, bookingsApiPath, bookingsRoute } from './g7-data.js';
-import { CustomerRoute, G7Page, ReadState } from './g7-ui.jsx';
+import { CustomerRoute, G7Page, ReadState, Skeleton } from './g7-ui.jsx';
 import { useResource } from './g7-state.js';
 
 function BookingList({ request }) {
@@ -16,13 +16,13 @@ function BookingDetail({ request }) {
     <G7Page title={`Lịch chụp ${bookingId}`}>
       <div className="g7-stack">
         <div className="g7-actions">
-          <Link className="g7-button g7-button--secondary" to={bookingsRoute}>Tất cả lịch chụp</Link>
+          <Link className="g7-button g7-button--secondary" to={bookingsRoute} viewTransition>Tất cả lịch chụp</Link>
         </div>
-        <ReadState resource={resource} label="chi tiết lịch chụp" empty="Chưa có chi tiết lịch chụp này.">
+        <ReadState resource={resource} label="chi tiết lịch chụp" empty="Chưa có chi tiết lịch chụp này." skeleton={<Skeleton name={`ticket-${bookingId}`} />}>
           {booking => (
-            <div className="appointments-page appointments-page--react">
+            <div className="appointments-page appointments-page--react ap-detail">
               <AppointmentTicket booking={booking} request={request} retry={resource.retry} detail />
-              <AppointmentJournal booking={booking} name={booking.customer.name.trim().split(/\s+/).at(-1)} />
+              {booking.status !== 'cancelled' && <DetailJournal booking={booking} name={booking.customer.name.trim().split(/\s+/).at(-1)} />}
             </div>
           )}
         </ReadState>

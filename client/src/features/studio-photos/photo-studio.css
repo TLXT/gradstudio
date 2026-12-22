@@ -46,3 +46,114 @@
   .appointments-receipt dl > div { display: grid; grid-template-columns: 1fr 2fr; padding-block: var(--ap-2); }
   .appointments-receipt dd { margin: 0; }
 }
+/* A suggested day is navigation only. */
+.appointments-page--react .appointments-nearest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ap-2) var(--ap-4);
+  margin: 0;
+  padding: var(--ap-3) var(--ap-4);
+  border: 1px dashed var(--ap-control-border);
+  border-radius: 0.625rem;
+  color: var(--ap-muted);
+}
+
+/* Hung photos swing around the clip; the angle comes from mountStudio. */
+.appointments-page--react .appointments-studio-swing { transform: rotate(var(--ap-swing, 0deg)); }
+
+/* Picking a photo up: it rises, its shadow falls further away and softer,
+   and it leans toward the pull. Putting it down brings the shadow back in. */
+.appointments-page--react .appointments-studio-photo {
+  transition: transform 160ms ease-out, box-shadow 200ms ease-out;
+}
+.appointments-page--react .appointments-studio-card[data-ap-placement="dragging"] .appointments-studio-photo {
+  transform: perspective(600px) translateY(-4px) scale(1.045)
+    rotateX(var(--ap-tilt-x, 0deg)) rotateY(var(--ap-tilt-y, 0deg));
+  box-shadow:
+    0 2px 3px color-mix(in srgb, var(--ap-ink) 10%, transparent),
+    10px 22px 26px color-mix(in srgb, var(--ap-ink) 24%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .appointments-page--react .appointments-studio-photo { transition: none; }
+  .appointments-page--react .appointments-studio-card[data-ap-placement="dragging"] .appointments-studio-photo {
+    transform: none;
+  }
+}
+
+
+.ap-layout .appointments-studio-heading { align-items: center; }
+.ap-layout .appointments-studio-heading strong { font: italic 500 1.65rem var(--ap-display); }
+.ap-source, .ap-layout .ap-how { color: var(--ap-muted); font-size: .875rem; margin: 0; }
+.ap-layout .appointments-studio[data-ap-enhanced="true"] { grid-template-rows: auto; --ap-card-width: min(28%, 8rem); }
+.ap-layout .appointments-studio[data-ap-enhanced="true"] .appointments-studio-stage {
+  --ap-studio-basket-top: 16rem;
+  --tray: 11rem;
+  min-block-size: calc(var(--ap-studio-basket-top) + var(--tray));
+  block-size: auto;
+}
+.ap-layout .appointments-studio[data-rows="2"] .appointments-studio-stage { --tray: 19rem; }
+.ap-layout .appointments-studio[data-rows="3"] .appointments-studio-stage { --tray: 27rem; }
+.ap-layout .appointments-studio-basket p { font-size: .875rem; }
+.ap-layout .appointments-studio-stage .appointments-studio-basket::before,
+.ap-layout .appointments-studio-stage .appointments-studio-basket::after { inset-block-start: 35%; }
+.ap-layout .appointments-photo-caption { font: italic .875rem/1.2 var(--ap-display); }
+.ap-layout .appointments-photo-back {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  white-space: pre-wrap;
+  font-size: .875rem;
+  font-style: italic;
+  align-items: start;
+}
+.ap-camera-tip {
+  position: absolute;
+  z-index: 2;
+  left: 20%;
+  top: calc(var(--ap-studio-basket-top) - 8.5rem);
+  color: var(--ap-wine);
+  font: italic 500 clamp(.95rem, 1.6vw, 1.35rem)/1.45 "Segoe Print", var(--ap-display);
+  text-align: center;
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+.ap-camera-tip svg { position: absolute; left: 81%; top: 95%; width: 41%; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.appointments-studio-stage:has([data-ap-created="true"]) .ap-camera-tip { display: none; }
+.ap-flash {
+  position: absolute;
+  inset: -30% -5% auto auto;
+  width: 67%;
+  aspect-ratio: 1;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(closest-side, white 4%, #fffbead9 25%, transparent);
+}
+.ap-layout .ap-full {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem max(1rem, (100% - 68rem) / 2);
+  background: var(--ap-paper);
+  color: var(--ap-ink);
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+body:has(.ap-full[open]) { overflow: clip; }
+.ap-full .appointments-studio-heading { position: sticky; top: 0; z-index: 15; background: var(--ap-paper); }
+.ap-layout .ap-full .appointments-studio[data-ap-enhanced="true"] { max-inline-size: none; }
+.ap-layout .ap-full .appointments-studio[data-ap-enhanced="true"] .appointments-studio-stage {
+  --ap-studio-basket-top: clamp(18rem, 42dvh, 26rem);
+  block-size: calc(100dvh - 10rem);
+}
+@media (max-width: 63.99rem) {
+  .ap-layout .appointments-studio-basket p { font-size: .8125rem; }
+  .ap-camera-tip { left: 12%; }
+  .ap-camera-tip svg { top: 115%; transform: rotate(20deg); }
+}

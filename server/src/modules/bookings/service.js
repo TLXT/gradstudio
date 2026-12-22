@@ -30,6 +30,24 @@ async function getBooking(client, id, lock = false) {
   return result.rows[0];
 }
 
+// Payments, jobs and gallery (#35): null instead of 404 when the booking does not exist.
+async function findBooking(client, id, { lock = false } = {}) {
+  const { rows } = lock
+    ? await client.query('select * from bookings where id=$1 for update', [id])
+    : await client.query('select * from bookings where id=$1', [id]);
+  return rows[0] || null;
+}
+
+// The booking of this customer, else 404 (another customer's booking looks like a missing one).
+async function ownedBooking(client, id, customerId, options) {
+  const booking = await findBooking(client, id, options);
+  if (!booking || booking.customer_id !== customerId) throw new AppError(404, 'NOT_FOUND', 'Không tìm thấy booking.');
+  return booking;
+}
+
+const paymentOf = (b) => ({ currency: 'VND', totalAmount: b.total_amount, depositAmount: b.deposit_amount,
+  balanceAmount: b.balance_amount, depositStatus: b.deposit_status, balanceStatus: b.balance_status });
+
 async function checkClash(client, { bookingId, excludeBookingId = bookingId }) {
   const row = await getBooking(client, bookingId);
   return (await checkSchedule(client, scheduleFromBooking(row), { excludeBookingId, suggest: false })).conflicts;
@@ -134,4 +152,5 @@ async function createBooking(client, conversationId, proposalId) {
 }
 
 module.exports = { checkClash, applyBookingTransition, getReminderOffsetHours, createBooking,
-  lockBookingResources, scheduleFromBooking, rescheduleBooking, cancelPendingBooking, saveFinalLink };
+  lockBookingResources, scheduleFromBooking, rescheduleBooking, cancelPendingBooking, saveFinalLink,
+  findBooking, ownedBooking, paymentOf };

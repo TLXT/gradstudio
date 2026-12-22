@@ -1,10 +1,13 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import './photo-viewer.css';
+import { useProtectedImage } from './useProtectedImage.js';
 
 function ViewerImage({ photo }) {
   const [failed, setFailed] = useState(false);
-  return failed ? <p role="status">Chưa mở được ảnh này.</p> :
-    <img src={photo.src} alt={photo.alt} data-tone={photo.tone} onError={() => setFailed(true)} />;
+  const { src, failed: blocked } = useProtectedImage(photo.src);
+  if (failed || blocked) return <p role="status">Chưa mở được ảnh này.</p>;
+  if (!src) return <p role="status">Đang tải ảnh…</p>;
+  return <img src={src} alt={photo.alt} data-tone={photo.tone} onError={() => setFailed(true)} />;
 }
 
 export function PhotoViewer({ photos, index, onChange, onClose }) {

@@ -8,4 +8,8 @@ module.exports = [
   require('./modules/bookings/routes'),
   require('./modules/admins/routes'),
   require('./modules/settings/routes'),
+  require('./modules/payments/routes'),
+  require('./modules/jobs/routes'),
+  require('./modules/gallery/routes'),
+  require('./modules/reminders/routes'),
 ];

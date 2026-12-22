@@ -18,7 +18,7 @@ function BalancePanel({ gallery, hasDraft, pending, request, onRecheck }) {
       {!paid && (
         canPayBalance && selectedPhotoIds.length > 0 ? (
           hasDraft ? <p>Lưu hoặc khôi phục lựa chọn đã lưu trước khi thanh toán.</p> : (
-            <PaymentStart request={request} bookingId={gallery.bookingId} kind="balance" disabled={pending} onRecheck={onRecheck} />
+            <PaymentStart request={request} bookingId={gallery.bookingId} kind="balance" amount={payment.balanceAmount} disabled={pending} onRecheck={onRecheck} />
           )
         ) : (
           <BlockingReasons reasons={blockingReasons.payBalance} fallback="Chưa có lựa chọn ảnh đã lưu để thanh toán." />

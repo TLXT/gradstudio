@@ -297,7 +297,8 @@
 .appointments-studio-card[data-ap-tone="vintage"] .appointments-photo-front img { filter: sepia(0.3) saturate(0.75) contrast(0.95); }
 .appointments-studio-card[data-ap-tone="mono"] .appointments-photo-front img { filter: grayscale(1); }
 .appointments-studio-card .appointments-studio-object { padding-block-end: var(--ap-2); perspective: 600px; }
-.appointments-studio[data-ap-enhanced="true"] .appointments-studio-stage { --ap-studio-basket-top: 17rem; min-block-size: calc(var(--ap-studio-basket-top) + 24rem); block-size: auto; }
+/* Fixed height: the stage must not stretch with the column beside it, or photos fall out of view. */
+.appointments-studio[data-ap-enhanced="true"] .appointments-studio-stage { --ap-studio-basket-top: 17rem; block-size: calc(var(--ap-studio-basket-top) + 24rem); align-self: start; }
 .appointments-studio[data-ap-enhanced="true"] .appointments-studio-camera { inset-block-end: calc(100% - var(--ap-studio-basket-top) + var(--ap-5)); inline-size: 32%; }
 .appointments-studio[data-ap-enhanced="true"] .appointments-studio-film { inset-block-end: calc(100% - var(--ap-studio-basket-top) + var(--ap-2)); inset-inline-start: 6%; }
 .appointments-studio[data-ap-enhanced="true"] .appointments-studio-softbox { inset-block-end: calc(100% - var(--ap-studio-basket-top) + var(--ap-2)); block-size: 10rem; }
@@ -399,31 +400,42 @@
   inset-inline: var(--ap-3);
   block-size: var(--ap-2);
   background: repeating-linear-gradient(90deg, var(--ap-paper) 0 0.75rem, transparent 0.75rem 1.5rem);
+  /* The sprocket holes run with the strip. */
+  background-position-x: var(--ap-film-travel, 0px);
+  transition: background-position 460ms cubic-bezier(.22, 1.18, .36, 1);
   pointer-events: none;
   content: "";
 }
 .appointments-film-viewport::before { inset-block-start: var(--ap-2); }
 .appointments-film-viewport::after { inset-block-end: var(--ap-2); }
-.appointments-film-track {
+/* 7 days show; the strip of 21 days slides under a frame fixed on the middle day. */
+.appointments-film-window {
   position: relative;
   isolation: isolate;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  overflow: clip;
   border-radius: var(--ap-1);
   background: var(--ap-card);
+}
+.appointments-film-track {
+  display: flex;
+  inline-size: 300%;
+  transform: translateX(calc(-100% / 3 + var(--ap-film-drag, 0px)));
+  transition: transform 460ms cubic-bezier(.22, 1.18, .36, 1);
   touch-action: pan-y pinch-zoom;
   user-select: none;
+  cursor: grab;
 }
-.appointments-film-track::before {
+.appointments-film-track > button { flex: 0 0 calc(100% / 21); }
+.appointments-film-window::before {
   position: absolute;
+  z-index: 2;
   inset-block: 0;
-  inset-inline-start: 0;
+  inset-inline-start: calc(100% * 3 / 7);
   inline-size: calc(100% / 7);
   border: 2px solid var(--ap-forest);
   border-radius: var(--ap-1);
-  background: color-mix(in srgb, var(--ap-gold) 24%, var(--ap-card));
   box-shadow: inset 0 0 0 2px var(--ap-gold);
-  transform: translateX(calc(var(--ap-film-index, 5) * 100% + var(--ap-film-drag, 0px)));
-  transition: transform 320ms cubic-bezier(.2, .75, .25, 1);
+  background: color-mix(in srgb, var(--ap-gold) 24%, transparent);
   pointer-events: none;
   content: "";
 }
@@ -434,8 +446,9 @@
 }
 .appointments-film-track > button + button { border-inline-start-color: var(--ap-line); }
 .appointments-film-track > button[aria-pressed="true"] { color: var(--ap-forest); font-weight: 600; cursor: grab; }
-.appointments-film-track[data-ap-dragging="true"] > button { cursor: grabbing; }
-.appointments-film-track[data-ap-dragging="true"]::before { transition: none; }
+.appointments-film-viewport[data-ap-dragging="true"] .appointments-film-track { cursor: grabbing; transition: none; }
+.appointments-film-viewport[data-ap-dragging="true"]::before,
+.appointments-film-viewport[data-ap-dragging="true"]::after { transition: none; }
 .appointments-film-track > button:focus-visible { outline-offset: -4px; }
 .appointments-ticket { position: relative; display: grid; border: 1px solid var(--ap-line); border-radius: 1.125rem; background: var(--ap-card); box-shadow: var(--ap-shadow); }
 .appointments-ticket-date { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ap-2) var(--ap-4); padding: var(--ap-5); border-block-end: 1px dashed var(--ap-control-border); color: var(--ap-forest); }
@@ -573,6 +586,10 @@
 .appointments-notebook[data-ap-page] [data-ap-notebook-page="2"] { display: flex; flex-direction: column; align-items: start; }
 .appointments-notebook-back { margin-block-start: auto; }
 .appointments-notebook-back svg { transform: rotate(180deg); }
+/* While a page turns both pages show: page 1 is the leaf on top, page 2 lies under it.
+   The leaf pivots on the binding at the left edge. */
+.appointments-notebook[data-ap-flipping] .appointments-notebook-page { visibility: visible; }
+.appointments-notebook[data-ap-flipping] [data-ap-notebook-page="1"] { z-index: 1; transform-origin: left center; backface-visibility: hidden; }
 .appointments-notebook[data-ap-page="1"][data-ap-turning="true"] [data-ap-notebook-page="1"] {
   --ap-page-fold: -38deg;
   transform-origin: right center;
@@ -841,7 +858,9 @@
   .appointments-page .appointments-button,
   .appointments-page .appointments-filter,
   .appointments-page .appointments-ticket,
-  .appointments-page .appointments-film-track::before,
+  .appointments-page .appointments-film-track,
+  .appointments-page .appointments-film-viewport::before,
+  .appointments-page .appointments-film-viewport::after,
   .appointments-page .appointments-gallery .appointments-polaroid { transition: none; }
   .appointments-notebook[data-ap-page][data-ap-turning="true"] .appointments-notebook-page { animation: none; }
   .appointments-page .appointments-button:not(:disabled):hover { transform: none; }
