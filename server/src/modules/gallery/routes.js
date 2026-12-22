@@ -62,6 +62,7 @@ router.put('/bookings/:bookingId/gallery/selection', ...customer, validateBody({
 
 router.post('/bookings/:bookingId/receive', ...customer, async (req, res) => {
   const out = await db.tx(async (client) => {
+    await bookings.lockBookingResources(client); // before any row lock, same order as the bookings module
     const booking = await bookings.ownedBooking(client, req.params.bookingId, req.user.id, { lock: true });
     const gallery = await readGallery(client, booking);
     if (booking.status === 'completed') return gallery;

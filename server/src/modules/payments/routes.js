@@ -94,6 +94,7 @@ router.get('/payments/:paymentId', ...customer, async (req, res) => {
 
 router.post('/payments/:paymentId/gateway-result', ...customer, async (req, res) => {
   const row = await db.tx(async (client) => {
+    await bookings.lockBookingResources(client); // before any row lock, same order as the bookings module
     const { payment, booking } = await ownedPayment(client, req.params.paymentId, req.user.id, { lock: true });
     // R8: only a correctly signed result for this session and this amount counts.
     const result = vnpay.verifyResult(req.body, { paymentId: payment.id, amount: payment.amount });
