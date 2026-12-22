@@ -1,6 +1,143 @@
 # Back end (PA#4)
 
-Phần của Tân (#35). Các phần khác do người phụ trách thêm vào.
+## Team
+
+| Họ và tên | MSSV |
+| --- | --- |
+| Lê Thái Vinh | 24120157 |
+| Nguyễn Đặng Khôi Nguyên | 24120394 |
+| Trần Lê Xuân Tân | 24120136 |
+
+## How to run it
+
+PostgreSQL 17 (đã thử trên máy nhóm với 18.7) và Node 22 trở lên. Trong `server/`:
+
+```sh
+npm ci --ignore-scripts
+cp .env.example .env    # điền DATABASE_URL và JWT_SECRET
+npm run seed
+npm start
+npm test
+```
+
+**Cảnh báo:** `npm run seed` và `npm test` xóa toàn bộ dữ liệu trong database ở `DATABASE_URL`. Chỉ trỏ tới database local, tên kết thúc bằng `_test` khi chạy test.
+
+Biến trong [server/.env.example](server/.env.example):
+
+| Biến | Ý nghĩa |
+| --- | --- |
+| `PORT` | Cổng API, mặc định 3001 |
+| `DATABASE_URL` | Chuỗi kết nối PostgreSQL, cách duy nhất server tìm database |
+| `JWT_SECRET` | Khóa ký token; thiếu hoặc rỗng thì server không khởi động |
+| `APP_NOW` | "Hôm nay" của câu chuyện, dùng cho lời nhắc đến hạn |
+| `UPLOAD_DIR` | Thư mục lưu ảnh tải lên, ngoài `server/src/` |
+| `CORS_ORIGIN` | Các origin được phép, cách nhau bằng dấu phẩy |
+| `SMTP_HOST` | Máy chủ gửi thư |
+| `SMTP_PORT` | Cổng SMTP |
+| `SMTP_SECURE` | `true` cho TLS ngầm định, `false` cho STARTTLS hoặc mail catcher |
+| `SMTP_USER` | Tài khoản SMTP, để trống nếu không cần |
+| `SMTP_PASS` | Mật khẩu SMTP, để trống nếu không cần |
+| `MAIL_FROM` | Địa chỉ người gửi |
+| `VNP_TMN_CODE` | Mã merchant VNPay sandbox |
+| `VNP_HASH_SECRET` | Khóa ký VNPay sandbox, chỉ để trong `.env` hoặc `marking.env` |
+| `VNP_URL` | Trang thanh toán VNPay sandbox |
+| `VNP_RETURN_URL` | Trang client nhận kết quả thanh toán |
+
+## Demo accounts
+
+Do `npm run seed` tạo. Giá trị chỉ dùng để chạy local.
+
+| Name in examples | Role | E-mail | Password |
+| --- | --- | --- | --- |
+| linh | customer | linh@gradstudio.test | linh-demo |
+| customer2 | customer | customer2@gradstudio.test | customer2-demo |
+| thao | admin | thao@gradstudio.test | thao-demo |
+| mai | staff | mai@gradstudio.test | mai-demo |
+| tuan | staff | tuan@gradstudio.test | tuan-demo |
+| staff3 | staff | staff3@gradstudio.test | staff3-demo |
+| superadmin | superadmin | superadmin@gradstudio.test | superadmin-demo |
+
+## Sign-in
+
+`POST /api/auth/login` trả JWT HS256 ký bằng `JWT_SECRET`, hết hạn sau 8 giờ. Vai trò lấy từ token, không lấy từ body. Mật khẩu lưu dạng bcrypt.
+
+Client giữ token trong `localStorage` (khóa `gradstudio.pa3.token`) để phiên còn sau khi tải lại trang và sau khi quay về từ cổng thanh toán. Token gửi bằng header `Authorization: Bearer`, không dùng cookie, nên request từ trang khác không tự mang theo (không bị CSRF). Đổi lại, script chèn được vào trang (XSS) sẽ đọc được token. Đăng xuất hoặc gặp `401` thì client xóa token.
+
+## Data model: tài khoản và danh mục
+
+| Bảng | Nội dung và liên kết |
+| --- | --- |
+| `users` | `id`, `name`, `email` (duy nhất), `password_hash`, `role`, `created_at`; các bảng khác trỏ về `users.id` |
+| `catalogue_services` | Dịch vụ; trỏ `catalogue_shoot_types` |
+| `catalogue_packages` | Gói, giá, số ảnh; trỏ `catalogue_services` |
+| `catalogue_extras`, `catalogue_package_extras` | Dịch vụ thêm và gói nào gồm gì |
+| `catalogue_photos`, `catalogue_albums`, `catalogue_slides`, `catalogue_style_frames`, `catalogue_hero_video` | Ảnh tham khảo, album, video |
+| `catalogue_studio`, `catalogue_process_steps`, `catalogue_reviews` | Giới thiệu studio, quy trình, đánh giá mẫu |
+
+## Rules and checks: S1–S3
+
+| ID | Thực thi ở | Test (`server/test/`) |
+| --- | --- | --- |
+| S1 | Mọi truy vấn dùng tham số; `middleware/validate.js` chỉ nhận field và giá trị trong danh sách | `s1-sql-injection.test.js`: `S1 sign-in: ...`, `S1 scan: ...` |
+| S2 | `config/env.js` (không có giá trị dự phòng), `.gitignore` | `boot.test.js`: `S2 server refuses to start without JWT_SECRET...`; `s2-secrets.test.js` |
+| S3 | `middleware/cors.js` | `s3-cors.test.js` |
+
+### S1
+
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{"email": "linh@gradstudio.test", "password": "' OR '1'='1"}
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{"error":{"code":"INVALID_CREDENTIALS","message":"Email hoặc mật khẩu không đúng.","fieldErrors":{}}}
+```
+
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{"email": "' OR '1'='1", "password": "x"}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error":{"code":"VALIDATION_ERROR","message":"Dữ liệu không hợp lệ.","fieldErrors":{"email":"Email không hợp lệ."}}}
+```
+
+### S2
+
+Chạy trong `server/`, không nạp `.env` và không đặt `JWT_SECRET`. Server dừng, mã thoát 1, in `Configuration error: JWT_SECRET is not set...`:
+
+```sh
+node src/server.js
+```
+
+Tìm trong lịch sử mọi nhánh. Lệnh đầu không in gì; lệnh sau chỉ in giá trị giữ chỗ (`USER:PASSWORD`, `nobody@127.0.0.1:1`):
+
+```sh
+git log --all --name-only --pretty=format: | grep -E '(^|/)\.env$|marking\.env'
+git log --all -p | grep -E 'postgres(ql)?://[^:/@ ]+:[^@ ]+@'
+```
+
+### S3
+
+```sh
+curl -i -H "Origin: http://attacker.example" http://localhost:3001/api/catalogue
+```
+
+Trả `200`, không có header `Access-Control-Allow-Origin`.
+
+---
+
+Phần của Tân (#35), từ đây đến mục "Chưa xong". Phần của Nguyên (#34) ở sau đó.
 
 ## Payments and reminders
 
