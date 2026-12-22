@@ -6,7 +6,7 @@ Contract M03. Cả ba endpoint yêu cầu `Authorization: Bearer <token>` của 
 | --- | --- | --- |
 | `POST /api/bookings/{bookingId}/payments` | `kind` bắt buộc, string `deposit` hoặc `balance`. | `201` phiên mới; `200` trả phiên đang chờ của cùng booking và khoản tiền. |
 | `GET /api/payments/{paymentId}` | Không có. | `200` phiên hiện tại, dùng được sau tải lại. |
-| `POST /api/payments/{paymentId}/test-result` | `outcome` bắt buộc, string `success` hoặc `failure`. | `200` phiên đã xử lý, gồm cả kết quả thất bại từ cổng thử. |
+| `POST /api/payments/{paymentId}/gateway-result` | Object phẳng các tham số `vnp_*` VNPay trả về. | `200` phiên đã xử lý. Sai hoặc thiếu chữ ký: `400 INVALID_GATEWAY_RESULT`. |
 
 Phiên trả đúng shape sau.
 
@@ -37,22 +37,26 @@ Phiên trả đúng shape sau.
 
 ## Ví dụ cho checker
 
-Chạy sau G6 ở M02, khi Linh đã có GS-1024 Chờ cọc. Mock cấp ID minh họa theo booking, loại khoản và số lần tạo phiên của khoản đó. Consumer đọc ID và URL từ response. Ca cọc thất bại rồi thành công trên GS-1024 tạo dữ liệu cho G7–G9. Fixture GS-1030 và GS-1031 thuộc Linh, có sẵn trong mock tích hợp, theo [bảng seed](../handoffs/tan.md#thứ-tự-ví-dụ-và-fixture).
+Chạy trên seed mới. Kết quả thanh toán thành công cần chữ ký của VNPay nên các ví dụ chỉ cho thấy các lần bị từ chối; cách trả thử bằng thẻ test ở `BACKEND.md`. Cần các biến `VNP_*`.
+
+### Tạo phiên cọc
 
 ```http
 POST /api/bookings/GS-1024/payments
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
-{"kind":"deposit"}
+{"kind": "deposit"}
 ```
 
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"id":"pay-GS-1024-deposit-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"currency":"VND","status":"pending","targetUrl":"/payments/test/pay-GS-1024-deposit-1","returnUrl":"/payments/result/pay-GS-1024-deposit-1","failureCode":null}
+{"id":"pay-GS-1024-deposit-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"currency":"VND","status":"pending","targetUrl":"…","gatewayUrl":"…","returnUrl":"/payments/result/pay-GS-1024-deposit-1","failureCode":null}
 ```
+
+### Đọc phiên
 
 ```http
 GET /api/payments/pay-GS-1024-deposit-1
@@ -63,23 +67,61 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"id":"pay-GS-1024-deposit-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"currency":"VND","status":"pending","targetUrl":"/payments/test/pay-GS-1024-deposit-1","returnUrl":"/payments/result/pay-GS-1024-deposit-1","failureCode":null}
+{"id":"pay-GS-1024-deposit-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"currency":"VND","status":"pending","targetUrl":"…","gatewayUrl":"…","returnUrl":"/payments/result/pay-GS-1024-deposit-1","failureCode":null}
 ```
 
+### Kết quả thiếu chữ ký bị từ chối
+
 ```http
-POST /api/payments/pay-GS-1024-deposit-1/test-result
+POST /api/payments/pay-GS-1024-deposit-1/gateway-result
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
-{"outcome":"failure"}
+{"vnp_TxnRef": "pay-GS-1024-deposit-1", "vnp_Amount": "54000000", "vnp_ResponseCode": "00"}
 ```
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 400 Bad Request
 Content-Type: application/json
 
-{"id":"pay-GS-1024-deposit-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"currency":"VND","status":"failed","targetUrl":"/payments/test/pay-GS-1024-deposit-1","returnUrl":"/payments/result/pay-GS-1024-deposit-1","failureCode":"gateway_declined"}
+{"error":{"code":"INVALID_GATEWAY_RESULT","message":"…","fieldErrors":{}}}
 ```
+
+### Chữ ký sai bị từ chối
+
+```http
+POST /api/payments/pay-GS-1024-deposit-1/gateway-result
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{"vnp_TxnRef": "pay-GS-1024-deposit-1", "vnp_Amount": "54000000", "vnp_ResponseCode": "00", "vnp_SecureHash": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error":{"code":"INVALID_GATEWAY_RESULT","message":"…","fieldErrors":{}}}
+```
+
+### Khách khác không thấy phiên
+
+```http
+POST /api/payments/pay-GS-1024-deposit-1/gateway-result
+Authorization: Bearer {{token:customer2}}
+Content-Type: application/json
+
+{"vnp_TxnRef": "pay-GS-1024-deposit-1", "vnp_Amount": "54000000", "vnp_ResponseCode": "00"}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{"error":{"code":"NOT_FOUND","message":"…","fieldErrors":{}}}
+```
+
+### Booking vẫn chờ cọc
 
 ```http
 GET /api/bookings/GS-1024
@@ -90,181 +132,58 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"id":"GS-1024","status":"pending_deposit","payment":{"depositStatus":"pending",…},…}
+{"id":"GS-1024","status":"pending_deposit",…}
 ```
+
+### Gọi lại trả phiên đang chờ
 
 ```http
 POST /api/bookings/GS-1024/payments
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
-{"kind":"deposit"}
-```
-
-```http
-HTTP/1.1 201 Created
-Content-Type: application/json
-
-{"id":"pay-GS-1024-deposit-2","bookingId":"GS-1024","kind":"deposit","amount":540000,"currency":"VND","status":"pending","targetUrl":"/payments/test/pay-GS-1024-deposit-2","returnUrl":"/payments/result/pay-GS-1024-deposit-2","failureCode":null}
-```
-
-```http
-POST /api/payments/pay-GS-1024-deposit-2/test-result
-Authorization: Bearer {{token:linh}}
-Content-Type: application/json
-
-{"outcome":"success"}
+{"kind": "deposit"}
 ```
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"id":"pay-GS-1024-deposit-2","bookingId":"GS-1024","kind":"deposit","amount":540000,"currency":"VND","status":"succeeded","targetUrl":"/payments/test/pay-GS-1024-deposit-2","returnUrl":"/payments/result/pay-GS-1024-deposit-2","failureCode":null}
+{"id":"pay-GS-1024-deposit-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"currency":"VND","status":"pending","targetUrl":"…","gatewayUrl":"…","returnUrl":"/payments/result/pay-GS-1024-deposit-1","failureCode":null}
 ```
 
-### Gửi lại kết quả cọc
+### Số tiền do client gửi bị từ chối
 
 ```http
-POST /api/payments/pay-GS-1024-deposit-2/test-result
+POST /api/bookings/GS-1024/payments
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
-{"outcome":"success"}
+{"kind": "deposit", "amount": 1}
 ```
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 400 Bad Request
 Content-Type: application/json
 
-{"id":"pay-GS-1024-deposit-2","bookingId":"GS-1024","kind":"deposit","amount":540000,"currency":"VND","status":"succeeded","targetUrl":"/payments/test/pay-GS-1024-deposit-2","returnUrl":"/payments/result/pay-GS-1024-deposit-2","failureCode":null}
+{"error":{"code":"VALIDATION_ERROR","message":"…","fieldErrors":{"amount":"…"}}}
 ```
 
-
-```http
-POST /api/payments/pay-GS-1024-deposit-2/test-result
-Authorization: Bearer {{token:linh}}
-Content-Type: application/json
-
-{"outcome":"failure"}
-```
-
-```http
-HTTP/1.1 409 Conflict
-Content-Type: application/json
-
-{"error":{"code":"PAYMENT_ALREADY_FINALIZED","message":"…","fieldErrors":{}}}
-```
-
-
-### Recheck gặp xung đột trên GS-1030
-
-Khởi tạo phiên khi GS-1030 Chờ cọc. Ca recheck trùng lịch giữ phiên và booking ở trạng thái chờ. Fixture không dùng slot của GS-1024.
-
-```http
-POST /api/bookings/GS-1030/payments
-Authorization: Bearer {{token:linh}}
-Content-Type: application/json
-
-{"kind":"deposit"}
-```
-
-```http
-HTTP/1.1 201 Created
-Content-Type: application/json
-
-{"id":"pay-GS-1030-deposit-1","bookingId":"GS-1030","kind":"deposit","amount":540000,"currency":"VND","status":"pending","targetUrl":"/payments/test/pay-GS-1030-deposit-1","returnUrl":"/payments/result/pay-GS-1030-deposit-1","failureCode":null}
-```
-
-
-```http
-POST /api/payments/pay-GS-1030-deposit-1/test-result
-Authorization: Bearer {{token:linh}}
-Content-Type: application/json
-
-{"outcome":"success"}
-```
-
-```http
-HTTP/1.1 409 Conflict
-Content-Type: application/json
-
-{"error":{"code":"RESOURCE_CONFLICT","message":"…","conflicts":[{"resourceId":"staff-mai","resourceType":"…","startsAt":"…","endsAt":"…","reason":"…"}],"fieldErrors":{}}}
-```
-
-
-```http
-GET /api/payments/pay-GS-1030-deposit-1
-Authorization: Bearer {{token:linh}}
-```
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{"id":"pay-GS-1030-deposit-1","bookingId":"GS-1030","kind":"deposit","amount":540000,"currency":"VND","status":"pending","targetUrl":"/payments/test/pay-GS-1030-deposit-1","returnUrl":"/payments/result/pay-GS-1030-deposit-1","failureCode":null}
-```
-
-
-```http
-GET /api/bookings/GS-1030
-Authorization: Bearer {{token:linh}}
-```
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{"id":"GS-1030","status":"pending_deposit","payment":{"depositStatus":"pending",…},…}
-```
-
-
-### Trả 70% trên GS-1031 đã chụp và lưu lựa chọn
-
-GS-1031 đã cọc, có job chụp hoàn thành và có ít nhất một preview đã chọn ngay từ seed. Ca này cập nhật khoản còn lại trên chính booking GS-1031.
+### Tạo phiên trả 70% trên GS-1031
 
 ```http
 POST /api/bookings/GS-1031/payments
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
-{"kind":"balance"}
+{"kind": "balance"}
 ```
 
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"id":"pay-GS-1031-balance-1","bookingId":"GS-1031","kind":"balance","amount":1260000,"currency":"VND","status":"pending","targetUrl":"/payments/test/pay-GS-1031-balance-1","returnUrl":"/payments/result/pay-GS-1031-balance-1","failureCode":null}
-```
-
-
-```http
-POST /api/payments/pay-GS-1031-balance-1/test-result
-Authorization: Bearer {{token:linh}}
-Content-Type: application/json
-
-{"outcome":"success"}
-```
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{"id":"pay-GS-1031-balance-1","bookingId":"GS-1031","kind":"balance","amount":1260000,"currency":"VND","status":"succeeded","targetUrl":"/payments/test/pay-GS-1031-balance-1","returnUrl":"/payments/result/pay-GS-1031-balance-1","failureCode":null}
-```
-
-
-```http
-GET /api/bookings/GS-1031
-Authorization: Bearer {{token:linh}}
-```
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{"id":"GS-1031","status":"booked","payment":{"depositStatus":"paid","balanceStatus":"paid",…},…}
+{"id":"pay-GS-1031-balance-1","bookingId":"GS-1031","kind":"balance","amount":1260000,"currency":"VND","status":"pending","targetUrl":"…","gatewayUrl":"…","returnUrl":"/payments/result/pay-GS-1031-balance-1","failureCode":null}
 ```
 
 ## Changes
@@ -286,3 +205,5 @@ Content-Type: application/json
   - 20/12/2026 · Thiếu `VNP_TMN_CODE`, `VNP_HASH_SECRET` hoặc `VNP_RETURN_URL` thì tạo phiên trả `503 PAYMENT_GATEWAY_UNAVAILABLE`, không tạo phiên. Lý do: không gửi khách sang cổng khi chưa ký được.
 
 - 21/12/2026 · Tân — #35. Host cổng sandbox đổi sang `https://sandbox.vnpaytest.vn/paymentv2/vpcpay.html` theo email cấp tài khoản của VNPay (21/12). Client chỉ mở trang thanh toán trên host sandbox của VNPay.
+
+- 23/12/2026 · Tân — PA#4/R8. Thay ví dụ `test-result` đã gỡ bằng `gateway-result`; thêm `gatewayUrl`. Chỉ minh họa được các lần từ chối vì kết quả thành công cần chữ ký cổng.
