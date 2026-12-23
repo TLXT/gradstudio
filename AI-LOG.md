@@ -2199,3 +2199,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Kept:** Các check R1–R9, S1–S5 trong `BACKEND.md`; báo cáo tự chấm.
 - **Changed:** Mỗi mục check chạy trên seed mới bằng contract-check; R9 gửi 1 thư rồi 0 với Mailpit. Viết lại `BACKEND.md`, bỏ các đoạn trạng thái cũ đã sai (còn trong lịch sử Git).
 - **Rejected:** Không thử được VNPay sandbox trên máy này (không có khóa): ghi NOT RUN. Commit mang tên Vinh vì làm trên máy của Vinh; Nguyên và Tân chưa xem lại.
+
+### 2026-12-23 — PA#4 · Chấm lại trước khi nộp và sửa hai lỗi làm `npm test` đỏ trên máy chấm (Vinh)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Chấm kỹ thuật toàn repo như máy chấm, chỉ báo cáo; sau đó sửa lỗi 1 và 2 của báo cáo.
+- **Kept:** Server, contract, seed không đổi.
+- **Changed:** `server/test/helpers.js`: database ngoài `localhost` + `_test` được nhận khi đang rỗng, database cloud vẫn bị từ chối. `server/test/s2-secrets.test.js`: không có `git` thì không chạy lệnh git. Test mới `server/test/db-guard.test.js` đỏ 4/4 trước khi sửa, xanh sau khi sửa. Cập nhật `BACKEND.md`, `.env.example`, `## Changes`.
+- **Rejected:** Chốt chặn do trợ lý viết trước đó chỉ cho `localhost` + tên `_test`, nên trên máy chấm (Postgres ở container khác) `npm test` chỉ đạt 36/158; phát hiện khi chạy `npm test` với host `127.0.0.2` và với tên database không có `_test`. Test S2 cần `git`: đỏ 2 test khi bỏ `git` khỏi PATH. Trước đó chỉ chạy trên máy nhóm nên cả hai không lộ.
+- **Checks:** Giả lập máy chấm (host `127.0.0.2`, database rỗng tên `grader_db`, không có `git`, UTC) 162/162, hai lượt liền; `localhost` + `_test` 162/162; database đã có dữ liệu bị từ chối và dữ liệu còn nguyên; `npm run seed` sau test chạy được. Node 24, PostgreSQL 18. Node 22 và PostgreSQL 17: **NOT RUN**.

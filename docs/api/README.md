@@ -118,3 +118,5 @@ Các mode và phạm vi mock xem [mock README](../../mock/README.md). Lượt ki
 - 23/12/2026 · Tân — PA#4/R8. Bảng endpoint: `gateway-result` thay `test-result` (đã gỡ, xem [06-payments](06-payments.md)).
 
 - 23/12/2026 · Tân — PA#4/S4, S5. Thêm vào bảng endpoint `GET /api/previews/{previewId}/file`; server đã có endpoint này, bảng còn thiếu.
+
+- 23/12/2026 · Vinh — PA#4/S2, tiêu chí test. Không đổi contract HTTP hay server. Đổi cách test chạy: `resetDb` nhận cả database rỗng ở host/tên khác (máy chấm), từ chối database cloud; hai test S2 cần `git` kiểm `.gitignore` bằng cách đọc file và kết thúc sớm khi máy không cài `git` (`node:22-slim`), khi đó lịch sử không được quét.

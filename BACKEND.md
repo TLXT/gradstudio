@@ -20,7 +20,7 @@ npm start
 npm test
 ```
 
-**Cảnh báo:** `npm run seed` và `npm test` xóa toàn bộ dữ liệu trong database ở `DATABASE_URL`. Chỉ trỏ tới database local, tên kết thúc bằng `_test` khi chạy test.
+**Cảnh báo:** `npm run seed` và `npm test` xóa toàn bộ dữ liệu trong database ở `DATABASE_URL`. Khi chạy test, dùng database local tên kết thúc bằng `_test`. Với database khác, `npm test` chỉ chạy nếu nó đang rỗng (như database máy chấm cấp) và đánh dấu nó là database bỏ được (schema `gradstudio_disposable`), nên các lượt sau cũng xóa nó; database có sẵn dữ liệu và database cloud bị từ chối. Máy không có `git` thì hai test S2 về file được theo dõi và lịch sử không quét gì.
 
 Biến trong [server/.env.example](server/.env.example):
 

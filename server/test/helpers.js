@@ -76,30 +76,53 @@ function api(token) {
   };
 }
 
-// Tests drop every table, so they only run against a disposable database on this machine:
-// host localhost, 127.0.0.1 or [::1] and a database name ending in _test.
+// Tests drop every table. Our own database (this machine, name ending in _test) may always be emptied.
+// The marking machine hands `npm test` an empty database of its own, on another host and under its own
+// name, so any other database is accepted only if it has no tables yet; it is then marked as disposable
+// (a schema outside public), so the next test file is allowed too. Cloud databases are never touched.
 const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
+const CLOUD_HOSTS = /(^|\.)(supabase\.(co|com)|neon\.tech|amazonaws\.com|azure\.com|render\.com|rlwy\.net|railway\.app|aivencloud\.com|elephantsql\.com)\.?$/i;
+const MARKER = 'gradstudio_disposable';
+// Never prints the value: it may hold a password.
+const REFUSED = 'Tests delete all data, so DATABASE_URL must point to a disposable PostgreSQL database: '
+  + 'a local one whose name ends in _test, or an empty one that is not a cloud database (see server/.env.example).';
 
-function assertDisposableDb(databaseUrl = config.databaseUrl) {
-  let url = null;
+function parseUrl(databaseUrl) {
   try {
-    url = new URL(databaseUrl);
+    return new URL(databaseUrl);
   } catch {
-    // reported below, without printing the value: it may hold a password
+    return null;
   }
+}
+
+// The check on the address alone.
+function assertDisposableDb(databaseUrl = config.databaseUrl) {
+  const url = parseUrl(databaseUrl);
   // "?host=" would override the host of the URL, so it is refused too
-  const ok = url !== null && LOCAL_HOSTS.includes(url.hostname) && url.pathname.endsWith('_test')
-    && !url.searchParams.has('host');
-  if (!ok) {
-    throw new Error('Tests delete all data, so DATABASE_URL must point to a local database (localhost, '
-      + '127.0.0.1 or [::1]) whose name ends in _test. Set DATABASE_URL in server/.env to your '
-      + 'gradstudio_test database (see server/.env.example).');
+  if (url === null || url.hostname === '' || CLOUD_HOSTS.test(url.hostname) || url.searchParams.has('host')) {
+    throw new Error(REFUSED);
   }
+}
+
+// The check on what is in it.
+function mayEmptyDb(databaseUrl, { hasTables, marked }) {
+  assertDisposableDb(databaseUrl);
+  const url = parseUrl(databaseUrl);
+  const ownTestDb = LOCAL_HOSTS.includes(url.hostname) && url.pathname.endsWith('_test');
+  return ownTestDb || marked || !hasTables;
 }
 
 // Empties the database (drops every table), then seeds it unless { seed: false }.
 async function resetDb({ seed = true } = {}) {
   assertDisposableDb();
+  const { rows: [found] } = await db.query(
+    `select to_regnamespace($1) is not null as marked,
+       exists(select 1 from information_schema.tables
+               where table_schema not in ('pg_catalog', 'information_schema')) as "hasTables"`,
+    [MARKER],
+  );
+  if (!mayEmptyDb(config.databaseUrl, found)) throw new Error(REFUSED);
+  await db.query('CREATE SCHEMA IF NOT EXISTS gradstudio_disposable');
   await db.query('DROP SCHEMA IF EXISTS public CASCADE');
   await db.query('CREATE SCHEMA public');
   if (seed) {
@@ -108,4 +131,4 @@ async function resetDb({ seed = true } = {}) {
   }
 }
 
-module.exports = { startApp, api, tokenFor, resetDb, assertDisposableDb };
+module.exports = { startApp, api, tokenFor, resetDb, assertDisposableDb, mayEmptyDb };
