@@ -207,3 +207,9 @@ Content-Type: application/json
 - 21/12/2026 · Tân — #35. Host cổng sandbox đổi sang `https://sandbox.vnpaytest.vn/paymentv2/vpcpay.html` theo email cấp tài khoản của VNPay (21/12). Client chỉ mở trang thanh toán trên host sandbox của VNPay.
 
 - 23/12/2026 · Tân — PA#4/R8. Thay ví dụ `test-result` đã gỡ bằng `gateway-result`; thêm `gatewayUrl`. Chỉ minh họa được các lần từ chối vì kết quả thành công cần chữ ký cổng.
+
+- 23/12/2026 · Tân — PA#4/R8. `vnp_TxnRef` không còn bằng `id` phiên mà là `id` phiên + `-` + 12 ký tự hex ngẫu nhiên. Lý do: VNPay từ chối (`code=01`) một mã đã trả, nên trên database vừa seed lại, `pay-GS-1024-deposit-1` không mở được trang thanh toán.
+  - `id` phiên, đường dẫn và shape trả về không đổi. Trường `vnp_TxnRef` chỉ nằm trong `gatewayUrl`.
+  - Gọi lại khi phiên còn chờ: link còn hạn thì giữ nguyên `vnp_TxnRef`, để một phiên không trả được hai lần. Link đã hết hạn thì cấp `vnp_TxnRef` mới.
+  - `gateway-result` nhận `vnp_TxnRef` có đuôi đúng dạng trên của chính phiên đó, hoặc bằng `id` phiên (link phát trước thay đổi này). Mã của phiên khác vẫn trả `400 INVALID_GATEWAY_RESULT`. Chữ ký, số tiền và merchant kiểm như cũ.
+  - Test đổi theo contract: ba assertion `vnp_TxnRef` bằng `id` phiên trong `r8-payments.test.js` (R3, R8) và `vnpay.test.js`.
