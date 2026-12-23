@@ -2119,3 +2119,10 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Tool/Asked:** Claude Code (Claude Sonnet 5.6). Yêu cầu ghi theo AGENTS.md.
 - **Kept/Changed:** Thêm Prompt 51–59 vào brief.md và các mục nhật ký ở trên.
 - **Rejected/Checks:** Lấy prompt và giờ gửi từ bản ghi phiên; quét phần mới thêm để tìm mật khẩu và chuỗi kết nối.
+
+### 23/12/2026 · PA#4 · Thử trả 70% trên sandbox VNPay (#35)
+
+- **Tool** — Claude Code (Sonnet 5.6), trình duyệt trong Claude Code, Vite, PGlite (database tạm trong bộ nhớ).
+- **Asked** — Tân hỏi còn thiếu `marking.env` không, rồi nhờ thử trả 70%.
+- **Kept** — Kiểm `marking.env`: đã có, mã merchant và khóa bí mật trùng `server/.env` (không in giá trị). Không sửa code, contract hay cấu hình.
+- **Checks** — Seed mới, đăng nhập tài khoản demo Linh, GS-1031 trả 1.260.000đ qua giao diện: trang VNPay sandbox, thẻ test NCB, Tân đồng ý cho trợ lý bấm chấp nhận điều khoản, OTP 123456 → `/payments/result/pay-GS-1031-balance-1` ghi "Thanh toán thử thành công", khoản còn lại "Đã thanh toán". Mở lại thư viện ảnh vẫn "Đã thanh toán", không còn nút trả, lựa chọn ảnh đã khóa; Nhận ảnh chưa mở vì chưa có ảnh chỉnh và link giao. NOT RUN: PostgreSQL thật, hủy giao dịch và thẻ lỗi trên sandbox. Không lưu ảnh chụp vào repo.

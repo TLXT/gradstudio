@@ -325,3 +325,14 @@ Mốc trước khi sửa `01faaec`, nhánh `tan/pa4-t-payments-step1`. T53 yêu 
 - Sửa `payments/payment-start.jsx` thêm prop tùy chọn `label`. Sửa `studio-photos/{PhotoStudio.jsx,useOwnFrames.js,mountStudio.js,photo-studio.css}`. PhotoStudio nhận userId, sourceId và resource gallery dùng chung với trang. Nếu phiếu chưa cọc thì dùng thư viện của một phiếu đã cọc và ghi mã nguồn. Không có ảnh thì dùng minh họa. Lỗi thư viện có Thử lại. Bố cục tách theo tài khoản và nguồn, lưu metadata và lời nhắn trên trình duyệt, không lưu file hay token vào sổ.
 - Bổ sung brief, AI log và checks. Không xóa file, không đổi API, mock, server, dependency hoặc dist. Bản build thử nằm ngoài repo. Đóng góp FRONTEND và tự đánh giá là các đường dẫn, điều kiện và kết quả thực đo trong biên bản, chưa chấm điểm.
 - Cần M01/M02 xác nhận nguồn địa chỉ chính thức nếu muốn tự điền. Hiện sổ nhận địa chỉ do khách nhập. Trang phong cách và bảng ghim phụ thuộc catalogue của Vinh khi ghép PA04. Các trạng thái kiểm thử bằng fixture không xác nhận kết quả tích hợp backend.
+
+### Thử trả 70% trên sandbox VNPay · 23/12/2026 · Refs #35
+
+| Cách kiểm | Kết quả |
+| --- | --- |
+| GS-1031 trả 1.260.000đ qua UI, thẻ test NCB (PGlite, seed mới) | Thành công, `pay-GS-1031-balance-1`, khoản còn lại "Đã thanh toán", thư viện khóa chọn |
+| Nhận ảnh sau khi trả | Chưa mở: chưa có ảnh chỉnh và link giao (đúng với seed GS-1031) |
+
+Cọc 30% đã thử ngày 21/12, nên cả cọc và 70% đều đã chạy trên sandbox.
+
+Not done: PostgreSQL thật, hủy giao dịch và thẻ lỗi trên sandbox. [AI log](../../AI-LOG.md).
