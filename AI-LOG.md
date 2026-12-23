@@ -2215,3 +2215,20 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Asked** — Tân hỏi còn thiếu `marking.env` không, rồi nhờ thử trả 70%.
 - **Kept** — Kiểm `marking.env`: đã có, mã merchant và khóa bí mật trùng `server/.env` (không in giá trị). Không sửa code, contract hay cấu hình.
 - **Checks** — Seed mới, đăng nhập tài khoản demo Linh, GS-1031 trả 1.260.000đ qua giao diện: trang VNPay sandbox, thẻ test NCB, Tân đồng ý cho trợ lý bấm chấp nhận điều khoản, OTP 123456 → `/payments/result/pay-GS-1031-balance-1` ghi "Thanh toán thử thành công", khoản còn lại "Đã thanh toán". Mở lại thư viện ảnh vẫn "Đã thanh toán", không còn nút trả, lựa chọn ảnh đã khóa; Nhận ảnh chưa mở vì chưa có ảnh chỉnh và link giao. NOT RUN: PostgreSQL thật, hủy giao dịch và thẻ lỗi trên sandbox. Không lưu ảnh chụp vào repo.
+
+### 2026-12-23 — PA#4 · Giải trình test R4 và R7 đã đổi sau lần commit đầu (ghi bổ sung)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6), viết lại từ `git show`; các thay đổi test do Tân, Nguyên và Vinh commit trước đó.
+- **Asked for:** Ghi lý do cho các test không còn đạt khi chạy bản đầu trên code cuối.
+- **Kept:** Luật R4, R7 và các kiểm tra mã lỗi, trạng thái.
+- **Changed:** R4 `b9b8b3d`: đổi vai `GS-1024` và `GS-1030` trong test trùng lịch, vì `GS-1030` trùng giờ Mai bận ngay từ seed nên không thể làm cọc đối chứng. R7 `62a0450`: đổi cài đặt bằng Superadmin thay vì Admin. `0778454`: dùng `assertDisposableDb` thay cho tên database cố định. `7315745`: bỏ bảng giả trong `checks/pa4/nguyen/fixtures`, dùng bảng thật của #35 và xóa job, lời nhắc, ảnh có sẵn trước khi dựng dữ liệu.
+- **Rejected:** Bản test đầu của R4 có fixture sai (đối chứng không bao giờ thành công). Bản đầu của R7 giả định bảng giả và một tên database của một máy.
+
+### 2026-12-23 — PA#4 · Commit hai bản sửa, merge nhánh của Tân, sửa lỗi 4–8 (Vinh)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Commit hai bản sửa lên nhánh mới; sửa lỗi 4–8 của báo cáo chấm.
+- **Kept:** Server, test, contract HTTP và seed không đổi trong phần lỗi 4–8.
+- **Changed:** Nhánh `fix/pa4-grading`; merge `tan/pa4-t-payments-step1`. Sửa ghi chú thanh toán trong `BACKEND.md` và báo cáo tự chấm; ví dụ S5 thành `5242881B`; "Lịch chụp của tôi" chọn mặc định `GS-1024` trên seed mới; đổi nhãn "Email mô phỏng"; build lại `client/dist`.
+- **Rejected:** Client do trợ lý viết trước đó mặc định chọn booking có giờ sớm nhất (`GS-1030`, không giữ được lịch); phát hiện khi đi G7 trên seed mới. Ví dụ S5 thiếu đơn vị `B` nên contract-check chỉ gửi file 1 KB.
+- **Checks:** contract-check mục S5 đạt 3/3 với file đủ cỡ; trình duyệt trên seed mới chọn `GS-1024`, trang nhắc lịch hiện nhãn mới. Sau khi `GS-1024` đã cọc, mặc định là `GS-1030` (booking chờ cọc còn lại). Lỗi 5 không có test tự động.
