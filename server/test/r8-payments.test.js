@@ -22,6 +22,9 @@ async function newDeposit(bookingId = 'GS-1024') {
   assert.ok([200, 201].includes(res.status), `create deposit session: ${res.status} ${JSON.stringify(res.body)}`);
   return res.body;
 }
+// The reference VNPay sees (contract 23/12/2026): the session id plus a random tail, so a reseeded database never repeats one.
+const ref = (p) => new URL(p.gatewayUrl).searchParams.get('vnp_TxnRef');
+const refOf = (p) => new RegExp(`^${p.id}-[0-9a-f]{12}$`);
 const booking = async () => (await linh().get('/bookings/GS-1024')).body;
 
 test('R3 deposit amount comes from the booking, and the gateway URL carries it x100 with a valid signature', async () => {
@@ -33,7 +36,7 @@ test('R3 deposit amount comes from the booking, and the gateway URL carries it x
   const url = new URL(p.gatewayUrl);
   const params = Object.fromEntries(url.searchParams);
   assert.equal(params.vnp_Amount, '54000000');
-  assert.equal(params.vnp_TxnRef, p.id);
+  assert.match(params.vnp_TxnRef, refOf(p));
   assert.equal(params.vnp_SecureHash, ph.sign(params));
 });
 
@@ -48,9 +51,33 @@ test('R8 starting again while a session is pending returns the same session with
   const vn = (s) => Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10) - 7, +s.slice(10, 12), +s.slice(12, 14));
   assert.ok(Math.abs(vn(q.vnp_CreateDate) - Date.now()) < 120000, `created now, not reused: ${q.vnp_CreateDate}`);
   assert.equal(vn(q.vnp_ExpireDate) - vn(q.vnp_CreateDate), 15 * 60000);
-  assert.equal(q.vnp_TxnRef, first.id);
+  assert.equal(q.vnp_TxnRef, ref(first), 'the link was still payable: same reference, so the session cannot be paid twice');
   assert.equal(q.vnp_SecureHash, ph.sign(q));
   assert.equal((await linh().get(`/payments/${first.id}`)).body.gatewayUrl, again.body.gatewayUrl, 'the fresh link is stored');
+});
+
+test('R8 the same session id on a reseeded database gets a new VNPay reference, and its result is accepted', async () => {
+  await helpers.resetDb();
+  const old = await newDeposit();
+  await helpers.resetDb();
+  const p = await newDeposit();
+  assert.equal(p.id, old.id, 'the session id is stable');
+  assert.match(ref(p), refOf(p));
+  assert.notEqual(ref(p), ref(old), 'VNPay refuses a reference that was already paid');
+  const ok = await linh().post(`/payments/${p.id}/gateway-result`, ph.gatewayResult({ ...p, id: ref(p) }));
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.status, 'succeeded');
+  await helpers.resetDb();
+});
+
+test('R8 starting again after the link expired gets a new reference for the same session', async () => {
+  const first = await newDeposit('GS-1030');
+  const expired = first.gatewayUrl.replace(/vnp_ExpireDate=\d{14}/, 'vnp_ExpireDate=20261221011500');
+  await db.query('update payments set gateway_url = $1 where id = $2', [expired, first.id]);
+  const again = await newDeposit('GS-1030');
+  assert.equal(again.id, first.id);
+  assert.match(ref(again), refOf(first));
+  assert.notEqual(ref(again), ref(first));
 });
 
 test('R8 a correctly signed success result confirms the payment; the legacy test-result route is gone', async () => {
