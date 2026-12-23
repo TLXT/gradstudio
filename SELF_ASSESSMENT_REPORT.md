@@ -23,7 +23,7 @@ Submitted by (group work):
 
 ## What we did not manage
 
-- Chưa thử lại giao dịch thành công trên sandbox VNPay với bản nộp; cọc đã trả ngày 21/12, khoản 70% ngày 23/12, đều trên nhánh của Tân. R8 cần `marking.env` nộp kèm.
+- R8 cần `marking.env` nộp kèm. Ngày 23/12 đã trả thành công cọc GS-1024 và khoản 70% GS-1031 trên sandbox VNPay, seed mới, code của commit 287dd8c. Chưa thử hủy giao dịch và thẻ lỗi trên sandbox.
 - Test S1 viết sau code nên không đỏ lúc commit.
 - Một số bản đầu của file test không đạt trên code cuối: sáu file chốt tên database `gradstudio_nguyen_test`; R4, R7 có fixture sai; S2 được nới ở a624278. Đã giải trình trong `## Changes` của `docs/api/README.md`.
 - Một số commit gộp nhiều rule (71e4f25, 233c618, 7b5e572). Một phần sửa ngày 23/12 của Nguyên và Tân do Vinh commit cùng trợ lý.
