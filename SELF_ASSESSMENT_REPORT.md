@@ -16,7 +16,7 @@ Submitted by (group work):
 | 4. Structure, database and seed | 5 | 5 | `server/src/modules/`, `config/env.js`, `seed.js`; `test/seed.test.js`, `test/seed-reset.test.js` |
 | 5. Sign-in, JWT and roles | 10 | 10 | `middleware/auth.js`, `test/auth.test.js`; `client/src/auth/session.js`; `BACKEND.md` mục Sign-in |
 | 6. The five security flaws S1–S5 | 15 | 15 | `test/s1-*` đến `s5-*`; `BACKEND.md` mục S1–S5 |
-| 7. Tests | 10 | 9 | `npm test` 162/162; commit test đỏ 71e4f25, ec2b267, 564aabf, 61b1177 |
+| 7. Tests | 10 | 9 | `npm test` 164/164; commit test đỏ 71e4f25, ec2b267, 564aabf, 61b1177 |
 | 8. The brief and the rules file | 5 | 3 | `brief.md` mục PA#4; `AGENTS.md` mục PA#4 |
 | 9. AI-LOG.md | 10 | 10 | `AI-LOG.md` mục PA#4 |
 | 10. Commit history | 5 | 3 | `git log`: contract và test trước code ở phần lớn các rule |

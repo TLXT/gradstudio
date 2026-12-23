@@ -891,7 +891,7 @@ Content-Type: application/json
 
 ## Payments and reminders
 
-Cổng: VNPay sandbox (`sandbox.vnpaytest.vn`). Server dựng URL đã ký (`vnp_Amount` lấy từ booking), khách trả trên trang sandbox, VNPay đưa trình duyệt về `VNP_RETURN_URL/{paymentId}` kèm chữ ký. Client gửi nguyên các tham số `vnp_*` lên `POST /api/payments/{paymentId}/gateway-result`. Server chỉ đổi trạng thái khi chữ ký HMAC-SHA512, mã phiên, số tiền và mã merchant đều đúng. Không dùng webhook.
+Cổng: VNPay sandbox (`sandbox.vnpaytest.vn`). Server dựng URL đã ký (`vnp_Amount` lấy từ booking), khách trả trên trang sandbox, VNPay đưa trình duyệt về `VNP_RETURN_URL/{paymentId}` kèm chữ ký. Client gửi nguyên các tham số `vnp_*` lên `POST /api/payments/{paymentId}/gateway-result`. Server chỉ đổi trạng thái khi chữ ký HMAC-SHA512, mã phiên, số tiền và mã merchant đều đúng. Không dùng webhook. `vnp_TxnRef` là mã phiên cộng đuôi ngẫu nhiên, vì VNPay từ chối mã đã trả và mã phiên lặp lại sau mỗi lần seed.
 
 Thẻ test sandbox: NCB `9704198526191432198`, `NGUYEN VAN A`, `07/15`, OTP `123456`.
 

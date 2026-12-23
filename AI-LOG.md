@@ -2250,3 +2250,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** `brief.md`: thêm nguyên văn issue #33–#36, #38 (R1–R9, S1–S5, thư viện, biến môi trường), prompt T59–T69, và đóng khối code của T58 vốn làm các mục của Nguyên bị hiển thị thành code. Sửa dòng về `brief.md` trong `SELF_ASSESSMENT_REPORT.md`.
 - **Rejected:** `vnp_TxnRef` do trợ lý thiết kế bằng đúng mã phiên (`pay-GS-1024-deposit-1`), nên seed lại thì mã bị trùng. Trên seed mới, bấm cọc GS-1024 thì VNPay báo lỗi `code=01` vì mã đã được trả ngày 21/12; GS-1031 (70%) cũng vậy. Cùng số tiền nhưng mã mới thì vào được trang chọn cách trả. `npm test` không bắt được vì không gọi VNPay. Chưa sửa.
 - **Checks:** `npm test` 162/162, client 10/10. NOT RUN: giao dịch thành công trên sandbox với `main`, PostgreSQL thật.
+
+### 2026-12-23 — PA#4 · Sửa mã giao dịch VNPay bị trùng sau khi seed lại (Tân, #35)
+
+- **Tool:** Claude Code (Claude Opus 5.6), node:test, PGlite, trình duyệt trong Claude Code.
+- **Asked for:** Sửa lỗi VNPay báo `code=01` khi cọc GS-1024 trên seed mới (mục trên).
+- **Kept:** Mã phiên, đường dẫn, shape trả về, schema, seed và client không đổi.
+- **Changed:** Contract (940c18d), test đỏ (0531f93), code (287dd8c). `vnp_TxnRef` = mã phiên + đuôi ngẫu nhiên. Ba assertion cũ đòi `vnp_TxnRef` bằng mã phiên được đổi theo contract; thêm hai test R8 và các ca mã sai.
+- **Rejected:** Cấp mã mới ở mỗi lần bấm: hai tab còn hạn sẽ trả được hai lần cho một phiên, nên link còn hạn giữ nguyên mã. Đổi luôn mã phiên thành ngẫu nhiên: ví dụ contract gọi thẳng `pay-GS-1024-deposit-1`.
+- **Checks:** `npm test` 164/164; contract-check `06-payments.md` 9/9 với `--strict-values`. Trên trình duyệt, seed mới, khóa sandbox thật: cọc GS-1024 mở được trang chọn cách trả, rời trang rồi bấm lại vẫn mở được. NOT RUN: PostgreSQL thật, trả khoản 70% trên bản này.
