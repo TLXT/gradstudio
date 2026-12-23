@@ -25,7 +25,7 @@ test('R8 vnpay: the payment URL carries amount x100, the session id and a signat
   const q = Object.fromEntries(url.searchParams);
   assert.equal(url.origin + url.pathname, process.env.VNP_URL);
   assert.equal(q.vnp_Amount, '54000000');
-  assert.equal(q.vnp_TxnRef, payment.id);
+  assert.match(q.vnp_TxnRef, /^pay-GS-1024-deposit-1-[0-9a-f]{12}$/);
   assert.equal(q.vnp_ReturnUrl, `${process.env.VNP_RETURN_URL}/${payment.id}`);
   assert.equal(q.vnp_CreateDate, '20261023140000');
   assert.equal(q.vnp_ExpireDate, '20261023141500', 'the link is payable for 15 minutes after it is made');
@@ -48,6 +48,10 @@ test('R8 vnpay: wrong secret, missing signature, other amount, other session and
   assert.equal(reasons(unsigned), 'missing_signature');
   assert.equal(reasons(good({ amount: 100 })), 'wrong_amount');
   assert.equal(reasons(ph.gatewayResult({ ...payment, id: 'pay-other' })), 'wrong_payment');
+  for (const id of ['pay-GS-1024-deposit-10', 'pay-GS-1024-deposit-10-0123456789ab', 'pay-GS-1024-deposit-1-', 'pay-GS-1024-deposit-1-xyz', 'pay-GS-1024-deposit-1-0123456789ab-1']) {
+    assert.equal(reasons(ph.gatewayResult({ ...payment, id })), 'wrong_payment', id);
+  }
+  assert.equal(reasons(ph.gatewayResult({ ...payment, id: 'pay-GS-1024-deposit-1-0123456789ab' })), undefined, 'its own reference is accepted');
   assert.equal(reasons({ ...good(), vnp_Extra: '1' }), 'bad_signature', 'adding a field breaks the signature');
   assert.equal(reasons({ ...good(), vnp_ResponseCode: '00', vnp_TransactionStatus: '02' }), 'bad_signature', 'editing a field breaks it');
   assert.equal(reasons(null), 'shape');
