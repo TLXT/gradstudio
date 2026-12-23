@@ -2232,3 +2232,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Nhánh `fix/pa4-grading`; merge `tan/pa4-t-payments-step1`. Sửa ghi chú thanh toán trong `BACKEND.md` và báo cáo tự chấm; ví dụ S5 thành `5242881B`; "Lịch chụp của tôi" chọn mặc định `GS-1024` trên seed mới; đổi nhãn "Email mô phỏng"; build lại `client/dist`.
 - **Rejected:** Client do trợ lý viết trước đó mặc định chọn booking có giờ sớm nhất (`GS-1030`, không giữ được lịch); phát hiện khi đi G7 trên seed mới. Ví dụ S5 thiếu đơn vị `B` nên contract-check chỉ gửi file 1 KB.
 - **Checks:** contract-check mục S5 đạt 3/3 với file đủ cỡ; trình duyệt trên seed mới chọn `GS-1024`, trang nhắc lịch hiện nhãn mới. Sau khi `GS-1024` đã cọc, mặc định là `GS-1030` (booking chờ cọc còn lại). Lỗi 5 không có test tự động.
+
+### 2026-12-23 — PA#4 · Giải trình chốt chặn database trong test của Nguyên (ghi bổ sung, Vinh)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Ghi vào `## Changes` và nhật ký việc test đã đổi sau lần commit đầu; không sửa code hay test.
+- **Kept:** Test, server, seed và contract HTTP không đổi.
+- **Changed:** Một dòng trong `## Changes` của `docs/api/README.md` về commit `0778454` (thay tên database cố định bằng `assertDisposableDb` trong sáu file test).
+- **Rejected:** Bản đầu của sáu file test (phần của Nguyên) chốt cứng tên database của một máy. Phát hiện khi chạy bản đầu của từng file test trên code cuối: với database tên khác thì sáu file đều đỏ.
+- **Checks:** Bản đầu của sáu file, chạy trên code cuối (`c6aa660`) với database tên `gradstudio_nguyen_test`, đạt hết; với tên `gs_tdd_test` thì thất bại ở chốt tên. `git show 0778454 -- server/test` để xem thay đổi.
