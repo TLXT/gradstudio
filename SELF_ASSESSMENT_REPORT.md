@@ -27,7 +27,7 @@ Submitted by (group work):
 - Test S1 viết sau code nên không đỏ lúc commit.
 - Một số bản đầu của file test không đạt trên code cuối: sáu file chốt tên database `gradstudio_nguyen_test`; R4, R7 có fixture sai; S2 được nới ở a624278. Đã giải trình trong `## Changes` của `docs/api/README.md`.
 - Một số commit gộp nhiều rule (71e4f25, 233c618, 7b5e572). Một phần sửa ngày 23/12 của Nguyên và Tân do Vinh commit cùng trợ lý.
-- `brief.md` không nêu đủ R1–R9, thư viện và biến môi trường.
+- Prompt trong `brief.md` không tự nêu đủ R1–R9, thư viện và biến môi trường mà dẫn tới issue GitHub; nguyên văn các issue được bổ sung vào `brief.md` ngày 23/12.
 
 ## What we would do differently
 

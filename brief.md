@@ -3039,6 +3039,253 @@ checker, các màn đã mở kiểm và URL preview tôi có thể mở ngay.
 
 Các prompt dưới đây là nguyên văn những gì Vinh đã gửi cho trợ lý (Claude Code) trong PA#4, theo đúng thứ tự. Khi tổng hợp bản nộp, phần này thay brief PA#3; PA#3 vẫn còn trong lịch sử Git.
 
+### Yêu cầu mà các prompt dẫn tới — issue #33–#36, #38
+
+Ghi bổ sung ngày 23/12/2026. Phần này không phải prompt gửi trong chat. Prompt 1 của Vinh, prompt T1 của Tân và prompt đầu của Nguyên yêu cầu trợ lý đọc các issue GitHub được giao, nên R1–R9, S1–S5, thư viện và biến môi trường nằm trong issue. Dưới đây là nguyên văn nội dung issue, lấy từ GitHub ngày 23/12/2026.
+
+| Nội dung | Issue | Người làm |
+| --- | --- | --- |
+| R1, R2, R3, R7, R9 | #34 | Nguyên |
+| R4, R5, R6, R8 | #35 | Tân |
+| S1, S2, S3 | #36 | Vinh |
+| S4 | #34 (chat, booking, Superadmin), #35 (jobs, ảnh, file) | Nguyên, Tân |
+| S5 | #35 | Tân |
+| Biến môi trường | #33 (danh sách chung), #34 (SMTP), #35 (cổng thanh toán) | cả nhóm |
+| Thư viện | #33 (bcryptjs), #34 (nodemailer), #35 (multer) | cả nhóm |
+
+#### Issue #38 (cả nhóm) — [PA4] Tổng hợp: Back end in Express
+
+https://github.com/TLXT/gradstudio/issues/38 · tạo 2026-12-15 13:54, cập nhật lần cuối 2026-12-20 01:59 (giờ Việt Nam).
+
+~~~~~text
+# PA#4 — Back end in Express (tổng hợp)
+Hạn nộp: **22:00 thứ Tư 23/12/2026**. Rubric là nguồn chính: `PA4-rubric-express-back-end.pdf`. Server nằm trong `server/`, thực thi contract `docs/api/` của PA#3.
+
+## Issue con
+- [ ] #33 — Nền server, đăng nhập, khung test (Vinh) — hạn 17/12
+- [ ] #34 — Chat, lịch, booking, Superadmin, nhắc lịch (Nguyên)
+- [ ] #35 — Thanh toán, việc nhân viên, ảnh (Tân)
+- [ ] #36 — Catalogue, S1–S3, client, tài liệu (Vinh)
+- [ ] #37 — Self-assessment và ZIP (Vinh) — hạn 23/12
+
+## Mốc
+| Mốc | Hạn | Nội dung |
+| --- | --- | --- |
+| PA4 — nền & contract | 17/12 | Module nền của Vinh; contract đổi và test đỏ đã commit |
+| PA4 — quy tắc R1–R9, S1–S5 | 21/12 | Quy tắc và lá chắn xanh, có test |
+| PA4 — tích hợp & nộp bài | 23/12 22:00 | Client trên server thật, clean copy, ZIP |
+
+## Phân công và quyền sở hữu
+| Người | GitHub | Gói | ~Giờ |
+| --- | --- | --- | --- |
+| Lê Thái Vinh (24120157) | @thVinhne | Nền, auth, catalogue, S1–S3, client, tài liệu, ZIP | ~37 |
+| Nguyễn Đặng Khôi Nguyên (24120394) | @ImSoul0511 | Chat, lịch, booking, Superadmin, R1/R2/R3/R7/R9, S4 | ~37 |
+| Trần Lê Xuân Tân (24120136) | @TLXT | Thanh toán, jobs, ảnh, R4/R5/R6/R8, S4/S5 | ~37 |
+
+Mỗi người sở hữu bảng, route, test và phần BACKEND.md của mình. Chia theo lát cắt dọc (resource/quy tắc), không theo tầng. **Điểm chạm chung chỉ gồm:** module nền của Vinh (#33), khóa ngoại qua ID theo contract, và hai điểm nối tên sẵn giữa Nguyên và Tân (hàm `checkClash`/`applyBookingTransition`/`getReminderOffsetHours`, cột `reminders`). Mọi thứ khác người phụ trách tự quyết và tự ghi lại, không chờ họp nhóm. Thư viện mới không có install script thì người phụ trách tự chọn và ghi một comment ở issue này (bcryptjs, không bcrypt/sharp/better-sqlite3 gốc).
+
+## Quy ước làm việc
+- Mỗi người commit dưới tên mình (`git config user.name` / `user.email`). Mỗi quy tắc/resource có ít nhất một commit, message nói rõ thay đổi. **Commit trước mỗi lần nhờ trợ lý AI** để mỗi thay đổi là một diff riêng; **sau mỗi lần dùng AI chạy `git diff -- server/test`**.
+- Nhánh `feature/<số-issue>-<tên-ngắn>`. PR ghi `Refs #số`, chỉ `Closes` khi đủ nghiệm thu. Cần ít nhất một người khác xem trước khi merge vào `main`.
+- Không commit `.env`, `marking.env`, file upload. Không `cors()` mặc định. Không nối chuỗi vào truy vấn. Không package có install script.
+- Quy tắc/lá chắn nào cũng cần test tên bắt đầu bằng id (vd. `R3 deposit amount comes from the package`) gửi request HTTP thật; commit test đỏ trước, code sau; không sửa test/contract/seed để cho qua, dừng và báo.
+- Đổi contract thì ghi `## Changes` và commit contract trước code.
+- `AI-LOG.md`: mỗi tác vụ giao cho trợ lý có một entry dưới `## PA#4` (Tool / Asked / Kept / Changed / Rejected); mỗi người ghi phần mình; cả nhóm có ít nhất 2 entry ghi trợ lý làm sai, test nào bắt được và đã yêu cầu sửa thế nào. Chưa chạy thì ghi NOT RUN.
+
+## Rủi ro đã biết
+1. **Module nền của Vinh** chặn hai người còn lại: chốt giao diện trước trưa 16/12, xong trước 17/12.
+2. **Cổng thanh toán của Tân** (R8 cần `marking.env` hoạt động): chọn cổng sớm, thử trang sandbox trước 19/12.
+3. **Điểm nối R4 → R9** và R4 phụ thuộc R1 của Nguyên: thống nhất chữ ký hàm trong comment issue trước 17/12.
+4. **Nhiều người sửa chung `client/`** ở bước tích hợp: Vinh chuyển nền trước, hai người còn lại chỉ sửa màn hình của mình.
+5. **Chấm theo lịch sử commit và test viết trước**: không gộp test với code, không sửa lịch sử sau khi xong.
+~~~~~
+
+#### Issue #33 (Vinh) — [PA4-V0] Nền server, đăng nhập và khung test (Vinh)
+
+https://github.com/TLXT/gradstudio/issues/33 · tạo 2026-12-15 13:54, cập nhật lần cuối 2026-12-17 01:10 (giờ Việt Nam).
+
+~~~~~text
+## Mục tiêu
+Cung cấp module nền để Nguyên và Tân viết route/test của mình trên đó. **Phải xong phần giao diện trước trưa 16/12 và toàn bộ trước 17/12** vì hai người kia bị chặn bởi issue này.
+
+## Việc cần làm (ước lượng ~14 giờ)
+Thứ tự gợi ý: (1) → (2) → (3) → (4) trong ngày 16/12; (5) → (6) cho kịp 17/12.
+- [x] 1. Khung `server/`: `package.json`, `package-lock.json` commit, `npm ci --ignore-scripts` chạy được, `.env.example` đủ biến (PORT, DATABASE_URL, JWT_SECRET, APP_NOW, UPLOAD_DIR, CORS_ORIGIN, SMTP_HOST/PORT/USER/PASS, MAIL_FROM, biến cổng thanh toán do Tân bổ sung placeholder, VNP_RETURN_URL=`http://localhost:4173/thanh-toan/ket-qua` hoặc tương đương). `app.listen(PORT)`. Thư viện: bcryptjs (không bcrypt/sharp/better-sqlite3 gốc), không package có install script. (~2h)
+- [x] 2. Module duy nhất đọc env: `server/src/config/env.js`. Thiếu `JWT_SECRET` thì in thông báo rồi dừng, không có giá trị dự phòng. (~0,5h, tính vào mục 1)
+- [x] 3. Khung test: chạy bằng `npm test` trong `server/`, offline, DB rỗng từ `DATABASE_URL`, helper `startApp()`, `resetDb()`, `tokenFor("linh")`, gửi request HTTP thật. Khuyến nghị `node:test` + `fetch` có sẵn, không thêm thư viện. (~2h)
+- [x] 4. `validate` + error handler duy nhất: lỗi theo envelope trong `docs/api/README.md` (`VALIDATION_ERROR`, `INVALID_JSON`, 404, 405 có `Allow`, 413 ở 64 KiB, 415, 500 không stack trace). Trường lạ bị từ chối hoặc bỏ qua, không được lưu. (~3h)
+- [x] 5. Bộ chạy schema/seed `npm run seed`: tạo bảng nếu chưa có và đưa DB về **cùng một trạng thái** khi chạy trên DB rỗng hoặc đã seed. Đọc `APP_NOW` trong env. Quét danh sách module theo thứ tự cố định (users → catalogue → chat → schedule → bookings → settings → payments → jobs → gallery → reminders); mỗi người nộp `schema.sql` + `seed.js` của mình trong `server/src/modules/<tên>/`. (~3h)
+- [x] 6. Auth: `POST /api/auth/login`, `GET /api/auth/me` ([01-auth.md](docs/api/01-auth.md)); JWT ký bằng `JWT_SECRET`, `exp` ≤ 24 giờ, bcryptjs; sai mật khẩu và email lạ cùng một câu trả lời; vai trò chỉ lấy từ token; middleware `requireAuth`, `requireRole(...)`; 7 tài khoản demo đúng bảng trong FRONTEND.md và rubric: `linh` (khách), `customer2` (khách), `thao` (Admin Thơ), `mai` (make-up artist, bận 08:00–12:00 ngày 24/10/2026), `tuan` (photographer của GS-1024), `staff3` (nhân viên không được giao GS-1024), `superadmin`. Test 401 cho: không token, token ký bằng secret khác, `alg: none`, token hết hạn, payload bị sửa. (~4h)
+
+## Giao diện module nền (đề xuất; Vinh ghi bản chốt vào comment ở issue này trước trưa 16/12)
+- `config` từ `server/src/config/env.js`: `config.port`, `config.databaseUrl`, `config.jwtSecret`, `config.now()` (đọc `APP_NOW`).
+- DB: `db.query(text, params)` và `db.tx(async client => ...)`. Mọi câu truy vấn dùng placeholder.
+- Middleware: `requireAuth` đặt `req.user = { id, role }`; `requireRole('admin', ...)`.
+- Lỗi: `throw new AppError(status, code, message, fieldErrors?, extra?)`; error handler duy nhất xuất envelope.
+- Validate: `validateBody(schema)`, `validateQuery(schema)`, `validateParams(schema)`; schema mô tả kiểu, độ dài, enum, bắt buộc.
+- Test: `startApp()`, `resetDb()`, `tokenFor(name)`, `api(token).get/post/patch/put(...)`.
+
+## Quyết định do người nhận tự chốt
+Cấu trúc thư mục `server/src/`, thư viện kết nối PostgreSQL và validate, thư viện test, tên bảng `users`, cách băm (bcryptjs hay `crypto.scrypt`), phiên bản Postgres cho môi trường dev. Thư viện mới nào cũng báo vào tracking issue, không cần chờ duyệt.
+
+## Cần thống nhất với người khác
+Không có. Nguyên và Tân dùng giao diện trên; nếu thiếu thì ghi comment ở issue này và Vinh tự quyết.
+
+## Tiêu chí hoàn thành
+- [ ] `npm ci --ignore-scripts`, `npm run seed` (chạy hai lần cho cùng kết quả), `npm start`, `npm test` đều chạy trên DB rỗng.
+- [x] Khởi động không có `JWT_SECRET` thì server dừng và in thông báo.
+- [ ] Giao diện module nền đã comment bản chốt; Nguyên và Tân dùng được.
+
+## Tiêu chí hoàn thành chung cho mỗi quy tắc R / lá chắn S
+- [ ] Test đặt tên bắt đầu bằng id, ví dụ `R3 deposit amount comes from the package`, gửi request HTTP thật vào app.
+- [ ] Trong cùng test có cả request đúng phải thành công, để test không "xanh" chỉ vì endpoint chưa tồn tại (404 không được tính là đỏ hợp lệ).
+- [ ] Commit test (đang đỏ, đỏ đúng lý do) **trước**, commit code **sau**. Có commit riêng trước mỗi lần nhờ trợ lý AI; sau mỗi lần chạy `git diff -- server/test`.
+- [ ] Không sửa test, contract hay seed để cho qua. Nếu bị kẹt thì dừng và báo trong issue này.
+- [ ] Đổi contract thì ghi dòng vào `## Changes` của file đó và commit contract trước code. Nếu một ví dụ cần trạng thái seed không có thì ghi một dòng dưới `## Changes` nói các request tạo trạng thái đó.
+- [ ] Một dòng cho quy tắc trong bảng "Rules and checks" của BACKEND.md (file thực thi, tên test, request minh họa) và entry AI-LOG dưới `## PA#4`.
+
+Rubric: criteria 4, 5; liên quan R/S: S2 (một phần), tạo nền cho mọi rule.
+~~~~~
+
+#### Issue #36 (Vinh) — [PA4-V] Catalogue, S1–S3, client thật và tài liệu (Vinh)
+
+https://github.com/TLXT/gradstudio/issues/36 · tạo 2026-12-15 13:54, chưa sửa từ lúc tạo.
+
+~~~~~text
+## Mục tiêu
+Phần còn lại của Vinh: catalogue, lá chắn dùng chung S1–S3, chuyển client sang API thật và tài liệu tổng hợp. Phần nền và đăng nhập nằm ở #33.
+
+Blocked by #33. S1 và việc kiểm tra bản sạch phụ thuộc code của Nguyên (#34) và Tân (#35) nên làm ở cuối.
+
+## Checklist (ước lượng ~20 giờ)
+### Hạn 21/12
+- [ ] **Catalogue** (~4h): `GET /api/catalogue` public, đúng [02-catalogue.md](docs/api/02-catalogue.md); schema + seed trong `modules/catalogue/`; ảnh/video/slides lấy từ `assets/` như contract.
+- [ ] **S1 — không nối chuỗi SQL** (~2h): test với `' OR '1'='1`, `'; DROP TABLE users; --` ở trường đăng nhập và mọi tham số search/filter/sort của contract (sign-in thất bại, danh sách không dư, không 500). Quét toàn bộ `server/src/` (cả phần của Nguyên và Tân): không template string/`+` trong câu truy vấn; tên trường sort/filter đối chiếu danh sách cho phép. Báo vi phạm vào issue người đó, không tự sửa module người khác.
+- [ ] **S2 — không secret trong code** (~1,5h): không `||` fallback cho JWT_SECRET, `.env.example` liệt kê mọi biến với placeholder, `git log -p --all` không có `.env`/chuỗi kết nối có mật khẩu/JWT key, khởi động không JWT_SECRET thì dừng. `.gitignore` chặn `.env`, `marking.env`, `uploads/`.
+- [ ] **S3 — CORS** (~1h): không `cors()` mặc định, không `Access-Control-Allow-Origin: *`, không phản chiếu `Origin: http://attacker.example`; nếu cho phép origin thì đọc từ `CORS_ORIGIN`.
+
+### Hạn 23/12
+- [ ] **Chuyển client sang API thật** (~6h): bỏ phụ thuộc mock, giữ đường dẫn tương đối `/api` qua proxy; build lại `client/dist/` (`dist` commit, vì rubric yêu cầu); 401 đưa về đăng nhập kèm thông báo (kể cả khi đổi `JWT_SECRET` rồi mở lại trang); lý do server (409, 400) hiện trên màn hình; dọn lỗi chung của G1–G3, G6 khách. Hai bạn còn lại tự chỉnh G4, G5, G10, G11 và G7–G9.
+- [ ] **BACKEND.md tổng hợp** (~2,5h): 10 mục theo rubric (Team, How to run, Demo accounts, Data model, Rules and checks cho R1–R9 và S1–S5, Uploads, Sign-in, Payments and reminders, Product owner decisions, Not done); gom phần mỗi người nộp. Mục Sign-in nêu nơi front end giữ token và vì sao.
+- [ ] **brief.md PA#4 + AGENTS.md cho server** (~3h): brief.md là những gì thực sự đã đưa cho trợ lý (thay brief PA#3, PA#3 vẫn trong history); nêu DB, thư viện, biến `.env.example`, không package có install script, thứ tự test đỏ → commit → code, không sửa test/contract/seed, cách kiểm tra (`npm ci --ignore-scripts`, `npm test`, seed mới, checks trong BACKEND.md). AGENTS.md ghi stack server và danh sách "never" (không commit `.env`, không `cors()` trần, không truy vấn nối chuỗi, không sửa test cho qua).
+- [ ] **Kiểm tra bản sạch** (clean copy, gồm `.git`): clone vào thư mục mới, `npm ci --ignore-scripts`, copy `.env.example`, `npm run seed` hai lần, `npm start` ≤ 30 giây, `npm test` ≤ 5 phút offline, chạy từng ví dụ của `docs/api/` sau mỗi lần seed mới.
+
+## Quyết định do người nhận tự chốt
+Thư viện CORS/tiện ích, cách rà soát S1 (tự động hay đọc tay), cách giữ token ở client (ghi vào BACKEND.md), cấu trúc nội dung brief.md/BACKEND.md.
+
+## Cần thống nhất với người khác
+Không. Vi phạm S1 tìm thấy trong module của người khác thì báo trong issue của họ.
+
+## Tiêu chí hoàn thành chung cho mỗi quy tắc R / lá chắn S
+- [ ] Test đặt tên bắt đầu bằng id, ví dụ `R3 deposit amount comes from the package`, gửi request HTTP thật vào app.
+- [ ] Trong cùng test có cả request đúng phải thành công, để test không "xanh" chỉ vì endpoint chưa tồn tại (404 không được tính là đỏ hợp lệ).
+- [ ] Commit test (đang đỏ, đỏ đúng lý do) **trước**, commit code **sau**. Có commit riêng trước mỗi lần nhờ trợ lý AI; sau mỗi lần chạy `git diff -- server/test`.
+- [ ] Không sửa test, contract hay seed để cho qua. Nếu bị kẹt thì dừng và báo trong issue này.
+- [ ] Đổi contract thì ghi dòng vào `## Changes` của file đó và commit contract trước code. Nếu một ví dụ cần trạng thái seed không có thì ghi một dòng dưới `## Changes` nói các request tạo trạng thái đó.
+- [ ] Một dòng cho quy tắc trong bảng "Rules and checks" của BACKEND.md (file thực thi, tên test, request minh họa) và entry AI-LOG dưới `## PA#4`.
+
+Rubric: criteria 3, 4, 6 (S1–S3), 8; liên quan criterion 10.
+~~~~~
+
+#### Issue #34 (Nguyên) — [PA4-N] Chat, lịch, booking, Superadmin và email nhắc (Nguyên)
+
+https://github.com/TLXT/gradstudio/issues/34 · tạo 2026-12-15 13:54, cập nhật lần cuối 2026-12-19 21:53 (giờ Việt Nam).
+
+~~~~~text
+## Mục tiêu
+Chat tư vấn, kiểm tra lịch, booking, Superadmin và email nhắc: G4, G5, phần Admin của G6, G10, G11. Mỗi mục có bảng, route, test và phần BACKEND.md của Nguyên; Nguyên tự quyết kỹ thuật, không chờ họp nhóm.
+
+Blocked by #33 (module nền: `config`, `db`, `requireAuth/requireRole`, `AppError`, `validate*`, khung test, bộ chạy seed). Nguyên viết contract/test đỏ trước, không cần chờ nền để làm các mục đó.
+
+## Checklist (ước lượng ~37 giờ)
+### Bước 1 — Contract và test đỏ (hạn 17/12)
+- [ ] Đọc lại `docs/api/03`–`05`, `10`, `11`; ghi `## Changes` cho bất kỳ chỗ nào server cần khác (commit contract trước code).
+- [ ] Commit test đỏ đã có tên id cho R1, R2, R3, R7, R9, S4 phần chat/booking/Superadmin.
+
+### Bước 2 — Quy tắc và resource (hạn 21/12)
+- [ ] **Chat** (~6h): `GET/POST /api/conversations`, `GET /api/conversations/{id}`, `POST …/messages`, `POST …/proposals` (Admin), `POST …/proposals/{pid}/decision` (Khách sở hữu). Contract: [03-chat.md](docs/api/03-chat.md).
+- [ ] **R1 — kiểm tra trùng người/phòng** (~6h): `GET /api/schedule/resources?date=`, `POST /api/schedule/check`. 24/10/2026: make-up với Mai 09:00 trùng, lỗi nêu Mai và 08:00–12:00 và gợi ý giờ rảnh; make-up 13:00–14:00 với Mai và chụp 14:00–16:00 với Tuấn ở Phòng B thì rảnh. Booking "Đã lịch" chặn người và phòng; "Chờ cọc 30%" thì không. Contract: [04-schedule.md](docs/api/04-schedule.md). Xuất hàm `checkClash(...)` để Tân dùng ở R4 (xem "Cần thống nhất").
+- [ ] **R2 — booking chỉ tạo sau khi khách đồng ý** (~3h): `POST /api/bookings` từ hội thoại chưa đồng ý trả 409; sau đồng ý tạo booking gắn hội thoại, trạng thái "Chờ cọc 30%".
+- [ ] **R3 — server tính tiền** (~4h cùng GET bookings): giá lấy từ gói, cọc 30% (540.000) và còn lại 70% (1.260.000) do server tính; giá/số tiền do client gửi bị từ chối hoặc bỏ qua. `GET /api/bookings`, `GET /api/bookings/{id}`.
+- [ ] **R7 — đổi giờ và hủy** (~4h): `PATCH /api/bookings/{id}/schedule` chạy lại R1 tại giờ mới, từ chối nếu trùng kèm lý do; `POST …/cancel` giải phóng người và phòng; `PATCH …/final-link`. Gọi bộ điều phối công việc/nhắc của Tân theo contract [07-reminders.md](docs/api/07-reminders.md) khi đổi lịch/hủy.
+- [ ] **S4 chat/booking** (~2h): customer2 không đọc được GS-1024 hay hội thoại của Linh (403/404, 401 nếu không token), danh sách chỉ trả dữ liệu của mình; linh bị chặn tạo/đổi/hủy booking và thêm link; thao (Admin) bị chặn tạo Admin và đổi settings.
+- [ ] **Superadmin** (~4h): `GET/POST /api/admins`, `GET/PUT /api/settings`; bỏ qua trường `role` trong body; `settings.reminderOffsetHours` mặc định 24. Xuất hàm `getReminderOffsetHours()` cho Tân ở R4. Contract: [10-admins.md](docs/api/10-admins.md), [11-settings.md](docs/api/11-settings.md).
+- [ ] **R9 — email nhắc** (~5h): gửi qua SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`), nội dung nêu mã booking, giờ và địa điểm; `npm run reminders` (hoặc scheduler gửi trong 2 phút sau giờ đến hạn, tự chọn và ghi vào BACKEND.md); chạy lại không gửi lặp; booking đã hủy không nhận; cùng lời nhắc hiện ở `GET /api/me/reminders` (Tân viết endpoint). Dùng giờ từ `config.now()`.
+- [ ] **Schema và seed** (~2h): `server/src/modules/{chat,schedule,bookings,settings}/schema.sql` + `seed.js` cho GS-1024 và hội thoại của customer2, đúng câu chuyện trong brief.
+
+### Bước 3 — Tích hợp (hạn 23/12)
+- [ ] Kiểm tra G4, G5, G10, G11 từ `client/dist/` trên server thật; lý do server (trùng lịch lúc 09:00, bước bị từ chối) hiện trên màn hình; sửa phần UI của mình nếu thiếu (đã tính trong ước lượng ~1,5h).
+- [ ] Phần BACKEND.md của mình (Data model, Rules and checks cho R1, R2, R3, R7, R9, S4, mục Reminders) và AI-LOG `## PA#4` (~1,5h).
+
+## Quyết định do người nhận tự chốt
+Tên bảng và cột của chat/schedule/bookings/settings; cách mô hình lịch (khoảng thời gian, khóa tài nguyên, chống race khi hai booking cùng giờ); cách gợi ý giờ rảnh; thư viện gửi email (khuyến nghị `nodemailer`, kiểm tra không có install script); chọn `npm run reminders` hay scheduler; mẫu nội dung email.
+
+## Cần thống nhất với người khác (không tránh được)
+- **Tân**: R4 phải gọi `checkClash(...)` của Nguyên và đổi trạng thái booking sang "Đã lịch". Nguyên xuất `checkClash` và `applyBookingTransition(bookingId, to, client)` (một hàm kiểm tra bước hợp lệ cho R6/R4/R7). Hai bên chỉ cần thống nhất chữ ký hai hàm này ngay trong comment issue này. Hạn: 17/12.
+- **Tân**: `reminders` do Tân sở hữu; Nguyên chỉ đọc tên cột đã ghi trong `07-reminders.md` và cập nhật `emailStatus`. Thiếu gì thì đề xuất trong issue của Tân, Tân tự quyết.
+
+## Tiêu chí hoàn thành chung cho mỗi quy tắc R / lá chắn S
+- [ ] Test đặt tên bắt đầu bằng id, ví dụ `R3 deposit amount comes from the package`, gửi request HTTP thật vào app.
+- [ ] Trong cùng test có cả request đúng phải thành công, để test không "xanh" chỉ vì endpoint chưa tồn tại (404 không được tính là đỏ hợp lệ).
+- [ ] Commit test (đang đỏ, đỏ đúng lý do) **trước**, commit code **sau**. Có commit riêng trước mỗi lần nhờ trợ lý AI; sau mỗi lần chạy `git diff -- server/test`.
+- [ ] Không sửa test, contract hay seed để cho qua. Nếu bị kẹt thì dừng và báo trong issue này.
+- [ ] Đổi contract thì ghi dòng vào `## Changes` của file đó và commit contract trước code. Nếu một ví dụ cần trạng thái seed không có thì ghi một dòng dưới `## Changes` nói các request tạo trạng thái đó.
+- [ ] Một dòng cho quy tắc trong bảng "Rules and checks" của BACKEND.md (file thực thi, tên test, request minh họa) và entry AI-LOG dưới `## PA#4`.
+
+Rubric: R1, R2, R3, R7, R9, S4; criterion 1 (endpoint M02), 2, 3, 6, 7.
+~~~~~
+
+#### Issue #35 (Tân) — [PA4-T] Thanh toán sandbox, việc nhân viên và ảnh (Tân)
+
+https://github.com/TLXT/gradstudio/issues/35 · tạo 2026-12-15 13:54, chưa sửa từ lúc tạo.
+
+~~~~~text
+## Mục tiêu
+Thanh toán qua cổng sandbox thật, việc nhân viên và ảnh: G7, G8, G9. Tân sở hữu bảng, route, test và phần BACKEND.md của các mục này.
+
+Blocked by #33 (module nền) và một phần #34 (hàm `checkClash` và `applyBookingTransition` của Nguyên cho R4/R6). Tân bắt đầu bằng contract, test đỏ, chọn cổng và upload, các phần không cần Nguyên.
+
+## Checklist (ước lượng ~37 giờ sau khi nhường SELF_ASSESSMENT + ZIP cho Vinh)
+### Bước 1 — Chọn cổng và contract (hạn 17/12)
+- [ ] **Chọn cổng sandbox** (VNPay, MoMo, ZaloPay, PayOS hay Stripe) và ghi vào comment ở tracking issue: tên cổng, host sandbox, cách xác nhận (ký kết quả trả qua trình duyệt hoặc gọi API trạng thái), thẻ/tài khoản test. Máy chấm không có internet nên **không** dùng callback-only (IPN/webhook).
+- [ ] Contract [06-payments.md](docs/api/06-payments.md) hiện có `test-result` của mock: ghi `## Changes` cho luồng cổng thật (return URL `VNP_RETURN_URL` hoặc tương đương, kiểm tra chữ ký) và commit trước code. Thêm biến cổng vào `.env.example` (placeholder), `marking.env` giữ **ngoài git**.
+- [ ] Ghi tên cột lời nhắc vào [07-reminders.md](docs/api/07-reminders.md) cho Nguyên đọc cho R9.
+- [ ] Commit test đỏ có tên id cho R4, R5, R6, R8, S4 jobs/ảnh, S5.
+
+### Bước 2 — Quy tắc và resource (hạn 21/12)
+- [ ] **Payments + cổng sandbox thật** (~8h): `POST /api/bookings/{id}/payments`, `GET /api/payments/{id}`, endpoint nhận kết quả. Số tiền gửi cổng lấy từ booking (R3).
+- [ ] **R8** (~4h): chỉ chuyển trạng thái khi server đã xác nhận với cổng; chữ ký sai/thiếu/đổi số tiền thì từ chối; gửi cùng kết quả hai lần chỉ áp dụng một lần (lần hai trả thành công hoặc 409, không 500, không đổi trạng thái/job/lời nhắc); hủy hoặc thất bại không đổi gì.
+- [ ] **R4** (~4h): cọc thành công thì kiểm tra lại người và phòng bằng `checkClash`; còn rảnh thì booking sang "Đã lịch", gán nhân viên, tạo job, tạo lời nhắc trước mốc sớm nhất `getReminderOffsetHours()` (mặc định 24h); đã bị chiếm thì ở lại "Chờ cọc 30%" và nêu lý do.
+- [ ] **Jobs + R6** (~5h): `GET /api/me/jobs`, `GET/PATCH /api/jobs/{id}`; thứ tự trạng thái, nhảy sai là 409; 70% còn lại chỉ trả sau khi chụp và chọn ảnh; "Nhận nhanh" chỉ khi đã trả đủ và có link, chuyển booking sang "Hoàn thành". Contract: [08-jobs.md](docs/api/08-jobs.md).
+- [ ] **Gallery + R5** (~3h): `GET /api/bookings/{id}/gallery`, `PUT …/gallery/selection` (chỉ khách của booking, chỉ từ preview của booking đó, tối đa 30), `POST …/receive`. Contract: [09-gallery.md](docs/api/09-gallery.md).
+- [ ] **Upload preview + S5** (~5h): `POST /api/jobs/{id}/previews` (multipart); hạn dung lượng; kiểm tra byte đầu (không tin tên/loại khai báo); file lỗi không được giữ lại; tên file server tự đặt trong `UPLOAD_DIR` (ngoài `server/src/`) hoặc khóa trong bucket; phục vụ với content type ảnh, không bao giờ HTML. Ghi vào contract loại file và giới hạn.
+- [ ] **S4 jobs/ảnh/file** (~2,5h): staff3 không sửa job và không thêm preview vào GS-1024; không token hoặc customer2 không mở được file preview của GS-1024; customer2 không trả cọc/chọn ảnh GS-1024; danh sách chỉ của mình. Cách phục vụ file ảnh có kiểm tra quyền do Tân chọn.
+- [ ] **`GET /api/me/reminders`** (~1,5h): danh sách lời nhắc của khách.
+- [ ] **Schema, seed và `marking.env`** (~2h): `modules/{payments,jobs,gallery,reminders}/schema.sql` + `seed.js`; file `marking.env` (biến cổng đúng tên trong `.env.example`) soạn riêng, không commit.
+
+### Bước 3 — Tích hợp (hạn 23/12)
+- [ ] Kiểm tra G7, G8, G9 từ `client/dist/` trên server thật, trả qua trang sandbox của cổng, lý do server hiện trên màn hình (~1,5h trong ước lượng).
+- [ ] Phần BACKEND.md của mình (Payments and reminders, Uploads, Data model, Rules and checks cho R4, R5, R6, R8, S4, S5) và AI-LOG `## PA#4` (~1,5h).
+
+## Quyết định do người nhận tự chốt
+Cổng thanh toán và cách xác nhận; tên bảng/cột payments, jobs, previews, gallery, reminders; thư viện upload (ví dụ `multer`; kiểm tra không có install script) hoặc tự đọc multipart; lưu thư mục hay bucket S3; cách phục vụ file ảnh có kiểm tra quyền (header Bearer qua fetch thành blob, hay URL ký ngắn hạn); thuật toán gán nhân viên.
+
+## Cần thống nhất với người khác (không tránh được)
+- **Nguyên**: chữ ký `checkClash(...)`, `applyBookingTransition(bookingId, to, client)` và `getReminderOffsetHours()`. Thỏa thuận trong comment ở issue của Nguyên trước 17/12.
+- **Nguyên** đọc/cập nhật `emailStatus` trong bảng `reminders` theo tên cột Tân ghi trong `07-reminders.md`.
+
+## Tiêu chí hoàn thành chung cho mỗi quy tắc R / lá chắn S
+- [ ] Test đặt tên bắt đầu bằng id, ví dụ `R3 deposit amount comes from the package`, gửi request HTTP thật vào app.
+- [ ] Trong cùng test có cả request đúng phải thành công, để test không "xanh" chỉ vì endpoint chưa tồn tại (404 không được tính là đỏ hợp lệ).
+- [ ] Commit test (đang đỏ, đỏ đúng lý do) **trước**, commit code **sau**. Có commit riêng trước mỗi lần nhờ trợ lý AI; sau mỗi lần chạy `git diff -- server/test`.
+- [ ] Không sửa test, contract hay seed để cho qua. Nếu bị kẹt thì dừng và báo trong issue này.
+- [ ] Đổi contract thì ghi dòng vào `## Changes` của file đó và commit contract trước code. Nếu một ví dụ cần trạng thái seed không có thì ghi một dòng dưới `## Changes` nói các request tạo trạng thái đó.
+- [ ] Một dòng cho quy tắc trong bảng "Rules and checks" của BACKEND.md (file thực thi, tên test, request minh họa) và entry AI-LOG dưới `## PA#4`.
+
+Rubric: R4, R5, R6, R8, S4, S5; criterion 1 (endpoint M03), 2, 3, 6, 7.
+**Rủi ro cao**: cổng sandbox và `marking.env`; không có `marking.env` hoạt động thì R8 tính là không làm.
+~~~~~
+
 ### 2026-12-16 · PA#4 · Prompt 1 — mở đầu, quy trình và ràng buộc
 
 ~~~~text
@@ -3646,6 +3893,73 @@ hướng dẫn chạy w3c
 
 ~~~~text
 Làm giúp tôi
+~~~~
+
+#### 2026-12-23 09:33 · PA#4 · Tân · Prompt T59
+
+Kèm một ảnh chụp màn hình, không chép lại.
+
+~~~~text
+ủa bạn tối nói thiếu cái này check lại
+~~~~
+
+#### 2026-12-23 09:33 · PA#4 · Tân · Prompt T60
+
+~~~~text
+Thử trả 70%
+~~~~
+
+#### 2026-12-23 09:47 · PA#4 · Tân · Prompt T61
+
+~~~~text
+Đồng ý, bấm đi
+~~~~
+
+#### 2026-12-23 09:47 · PA#4 · Tân · Prompt T62
+
+~~~~text
+Ghi vào đi
+~~~~
+
+#### 2026-12-23 09:48 · PA#4 · Tân · Prompt T63
+
+~~~~text
+nhớ push tất cả mấy cái nãy giờ như VNP_TMN_CODE, VNP_HASH_SECRET lên luôn nha
+~~~~
+
+#### 2026-12-23 09:49 · PA#4 · Tân · Prompt T64
+
+~~~~text
+ủa mấy này không đc push hả
+~~~~
+
+#### 2026-12-23 09:50 · PA#4 · Tân · Prompt T65
+
+~~~~text
+làm thành cái file mình gửi riêng đc kp
+~~~~
+
+#### 2026-12-23 15:09 · PA#4 · Tân · Prompt T66
+
+~~~~text
+Bạn tôi đã merge tất cả về main và đưa r abanr cuối bây giờ đổi branch thành main và chạy test giúp tôi coi mọi thứ ok không từ UI đến BE bên trong tất cả các trang
+~~~~
+
+#### 2026-12-23 15:35 · PA#4 · Tân · Prompt T67
+
+~~~~text
+Cài và chạy lại
+~~~~
+
+#### 2026-12-23 19:15 · PA#4 · Tân · Prompt T68
+
+Tân gửi ảnh chụp tin nhắn của bạn cùng nhóm, không kèm chữ: kéo main về chạy thử, bổ sung phần R của Tân còn thiếu trong brief, kiểm lại thanh toán thành công trên sandbox VNPay, rồi tự chấm điểm.
+
+#### 2026-12-23 19:17 · PA#4 · Tân · Prompt T69
+
+~~~~text
+cập nhật Brief lên main luôn nha
+~~~~
 
 <a id="pa4-nguyen-remote-analysis"></a>
 

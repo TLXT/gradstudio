@@ -2241,3 +2241,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Một dòng trong `## Changes` của `docs/api/README.md` về commit `0778454` (thay tên database cố định bằng `assertDisposableDb` trong sáu file test).
 - **Rejected:** Bản đầu của sáu file test (phần của Nguyên) chốt cứng tên database của một máy. Phát hiện khi chạy bản đầu của từng file test trên code cuối: với database tên khác thì sáu file đều đỏ.
 - **Checks:** Bản đầu của sáu file, chạy trên code cuối (`c6aa660`) với database tên `gradstudio_nguyen_test`, đạt hết; với tên `gs_tdd_test` thì thất bại ở chốt tên. `git show 0778454 -- server/test` để xem thay đổi.
+
+### 2026-12-23 — PA#4 · Bổ sung brief và thử lại VNPay trên main (Tân)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6), trình duyệt trong Claude Code, PGlite (database tạm trong bộ nhớ).
+- **Asked for:** Chạy lại bản `main` cuối, bổ sung phần R còn thiếu trong `brief.md`, thử lại thanh toán VNPay, đưa brief lên `main`.
+- **Kept:** Code, test, contract và seed không đổi.
+- **Changed:** `brief.md`: thêm nguyên văn issue #33–#36, #38 (R1–R9, S1–S5, thư viện, biến môi trường), prompt T59–T69, và đóng khối code của T58 vốn làm các mục của Nguyên bị hiển thị thành code. Sửa dòng về `brief.md` trong `SELF_ASSESSMENT_REPORT.md`.
+- **Rejected:** `vnp_TxnRef` do trợ lý thiết kế bằng đúng mã phiên (`pay-GS-1024-deposit-1`), nên seed lại thì mã bị trùng. Trên seed mới, bấm cọc GS-1024 thì VNPay báo lỗi `code=01` vì mã đã được trả ngày 21/12; GS-1031 (70%) cũng vậy. Cùng số tiền nhưng mã mới thì vào được trang chọn cách trả. `npm test` không bắt được vì không gọi VNPay. Chưa sửa.
+- **Checks:** `npm test` 162/162, client 10/10. NOT RUN: giao dịch thành công trên sandbox với `main`, PostgreSQL thật.
