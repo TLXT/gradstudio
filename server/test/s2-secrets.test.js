@@ -18,6 +18,9 @@ const SRC = path.join(SERVER_DIR, 'src');
 const REPO = path.join(SERVER_DIR, '..');
 
 const git = (args) => spawnSync('git', args, { cwd: REPO, encoding: 'utf8', maxBuffer: 1024 * 1024 * 512 });
+// The marking image (node:22-slim) has no git. Only a missing program counts, not a failing command.
+const hasGit = () => git(['--version']).error?.code !== 'ENOENT';
+const NO_GIT = 'git is not installed: tracked files and history were not scanned';
 
 function jsFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -130,7 +133,13 @@ test('S2 .env.example lists every variable the server reads, and holds placehold
   }
 });
 
-test('S2 .gitignore blocks .env, marking.env and uploads/, and none of them is tracked', () => {
+test('S2 .gitignore blocks .env, marking.env and uploads/, and none of them is tracked', (t) => {
+  if (!hasGit()) {
+    const rules = fs.readFileSync(path.join(REPO, '.gitignore'), 'utf8').split(/\r?\n/);
+    for (const rule of ['.env', 'marking.env', 'uploads/']) assert.ok(rules.includes(rule), `${rule} must be in .gitignore`);
+    t.diagnostic(NO_GIT);
+    return;
+  }
   const blocked = ['.env', 'server/.env', 'marking.env', 'server/marking.env', 'server/uploads/photo.jpg', 'uploads/photo.jpg'];
   for (const p of blocked) {
     const res = git(['check-ignore', '-q', p]);
@@ -149,7 +158,11 @@ test('S2 .gitignore blocks .env, marking.env and uploads/, and none of them is t
 // or it is a loopback address with a user name and no password (the isolated test runners).
 const SAFE_URL = /^postgres(?:ql)?:\/\/(?:USER:PASSWORD@|[^@]*@127\.0\.0\.1:1\/|[^:@/?]+@(?:127\.0\.0\.1|localhost)[:/][^?]*$)/;
 
-test('S2 history: git log -p --all has no secret file, connection string with a password, JWT or private key', () => {
+test('S2 history: git log -p --all has no secret file, connection string with a password, JWT or private key', (t) => {
+  if (!hasGit()) {
+    t.diagnostic(NO_GIT);
+    return;
+  }
   const names = git(['log', '--all', '--name-only', '--pretty=format:']);
   assert.equal(names.status, 0, names.stderr);
   const files = [...new Set(names.stdout.split('\n').filter(Boolean))];

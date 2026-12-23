@@ -2199,3 +2199,36 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Kept:** Các check R1–R9, S1–S5 trong `BACKEND.md`; báo cáo tự chấm.
 - **Changed:** Mỗi mục check chạy trên seed mới bằng contract-check; R9 gửi 1 thư rồi 0 với Mailpit. Viết lại `BACKEND.md`, bỏ các đoạn trạng thái cũ đã sai (còn trong lịch sử Git).
 - **Rejected:** Không thử được VNPay sandbox trên máy này (không có khóa): ghi NOT RUN. Commit mang tên Vinh vì làm trên máy của Vinh; Nguyên và Tân chưa xem lại.
+
+### 2026-12-23 — PA#4 · Chấm lại trước khi nộp và sửa hai lỗi làm `npm test` đỏ trên máy chấm (Vinh)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Chấm kỹ thuật toàn repo như máy chấm, chỉ báo cáo; sau đó sửa lỗi 1 và 2 của báo cáo.
+- **Kept:** Server, contract, seed không đổi.
+- **Changed:** `server/test/helpers.js`: database ngoài `localhost` + `_test` được nhận khi đang rỗng, database cloud vẫn bị từ chối. `server/test/s2-secrets.test.js`: không có `git` thì không chạy lệnh git. Test mới `server/test/db-guard.test.js` đỏ 4/4 trước khi sửa, xanh sau khi sửa. Cập nhật `BACKEND.md`, `.env.example`, `## Changes`.
+- **Rejected:** Chốt chặn do trợ lý viết trước đó chỉ cho `localhost` + tên `_test`, nên trên máy chấm (Postgres ở container khác) `npm test` chỉ đạt 36/158; phát hiện khi chạy `npm test` với host `127.0.0.2` và với tên database không có `_test`. Test S2 cần `git`: đỏ 2 test khi bỏ `git` khỏi PATH. Trước đó chỉ chạy trên máy nhóm nên cả hai không lộ.
+- **Checks:** Giả lập máy chấm (host `127.0.0.2`, database rỗng tên `grader_db`, không có `git`, UTC) 162/162, hai lượt liền; `localhost` + `_test` 162/162; database đã có dữ liệu bị từ chối và dữ liệu còn nguyên; `npm run seed` sau test chạy được. Node 24, PostgreSQL 18. Node 22 và PostgreSQL 17: **NOT RUN**.
+
+### 23/12/2026 · PA#4 · Thử trả 70% trên sandbox VNPay (#35)
+
+- **Tool** — Claude Code (Sonnet 5.6), trình duyệt trong Claude Code, Vite, PGlite (database tạm trong bộ nhớ).
+- **Asked** — Tân hỏi còn thiếu `marking.env` không, rồi nhờ thử trả 70%.
+- **Kept** — Kiểm `marking.env`: đã có, mã merchant và khóa bí mật trùng `server/.env` (không in giá trị). Không sửa code, contract hay cấu hình.
+- **Checks** — Seed mới, đăng nhập tài khoản demo Linh, GS-1031 trả 1.260.000đ qua giao diện: trang VNPay sandbox, thẻ test NCB, Tân đồng ý cho trợ lý bấm chấp nhận điều khoản, OTP 123456 → `/payments/result/pay-GS-1031-balance-1` ghi "Thanh toán thử thành công", khoản còn lại "Đã thanh toán". Mở lại thư viện ảnh vẫn "Đã thanh toán", không còn nút trả, lựa chọn ảnh đã khóa; Nhận ảnh chưa mở vì chưa có ảnh chỉnh và link giao. NOT RUN: PostgreSQL thật, hủy giao dịch và thẻ lỗi trên sandbox. Không lưu ảnh chụp vào repo.
+
+### 2026-12-23 — PA#4 · Giải trình test R4 và R7 đã đổi sau lần commit đầu (ghi bổ sung)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6), viết lại từ `git show`; các thay đổi test do Tân, Nguyên và Vinh commit trước đó.
+- **Asked for:** Ghi lý do cho các test không còn đạt khi chạy bản đầu trên code cuối.
+- **Kept:** Luật R4, R7 và các kiểm tra mã lỗi, trạng thái.
+- **Changed:** R4 `b9b8b3d`: đổi vai `GS-1024` và `GS-1030` trong test trùng lịch, vì `GS-1030` trùng giờ Mai bận ngay từ seed nên không thể làm cọc đối chứng. R7 `62a0450`: đổi cài đặt bằng Superadmin thay vì Admin. `0778454`: dùng `assertDisposableDb` thay cho tên database cố định. `7315745`: bỏ bảng giả trong `checks/pa4/nguyen/fixtures`, dùng bảng thật của #35 và xóa job, lời nhắc, ảnh có sẵn trước khi dựng dữ liệu.
+- **Rejected:** Bản test đầu của R4 có fixture sai (đối chứng không bao giờ thành công). Bản đầu của R7 giả định bảng giả và một tên database của một máy.
+
+### 2026-12-23 — PA#4 · Commit hai bản sửa, merge nhánh của Tân, sửa lỗi 4–8 (Vinh)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Commit hai bản sửa lên nhánh mới; sửa lỗi 4–8 của báo cáo chấm.
+- **Kept:** Server, test, contract HTTP và seed không đổi trong phần lỗi 4–8.
+- **Changed:** Nhánh `fix/pa4-grading`; merge `tan/pa4-t-payments-step1`. Sửa ghi chú thanh toán trong `BACKEND.md` và báo cáo tự chấm; ví dụ S5 thành `5242881B`; "Lịch chụp của tôi" chọn mặc định `GS-1024` trên seed mới; đổi nhãn "Email mô phỏng"; build lại `client/dist`.
+- **Rejected:** Client do trợ lý viết trước đó mặc định chọn booking có giờ sớm nhất (`GS-1030`, không giữ được lịch); phát hiện khi đi G7 trên seed mới. Ví dụ S5 thiếu đơn vị `B` nên contract-check chỉ gửi file 1 KB.
+- **Checks:** contract-check mục S5 đạt 3/3 với file đủ cỡ; trình duyệt trên seed mới chọn `GS-1024`, trang nhắc lịch hiện nhãn mới. Sau khi `GS-1024` đã cọc, mặc định là `GS-1030` (booking chờ cọc còn lại). Lỗi 5 không có test tự động.

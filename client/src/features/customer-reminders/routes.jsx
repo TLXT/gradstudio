@@ -30,7 +30,7 @@ function Reminder({ entry }) {
               ) : 'Không có kênh nhắc lịch.'}
             </dd>
           </div>
-          <div><dt>Email mô phỏng</dt><dd>{emailStatuses.get(entry.emailStatus) ?? 'Chưa rõ trạng thái'}</dd></div>
+          <div><dt>Trạng thái email</dt><dd>{emailStatuses.get(entry.emailStatus) ?? 'Chưa rõ trạng thái'}</dd></div>
         </dl>
         <Link className="g7-button g7-button--secondary" to={bookingRoute(entry.bookingId)}>
           Xem lịch chụp {entry.bookingId}
