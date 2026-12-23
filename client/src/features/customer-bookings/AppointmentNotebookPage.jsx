@@ -345,7 +345,11 @@ export function AppointmentNotebookPage({ resource, request }) {
   const matching = bookings.filter(item => filter === 'all' || item.status === filter);
   const active = bookings.filter(item => ['booked', 'pending_deposit'].includes(item.status));
   const next = active.filter(item => dateOf(item) >= today).sort((a, b) => Date.parse(shootDate(a)) - Date.parse(shootDate(b)))[0];
-  const initial = bookings.find(item => item.id === selectedId) ?? next ?? active.find(needsDeposit) ?? bookings[0];
+  // Every shoot of the story is in the past on the real clock. Among deposits updated at the same moment the
+  // lowest code wins (GS-1024 on a fresh seed), not the earliest hour.
+  const waiting = active.filter(needsDeposit).toSorted((a, b) =>
+    (Date.parse(b.updatedAt) || 0) - (Date.parse(a.updatedAt) || 0) || a.id.localeCompare(b.id));
+  const initial = bookings.find(item => item.id === selectedId) ?? next ?? waiting[0] ?? bookings[0];
   const date = chosen ?? (initial ? dateOf(initial) : today);
   const onDay = matching.filter(item => dateOf(item) === date);
   const booking = onDay.find(item => item.id === (selectedId ?? initial?.id)) ?? onDay[0];
