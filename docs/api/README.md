@@ -120,3 +120,5 @@ Các mode và phạm vi mock xem [mock README](../../mock/README.md). Lượt ki
 - 23/12/2026 · Tân — PA#4/S4, S5. Thêm vào bảng endpoint `GET /api/previews/{previewId}/file`; server đã có endpoint này, bảng còn thiếu.
 
 - 23/12/2026 · Vinh — PA#4/S2, tiêu chí test. Không đổi contract HTTP hay server. Đổi cách test chạy: `resetDb` nhận cả database rỗng ở host/tên khác (máy chấm), từ chối database cloud; hai test S2 cần `git` kiểm `.gitignore` bằng cách đọc file và kết thúc sớm khi máy không cài `git` (`node:22-slim`), khi đó lịch sử không được quét.
+
+- 23/12/2026 · Vinh — PA#4/R4, R7, ghi bổ sung về test đã đổi sau lần commit đầu; luật không đổi. R4 (`b9b8b3d`, Tân): bản đầu lấy `GS-1030` làm cọc đối chứng phải thành công, nhưng trong seed `GS-1030` trùng giờ bận của Mai, nên đổi vai hai booking (`GS-1024` là đối chứng, `GS-1030` phải bị từ chối 409). R7 (`62a0450`, `0778454`, `7315745`): đổi cài đặt bằng token Superadmin (Admin không có quyền), thay chốt chặn tên database cố định bằng chốt chung, và dùng bảng `jobs`, `reminders` thật thay cho bảng giả.

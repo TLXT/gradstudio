@@ -857,7 +857,7 @@ Content-Type: application/json
 Chạy từ thư mục gốc repo. Với `curl` thật, tạo trước file lớn hơn 5 MiB một byte; `{{file:...}}` là cú pháp của contract-check.
 
 ```sh
-curl -i http://localhost:3001/api/jobs/job-GS-1033-shoot/previews -H "Authorization: Bearer {{token:tuan}}" -F "file=@{{file:too-big.png:5242881}};type=image/png"
+curl -i http://localhost:3001/api/jobs/job-GS-1033-shoot/previews -H "Authorization: Bearer {{token:tuan}}" -F "file=@{{file:too-big.png:5242881B}};type=image/png"
 ```
 
 ```http
@@ -905,7 +905,7 @@ Chưa dựa vào quyết định bổ sung nào của product owner. Bản làm 
 
 ## Not done
 
-- Giao dịch thật trên sandbox VNPay: cọc đã thử ngày 21/12 (xem AI-LOG.md), chưa thử lại trên bản tích hợp này; khoản 70% chưa thử.
+- Giao dịch thành công thật trên sandbox VNPay: cọc đã thử ngày 21/12, khoản 70% ngày 23/12 (xem AI-LOG.md), cả hai trên nhánh của Tân; chưa thử lại trên bản nộp. Ngày 23/12 trên bản tích hợp đã thử hủy giao dịch: kết quả có chữ ký được nhận, booking vẫn chờ cọc.
 - Chưa chạy trên `node:22-slim` và `postgres:17`; đã chạy trên Node 24 và PostgreSQL 18.
 - Booking tạo từ chat có mã dạng `GS-<uuid>`, không phải `GS-1024` (booking `GS-1024` có sẵn trong seed).
 - Chưa chạy lại W3C validator.
