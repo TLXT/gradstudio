@@ -54,7 +54,8 @@ router.post('/bookings/:bookingId/payments', ...customer, validateBody({
     if (pending && !ready) return [200, pending];
     if (pending) {
       // Same session (contract: no duplicate), but a freshly signed link: the stored one expires 15 minutes after it was made.
-      const fresh = vnpay.buildPaymentUrl({ paymentId: pending.id, amount: pending.amount, ip: req.ip });
+      const txnRef = vnpay.payableTxnRef(pending.gateway_url);
+      const fresh = vnpay.buildPaymentUrl({ paymentId: pending.id, amount: pending.amount, txnRef, ip: req.ip });
       const { rows } = await client.query('update payments set gateway_url = $1 where id = $2 returning *', [fresh, pending.id]);
       return [200, rows[0]];
     }

@@ -25,11 +25,29 @@ function vnpDate(date) {
   return local.toISOString().replace(/[-:T]/g, '').slice(0, 14);
 }
 
+// vnp_TxnRef: the session id plus a random tail. VNPay refuses a reference that was already paid, and session ids
+// repeat after a reseed, so the id alone is not enough. Contract: docs/api/06-payments.md 23/12/2026.
+const newTxnRef = (paymentId) => `${paymentId}-${crypto.randomBytes(6).toString('hex')}`;
+
+// The bare id is also accepted: links made before the random tail was added carry it.
+function isRefOf(ref, paymentId) {
+  if (typeof ref !== 'string' || !ref.startsWith(paymentId)) return false;
+  return /^(-[0-9a-f]{12})?$/.test(ref.slice(paymentId.length));
+}
+
+// The reference of a stored link that can still be paid, else undefined. Reusing it keeps one session to one VNPay
+// transaction, so two open tabs cannot charge the customer twice.
+function payableTxnRef(gatewayUrl, now = new Date()) {
+  if (!URL.canParse(gatewayUrl)) return undefined;
+  const q = new URL(gatewayUrl).searchParams;
+  return (q.get('vnp_ExpireDate') ?? '') > vnpDate(now) ? q.get('vnp_TxnRef') ?? undefined : undefined;
+}
+
 // amount is whole VND from the booking; VNPay wants it x100.
 // now is the real clock, not APP_NOW: VNPay rejects a session created months ago as expired.
 // A link is payable for PAY_WINDOW after it is made, so the route signs a new one each time the customer starts.
 const PAY_WINDOW = 15 * 60 * 1000;
-function buildPaymentUrl({ paymentId, amount, ip = '127.0.0.1', now = new Date() }) {
+function buildPaymentUrl({ paymentId, amount, txnRef = newTxnRef(paymentId), ip = '127.0.0.1', now = new Date() }) {
   const { tmnCode, url, returnUrl } = config.vnpay;
   if (!tmnCode || !url || !returnUrl) throw new Error('VNP_TMN_CODE, VNP_URL and VNP_RETURN_URL must be set.');
   if (!Number.isInteger(amount) || amount <= 0) throw new Error('amount must be a positive integer (VND).');
@@ -46,7 +64,7 @@ function buildPaymentUrl({ paymentId, amount, ip = '127.0.0.1', now = new Date()
     vnp_OrderInfo: `Thanh toan ${paymentId}`,
     vnp_OrderType: 'other',
     vnp_ReturnUrl: `${returnUrl.replace(/\/+$/, '')}/${encodeURIComponent(paymentId)}`, // the result page of this session
-    vnp_TxnRef: paymentId,
+    vnp_TxnRef: txnRef,
   };
   params.vnp_SecureHash = sign(params);
   return `${url}?${canonical(params)}&vnp_SecureHash=${params.vnp_SecureHash}`;
@@ -70,10 +88,10 @@ function verifyResult(params, { paymentId, amount }) {
   }
   if (!clean.vnp_SecureHash) return { valid: false, reason: 'missing_signature' };
   if (!safeEqual(sign(clean).toLowerCase(), clean.vnp_SecureHash.toLowerCase())) return { valid: false, reason: 'bad_signature' };
-  if (clean.vnp_TxnRef !== paymentId) return { valid: false, reason: 'wrong_payment' };
+  if (!isRefOf(clean.vnp_TxnRef, paymentId)) return { valid: false, reason: 'wrong_payment' };
   if (clean.vnp_Amount !== String(amount * 100)) return { valid: false, reason: 'wrong_amount' };
   if (clean.vnp_TmnCode !== config.vnpay.tmnCode) return { valid: false, reason: 'wrong_merchant' };
   return { valid: true, success: clean.vnp_ResponseCode === '00' && clean.vnp_TransactionStatus === '00' };
 }
 
-module.exports = { sign, canonical, buildPaymentUrl, verifyResult, vnpDate };
+module.exports = { sign, canonical, buildPaymentUrl, payableTxnRef, verifyResult, vnpDate };
