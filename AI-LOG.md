@@ -2208,3 +2208,10 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** `server/test/helpers.js`: database ngoài `localhost` + `_test` được nhận khi đang rỗng, database cloud vẫn bị từ chối. `server/test/s2-secrets.test.js`: không có `git` thì không chạy lệnh git. Test mới `server/test/db-guard.test.js` đỏ 4/4 trước khi sửa, xanh sau khi sửa. Cập nhật `BACKEND.md`, `.env.example`, `## Changes`.
 - **Rejected:** Chốt chặn do trợ lý viết trước đó chỉ cho `localhost` + tên `_test`, nên trên máy chấm (Postgres ở container khác) `npm test` chỉ đạt 36/158; phát hiện khi chạy `npm test` với host `127.0.0.2` và với tên database không có `_test`. Test S2 cần `git`: đỏ 2 test khi bỏ `git` khỏi PATH. Trước đó chỉ chạy trên máy nhóm nên cả hai không lộ.
 - **Checks:** Giả lập máy chấm (host `127.0.0.2`, database rỗng tên `grader_db`, không có `git`, UTC) 162/162, hai lượt liền; `localhost` + `_test` 162/162; database đã có dữ liệu bị từ chối và dữ liệu còn nguyên; `npm run seed` sau test chạy được. Node 24, PostgreSQL 18. Node 22 và PostgreSQL 17: **NOT RUN**.
+
+### 23/12/2026 · PA#4 · Thử trả 70% trên sandbox VNPay (#35)
+
+- **Tool** — Claude Code (Sonnet 5.6), trình duyệt trong Claude Code, Vite, PGlite (database tạm trong bộ nhớ).
+- **Asked** — Tân hỏi còn thiếu `marking.env` không, rồi nhờ thử trả 70%.
+- **Kept** — Kiểm `marking.env`: đã có, mã merchant và khóa bí mật trùng `server/.env` (không in giá trị). Không sửa code, contract hay cấu hình.
+- **Checks** — Seed mới, đăng nhập tài khoản demo Linh, GS-1031 trả 1.260.000đ qua giao diện: trang VNPay sandbox, thẻ test NCB, Tân đồng ý cho trợ lý bấm chấp nhận điều khoản, OTP 123456 → `/payments/result/pay-GS-1031-balance-1` ghi "Thanh toán thử thành công", khoản còn lại "Đã thanh toán". Mở lại thư viện ảnh vẫn "Đã thanh toán", không còn nút trả, lựa chọn ảnh đã khóa; Nhận ảnh chưa mở vì chưa có ảnh chỉnh và link giao. NOT RUN: PostgreSQL thật, hủy giao dịch và thẻ lỗi trên sandbox. Không lưu ảnh chụp vào repo.
