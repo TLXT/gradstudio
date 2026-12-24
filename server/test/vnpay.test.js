@@ -56,7 +56,8 @@ test('R8 vnpay: wrong secret, missing signature, other amount, other session and
   const expected = { paymentId: payment.id, amount: payment.amount };
   const reasons = (p) => vnpay.verifyResult(p, expected).reason;
   assert.equal(reasons(good({ secret: 'not-the-secret' })), 'bad_signature');
-  const { vnp_SecureHash, ...unsigned } = good();
+  const unsigned = good();
+  delete unsigned.vnp_SecureHash;
   assert.equal(reasons(unsigned), 'missing_signature');
   assert.equal(reasons(good({ amount: 100 })), 'wrong_amount');
   assert.equal(reasons(ph.gatewayResult({ ...payment, id: 'pay-other' })), 'wrong_payment');

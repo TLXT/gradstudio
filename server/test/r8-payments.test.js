@@ -118,7 +118,8 @@ test('R8 a wrong, missing or altered-amount signature is rejected and changes no
     `/payments/${p.id}/gateway-result`,
     ph.gatewayResult(p, { secret: 'not-the-secret' }),
   );
-  const { vnp_SecureHash, ...noSig } = ph.gatewayResult(p);
+  const noSig = ph.gatewayResult(p);
+  delete noSig.vnp_SecureHash;
   const missing = await linh().post(`/payments/${p.id}/gateway-result`, noSig);
   const tampered = await linh().post(`/payments/${p.id}/gateway-result`, ph.gatewayResult(p, { amount: 100 }));
   const otherRef = await linh().post(`/payments/${p.id}/gateway-result`, ph.gatewayResult({ ...p, id: 'pay-other' }));

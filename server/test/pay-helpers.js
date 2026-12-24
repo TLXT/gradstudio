@@ -52,7 +52,7 @@ async function upload(token, jobId, { bytes = PNG, filename = 'preview.png', typ
     body: form,
   });
   const text = await res.text();
-  let body = null;
+  let body;
   try {
     body = JSON.parse(text);
   } catch {
