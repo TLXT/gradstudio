@@ -2279,3 +2279,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Format toàn bộ `server/`, `client/`, `mock/` (39ede09). Sửa 21 lỗi lint trong code (c5121f1, b9a977c, f73f801): `useAlternative` là hàm thường mang tên hook, đổi thành `applyAlternative`; `AlbumShelf` dùng `useEffectEvent`; bỏ import thừa.
 - **Rejected:** Bật `ignoreRestSiblings` hoặc tắt `no-control-regex` cho lint xanh: đó là nới gate, nên sửa code. Bỏ dòng `eslint-disable` trợ lý viết ở 54b9b8b vì không che lỗi nào. Để Prettier format Markdown: sẽ sửa các mục cũ của file này.
 - **Checks:** Sau khi sửa: server 164/164, client 10/10. So bản build trước và sau khi format: chỉ khác cách tách khoảng trắng JSX. Trên trình duyệt với seed mới: mở album (có và không giảm chuyển động), 7 trang của khách, Admin, Superadmin, nút "Chọn giờ này" khi Mai trùng giờ. NOT RUN: build lại `client/dist`.
+
+### 2026-12-24 — PA#5 · Build lại dist, ảnh CI, nháp tự chấm (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), PostgreSQL 17 tạm, trình duyệt trong Claude Code, Edge headless.
+- **Asked for:** Tạo issue PA#5 (#45–#53); làm nốt phần của Tân rồi mở một PR.
+- **Kept:** Build lại `client/dist` từ code đã format và sửa lint (508ec08); `checks/ci-runs.png` (cda8064); bản nháp tự chấm PA#5 (e164b80).
+- **Changed:** Tự chấm chỉ ghi điểm đề xuất cho tiêu chí 2 (20/25) và 6 (3/5), vì CI chỉ có từ 24/12. Bốn tiêu chí còn lại để "chưa chấm".
+- **Rejected:** Commit build đầu tiên của trợ lý thiếu file JS mới, vì `client/.gitignore` chặn `git add`; phát hiện khi xem lại commit, sửa trước khi push. Gắn tag `final` và đóng zip lúc này: phần của Vinh và Nguyên chưa có.
+- **Checks:** contract-check 81/81, mỗi file trên seed mới. Bản `dist` mới trên seed mới: 24 lượt mở trang của bốn vai; 4 lượt báo 404 vì `FRONTEND.md` còn ghi ID của mock PA#3 (`conv-linh-01`, `GS-1026`), mở lại bằng ID có trong seed thì đúng. NOT RUN: đi hết luồng G1–G11 trên `dist` mới, trả tiền VNPay thật.
