@@ -2288,3 +2288,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Tự chấm chỉ ghi điểm đề xuất cho tiêu chí 2 (20/25) và 6 (3/5), vì CI chỉ có từ 24/12. Bốn tiêu chí còn lại để "chưa chấm".
 - **Rejected:** Commit build đầu tiên của trợ lý thiếu file JS mới, vì `client/.gitignore` chặn `git add`; phát hiện khi xem lại commit, sửa trước khi push. Gắn tag `final` và đóng zip lúc này: phần của Vinh và Nguyên chưa có.
 - **Checks:** contract-check 81/81, mỗi file trên seed mới. Bản `dist` mới trên seed mới: 24 lượt mở trang của bốn vai; 4 lượt báo 404 vì `FRONTEND.md` còn ghi ID của mock PA#3 (`conv-linh-01`, `GS-1026`), mở lại bằng ID có trong seed thì đúng. NOT RUN: đi hết luồng G1–G11 trên `dist` mới, trả tiền VNPay thật.
+
+### 2026-12-25 — PA#5 · Viết lại message commit rồi khôi phục (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), Git, GitHub Actions.
+- **Asked for:** Tối 24/12: bỏ dòng `Co-Authored-By` khỏi 17 commit của PR #54 và force push. Ngày 25/12: đưa lại như cũ.
+- **Kept:** 17 commit gốc, từ 19ddcd2 đến c13a37f, đúng mã commit ban đầu.
+- **Changed:** Không đổi code. Run CI 8–13 trên trang Actions trỏ tới bản viết lại (c089485 đến 0d15f6f), không còn trong nhánh; code của bản đó giống bản gốc.
+- **Rejected:** Bản viết lại: mã commit không còn khớp với run đỏ, xanh ban đầu, và đề không tính lịch sử dựng lại.
+- **Checks:** Nhánh trùng bản lưu trước khi viết lại; `HARNESS.md` và `checks/ci-runs.png` khớp với run 1–6.
