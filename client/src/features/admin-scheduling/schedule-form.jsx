@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { clock, formatDateTime, isoLocal } from '../m02/format.js';
 import { useAction, useResource } from '../m02/state.js';
 import { ConflictList, Field, FormNotice, ReadState, ScheduleSummary } from '../m02/ui.jsx';
@@ -158,7 +158,7 @@ export function ScheduleForm({
     onDraftChange?.();
   }
 
-  function useAlternative(schedule) {
+  function applyAlternative(schedule) {
     setDraft(scheduleToDraft(schedule));
     setChecked({ available: true, conflicts: [], alternatives: [] });
     action.clear();
@@ -322,7 +322,7 @@ export function ScheduleForm({
                     <button
                       className="m02-button m02-button--quiet"
                       type="button"
-                      onClick={() => useAlternative(schedule)}
+                      onClick={() => applyAlternative(schedule)}
                     >
                       Chọn giờ này
                     </button>

@@ -19,12 +19,15 @@ export function accountShortcut(role) {
 const paths = new Set(['/', '/account/profile', ...Object.values(roleHomes)]);
 export const roleHome = (role) => roleHomes[role] ?? '/forbidden';
 
+// Whitespace, control characters and backslashes can turn a path into another address.
+const hasUnsafeCharacter = (value) => [...value].some((c) => c <= ' ' || c === '\\');
+
 export function safeReturnTo(value) {
   if (
     typeof value !== 'string' ||
     !value.startsWith('/') ||
     value.startsWith('//') ||
-    /[\\\u0000-\u0020]/u.test(value) ||
+    hasUnsafeCharacter(value) ||
     /%(?:2f|5c|00)/i.test(value)
   )
     return null;

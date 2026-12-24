@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import { clock, formatDateTime } from './format.js';
 import { conflictsOf, errorMessage, fieldsOf } from './state.js';

@@ -16,7 +16,11 @@ export const catalogueRoutes = [
             ...service,
             packages: packages
               .filter((item) => item.serviceId === service.id)
-              .map(({ price, ...selectedPackage }) => selectedPackage),
+              .map((item) => {
+                const selectedPackage = { ...item };
+                delete selectedPackage.price;
+                return selectedPackage;
+              }),
           })),
           shootTypes,
           extras,

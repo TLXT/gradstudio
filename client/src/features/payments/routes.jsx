@@ -6,7 +6,6 @@ import {
   bookingsRoute,
   errorCode,
   errorConflicts,
-  errorFields,
   errorMessage,
   formatMoney,
 } from '../customer-bookings/g7-data.js';

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { EmptyState } from '../../../components/DataState.jsx';
 import useReducedMotion from './useReducedMotion.js';
@@ -39,12 +39,14 @@ export default function AlbumShelf({ albums, photos, onOpen }) {
     setSelected(id);
     navigate({ pathname: '/', search: location.search, hash: `#${id}` }, { state: { preserveAlbumScroll: true } });
   }
+  const skipAnimation = useEffectEvent(() => {
+    if (!pending.current) return;
+    generation.current++;
+    motion.current?.cancel();
+    finish(pending.current);
+  });
   useEffect(() => {
-    if (reduced && pending.current) {
-      generation.current++;
-      motion.current?.cancel();
-      finish(pending.current);
-    }
+    if (reduced) skipAnimation();
   }, [reduced]);
   async function pick(event, album) {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

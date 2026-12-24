@@ -78,5 +78,5 @@ export default function useRouteFocus() {
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [location.key, location.pathname, location.search, location.hash, location.state]);
+  }, [location]);
 }

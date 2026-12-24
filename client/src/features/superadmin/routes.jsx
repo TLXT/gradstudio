@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAction, useResource } from '../m02/state.js';
 import { Field, FormNotice, Page, Panel, ReadState } from '../m02/ui.jsx';

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { formatDateTime, proposalStates } from '../m02/format.js';
 import { useAction } from '../m02/state.js';
 import { Field, FormNotice, ScheduleSummary, Status } from '../m02/ui.jsx';
