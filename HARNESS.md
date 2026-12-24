@@ -88,4 +88,4 @@ _Chưa viết (Nguyên)._
 
 ## 7. What we would change
 
-_Chưa viết (Tân)._
+Ở dự án sau, gate đầu tiên nhóm dựng là CI chạy formatter và linter, ngay từ commit có code đầu tiên. Ở GradStudio hai gate này chỉ có từ 24/12, nên lần chạy đầu báo 206 file sai định dạng và 21 lỗi lint. Commit format vì thế chạm gần hết code, và từ đó `git blame` khó đọc hơn. Một trong 21 lỗi là dòng `eslint-disable` trợ lý viết ở `54b9b8b`, khi repo còn chưa có ESLint; nó nằm đó tám ngày mà không gate nào thấy. Test được viết từ sớm nhưng chỉ chạy trên máy từng người: đến ngày nộp PA#4 nhóm mới biết `npm test` hỏng khi database không ở `localhost` (`f1e333f`). Một CI có từ đầu sẽ chạy test trên một máy không phải của ai trong nhóm ngay từ tuần đầu.
