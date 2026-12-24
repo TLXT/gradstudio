@@ -1,0 +1,14 @@
+{
+  "name": "gradstudio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gate commands of the whole repository. The app itself is in server/ and client/.",
+  "scripts": {
+    "test": "npm run test:server && npm run test:client",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
