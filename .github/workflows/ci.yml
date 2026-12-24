@@ -7,6 +7,18 @@ permissions:
   contents: read
 
 jobs:
+  format:
+    name: npm run format:check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run format:check
+
   test:
     name: npm test
     runs-on: ubuntu-latest
