@@ -35,7 +35,6 @@ function notFoundHandler(routers) {
 }
 
 // The one error handler of the app. Never sends a stack trace or an internal message.
-// eslint-disable-next-line no-unused-vars
 function errorHandler(err, req, res, next) {
   if (res.headersSent) return next(err);
 

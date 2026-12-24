@@ -88,7 +88,7 @@ async function syncBookingWork(client, previous, next) {
         [`rem-${next.id}`, next.id, scheduled, milestone, message],
       );
     }
-  } catch (_) {
+  } catch {
     throw new AppError(
       503,
       'BOOKING_WORK_UNAVAILABLE',

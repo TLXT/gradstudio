@@ -74,7 +74,7 @@ async function deliver(client, candidate, now, transport) {
         `Giờ chụp: ${localDateTime(booking.shoot_starts_at)} (giờ Việt Nam)\nĐịa điểm: ${room.name}\n`,
     });
     accepted = result.accepted && result.accepted.length > 0;
-  } catch (_) {
+  } catch {
     // Persist failure without logging SMTP replies, addresses or credentials.
     accepted = false;
   }

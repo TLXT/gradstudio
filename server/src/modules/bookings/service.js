@@ -133,8 +133,10 @@ async function cancelPendingBooking(client, id) {
   if (row.status === 'booked') await syncBookingWork(client, row, next);
 }
 
+const hasControlOrBackslash = (value) => [...value].some((c) => c < ' ' || c === '\x7f' || c === '\\');
+
 async function saveFinalLink(client, id, value) {
-  if (/[\u0000-\u001f\u007f\\]/.test(value)) {
+  if (hasControlOrBackslash(value)) {
     throw new AppError(400, 'VALIDATION_ERROR', 'Link ảnh không hợp lệ.', {
       finalFileUrl: 'Không dùng ký tự điều khiển hoặc dấu gạch chéo ngược.',
     });
