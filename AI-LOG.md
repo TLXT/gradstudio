@@ -2270,3 +2270,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Chưa sửa code. Ghi nhận repo tới `344b758` chưa có formatter, linter và CI (GitHub Actions 0 lượt chạy).
 - **Rejected:** Dựng lại lịch sử để CI trông như có từ PA#2: rubric không tính, và không đúng sự thật.
 - **Checks:** Trước khi sửa: server 164/164 trên PostgreSQL 17 tạm, client 10/10.
+
+### 2026-12-24 — PA#5 · Dựng gate và CI (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), GitHub Actions, PostgreSQL 17 tạm, trình duyệt trong Claude Code.
+- **Asked for:** Làm phần của Tân trên nhánh mới: gate ở gốc repo, CI, các mục 1, 2, 3, 7 của `HARNESS.md`.
+- **Kept:** Prettier (f721638), ESLint (b75840f), CI chạy ba lệnh như trên máy (6828214). Hai gate mới được push trước khi sửa code nên có run đỏ thật: 206 file sai định dạng, 21 lỗi lint.
+- **Changed:** Format toàn bộ `server/`, `client/`, `mock/` (39ede09). Sửa 21 lỗi lint trong code (c5121f1, b9a977c, f73f801): `useAlternative` là hàm thường mang tên hook, đổi thành `applyAlternative`; `AlbumShelf` dùng `useEffectEvent`; bỏ import thừa.
+- **Rejected:** Bật `ignoreRestSiblings` hoặc tắt `no-control-regex` cho lint xanh: đó là nới gate, nên sửa code. Bỏ dòng `eslint-disable` trợ lý viết ở 54b9b8b vì không che lỗi nào. Để Prettier format Markdown: sẽ sửa các mục cũ của file này.
+- **Checks:** Sau khi sửa: server 164/164, client 10/10. So bản build trước và sau khi format: chỉ khác cách tách khoảng trắng JSX. Trên trình duyệt với seed mới: mở album (có và không giảm chuyển động), 7 trang của khách, Admin, Superadmin, nút "Chọn giờ này" khi Mai trùng giờ. NOT RUN: build lại `client/dist`.
