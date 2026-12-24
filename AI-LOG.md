@@ -2259,3 +2259,14 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Contract (940c18d), test đỏ (0531f93), code (287dd8c). `vnp_TxnRef` = mã phiên + đuôi ngẫu nhiên. Ba assertion cũ đòi `vnp_TxnRef` bằng mã phiên được đổi theo contract; thêm hai test R8 và các ca mã sai.
 - **Rejected:** Cấp mã mới ở mỗi lần bấm: hai tab còn hạn sẽ trả được hai lần cho một phiên, nên link còn hạn giữ nguyên mã. Đổi luôn mã phiên thành ngẫu nhiên: ví dụ contract gọi thẳng `pay-GS-1024-deposit-1`.
 - **Checks:** `npm test` 164/164; contract-check `06-payments.md` 9/9 với `--strict-values`. Trên trình duyệt, seed mới, khóa sandbox thật: cọc GS-1024 mở được trang chọn cách trả, rời trang rồi bấm lại vẫn mở được. Trả đến cuối bằng thẻ thử NCB, Tân đồng ý cho trợ lý chấp nhận điều khoản: cọc GS-1024 540.000đ → booking "Đã đặt lịch", có lời nhắc; khoản 70% GS-1031 1.260.000đ → "Đã thanh toán". NOT RUN: PostgreSQL thật, hủy giao dịch và thẻ lỗi trên sandbox.
+
+## PA#5
+
+### 2026-12-24 — PA#5 · Đọc rubric, rà repo và chia việc (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), Git chỉ đọc, GitHub API công khai.
+- **Asked for:** Dịch đề PA#5, nêu hiện trạng repo, đề xuất chia việc cho ba người bằng issue; Tân làm phần nền.
+- **Kept:** Phân công: Tân dựng gate, CI và đóng gói; Vinh làm file quy tắc và rà `AI-LOG.md`; Nguyên làm Self-review, Human gates và chạy thử trên bản clone mới.
+- **Changed:** Chưa sửa code. Ghi nhận repo tới `344b758` chưa có formatter, linter và CI (GitHub Actions 0 lượt chạy).
+- **Rejected:** Dựng lại lịch sử để CI trông như có từ PA#2: rubric không tính, và không đúng sự thật.
+- **Checks:** Trước khi sửa: server 164/164 trên PostgreSQL 17 tạm, client 10/10.
