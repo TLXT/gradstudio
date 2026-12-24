@@ -1,4 +1,9 @@
-export const roleHomes = Object.freeze({ customer: '/customer', admin: '/admin', staff: '/staff', superadmin: '/superadmin' });
+export const roleHomes = Object.freeze({
+  customer: '/customer',
+  admin: '/admin',
+  staff: '/staff',
+  superadmin: '/superadmin',
+});
 export const customerBookingLink = { path: '/bookings', label: 'Lịch chụp của tôi' };
 const roleShortcuts = {
   customer: customerBookingLink,
@@ -12,11 +17,17 @@ export function accountShortcut(role) {
 }
 
 const paths = new Set(['/', '/account/profile', ...Object.values(roleHomes)]);
-export const roleHome = role => roleHomes[role] ?? '/forbidden';
+export const roleHome = (role) => roleHomes[role] ?? '/forbidden';
 
 export function safeReturnTo(value) {
-  if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')
-    || /[\\\u0000-\u0020]/u.test(value) || /%(?:2f|5c|00)/i.test(value)) return null;
+  if (
+    typeof value !== 'string' ||
+    !value.startsWith('/') ||
+    value.startsWith('//') ||
+    /[\\\u0000-\u0020]/u.test(value) ||
+    /%(?:2f|5c|00)/i.test(value)
+  )
+    return null;
   try {
     const parsed = new URL(value, 'http://gradstudio.invalid');
     const originalPath = value.split(/[?#]/u)[0];
@@ -28,8 +39,15 @@ export function safeReturnTo(value) {
       /^\/staff\/jobs(?:\/[^/]+)?$/,
       /^\/admin\/(?:bookings(?:\/[^/]+)?|conversations(?:\/[^/]+(?:\/schedule)?)?)$/,
       /^\/superadmin\/(?:admins|settings)$/,
-    ].some(pattern => pattern.test(parsed.pathname));
-    if (parsed.origin !== 'http://gradstudio.invalid' || parsed.pathname !== originalPath || !(paths.has(parsed.pathname) || featurePath)) return null;
+    ].some((pattern) => pattern.test(parsed.pathname));
+    if (
+      parsed.origin !== 'http://gradstudio.invalid' ||
+      parsed.pathname !== originalPath ||
+      !(paths.has(parsed.pathname) || featurePath)
+    )
+      return null;
     return parsed.pathname + parsed.search + parsed.hash;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }

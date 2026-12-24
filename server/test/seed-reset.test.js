@@ -6,7 +6,9 @@ const { resetDb } = require('./helpers');
 const db = require('../src/db');
 const { seedAll } = require('../src/seed');
 
-after(async () => { await db.close(); });
+after(async () => {
+  await db.close();
+});
 
 test('SEED seeding a used database removes rows added after the first seed', async () => {
   await resetDb();

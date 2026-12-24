@@ -13,17 +13,25 @@ let admin;
 const iso = (day, time) => `2026-10-${day}T${time}:00+07:00`;
 function schedule(day = '24', shoot = '14:00', end = '16:00', makeupStart = '13:00', makeupEnd = '14:00') {
   return {
-    makeup: makeupStart === null ? null : {
-      staffId: 'staff-mai', startsAt: iso(day, makeupStart), endsAt: iso(day, makeupEnd),
-    },
+    makeup:
+      makeupStart === null
+        ? null
+        : {
+            staffId: 'staff-mai',
+            startsAt: iso(day, makeupStart),
+            endsAt: iso(day, makeupEnd),
+          },
     shoot: { staffId: 'staff-tuan', roomId: 'room-b', startsAt: iso(day, shoot), endsAt: iso(day, end) },
   };
 }
 
 function requireEndpoint(response, status = 200) {
-  assert.equal(response.status, status,
+  assert.equal(
+    response.status,
+    status,
     `HTTP prerequisite not met (expected ${status}, got ${response.status}); ` +
-    '404/missing routes are infrastructure RED, not evidence of an R1 business-rule failure.');
+      '404/missing routes are infrastructure RED, not evidence of an R1 business-rule failure.',
+  );
 }
 
 function assertFieldError(response, field) {
@@ -80,16 +88,22 @@ test('R1 Mai conflict explains 08:00–12:00 and every offered alternative passe
   assert.match(conflict.reason, /08:00/);
   assert.match(conflict.reason, /12:00/);
   assert.ok(response.body.alternatives.length > 0);
-  assert.ok(response.body.alternatives.some((item) =>
-    Date.parse(item.makeup.startsAt) === Date.parse(iso('24', '13:00')) &&
-    Date.parse(item.shoot.startsAt) === Date.parse(iso('24', '14:00'))));
+  assert.ok(
+    response.body.alternatives.some(
+      (item) =>
+        Date.parse(item.makeup.startsAt) === Date.parse(iso('24', '13:00')) &&
+        Date.parse(item.shoot.startsAt) === Date.parse(iso('24', '14:00')),
+    ),
+  );
   for (const alternative of response.body.alternatives) {
     assert.equal(alternative.makeup.staffId, requested.makeup.staffId);
     assert.equal(alternative.shoot.staffId, requested.shoot.staffId);
     assert.equal(alternative.shoot.roomId, requested.shoot.roomId);
     for (const kind of ['makeup', 'shoot']) {
-      assert.equal(Date.parse(alternative[kind].endsAt) - Date.parse(alternative[kind].startsAt),
-        Date.parse(requested[kind].endsAt) - Date.parse(requested[kind].startsAt));
+      assert.equal(
+        Date.parse(alternative[kind].endsAt) - Date.parse(alternative[kind].startsAt),
+        Date.parse(requested[kind].endsAt) - Date.parse(requested[kind].startsAt),
+      );
     }
     const checked = await admin.post('/schedule/check', { schedule: alternative });
     requireEndpoint(checked);
@@ -120,15 +134,60 @@ test('R1 uses half-open intervals and compares equivalent timestamps with differ
 test('R1 rejects malformed calendar dates, offsets, reversed intervals, resources and unknown fields', async () => {
   requireEndpoint(await admin.post('/schedule/check', { schedule: schedule() }));
   const cases = [
-    [body => { delete body.schedule.makeup; }, 'schedule.makeup'],
-    [body => { body.schedule.shoot.startsAt = '2026-02-30T14:00:00+07:00'; }, 'schedule.shoot.startsAt'],
-    [body => { body.schedule.shoot.startsAt = '2026-10-24T14:00:00'; }, 'schedule.shoot.startsAt'],
-    [body => { body.schedule.shoot.endsAt = body.schedule.shoot.startsAt; }, 'schedule.shoot.endsAt'],
-    [body => { body.schedule.makeup.endsAt = iso('24', '14:01'); }, 'schedule.makeup.endsAt'],
-    [body => { body.schedule.shoot.staffId = 'staff-mai'; }, 'schedule.shoot.staffId'],
-    [body => { body.schedule.shoot.roomId = 'room-unknown'; }, 'schedule.shoot.roomId'],
-    [body => { body.schedule.shoot.extra = true; }, 'schedule.shoot.extra'],
-    [body => { body.bookingId = 'GS-1024'; }, 'bookingId'],
+    [
+      (body) => {
+        delete body.schedule.makeup;
+      },
+      'schedule.makeup',
+    ],
+    [
+      (body) => {
+        body.schedule.shoot.startsAt = '2026-02-30T14:00:00+07:00';
+      },
+      'schedule.shoot.startsAt',
+    ],
+    [
+      (body) => {
+        body.schedule.shoot.startsAt = '2026-10-24T14:00:00';
+      },
+      'schedule.shoot.startsAt',
+    ],
+    [
+      (body) => {
+        body.schedule.shoot.endsAt = body.schedule.shoot.startsAt;
+      },
+      'schedule.shoot.endsAt',
+    ],
+    [
+      (body) => {
+        body.schedule.makeup.endsAt = iso('24', '14:01');
+      },
+      'schedule.makeup.endsAt',
+    ],
+    [
+      (body) => {
+        body.schedule.shoot.staffId = 'staff-mai';
+      },
+      'schedule.shoot.staffId',
+    ],
+    [
+      (body) => {
+        body.schedule.shoot.roomId = 'room-unknown';
+      },
+      'schedule.shoot.roomId',
+    ],
+    [
+      (body) => {
+        body.schedule.shoot.extra = true;
+      },
+      'schedule.shoot.extra',
+    ],
+    [
+      (body) => {
+        body.bookingId = 'GS-1024';
+      },
+      'bookingId',
+    ],
   ];
   for (const [mutate, field] of cases) {
     const body = { schedule: schedule() };
@@ -153,11 +212,14 @@ test('R1 pending and cancelled bookings do not hold resources, while booked bloc
   requireEndpoint(blocked);
   assert.equal(blocked.body.available, false);
   for (const id of ['staff-mai', 'staff-tuan', 'room-b']) {
-    assert.ok(blocked.body.conflicts.some(item => item.resourceId === id), `Missing conflict ${id}`);
+    assert.ok(
+      blocked.body.conflicts.some((item) => item.resourceId === id),
+      `Missing conflict ${id}`,
+    );
   }
   const roster = await admin.get('/schedule/resources?date=2026-10-24');
   requireEndpoint(roster);
-  assert.ok(roster.body.rooms.find(item => item.id === 'room-b').busy.length > 0);
+  assert.ok(roster.body.rooms.find((item) => item.id === 'room-b').busy.length > 0);
   await db.query('update bookings set status = $1 where id = $2', ['cancelled', 'GS-1024']);
   const released = await admin.post('/schedule/check', body);
   requireEndpoint(released);
@@ -171,12 +233,13 @@ test('R1 reads staff and room busy intervals from the database rather than hardc
   assert.equal(free.body.available, true);
   await db.query(
     'insert into resource_busy (id, resource_id, starts_at, ends_at, reason) values ($1, $2, $3, $4, $5)',
-    ['test-room-busy', 'room-b', iso('30', '14:30'), iso('30', '15:30'), 'Phòng B có lịch kiểm thử.']);
+    ['test-room-busy', 'room-b', iso('30', '14:30'), iso('30', '15:30'), 'Phòng B có lịch kiểm thử.'],
+  );
   const blocked = await admin.post('/schedule/check', body);
   requireEndpoint(blocked);
   assert.equal(blocked.body.available, false);
-  assert.ok(blocked.body.conflicts.some(item => item.resourceType === 'room' && item.resourceId === 'room-b'));
-  assert.ok(!blocked.body.conflicts.some(item => item.resourceId === 'staff-mai'));
+  assert.ok(blocked.body.conflicts.some((item) => item.resourceType === 'room' && item.resourceId === 'room-b'));
+  assert.ok(!blocked.body.conflicts.some((item) => item.resourceId === 'staff-mai'));
   await db.query('delete from resource_busy where id = $1', ['test-room-busy']);
   const again = await admin.post('/schedule/check', body);
   requireEndpoint(again);
@@ -191,7 +254,7 @@ test('R1 opening hours from settings reject out-of-hours intervals but accept an
   const late = await admin.post('/schedule/check', { schedule: schedule('30', '17:00', '19:01', null) });
   requireEndpoint(late);
   assert.equal(late.body.available, false);
-  assert.ok(late.body.conflicts.some(item => item.resourceType === 'studio' && item.resourceId === 'studio'));
+  assert.ok(late.body.conflicts.some((item) => item.resourceType === 'studio' && item.resourceId === 'studio'));
   await db.query('update studio_settings set closes_at = $1 where id = $2', ['18:00', 'studio']);
   const changed = await admin.post('/schedule/check', { schedule: schedule('30', '17:00', '19:00', null) });
   requireEndpoint(changed);
@@ -217,7 +280,12 @@ test('R1 read-only checks do not create bookings, change booking states or add h
 test('S4 schedule routes require Admin on both list and check, with a successful Admin request as control', async () => {
   requireEndpoint(await admin.get('/schedule/resources?date=2026-10-24'));
   requireEndpoint(await admin.post('/schedule/check', { schedule: schedule() }));
-  for (const [name, status] of [[null, 401], ['linh', 403], ['mai', 403], ['superadmin', 403]]) {
+  for (const [name, status] of [
+    [null, 401],
+    ['linh', 403],
+    ['mai', 403],
+    ['superadmin', 403],
+  ]) {
     const caller = api(name ? tokenFor(name) : undefined);
     for (const response of [
       await caller.get('/schedule/resources?date=2026-10-24'),

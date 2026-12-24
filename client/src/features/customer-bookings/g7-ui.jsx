@@ -2,8 +2,14 @@ import { Fragment, useEffect, useId, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { chatPath } from '../customer-chat/paths.js';
 import {
-  bookingStatusLabel, bookingsRoute, errorConflicts, errorFields, errorMessage,
-  formatDay, formatTime, remindersRoute,
+  bookingStatusLabel,
+  bookingsRoute,
+  errorConflicts,
+  errorFields,
+  errorMessage,
+  formatDay,
+  formatTime,
+  remindersRoute,
 } from './g7-data.js';
 import './g7.css';
 import './skeleton.css';
@@ -11,7 +17,7 @@ import './skeleton.css';
 // React Router sometimes skips a page-change animation it started (the page still changes, just
 // without the animation) and leaves the rejected promise unhandled. Silence only that case.
 if (typeof window !== 'undefined') {
-  window.addEventListener('unhandledrejection', event => {
+  window.addEventListener('unhandledrejection', (event) => {
     if (event.reason?.name === 'AbortError' && /skipTransition/.test(event.reason.message)) event.preventDefault();
   });
 }
@@ -22,17 +28,33 @@ export function Skeleton({ shape = 'ticket', count = 1, name }) {
   if (shape === 'photos') {
     return (
       <div className="g7-skeleton g7-skeleton-photos" aria-hidden="true">
-        {Array.from({ length: count }, (_, i) => <span key={i} className="g7-skeleton-photo" />)}
+        {Array.from({ length: count }, (_, i) => (
+          <span key={i} className="g7-skeleton-photo" />
+        ))}
       </div>
     );
   }
   return (
     <div className="g7-skeleton g7-skeleton-tickets" aria-hidden="true">
       {Array.from({ length: count }, (_, i) => (
-        <div key={i} className="g7-skeleton-ticket" data-vt={i === 0 && name ? true : undefined} style={i === 0 && name ? { "--vt": name } : undefined}>
+        <div
+          key={i}
+          className="g7-skeleton-ticket"
+          data-vt={i === 0 && name ? true : undefined}
+          style={i === 0 && name ? { '--vt': name } : undefined}
+        >
           <span className="g7-skeleton-block" />
-          <span className="g7-skeleton-lines"><i /><i /><i /><i /></span>
-          <span className="g7-skeleton-lines"><i /><i /><i /></span>
+          <span className="g7-skeleton-lines">
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="g7-skeleton-lines">
+            <i />
+            <i />
+            <i />
+          </span>
         </div>
       ))}
     </div>
@@ -50,7 +72,9 @@ export function G7Page({ title, children, showNavigation = true }) {
 
   const header = (
     <header className="g7-header">
-      <h1 id={id} ref={heading} tabIndex={-1}>{title}</h1>
+      <h1 id={id} ref={heading} tabIndex={-1}>
+        {title}
+      </h1>
     </header>
   );
 
@@ -59,7 +83,9 @@ export function G7Page({ title, children, showNavigation = true }) {
       {showNavigation && (
         <nav className="g7-nav" aria-label="Tài khoản khách">
           <NavLink to={bookingsRoute}>Lịch chụp của tôi</NavLink>
-          <NavLink to={remindersRoute} end>Nhắc lịch</NavLink>
+          <NavLink to={remindersRoute} end>
+            Nhắc lịch
+          </NavLink>
           <NavLink to={chatPath}>Chat với studio</NavLink>
         </nav>
       )}
@@ -76,7 +102,9 @@ export function CustomerRoute({ useAuth, signInPath, children }) {
   if (status === 'loading') {
     return (
       <G7Page title="Tài khoản khách" showNavigation={false}>
-        <p className="g7-notice" role="status">Đang kiểm tra phiên đăng nhập…</p>
+        <p className="g7-notice" role="status">
+          Đang kiểm tra phiên đăng nhập…
+        </p>
       </G7Page>
     );
   }
@@ -88,7 +116,9 @@ export function CustomerRoute({ useAuth, signInPath, children }) {
           {user ? 'Tài khoản hiện tại không có quyền xem trang này.' : 'Đăng nhập tài khoản khách hàng để tiếp tục.'}
         </p>
         {!user && signInPath && (
-          <Link className="g7-button" to={signInPath} state={{ from: location }}>Đăng nhập</Link>
+          <Link className="g7-button" to={signInPath} state={{ from: location }}>
+            Đăng nhập
+          </Link>
         )}
       </G7Page>
     );
@@ -98,24 +128,43 @@ export function CustomerRoute({ useAuth, signInPath, children }) {
 }
 
 export function DateTime({ value }) {
-  return <time dateTime={value}>{formatTime(value)} · {formatDay(value)}</time>;
+  return (
+    <time dateTime={value}>
+      {formatTime(value)} · {formatDay(value)}
+    </time>
+  );
 }
 
 export function BookingStatus({ status }) {
-  return <span className="g7-status" data-status={status}>{bookingStatusLabel(status)}</span>;
+  return (
+    <span className="g7-status" data-status={status}>
+      {bookingStatusLabel(status)}
+    </span>
+  );
 }
 
 export function ReadState({ resource, label, empty, skeleton, children }) {
   if (resource.status === 'loading') {
     if (skeleton) {
-      return <div role="status"><span className="visually-hidden">Đang tải {label}…</span>{skeleton}</div>;
+      return (
+        <div role="status">
+          <span className="visually-hidden">Đang tải {label}…</span>
+          {skeleton}
+        </div>
+      );
     }
-    return <p className="g7-notice" role="status">Đang tải {label}…</p>;
+    return (
+      <p className="g7-notice" role="status">
+        Đang tải {label}…
+      </p>
+    );
   }
   if (resource.status === 'error') {
     return (
       <div className="g7-notice">
-        <p className="g7-error" role="alert">{errorMessage(resource.error)}</p>
+        <p className="g7-error" role="alert">
+          {errorMessage(resource.error)}
+        </p>
         <button className="g7-button g7-button--secondary" type="button" onClick={resource.retry}>
           Thử lại
         </button>
@@ -123,7 +172,11 @@ export function ReadState({ resource, label, empty, skeleton, children }) {
     );
   }
   if (resource.data == null || (Array.isArray(resource.data) && !resource.data.length)) {
-    return <p className="g7-notice" role="status">{empty}</p>;
+    return (
+      <p className="g7-notice" role="status">
+        {empty}
+      </p>
+    );
   }
   return children(resource.data);
 }
@@ -137,7 +190,11 @@ export function MutationError({ error, inlineField }) {
     <div className="g7-notice g7-error" role="alert">
       <p>{errorMessage(error)}</p>
       {otherFields.length > 0 && (
-        <ul>{otherFields.map(([name, message]) => <li key={name}>{message}</li>)}</ul>
+        <ul>
+          {otherFields.map(([name, message]) => (
+            <li key={name}>{message}</li>
+          ))}
+        </ul>
       )}
       {conflicts.length > 0 && (
         <ul>

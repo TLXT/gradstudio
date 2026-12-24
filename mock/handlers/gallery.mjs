@@ -2,7 +2,7 @@ import { createEditJob, findJob } from '../lib/m03-booking-work.mjs';
 import { findOwnedBooking, M03Error, m03Route, readField, response, validId } from '../lib/m03-request.mjs';
 
 export function findGallery(state, bookingId) {
-  return state.galleries.find(gallery => gallery.bookingId === bookingId);
+  return state.galleries.find((gallery) => gallery.bookingId === bookingId);
 }
 
 export function galleryForUpdate(state, bookingId) {
@@ -14,7 +14,7 @@ export function galleryForUpdate(state, bookingId) {
 }
 
 function selectionLimit(state, booking) {
-  const selectedPackage = state.catalogue.packages.find(item => item.id === booking.package.id);
+  const selectedPackage = state.catalogue.packages.find((item) => item.id === booking.package.id);
   if (!Number.isSafeInteger(selectedPackage?.photoQuota) || selectedPackage.photoQuota < 1) {
     throw new M03Error(500, 'INTERNAL_ERROR', 'Gói chụp chưa có quota ảnh hợp lệ.');
   }
@@ -25,14 +25,16 @@ function validSelection(photoIds, photos, limit) {
   if (!Array.isArray(photoIds) || photoIds.length > limit || new Set(photoIds).size !== photoIds.length) {
     return false;
   }
-  const ids = new Set(photos.map(photo => photo.id));
-  return photoIds.every(id => validId(id) && ids.has(id));
+  const ids = new Set(photos.map((photo) => photo.id));
+  return photoIds.every((id) => validId(id) && ids.has(id));
 }
 
 export function hasValidSelection(state, booking) {
   const gallery = findGallery(state, booking.id);
-  return Boolean(gallery?.selectedPhotoIds.length
-    && validSelection(gallery.selectedPhotoIds, gallery.photos, selectionLimit(state, booking)));
+  return Boolean(
+    gallery?.selectedPhotoIds.length &&
+    validSelection(gallery.selectedPhotoIds, gallery.photos, selectionLimit(state, booking)),
+  );
 }
 
 function bookingReasons(state, booking) {
@@ -42,7 +44,8 @@ function bookingReasons(state, booking) {
   if (findJob(state, booking.id, 'shoot')?.status !== 'completed') {
     reasons.push(reason('SHOOT_NOT_COMPLETED', 'Công việc chụp chưa hoàn thành.'));
   }
-  if (booking.payment.balanceStatus === 'paid') reasons.push(reason('BALANCE_PAID', 'Khoản còn lại đã được thanh toán.'));
+  if (booking.payment.balanceStatus === 'paid')
+    reasons.push(reason('BALANCE_PAID', 'Khoản còn lại đã được thanh toán.'));
   return reasons;
 }
 
@@ -66,9 +69,12 @@ function serializeGallery(state, booking) {
   if (received) {
     receive.push(reason('ALREADY_RECEIVED', 'Bạn đã nhận ảnh.'));
   } else {
-    if (booking.status !== 'booked') receive.push(reason('BOOKING_NOT_BOOKED', 'Booking chưa ở trạng thái Đã đặt lịch.'));
-    if (booking.payment.depositStatus !== 'paid') receive.push(reason('DEPOSIT_UNPAID', 'Booking chưa thanh toán cọc.'));
-    if (booking.payment.balanceStatus !== 'paid') receive.push(reason('BALANCE_UNPAID', 'Khoản còn lại chưa được thanh toán.'));
+    if (booking.status !== 'booked')
+      receive.push(reason('BOOKING_NOT_BOOKED', 'Booking chưa ở trạng thái Đã đặt lịch.'));
+    if (booking.payment.depositStatus !== 'paid')
+      receive.push(reason('DEPOSIT_UNPAID', 'Booking chưa thanh toán cọc.'));
+    if (booking.payment.balanceStatus !== 'paid')
+      receive.push(reason('BALANCE_UNPAID', 'Khoản còn lại chưa được thanh toán.'));
     if (!photosReady) receive.push(reason('PHOTOS_NOT_READY', 'Ảnh đã chỉnh chưa sẵn sàng.'));
     if (!booking.finalFileUrl) receive.push(reason('FINAL_LINK_MISSING', 'Studio chưa cập nhật link giao ảnh.'));
   }
@@ -96,9 +102,12 @@ function readGallery({ state, user, params }) {
 function saveSelection({ state, user, params, body }) {
   const booking = findOwnedBooking(state, params.bookingId, user.id);
   const gallery = serializeGallery(state, booking);
-  const photoIds = readField(body, 'photoIds',
-    value => validSelection(value, gallery.photos, gallery.selectionLimit),
-    `Chọn tối đa ${gallery.selectionLimit} ảnh khác nhau thuộc booking này.`);
+  const photoIds = readField(
+    body,
+    'photoIds',
+    (value) => validSelection(value, gallery.photos, gallery.selectionLimit),
+    `Chọn tối đa ${gallery.selectionLimit} ảnh khác nhau thuộc booking này.`,
+  );
   if (!gallery.canSelect) {
     throw new M03Error(409, 'SELECTION_NOT_ALLOWED', gallery.blockingReasons.select[0].message);
   }

@@ -1,7 +1,7 @@
 [
   {
     "id": "conv-linh-01",
-    "customer": {"id": "customer-linh", "name": "Nguyễn Thùy Linh"},
+    "customer": { "id": "customer-linh", "name": "Nguyễn Thùy Linh" },
     "packageId": "graduation-premium",
     "status": "unanswered",
     "bookingId": null,
@@ -12,7 +12,7 @@
       {
         "id": "msg-linh-01",
         "type": "text",
-        "sender": {"id": "customer-linh", "role": "customer", "name": "Linh"},
+        "sender": { "id": "customer-linh", "role": "customer", "name": "Linh" },
         "text": "Dạ gói tốt nghiệp có makeup còn lịch lúc 09:00 ngày 24/10 không ạ?",
         "createdAt": "2026-10-23T14:55:00+07:00"
       }
@@ -20,7 +20,7 @@
   },
   {
     "id": "conv-check-pending",
-    "customer": {"id": "customer-check", "name": "Khách kiểm thử"},
+    "customer": { "id": "customer-check", "name": "Khách kiểm thử" },
     "packageId": "graduation-premium",
     "status": "advising",
     "bookingId": null,

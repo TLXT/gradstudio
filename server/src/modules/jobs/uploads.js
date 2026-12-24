@@ -17,8 +17,10 @@ const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const JPEG_MAGIC = Buffer.from([0xff, 0xd8, 0xff]);
 
 function detectImageType(buf) {
-  if (buf.length >= PNG_MAGIC.length && buf.subarray(0, PNG_MAGIC.length).equals(PNG_MAGIC)) return { mime: 'image/png', ext: 'png' };
-  if (buf.length >= JPEG_MAGIC.length && buf.subarray(0, JPEG_MAGIC.length).equals(JPEG_MAGIC)) return { mime: 'image/jpeg', ext: 'jpg' };
+  if (buf.length >= PNG_MAGIC.length && buf.subarray(0, PNG_MAGIC.length).equals(PNG_MAGIC))
+    return { mime: 'image/png', ext: 'png' };
+  if (buf.length >= JPEG_MAGIC.length && buf.subarray(0, JPEG_MAGIC.length).equals(JPEG_MAGIC))
+    return { mime: 'image/jpeg', ext: 'jpg' };
   return null;
 }
 
@@ -68,7 +70,9 @@ function sendStoredImage(res, key) {
     'Cache-Control': 'private, no-store',
   });
   return new Promise((resolve, reject) => {
-    res.sendFile(path.join(uploadRoot(), key), { dotfiles: 'deny', headers: {} }, (err) => (err ? reject(new AppError(404, 'NOT_FOUND', 'Không tìm thấy ảnh.')) : resolve()));
+    res.sendFile(path.join(uploadRoot(), key), { dotfiles: 'deny', headers: {} }, (err) =>
+      err ? reject(new AppError(404, 'NOT_FOUND', 'Không tìm thấy ảnh.')) : resolve(),
+    );
   });
 }
 

@@ -30,7 +30,10 @@ test('VALIDATE a NUL character in body, query or path is 400 on that field, neve
 
   refused(await linh.post(url, { text: 'a\u0000b' }), 'text');
   refused(await linh.post('/conversations', { message: { type: 'text', text: 'a\u0000' } }), 'message.text');
-  refused(await api(tokenFor('thao')).post('/bookings', { conversationId: 'a\u0000', proposalId: 'x' }), 'conversationId');
+  refused(
+    await api(tokenFor('thao')).post('/bookings', { conversationId: 'a\u0000', proposalId: 'x' }),
+    'conversationId',
+  );
   refused(await linh.get('/bookings?status=%00'), 'path');
   refused(await linh.get('/bookings/%00'), 'path');
 });

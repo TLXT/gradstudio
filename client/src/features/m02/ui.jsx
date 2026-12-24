@@ -25,7 +25,11 @@ export function Page({ title, role = 'admin', summary, tools, children }) {
   return (
     <section className="m02-page" aria-labelledby={id}>
       <nav className="m02-nav" aria-label={label}>
-        {links.map(([path, text], index) => <NavLink key={path} to={path} end={index === 0}>{text}</NavLink>)}
+        {links.map(([path, text], index) => (
+          <NavLink key={path} to={path} end={index === 0}>
+            {text}
+          </NavLink>
+        ))}
       </nav>
       <header className="m02-header">
         <div>
@@ -51,21 +55,33 @@ export function Panel({ title, children, className = '' }) {
 
 export function ReadState({ resource, label, children }) {
   if (resource.status === 'loading' && resource.data === null) {
-    return <p className="m02-feedback" role="status">Đang tải {label}…</p>;
+    return (
+      <p className="m02-feedback" role="status">
+        Đang tải {label}…
+      </p>
+    );
   }
   if (resource.status === 'error') {
     return (
       <div className="m02-feedback m02-feedback--error">
         <p role="alert">{errorMessage(resource.error)}</p>
-        <button className="m02-button m02-button--quiet" type="button" onClick={resource.reload}>Thử lại</button>
+        <button className="m02-button m02-button--quiet" type="button" onClick={resource.reload}>
+          Thử lại
+        </button>
       </div>
     );
   }
   if (resource.data === null) return null;
-  return <>
-    {resource.status === 'loading' && <p className="m02-muted" role="status">Đang cập nhật {label}…</p>}
-    {children(resource.data)}
-  </>;
+  return (
+    <>
+      {resource.status === 'loading' && (
+        <p className="m02-muted" role="status">
+          Đang cập nhật {label}…
+        </p>
+      )}
+      {children(resource.data)}
+    </>
+  );
 }
 
 export function Field({ as: Element = 'input', label, name, error, hint, children, ...props }) {
@@ -75,11 +91,25 @@ export function Field({ as: Element = 'input', label, name, error, hint, childre
   return (
     <div className="m02-field">
       <label htmlFor={id}>{label}</label>
-      {hint && <span id={id + '-hint'} className="m02-muted">{hint}</span>}
-      <Element id={id} name={name} aria-invalid={message ? true : undefined} aria-describedby={description || undefined} {...props}>
+      {hint && (
+        <span id={id + '-hint'} className="m02-muted">
+          {hint}
+        </span>
+      )}
+      <Element
+        id={id}
+        name={name}
+        aria-invalid={message ? true : undefined}
+        aria-describedby={description || undefined}
+        {...props}
+      >
         {children}
       </Element>
-      {message && <span className="m02-field-error" id={id + '-error'}>{message}</span>}
+      {message && (
+        <span className="m02-field-error" id={id + '-error'}>
+          {message}
+        </span>
+      )}
     </div>
   );
 }
@@ -97,33 +127,57 @@ export function FormNotice({ action }) {
       </div>
     );
   }
-  return action.notice ? <p role="status" className="m02-feedback">{action.notice}</p> : null;
+  return action.notice ? (
+    <p role="status" className="m02-feedback">
+      {action.notice}
+    </p>
+  ) : null;
 }
 
 export function ConflictList({ conflicts }) {
   if (!conflicts.length) return null;
-  return <ul className="m02-reasons">
-    {conflicts.map(item => <li key={`${item.resourceType}-${item.resourceId}-${item.startsAt}`}>{item.reason}</li>)}
-  </ul>;
+  return (
+    <ul className="m02-reasons">
+      {conflicts.map((item) => (
+        <li key={`${item.resourceType}-${item.resourceId}-${item.startsAt}`}>{item.reason}</li>
+      ))}
+    </ul>
+  );
 }
 
 export function Status({ values, value }) {
-  return <span className="m02-status" data-status={value}>{values[value] ?? value}</span>;
+  return (
+    <span className="m02-status" data-status={value}>
+      {values[value] ?? value}
+    </span>
+  );
 }
 
 export function ScheduleSummary({ schedule, labels }) {
-  const makeupLabel = schedule.makeup ? [
-    `${formatDateTime(schedule.makeup.startsAt)}–${clock(schedule.makeup.endsAt)}`,
-    labels?.makeupStaff,
-  ].filter(Boolean).join(' · ') : '';
+  const makeupLabel = schedule.makeup
+    ? [`${formatDateTime(schedule.makeup.startsAt)}–${clock(schedule.makeup.endsAt)}`, labels?.makeupStaff]
+        .filter(Boolean)
+        .join(' · ')
+    : '';
   const shootLabel = [
     `${formatDateTime(schedule.shoot.startsAt)}–${clock(schedule.shoot.endsAt)}`,
-    labels?.photographer, labels?.room,
-  ].filter(Boolean).join(' · ');
+    labels?.photographer,
+    labels?.room,
+  ]
+    .filter(Boolean)
+    .join(' · ');
   return (
     <dl className="m02-summary">
-      {schedule.makeup && <div><dt>Makeup</dt><dd>{makeupLabel}</dd></div>}
-      <div><dt>Chụp</dt><dd>{shootLabel}</dd></div>
+      {schedule.makeup && (
+        <div>
+          <dt>Makeup</dt>
+          <dd>{makeupLabel}</dd>
+        </div>
+      )}
+      <div>
+        <dt>Chụp</dt>
+        <dd>{shootLabel}</dd>
+      </div>
     </dl>
   );
 }

@@ -66,7 +66,11 @@ test('SEED passwords are stored as bcrypt hashes, never as plain text', async ()
     assert.notEqual(row.password_hash, `${name}-demo`);
     assert.match(row.password_hash, /^\$2[aby]\$/);
     assert.equal(await bcrypt.compare(`${name}-demo`, row.password_hash), true, `${name} password matches`);
-    assert.equal(await bcrypt.compare('not-the-demo-password', row.password_hash), false, `${name} wrong password is refused`);
+    assert.equal(
+      await bcrypt.compare('not-the-demo-password', row.password_hash),
+      false,
+      `${name} wrong password is refused`,
+    );
   }
 });
 
@@ -91,8 +95,14 @@ test('SEED the schema refuses a duplicate e-mail and an unknown role', async () 
   await db.query(insert, ['customer-new', 'New', 'new@gradstudio.test', 'x', 'customer']);
 
   // blocked
-  await assert.rejects(db.query(insert, ['customer-dup', 'Dup', 'linh@gradstudio.test', 'x', 'customer']), /unique|duplicate/i);
-  await assert.rejects(db.query(insert, ['customer-bad', 'Bad', 'bad@gradstudio.test', 'x', 'owner']), /check|violates/i);
+  await assert.rejects(
+    db.query(insert, ['customer-dup', 'Dup', 'linh@gradstudio.test', 'x', 'customer']),
+    /unique|duplicate/i,
+  );
+  await assert.rejects(
+    db.query(insert, ['customer-bad', 'Bad', 'bad@gradstudio.test', 'x', 'owner']),
+    /check|violates/i,
+  );
 });
 
 test('SEED npm run seed (node src/seed.js) works on an empty database and again on a seeded one; it reads APP_NOW', async () => {

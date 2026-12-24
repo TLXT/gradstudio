@@ -5,15 +5,25 @@
   margin-inline: auto;
   padding-block: clamp(1rem, 5vw, 4rem);
 }
-.login-card { min-inline-size: 0; padding: clamp(1.25rem, 4vw, 3rem); }
+.login-card {
+  min-inline-size: 0;
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
 .login-card h1 {
   margin-block-end: var(--space-2);
   color: var(--color-brand);
   font-size: clamp(2rem, 4.5vw, 3.4rem);
 }
-.login-description { margin-block-end: var(--space-5); color: var(--color-text-muted); }
-.login-password { position: relative; }
-.login-password input { padding-inline-end: 4.25rem; }
+.login-description {
+  margin-block-end: var(--space-5);
+  color: var(--color-text-muted);
+}
+.login-password {
+  position: relative;
+}
+.login-password input {
+  padding-inline-end: 4.25rem;
+}
 .login-password-toggle {
   position: absolute;
   inset-block-start: 2px;
@@ -28,8 +38,15 @@
   font-weight: 600;
   cursor: pointer;
 }
-.login-password-toggle:hover { background: var(--color-surface-soft); }
-.login-back { display: inline-flex; align-items: center; min-block-size: 44px; margin-block-start: var(--space-3); }
+.login-password-toggle:hover {
+  background: var(--color-surface-soft);
+}
+.login-back {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-block-start: var(--space-3);
+}
 .login-photo {
   position: relative;
   display: grid;
@@ -58,7 +75,7 @@
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(0deg, rgba(16, 28, 22, .88), transparent 54%);
+  background: linear-gradient(0deg, rgba(16, 28, 22, 0.88), transparent 54%);
 }
 .login-photo figcaption {
   color: #fff;
@@ -69,6 +86,13 @@
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: var(--space-4);
   }
-  .login-photo { grid-column: 1; padding: var(--space-6); }
-  .login-card { grid-column: 2; grid-row: 1; align-content: center; }
+  .login-photo {
+    grid-column: 1;
+    padding: var(--space-6);
+  }
+  .login-card {
+    grid-column: 2;
+    grid-row: 1;
+    align-content: center;
+  }
 }

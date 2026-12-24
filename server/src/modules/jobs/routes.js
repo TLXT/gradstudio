@@ -52,17 +52,21 @@ async function detail(client, job, booking) {
     const gallery = await readGallery(client, booking);
     selectedPhotos = gallery.selectedPhotoIds.map((id) => gallery.photos.find((p) => p.id === id)).filter(Boolean);
   }
-  const previewUpload = job.task_type === 'makeup' ? null : {
-    allowedMimeTypes: uploads.ALLOWED_MIME_TYPES,
-    maxBytes: uploads.MAX_BYTES,
-    enabled: await canUpload(client, job, booking),
-  };
+  const previewUpload =
+    job.task_type === 'makeup'
+      ? null
+      : {
+          allowedMimeTypes: uploads.ALLOWED_MIME_TYPES,
+          maxBytes: uploads.MAX_BYTES,
+          enabled: await canUpload(client, job, booking),
+        };
   return { ...summary(job), previewUpload, selectedPhotos };
 }
 
 router.get('/me/jobs', ...staff, async (req, res) => {
-  const { rows } = await db.query(
-    'select * from jobs where assignee_id = $1 order by starts_at asc nulls last, id', [req.user.id]);
+  const { rows } = await db.query('select * from jobs where assignee_id = $1 order by starts_at asc nulls last, id', [
+    req.user.id,
+  ]);
   res.json(rows.map(summary));
 });
 
@@ -71,37 +75,52 @@ router.get('/jobs/:jobId', ...staff, async (req, res) => {
   res.json(await detail(db, job, booking));
 });
 
-router.patch('/jobs/:jobId', ...staff, validateBody({
-  status: { type: 'string', required: true, enum: ['in_progress', 'completed'], messages: { enum: 'Chọn in_progress hoặc completed.' } },
-}), async (req, res) => {
-  const { status } = req.valid.body;
-  const out = await db.tx(async (client) => {
-    const { job, booking } = await assignedJob(client, req.params.jobId, req.user.id, { lock: true });
-    const refuse = (message) => new AppError(409, 'JOB_NOT_EDITABLE', message);
-    if (booking.status !== 'booked' || job.status === 'cancelled') throw refuse('Booking không còn cho phép cập nhật công việc.');
-    if (job.status === status) return detail(client, job, booking);
-    // R6: pending -> in_progress -> completed, one step at a time.
-    if ({ pending: 'in_progress', in_progress: 'completed' }[job.status] !== status) {
-      throw refuse('Cần cập nhật theo thứ tự tiến độ công việc.');
-    }
-    let current = booking;
-    if (job.task_type === 'edit') {
-      const gallery = await readGallery(client, booking);
-      const shoot = await jobOfType(client, booking.id, 'shoot');
-      if (shoot?.status !== 'completed' || !gallery.selectedPhotoIds.length) throw refuse('Cần chụp xong và có lựa chọn ảnh hợp lệ.');
-      if (status === 'completed') {
-        if (booking.deposit_status !== 'paid' || booking.balance_status !== 'paid') {
-          throw refuse('Cần hoàn tất thanh toán trước khi hoàn thành chỉnh ảnh.');
-        }
-        await client.query('update bookings set photos_ready = true, updated_at = now() where id = $1', [booking.id]);
-        current = await bookings.findBooking(client, booking.id);
+router.patch(
+  '/jobs/:jobId',
+  ...staff,
+  validateBody({
+    status: {
+      type: 'string',
+      required: true,
+      enum: ['in_progress', 'completed'],
+      messages: { enum: 'Chọn in_progress hoặc completed.' },
+    },
+  }),
+  async (req, res) => {
+    const { status } = req.valid.body;
+    const out = await db.tx(async (client) => {
+      const { job, booking } = await assignedJob(client, req.params.jobId, req.user.id, { lock: true });
+      const refuse = (message) => new AppError(409, 'JOB_NOT_EDITABLE', message);
+      if (booking.status !== 'booked' || job.status === 'cancelled')
+        throw refuse('Booking không còn cho phép cập nhật công việc.');
+      if (job.status === status) return detail(client, job, booking);
+      // R6: pending -> in_progress -> completed, one step at a time.
+      if ({ pending: 'in_progress', in_progress: 'completed' }[job.status] !== status) {
+        throw refuse('Cần cập nhật theo thứ tự tiến độ công việc.');
       }
-    }
-    const { rows } = await client.query('update jobs set status = $2, updated_at = now() where id = $1 returning *', [job.id, status]);
-    return detail(client, rows[0], current);
-  });
-  res.json(out);
-});
+      let current = booking;
+      if (job.task_type === 'edit') {
+        const gallery = await readGallery(client, booking);
+        const shoot = await jobOfType(client, booking.id, 'shoot');
+        if (shoot?.status !== 'completed' || !gallery.selectedPhotoIds.length)
+          throw refuse('Cần chụp xong và có lựa chọn ảnh hợp lệ.');
+        if (status === 'completed') {
+          if (booking.deposit_status !== 'paid' || booking.balance_status !== 'paid') {
+            throw refuse('Cần hoàn tất thanh toán trước khi hoàn thành chỉnh ảnh.');
+          }
+          await client.query('update bookings set photos_ready = true, updated_at = now() where id = $1', [booking.id]);
+          current = await bookings.findBooking(client, booking.id);
+        }
+      }
+      const { rows } = await client.query('update jobs set status = $2, updated_at = now() where id = $1 returning *', [
+        job.id,
+        status,
+      ]);
+      return detail(client, rows[0], current);
+    });
+    res.json(out);
+  },
+);
 
 // Ownership is checked before the body is read, so another person's upload is never taken in.
 const onlyAssignee = async (req, res, next) => {
@@ -117,7 +136,10 @@ router.post('/jobs/:jobId/previews', ...staff, onlyAssignee, uploads.readImage, 
       if (!(await canUpload(client, job, booking))) {
         throw new AppError(409, 'PREVIEW_UPLOAD_NOT_ALLOWED', 'Booking chưa cho phép tải ảnh xem trước.');
       }
-      const { rows } = await client.query('select coalesce(max(position), 0) + 1 as n from previews where booking_id = $1', [booking.id]);
+      const { rows } = await client.query(
+        'select coalesce(max(position), 0) + 1 as n from previews where booking_id = $1',
+        [booking.id],
+      );
       const n = rows[0].n;
       const id = `preview-${booking.id}-${n}`;
       const alt = `Ảnh xem trước ${n} của booking ${booking.id}`;
@@ -125,7 +147,8 @@ router.post('/jobs/:jobId/previews', ...staff, onlyAssignee, uploads.readImage, 
       await client.query(
         `insert into previews (id, booking_id, job_id, storage_key, mime, size_bytes, alt, position)
          values ($1, $2, $3, $4, $5, $6, $7, $8)`,
-        [id, booking.id, job.id, key, req.image.mime, req.image.buffer.length, alt, n]);
+        [id, booking.id, job.id, key, req.image.mime, req.image.buffer.length, alt, n],
+      );
       return { id, url: previewUrl(id), alt };
     });
     res.status(201).json(photo);

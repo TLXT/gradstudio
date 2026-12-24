@@ -25,30 +25,48 @@ export function readConfig(env = process.env) {
 }
 
 function pathPattern(path) {
-  return new RegExp('^' + path.split('/').map(part => {
-    const parameter = part.match(/^\{(\w+)\}$/);
-    return parameter ? `(?<${parameter[1]}>[^/]+)` : part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  }).join('/') + '$');
+  return new RegExp(
+    '^' +
+      path
+        .split('/')
+        .map((part) => {
+          const parameter = part.match(/^\{(\w+)\}$/);
+          return parameter ? `(?<${parameter[1]}>[^/]+)` : part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        })
+        .join('/') +
+      '$',
+  );
 }
 
 async function checkoutRoutes(state) {
   const moduleUrl = new URL('./lib/m02-routes.mjs', import.meta.url);
-  try { await access(moduleUrl); }
-  catch (error) { if (error.code === 'ENOENT') return []; throw error; }
+  try {
+    await access(moduleUrl);
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
   const { m02Routes } = await import(moduleUrl);
   if (!Array.isArray(m02Routes)) throw new Error('m02Routes trong checkout phải là array đã bàn giao.');
   for (const name of ['availability', 'settings', 'conversations', 'bookings']) {
-    if (!(name in state)) throw new Error(`Handler M02 đã có nhưng thiếu seed ${name}.json; không dựng seed thay owner.`);
+    if (!(name in state))
+      throw new Error(`Handler M02 đã có nhưng thiếu seed ${name}.json; không dựng seed thay owner.`);
   }
   return m02Routes;
 }
 
-export async function createMockServer({ state, mode = 'normal', log = console.log, planBookingWork = defaultBookingWork } = {}) {
+export async function createMockServer({
+  state,
+  mode = 'normal',
+  log = console.log,
+  planBookingWork = defaultBookingWork,
+} = {}) {
   if (!modes.includes(mode)) throw new Error('MOCK_MODE không hợp lệ.');
   state ??= await createState();
   const optional = await checkoutRoutes(state);
-  const routes = [...authRoutes, ...catalogueRoutes, ...optional, ...(state.m03 ? m03Routes : [])].map(route => {
-    if (typeof route.handle !== 'function' || !route.method || !route.path) throw new Error('Route handler không hợp lệ.');
+  const routes = [...authRoutes, ...catalogueRoutes, ...optional, ...(state.m03 ? m03Routes : [])].map((route) => {
+    if (typeof route.handle !== 'function' || !route.method || !route.path)
+      throw new Error('Route handler không hợp lệ.');
     return { ...route, pattern: pathPattern(route.path) };
   });
   const server = createServer(async (req, res) => {
@@ -67,28 +85,41 @@ export async function createMockServer({ state, mode = 'normal', log = console.l
         res.end(req.method === 'HEAD' ? undefined : preview);
         return;
       }
-      const matching = routes.filter(route => route.pattern.test(url.pathname));
-      const route = matching.find(item => item.method === req.method);
+      const matching = routes.filter((route) => route.pattern.test(url.pathname));
+      const route = matching.find((item) => item.method === req.method);
       if (!route) {
         req.resume();
         if (!matching.length) throw new MockError(404, 'NOT_FOUND', 'Không tìm thấy dữ liệu.');
-        headers = { Allow: [...new Set(matching.map(item => item.method))].join(', ') };
+        headers = { Allow: [...new Set(matching.map((item) => item.method))].join(', ') };
         throw new MockError(405, 'METHOD_NOT_ALLOWED', 'Phương thức không được hỗ trợ.');
       }
       const user = userFromBearer(state, req.headers.authorization);
-      const params = Object.fromEntries(Object.entries(url.pathname.match(route.pattern).groups ?? {})
-        .map(([key, value]) => [key, decodeURIComponent(value)]));
-      const isM01 = route.path === '/api/auth/login' || route.path === '/api/auth/me' || route.path === '/api/catalogue';
+      const params = Object.fromEntries(
+        Object.entries(url.pathname.match(route.pattern).groups ?? {}).map(([key, value]) => [
+          key,
+          decodeURIComponent(value),
+        ]),
+      );
+      const isM01 =
+        route.path === '/api/auth/login' || route.path === '/api/auth/me' || route.path === '/api/catalogue';
       if (isM01 && Array.isArray(route.roles)) requireRole(user, route.roles);
       const canReadBody = !route.roles?.length || route.roles.includes(user?.role);
       const rawBody = isM01 ? await readBody(req) : undefined;
       const body = !isM01 && canReadBody ? await readFeatureBody(req, route) : undefined;
       if (!canReadBody) req.resume();
       result = await route.handle({
-        state, user, params, query: url.searchParams, request: req, rawBody,
-        body, planBookingWork, bookingTransitions: { confirmDeposit, receiveFinalFiles },
+        state,
+        user,
+        params,
+        query: url.searchParams,
+        request: req,
+        rawBody,
+        body,
+        planBookingWork,
+        bookingTransitions: { confirmDeposit, receiveFinalFiles },
       });
-      if (!result || !Number.isInteger(result.status) || result.body === undefined) throw new Error('Handler phải trả status/body.');
+      if (!result || !Number.isInteger(result.status) || result.body === undefined)
+        throw new Error('Handler phải trả status/body.');
     } catch (error) {
       req.resume();
       result = serializeError(error);
@@ -102,7 +133,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     const { port, mode } = readConfig();
     const server = await createMockServer({ mode });
-    server.on('error', error => { console.error(`Mock startup failed: ${error.message}`); process.exitCode = 1; });
+    server.on('error', (error) => {
+      console.error(`Mock startup failed: ${error.message}`);
+      process.exitCode = 1;
+    });
     server.listen(port, () => console.error(`GradStudio mock listening PORT=${server.address().port} MODE=${mode}`));
   } catch (error) {
     console.error(`Mock startup failed: ${error.message}`);

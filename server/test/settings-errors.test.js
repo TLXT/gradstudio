@@ -18,7 +18,8 @@ after(async () => {
 
 test('CONTRACT settings report the closing time and the reminder offset together', async () => {
   const res = await api(tokenFor('superadmin')).put('/settings', {
-    openingHours: { opensAt: '08:00', closesAt: '07:00' }, reminderOffsetHours: 0,
+    openingHours: { opensAt: '08:00', closesAt: '07:00' },
+    reminderOffsetHours: 0,
   });
   assert.equal(res.status, 400);
   assert.deepEqual(Object.keys(res.body.error.fieldErrors).sort(), ['openingHours.closesAt', 'reminderOffsetHours']);

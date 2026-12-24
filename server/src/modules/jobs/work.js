@@ -15,29 +15,50 @@ async function addJob(client, { booking, taskType, assigneeId, title, startsAt, 
 async function planBookingWork(client, booking) {
   if (booking.makeup_id) {
     await addJob(client, {
-      booking, taskType: 'makeup', assigneeId: booking.makeup_id, title: 'Trang điểm',
-      startsAt: booking.makeup_starts_at, endsAt: booking.makeup_ends_at, location: 'Phòng trang điểm',
+      booking,
+      taskType: 'makeup',
+      assigneeId: booking.makeup_id,
+      title: 'Trang điểm',
+      startsAt: booking.makeup_starts_at,
+      endsAt: booking.makeup_ends_at,
+      location: 'Phòng trang điểm',
     });
   }
   await addJob(client, {
-    booking, taskType: 'shoot', assigneeId: booking.photographer_id, title: 'Chụp ảnh',
-    startsAt: booking.shoot_starts_at, endsAt: booking.shoot_ends_at, location: 'Phòng B',
+    booking,
+    taskType: 'shoot',
+    assigneeId: booking.photographer_id,
+    title: 'Chụp ảnh',
+    startsAt: booking.shoot_starts_at,
+    endsAt: booking.shoot_ends_at,
+    location: 'Phòng B',
   });
 
   const milestone = booking.makeup_starts_at ?? booking.shoot_starts_at;
   const hours = await getReminderOffsetHours(client);
-  const when = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' });
+  const when = new Intl.DateTimeFormat('vi-VN', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+    timeZone: 'Asia/Ho_Chi_Minh',
+  });
   await client.query(
     `insert into reminders (id, booking_id, scheduled_at, milestone_at, message)
      values ($1, $2, $3, $4, $5) on conflict (id) do nothing`,
-    [`rem-${booking.id}`, booking.id, new Date(milestone.getTime() - hours * 3600 * 1000), milestone,
-      `Lịch ${booking.id}: ${booking.makeup_starts_at ? 'trang điểm' : 'chụp ảnh'} lúc ${when.format(milestone)}.`],
+    [
+      `rem-${booking.id}`,
+      booking.id,
+      new Date(milestone.getTime() - hours * 3600 * 1000),
+      milestone,
+      `Lịch ${booking.id}: ${booking.makeup_starts_at ? 'trang điểm' : 'chụp ảnh'} lúc ${when.format(milestone)}.`,
+    ],
   );
 }
 
 async function jobOfType(client, bookingId, taskType) {
   const { rows } = await client.query(
-    "select * from jobs where booking_id = $1 and task_type = $2 and status <> 'cancelled'", [bookingId, taskType]);
+    "select * from jobs where booking_id = $1 and task_type = $2 and status <> 'cancelled'",
+    [bookingId, taskType],
+  );
   return rows[0] || null;
 }
 

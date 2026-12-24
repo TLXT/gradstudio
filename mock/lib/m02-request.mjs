@@ -9,9 +9,7 @@ export class M02Error extends Error {
 }
 
 export function rejectFields(fields) {
-  const fieldErrors = Object.fromEntries(
-    Object.entries(fields).filter(([, message]) => typeof message === 'string'),
-  );
+  const fieldErrors = Object.fromEntries(Object.entries(fields).filter(([, message]) => typeof message === 'string'));
   if (Object.keys(fieldErrors).length) {
     throw new M02Error(400, 'Dữ liệu chưa hợp lệ.', { fieldErrors });
   }
@@ -26,8 +24,9 @@ export function requireObject(value, field = 'body') {
 
 export function rejectUnknownFields(value, allowed, prefix = '') {
   return Object.fromEntries(
-    Object.keys(value).filter(key => !allowed.includes(key))
-      .map(key => [prefix + key, 'Trường này không được hỗ trợ.']),
+    Object.keys(value)
+      .filter((key) => !allowed.includes(key))
+      .map((key) => [prefix + key, 'Trường này không được hỗ trợ.']),
   );
 }
 

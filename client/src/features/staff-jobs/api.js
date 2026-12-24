@@ -1,8 +1,8 @@
 export const staffJobsPath = '/staff/jobs';
-export const staffJobPath = id => `${staffJobsPath}/${encodeURIComponent(id)}`;
+export const staffJobPath = (id) => `${staffJobsPath}/${encodeURIComponent(id)}`;
 
 export const jobsApiPath = '/api/me/jobs';
-export const jobApiPath = id => `/api/jobs/${encodeURIComponent(id)}`;
+export const jobApiPath = (id) => `/api/jobs/${encodeURIComponent(id)}`;
 
 export function updateJob(request, id, status, signal) {
   return request(jobApiPath(id), { method: 'PATCH', body: { status }, signal });

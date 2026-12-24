@@ -37,7 +37,10 @@ const config = Object.freeze({
   databaseUrl: process.env.DATABASE_URL || '',
   jwtSecret,
   // CORS_ORIGIN: one or more origins separated by commas; empty means no origin is allowed.
-  corsOrigins: (process.env.CORS_ORIGIN || '').split(',').map((o) => o.trim()).filter((o) => o !== ''),
+  corsOrigins: (process.env.CORS_ORIGIN || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter((o) => o !== ''),
   uploadDir: process.env.UPLOAD_DIR || './uploads',
   // VNPay sandbox (R8). Not required at boot: the payment module refuses to start a payment when these are empty.
   // The hash secret has no fallback (S2): unset stays undefined, and vnpay.sign() refuses to sign without it.

@@ -6,18 +6,28 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ph = require('./pay-helpers');
 
-let helpers; let db; let app; let config;
+let helpers;
+let db;
+let app;
+let config;
 const as = (n) => helpers.api(helpers.tokenFor(n));
 const JOB = 'job-GS-1024-shoot';
 before(async () => {
-  helpers = require('./helpers'); db = require('../src/db'); config = require('../src/config/env');
-  await helpers.resetDb(); app = await helpers.startApp(); ph.setBaseUrl(() => app.baseUrl);
+  helpers = require('./helpers');
+  db = require('../src/db');
+  config = require('../src/config/env');
+  await helpers.resetDb();
+  app = await helpers.startApp();
+  ph.setBaseUrl(() => app.baseUrl);
   const s = (await as('linh').post('/bookings/GS-1024/payments', { kind: 'deposit' })).body;
   await as('linh').post(`/payments/${s.id}/gateway-result`, ph.gatewayResult(s));
   await as('tuan').patch(`/jobs/${JOB}`, { status: 'in_progress' });
   await as('tuan').patch(`/jobs/${JOB}`, { status: 'completed' });
 });
-after(async () => { if (app) await app.close(); if (db) await db.close(); });
+after(async () => {
+  if (app) await app.close();
+  if (db) await db.close();
+});
 
 const tuan = () => helpers.tokenFor('tuan');
 const files = () => (fs.existsSync(config.uploadDir) ? fs.readdirSync(config.uploadDir, { recursive: true }) : []);
@@ -36,10 +46,18 @@ test('S5 a real PNG is accepted, stored under a server-chosen name, and served a
 
 test('S5 HTML or a script named .png with an image content type is refused and not kept', async () => {
   const before = files().length;
-  const html = await ph.upload(tuan(), JOB, { bytes: Buffer.from('<script>alert(1)</script>'), filename: 'a.png', type: 'image/png' });
+  const html = await ph.upload(tuan(), JOB, {
+    bytes: Buffer.from('<script>alert(1)</script>'),
+    filename: 'a.png',
+    type: 'image/png',
+  });
   assert.equal(html.status, 400);
   assert.ok(html.body.error.fieldErrors.file);
-  const svg = await ph.upload(tuan(), JOB, { bytes: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>'), filename: 'a.jpg', type: 'image/jpeg' });
+  const svg = await ph.upload(tuan(), JOB, {
+    bytes: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>'),
+    filename: 'a.jpg',
+    type: 'image/jpeg',
+  });
   assert.equal(svg.status, 400);
   assert.equal(files().length, before, 'rejected files are not kept');
 });

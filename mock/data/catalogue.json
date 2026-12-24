@@ -529,9 +529,7 @@
                 "layout": "featured",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-15005450"
-                ]
+                "photoIds": ["photo-15005450"]
               }
             ]
           },
@@ -543,20 +541,14 @@
                 "layout": "pair-stacked",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-1205651",
-                  "photo-19501563"
-                ]
+                "photoIds": ["photo-1205651", "photo-19501563"]
               },
               {
                 "id": "graduation-page-4",
                 "layout": "pair-side-by-side",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-16479971",
-                  "photo-16132529"
-                ]
+                "photoIds": ["photo-16479971", "photo-16132529"]
               }
             ]
           },
@@ -568,20 +560,14 @@
                 "layout": "pair-side-by-side",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-7944064",
-                  "photo-graduation"
-                ]
+                "photoIds": ["photo-7944064", "photo-graduation"]
               },
               {
                 "id": "graduation-page-6",
                 "layout": "pair-side-by-side",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-26987551",
-                  "photo-7944061"
-                ]
+                "photoIds": ["photo-26987551", "photo-7944061"]
               }
             ]
           }
@@ -609,9 +595,7 @@
                 "layout": "featured",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-yearbook"
-                ]
+                "photoIds": ["photo-yearbook"]
               }
             ]
           },
@@ -623,20 +607,14 @@
                 "layout": "pair-stacked",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-30520306",
-                  "photo-35656174"
-                ]
+                "photoIds": ["photo-30520306", "photo-35656174"]
               },
               {
                 "id": "class-page-4",
                 "layout": "pair-side-by-side",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-5588404",
-                  "photo-9258380"
-                ]
+                "photoIds": ["photo-5588404", "photo-9258380"]
               }
             ]
           },
@@ -648,20 +626,14 @@
                 "layout": "pair-side-by-side",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-5905618",
-                  "photo-6981007"
-                ]
+                "photoIds": ["photo-5905618", "photo-6981007"]
               },
               {
                 "id": "class-page-6",
                 "layout": "pair-side-by-side",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-36650153",
-                  "photo-6207367"
-                ]
+                "photoIds": ["photo-36650153", "photo-6207367"]
               }
             ]
           }
@@ -689,9 +661,7 @@
                 "layout": "featured",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-20239591"
-                ]
+                "photoIds": ["photo-20239591"]
               }
             ]
           },
@@ -703,20 +673,14 @@
                 "layout": "pair-side-by-side",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-portrait",
-                  "photo-33365000"
-                ]
+                "photoIds": ["photo-portrait", "photo-33365000"]
               },
               {
                 "id": "portrait-page-4",
                 "layout": "pair-side-by-side",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-20479949",
-                  "photo-26800055"
-                ]
+                "photoIds": ["photo-20479949", "photo-26800055"]
               }
             ]
           },
@@ -728,20 +692,14 @@
                 "layout": "pair-side-by-side",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-18981183",
-                  "photo-10942081"
-                ]
+                "photoIds": ["photo-18981183", "photo-10942081"]
               },
               {
                 "id": "portrait-page-6",
                 "layout": "pair-side-by-side",
                 "title": null,
                 "body": null,
-                "photoIds": [
-                  "photo-4771446",
-                  "photo-30359448"
-                ]
+                "photoIds": ["photo-4771446", "photo-30359448"]
               }
             ]
           }
@@ -759,14 +717,8 @@
       "isStartingPrice": false,
       "durationMinutes": 120,
       "photoQuota": 30,
-      "includedExtraIds": [
-        "makeup"
-      ],
-      "features": [
-        "2 giờ chụp",
-        "30 ảnh chỉnh",
-        "Bao gồm makeup"
-      ],
+      "includedExtraIds": ["makeup"],
+      "features": ["2 giờ chụp", "30 ảnh chỉnh", "Bao gồm makeup"],
       "coverPhotoId": "photo-15005450",
       "eyebrow": "01 / Ngày mình trưởng thành",
       "description": "Một dấu mốc, một bộ ảnh để sau này nhìn lại vẫn thấy mình của ngày hôm ấy."

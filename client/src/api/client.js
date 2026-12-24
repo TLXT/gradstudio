@@ -27,7 +27,9 @@ export function createApiClient({ fetchImpl = (...args) => globalThis.fetch(...a
   return {
     setAuthHandlers(next) {
       handlers = next;
-      return () => { if (handlers === next) handlers = { getToken: () => null, onUnauthorized: () => {} }; };
+      return () => {
+        if (handlers === next) handlers = { getToken: () => null, onUnauthorized: () => {} };
+      };
     },
     async request(path, { method = 'GET', body, signal, auth = true } = {}) {
       apiPath(path);
@@ -52,29 +54,42 @@ export function createApiClient({ fetchImpl = (...args) => globalThis.fetch(...a
       let response;
       try {
         response = await fetchImpl(path, {
-          method, headers, signal: requestSignal, cache: 'no-store',
+          method,
+          headers,
+          signal: requestSignal,
+          cache: 'no-store',
           ...(body !== undefined ? { body: multipart ? body : JSON.stringify(body) } : {}),
         });
       } catch (cause) {
         connectionError(cause);
       }
       let payload;
-      try { payload = await response.json(); }
-      catch (cause) {
+      try {
+        payload = await response.json();
+      } catch (cause) {
         if (requestSignal?.aborted || cause.name === 'AbortError') connectionError(cause);
         if (response.status === 401 && auth) handlers.onUnauthorized(usedToken, revision);
         observe?.(request, response.status >= 500 ? 'server' : 'response');
-        throw new ApiError(response.status >= 500 ? 'Máy chủ studio tạm thời không khả dụng. Vui lòng thử lại.' : 'Phản hồi máy chủ không hợp lệ. Vui lòng thử lại.', {
-          status: response.status, code: response.status >= 500 ? 'SERVICE_UNAVAILABLE' : 'INVALID_RESPONSE', cause,
-        });
+        throw new ApiError(
+          response.status >= 500
+            ? 'Máy chủ studio tạm thời không khả dụng. Vui lòng thử lại.'
+            : 'Phản hồi máy chủ không hợp lệ. Vui lòng thử lại.',
+          {
+            status: response.status,
+            code: response.status >= 500 ? 'SERVICE_UNAVAILABLE' : 'INVALID_RESPONSE',
+            cause,
+          },
+        );
       }
       observe?.(request, response.status >= 500 ? 'server' : null);
       if (!response.ok) {
         if (response.status === 401 && auth) handlers.onUnauthorized(usedToken, revision);
         const error = payload?.error ?? {};
         throw new ApiError(error.message || 'Không xử lý được yêu cầu. Vui lòng thử lại.', {
-          status: response.status, code: error.code || 'HTTP_ERROR',
-          fieldErrors: error.fieldErrors ?? {}, conflicts: error.conflicts,
+          status: response.status,
+          code: error.code || 'HTTP_ERROR',
+          fieldErrors: error.fieldErrors ?? {},
+          conflicts: error.conflicts,
         });
       }
       return payload;

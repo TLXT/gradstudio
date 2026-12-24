@@ -14,8 +14,12 @@ export function useProtectedImage(path) {
     async function load() {
       try {
         const token = window.localStorage.getItem(tokenKey);
-        const response = await fetch(path, { headers: { Authorization: `Bearer ${token}` }, signal: controller.signal });
-        if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error('not an image');
+        const response = await fetch(path, {
+          headers: { Authorization: `Bearer ${token}` },
+          signal: controller.signal,
+        });
+        if (!response.ok || !response.headers.get('content-type')?.startsWith('image/'))
+          throw new Error('not an image');
         objectUrl = URL.createObjectURL(await response.blob());
         if (controller.signal.aborted) URL.revokeObjectURL(objectUrl);
         else setLoaded({ path, src: objectUrl, failed: false });

@@ -1,5 +1,11 @@
 import { M02Error, m02Route, rejectFields, requireObject, statusFilter } from '../lib/m02-request.mjs';
-import { cancelBooking, changeBookingSchedule, createBooking, findBooking, saveFinalFile } from '../lib/booking-transitions.mjs';
+import {
+  cancelBooking,
+  changeBookingSchedule,
+  createBooking,
+  findBooking,
+  saveFinalFile,
+} from '../lib/booking-transitions.mjs';
 import { validateSchedule } from './schedule.mjs';
 
 const readerRoles = ['admin', 'customer'];
@@ -7,7 +13,13 @@ const statuses = ['pending_deposit', 'booked', 'completed', 'cancelled'];
 
 function summary({ id, customer, package: selectedPackage, status, schedule, resourceLabels, payment, updatedAt }) {
   return {
-    id, customer, package: selectedPackage, status, schedule, resourceLabels, updatedAt,
+    id,
+    customer,
+    package: selectedPackage,
+    status,
+    schedule,
+    resourceLabels,
+    updatedAt,
     payment: {
       currency: payment.currency,
       totalAmount: payment.totalAmount,
@@ -35,8 +47,9 @@ function visibleTo(booking, user) {
 
 function listBookings({ state, user, query }) {
   const status = statusFilter(query, statuses);
-  const bookings = state.bookings.filter(item => visibleTo(item, user)
-    && (status === null || item.status === status));
+  const bookings = state.bookings.filter(
+    (item) => visibleTo(item, user) && (status === null || item.status === status),
+  );
   return { status: 200, body: bookings.map(summary) };
 }
 

@@ -8,7 +8,12 @@ function PreviousChatRoute() {
   const query = new URLSearchParams(search);
   if (query.has('package') && !query.has('packageId')) query.set('packageId', query.get('package'));
   query.delete('package');
-  return <Navigate replace to={{ pathname: conversationId ? conversationPath(conversationId) : chatPath, search: query.toString(), hash }} />;
+  return (
+    <Navigate
+      replace
+      to={{ pathname: conversationId ? conversationPath(conversationId) : chatPath, search: query.toString(), hash }}
+    />
+  );
 }
 
 export const customerChatRoutes = [

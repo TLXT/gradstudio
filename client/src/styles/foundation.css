@@ -1,23 +1,23 @@
 /* Shared foundation only. Load before each page's own stylesheet. */
 @font-face {
-  font-family: "GS Merriweather";
-  src: url("../assets/fonts/shared/Merriweather-Variable.ttf") format("truetype");
+  font-family: 'GS Merriweather';
+  src: url('../assets/fonts/shared/Merriweather-Variable.ttf') format('truetype');
   font-style: normal;
   font-weight: 300 900;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "GS Be Vietnam";
-  src: url("../assets/fonts/shared/BeVietnamPro-Regular.ttf") format("truetype");
+  font-family: 'GS Be Vietnam';
+  src: url('../assets/fonts/shared/BeVietnamPro-Regular.ttf') format('truetype');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "GS Be Vietnam";
-  src: url("../assets/fonts/shared/BeVietnamPro-SemiBold.ttf") format("truetype");
+  font-family: 'GS Be Vietnam';
+  src: url('../assets/fonts/shared/BeVietnamPro-SemiBold.ttf') format('truetype');
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -48,8 +48,8 @@
   --color-disabled-background: var(--color-border);
   --color-disabled-text: var(--color-text);
 
-  --font-body: "GS Be Vietnam", "Segoe UI", Arial, sans-serif;
-  --font-heading: "GS Merriweather", "Times New Roman", serif;
+  --font-body: 'GS Be Vietnam', 'Segoe UI', Arial, sans-serif;
+  --font-heading: 'GS Merriweather', 'Times New Roman', serif;
   --font-size-body: 1rem;
   --line-height-body: 1.6;
   --line-height-heading: 1.25;
@@ -226,13 +226,13 @@ textarea.form-control {
     color: var(--color-brand-hover);
   }
 
-  .button:not(:disabled):not([aria-disabled="true"]):hover {
+  .button:not(:disabled):not([aria-disabled='true']):hover {
     border-color: var(--color-brand-hover);
     background-color: var(--color-brand-hover);
     color: var(--color-on-brand);
   }
 
-  .button--secondary:not(:disabled):not([aria-disabled="true"]):hover {
+  .button--secondary:not(:disabled):not([aria-disabled='true']):hover {
     background-color: var(--color-surface-soft);
     color: var(--color-brand-hover);
   }
@@ -244,7 +244,7 @@ textarea.form-control {
 
 /* aria-disabled styles appearance only; see DESIGN.md for link semantics. */
 .button:disabled,
-.button[aria-disabled="true"],
+.button[aria-disabled='true'],
 .form-control:disabled {
   border-color: var(--color-border);
   background-color: var(--color-disabled-background);

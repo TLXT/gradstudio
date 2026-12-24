@@ -15,11 +15,11 @@ function requireEligible(state, booking, kind) {
 
 function startPayment({ state, user, params, body }) {
   const booking = findOwnedBooking(state, params.bookingId, user.id);
-  const kind = readField(body, 'kind', value => ['deposit', 'balance'].includes(value), 'Chọn deposit hoặc balance.');
+  const kind = readField(body, 'kind', (value) => ['deposit', 'balance'].includes(value), 'Chọn deposit hoặc balance.');
   requireEligible(state, booking, kind);
 
-  const sessions = state.payments.filter(item => item.bookingId === booking.id && item.kind === kind);
-  const pending = sessions.find(item => item.status === 'pending');
+  const sessions = state.payments.filter((item) => item.bookingId === booking.id && item.kind === kind);
+  const pending = sessions.find((item) => item.status === 'pending');
   if (pending) return response(pending);
 
   const id = `pay-${booking.id}-${kind}-${sessions.length + 1}`;
@@ -39,7 +39,7 @@ function startPayment({ state, user, params, body }) {
 }
 
 function findSession(state, paymentId, userId) {
-  const session = validId(paymentId) && state.payments.find(item => item.id === paymentId);
+  const session = validId(paymentId) && state.payments.find((item) => item.id === paymentId);
   if (!session) throw new M03Error(404, 'NOT_FOUND', 'Không tìm thấy phiên thanh toán.');
   return { session, booking: findOwnedBooking(state, session.bookingId, userId) };
 }
@@ -67,7 +67,12 @@ function applyDeposit(state, booking, bookingTransitions) {
 
 function recordResult({ state, user, params, body, bookingTransitions }) {
   const { session, booking } = findSession(state, params.paymentId, user.id);
-  const outcome = readField(body, 'outcome', value => ['success', 'failure'].includes(value), 'Chọn success hoặc failure.');
+  const outcome = readField(
+    body,
+    'outcome',
+    (value) => ['success', 'failure'].includes(value),
+    'Chọn success hoặc failure.',
+  );
   const status = outcome === 'success' ? 'succeeded' : 'failed';
   if (session.status === status) return response(session);
   if (session.status !== 'pending') {

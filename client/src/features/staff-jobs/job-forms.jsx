@@ -47,7 +47,13 @@ function FormError({ error, field }) {
   return (
     <div className="staff-jobs-error" role="alert">
       <p>{errorMessage(error)}</p>
-      {messages.length > 0 && <ul>{messages.map(([name, message]) => <li key={name}>{message}</li>)}</ul>}
+      {messages.length > 0 && (
+        <ul>
+          {messages.map(([name, message]) => (
+            <li key={name}>{message}</li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -70,11 +76,14 @@ export function JobProgressForm({ job, request, onUpdate }) {
       return;
     }
 
-    void form.submit(signal => updateJob(request, job.id, value, signal), updated => {
-      setValue('');
-      onUpdate(updated);
-      setSaved(true);
-    });
+    void form.submit(
+      (signal) => updateJob(request, job.id, value, signal),
+      (updated) => {
+        setValue('');
+        onUpdate(updated);
+        setSaved(true);
+      },
+    );
   }
 
   return (
@@ -91,7 +100,7 @@ export function JobProgressForm({ job, request, onUpdate }) {
             value={value}
             aria-invalid={fieldError ? true : undefined}
             aria-describedby={fieldError ? `${id}-error` : undefined}
-            onChange={event => {
+            onChange={(event) => {
               setValue(event.target.value);
               setValidation('');
               setSaved(false);
@@ -101,14 +110,22 @@ export function JobProgressForm({ job, request, onUpdate }) {
             <option value="">Chọn trạng thái</option>
             <option value={next}>{statusLabels[next]}</option>
           </select>
-          {fieldError && <p id={`${id}-error`} className="staff-jobs-error" role="alert">{fieldError}</p>}
+          {fieldError && (
+            <p id={`${id}-error`} className="staff-jobs-error" role="alert">
+              {fieldError}
+            </p>
+          )}
           <FormError error={form.error} field="status" />
           <button className="staff-jobs-button" type="submit" disabled={form.pending}>
             {form.pending ? 'Đang lưu…' : 'Lưu tiến độ'}
           </button>
         </form>
-      ) : <p>Trạng thái hiện tại đã kết thúc.</p>}
-      <div className="staff-jobs-feedback" role="status">{saved && 'Đã lưu tiến độ công việc.'}</div>
+      ) : (
+        <p>Trạng thái hiện tại đã kết thúc.</p>
+      )}
+      <div className="staff-jobs-feedback" role="status">
+        {saved && 'Đã lưu tiến độ công việc.'}
+      </div>
     </section>
   );
 }
@@ -118,7 +135,7 @@ const number = new Intl.NumberFormat('vi-VN');
 
 function fileError(file, allowedMimeTypes, maxBytes) {
   if (!file) return 'Chọn một ảnh để tải lên.';
-  const formats = allowedMimeTypes.map(type => mimeLabels[type] ?? type).join(' hoặc ');
+  const formats = allowedMimeTypes.map((type) => mimeLabels[type] ?? type).join(' hoặc ');
   if (!allowedMimeTypes.includes(file.type)) return `Chọn ảnh định dạng ${formats}.`;
   if (file.size < 1) return 'Ảnh đã chọn không có dữ liệu. Hãy chọn ảnh khác.';
   if (file.size > maxBytes) return `Ảnh vượt giới hạn ${number.format(maxBytes)} byte.`;
@@ -132,10 +149,11 @@ export function PreviewUploadForm({ job, request }) {
   const form = useFormRequest();
   const { allowedMimeTypes, enabled, maxBytes } = job.previewUpload;
   const canUpload = enabled && allowedMimeTypes.length > 0;
-  const formats = allowedMimeTypes.map(type => mimeLabels[type] ?? type).join(' hoặc ');
-  const maxSize = maxBytes % (1024 * 1024) === 0
-    ? `${number.format(maxBytes / (1024 * 1024))} MiB`
-    : `${number.format(maxBytes)} byte`;
+  const formats = allowedMimeTypes.map((type) => mimeLabels[type] ?? type).join(' hoặc ');
+  const maxSize =
+    maxBytes % (1024 * 1024) === 0
+      ? `${number.format(maxBytes / (1024 * 1024))} MiB`
+      : `${number.format(maxBytes)} byte`;
   const fieldError = validation || errorFields(form.error).file;
 
   function handleSubmit(event) {
@@ -151,10 +169,13 @@ export function PreviewUploadForm({ job, request }) {
       return;
     }
 
-    void form.submit(signal => uploadPreview(request, job.id, file, signal), () => {
-      input.value = '';
-      setSaved(true);
-    });
+    void form.submit(
+      (signal) => uploadPreview(request, job.id, file, signal),
+      () => {
+        input.value = '';
+        setSaved(true);
+      },
+    );
   }
 
   return (
@@ -164,7 +185,9 @@ export function PreviewUploadForm({ job, request }) {
       {enabled && !canUpload && <p className="staff-jobs-notice">Chưa có định dạng ảnh được hỗ trợ.</p>}
       {canUpload && (
         <form className="staff-jobs-form" onSubmit={handleSubmit} noValidate>
-          <p id={`${id}-help`}>Mỗi lần chọn một ảnh {formats}, tối đa {maxSize}. Ảnh được thêm vào thư viện của booking {job.bookingId}.</p>
+          <p id={`${id}-help`}>
+            Mỗi lần chọn một ảnh {formats}, tối đa {maxSize}. Ảnh được thêm vào thư viện của booking {job.bookingId}.
+          </p>
           <label htmlFor={id}>Tệp ảnh xem trước</label>
           <input
             id={id}
@@ -175,13 +198,17 @@ export function PreviewUploadForm({ job, request }) {
             disabled={form.pending}
             aria-invalid={fieldError ? true : undefined}
             aria-describedby={`${id}-help${fieldError ? ` ${id}-error` : ''}${form.error ? ` ${id}-reselect` : ''}`}
-            onChange={event => {
+            onChange={(event) => {
               setValidation(fileError(event.target.files[0], allowedMimeTypes, maxBytes));
               setSaved(false);
               form.clearError();
             }}
           />
-          {fieldError && <p id={`${id}-error`} className="staff-jobs-error" role="alert">{fieldError}</p>}
+          {fieldError && (
+            <p id={`${id}-error`} className="staff-jobs-error" role="alert">
+              {fieldError}
+            </p>
+          )}
           <FormError error={form.error} field="file" />
           {form.error && <p id={`${id}-reselect`}>Nếu ô tệp đã trống, hãy chọn lại ảnh trước khi gửi.</p>}
           <button className="staff-jobs-button" type="submit" disabled={form.pending}>
@@ -189,7 +216,9 @@ export function PreviewUploadForm({ job, request }) {
           </button>
         </form>
       )}
-      <div className="staff-jobs-feedback" role="status">{saved && 'Đã thêm ảnh vào thư viện của booking.'}</div>
+      <div className="staff-jobs-feedback" role="status">
+        {saved && 'Đã thêm ảnh vào thư viện của booking.'}
+      </div>
     </section>
   );
 }

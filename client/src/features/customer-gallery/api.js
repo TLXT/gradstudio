@@ -1,8 +1,8 @@
 import { bookingApiPath, bookingRoute } from '../customer-bookings/g7-data.js';
 
 export const customerGalleryRoute = '/bookings/:bookingId/gallery';
-export const customerGalleryPath = id => `${bookingRoute(id)}/gallery`;
-export const galleryApiPath = id => `${bookingApiPath(id)}/gallery`;
+export const customerGalleryPath = (id) => `${bookingRoute(id)}/gallery`;
+export const galleryApiPath = (id) => `${bookingApiPath(id)}/gallery`;
 
 export function saveGallerySelection(request, bookingId, photoIds, signal) {
   return request(`${galleryApiPath(bookingId)}/selection`, { method: 'PUT', body: { photoIds }, signal });

@@ -11,12 +11,12 @@ export function shareUrl(value) {
 }
 
 export function outgoingMessage(text, attachments) {
-  const lines = attachments.map(({ kind, url }) => kind === 'image' ? `![Ảnh tham khảo](${url})` : url);
+  const lines = attachments.map(({ kind, url }) => (kind === 'image' ? `![Ảnh tham khảo](${url})` : url));
   return [text.trim(), ...lines].filter(Boolean).join('\n');
 }
 
 export function messageParts(text) {
-  return text.split(/\r?\n/u).map(line => {
+  return text.split(/\r?\n/u).map((line) => {
     const image = /^!\[Ảnh tham khảo\]\((https:\/\/[^\s]+)\)$/u.exec(line);
     const url = image && shareUrl(image[1]);
     return url ? { image: url.href } : { text: line };

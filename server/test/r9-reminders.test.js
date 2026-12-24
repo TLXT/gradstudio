@@ -16,27 +16,63 @@ let app;
 let smtp;
 
 async function reminder(id = 'rem-r9', overrides = {}) {
-  await db.query(`insert into reminders (id,booking_id,scheduled_at,milestone_at,channels,message)
-    values ($1,$2,$3,$4,$5,$6)`, [id, 'GS-1031', overrides.scheduledAt || due,
-    '2026-10-27T13:00:00+07:00', overrides.channels || ['account', 'email'], 'Nhắc lịch kiểm thử.']);
+  await db.query(
+    `insert into reminders (id,booking_id,scheduled_at,milestone_at,channels,message)
+    values ($1,$2,$3,$4,$5,$6)`,
+    [
+      id,
+      'GS-1031',
+      overrides.scheduledAt || due,
+      '2026-10-27T13:00:00+07:00',
+      overrides.channels || ['account', 'email'],
+      'Nhắc lịch kiểm thử.',
+    ],
+  );
 }
 function worker(now = due) {
   return new Promise((resolve, reject) => {
     // Override SMTP and clock in a child process; never load cloud .env here.
-    const child = spawn(process.execPath, ['src/send-reminders.js'], { cwd: serverDir,
-      env: { ...process.env, APP_NOW: now, SMTP_HOST: '127.0.0.1', SMTP_PORT: String(smtp.port),
-        SMTP_SECURE: 'false', SMTP_USER: '', SMTP_PASS: '', MAIL_FROM: 'GradStudio <studio@gradstudio.test>' },
-      stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    const child = spawn(process.execPath, ['src/send-reminders.js'], {
+      cwd: serverDir,
+      env: {
+        ...process.env,
+        APP_NOW: now,
+        SMTP_HOST: '127.0.0.1',
+        SMTP_PORT: String(smtp.port),
+        SMTP_SECURE: 'false',
+        SMTP_USER: '',
+        SMTP_PASS: '',
+        MAIL_FROM: 'GradStudio <studio@gradstudio.test>',
+      },
+      stdio: ['ignore', 'pipe', 'pipe'],
+      windowsHide: true,
+    });
     let output = '';
-    const timeout = setTimeout(() => { child.kill(); reject(new Error('Reminder worker did not exit within 20 seconds')); }, 20000);
-    const collect = chunk => { output = (output + chunk.toString('utf8')).slice(-32000); };
-    child.stdout.on('data', collect); child.stderr.on('data', collect);
-    child.once('error', error => { clearTimeout(timeout); reject(error); });
-    child.once('close', code => { clearTimeout(timeout); resolve({ code, output }); });
+    const timeout = setTimeout(() => {
+      child.kill();
+      reject(new Error('Reminder worker did not exit within 20 seconds'));
+    }, 20000);
+    const collect = (chunk) => {
+      output = (output + chunk.toString('utf8')).slice(-32000);
+    };
+    child.stdout.on('data', collect);
+    child.stderr.on('data', collect);
+    child.once('error', (error) => {
+      clearTimeout(timeout);
+      reject(error);
+    });
+    child.once('close', (code) => {
+      clearTimeout(timeout);
+      resolve({ code, output });
+    });
   });
 }
 function success(result) {
-  assert.equal(result.code, 0, 'SMTP worker must exit successfully; missing entrypoint/module is infrastructure RED, not business RED.');
+  assert.equal(
+    result.code,
+    0,
+    'SMTP worker must exit successfully; missing entrypoint/module is infrastructure RED, not business RED.',
+  );
 }
 const row = async () => (await db.query('select * from reminders where id=$1', ['rem-r9'])).rows[0];
 before(async () => {
@@ -47,7 +83,10 @@ before(async () => {
 beforeEach(async () => {
   if (!app || !smtp) return;
   await resetDb();
-  const schema = fs.readFileSync(path.resolve(__dirname, '../../checks/pa4/nguyen/fixtures/tan-reminders-schema.sql'), 'utf8');
+  const schema = fs.readFileSync(
+    path.resolve(__dirname, '../../checks/pa4/nguyen/fixtures/tan-reminders-schema.sql'),
+    'utf8',
+  );
   await db.query(schema);
   smtp.messages.length = 0;
   smtp.setRejectData(false);
@@ -64,10 +103,17 @@ after(async () => {
 test('R9 test harness receives a real Nodemailer SMTP message over loopback', async () => {
   const transport = nodemailer.createTransport({ host: '127.0.0.1', port: smtp.port, secure: false });
   try {
-    await transport.sendMail({ from: 'studio@gradstudio.test', to: 'linh@gradstudio.test', subject: 'Fixture check', text: 'SMTP fixture works' });
+    await transport.sendMail({
+      from: 'studio@gradstudio.test',
+      to: 'linh@gradstudio.test',
+      subject: 'Fixture check',
+      text: 'SMTP fixture works',
+    });
     assert.equal(smtp.messages.length, 1);
     assert.match(messageText(smtp.messages[0]), /SMTP fixture works/);
-  } finally { transport.close(); }
+  } finally {
+    transport.close();
+  }
   // A passing harness is NOT a passing reminder worker.
 });
 
@@ -75,7 +121,7 @@ test('R9 sends a due reminder to the booking owner with booking code, local time
   await reminder();
   success(await worker());
   assert.equal(smtp.messages.length, 1);
-  assert.ok(smtp.messages[0].envelope.some(line => /RCPT TO:<linh@gradstudio\.test>/i.test(line)));
+  assert.ok(smtp.messages[0].envelope.some((line) => /RCPT TO:<linh@gradstudio\.test>/i.test(line)));
   const body = messageText(smtp.messages[0]);
   assert.match(body, /GS-1031/);
   assert.match(body, /13:00/);
@@ -89,7 +135,8 @@ test('R9 repeated runs do not resend and a settings change does not retime an ex
   await reminder();
   const initial = await row();
   const updated = await api(tokenFor('superadmin')).put('/settings', {
-    openingHours: { opensAt: '08:00', closesAt: '19:00' }, reminderOffsetHours: 48,
+    openingHours: { opensAt: '08:00', closesAt: '19:00' },
+    reminderOffsetHours: 48,
   });
   assert.equal(updated.status, 200);
   success(await worker());

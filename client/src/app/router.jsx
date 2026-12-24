@@ -23,7 +23,7 @@ const m02 = createM02Routes({
   request,
   async loadPackages(_key, { signal } = {}) {
     const { services } = await request('/api/catalogue', { signal });
-    return services.flatMap(service => service.packages.map(({ id, name }) => ({ id, name })));
+    return services.flatMap((service) => service.packages.map(({ id, name }) => ({ id, name })));
   },
 });
 const featureRoutes = {
@@ -39,25 +39,24 @@ const featureRoutes = {
   superadmin: m02.superadmin,
 };
 
-export const router = createBrowserRouter([{
-  element: <AppLayout />,
-  errorElement: <UnexpectedPage />,
-  children: [
-    ...catalogueRoutes,
-    ...previousChatRoutes,
-    { path: '/sign-in', element: <LoginPage /> },
-    ...Object.entries(roleHomes).map(([role, path]) => ({
-      element: <RequireAuth roles={[role]} />,
-      children: [
-        ...(role === 'customer' ? [{ path, element: <RoleHome /> }] : []),
-        ...featureRoutes[role],
-      ],
-    })),
-    {
-      element: <RequireAuth roles={Object.keys(roleHomes)} />,
-      children: [{ path: '/account/profile', element: <RoleHome profile /> }],
-    },
-    { path: '/forbidden', element: <ForbiddenPage /> },
-    { path: '*', element: <NotFoundPage /> },
-  ],
-}]);
+export const router = createBrowserRouter([
+  {
+    element: <AppLayout />,
+    errorElement: <UnexpectedPage />,
+    children: [
+      ...catalogueRoutes,
+      ...previousChatRoutes,
+      { path: '/sign-in', element: <LoginPage /> },
+      ...Object.entries(roleHomes).map(([role, path]) => ({
+        element: <RequireAuth roles={[role]} />,
+        children: [...(role === 'customer' ? [{ path, element: <RoleHome /> }] : []), ...featureRoutes[role]],
+      })),
+      {
+        element: <RequireAuth roles={Object.keys(roleHomes)} />,
+        children: [{ path: '/account/profile', element: <RoleHome profile /> }],
+      },
+      { path: '/forbidden', element: <ForbiddenPage /> },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+]);

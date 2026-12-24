@@ -1,5 +1,5 @@
-export const conversationPath = id => `/api/conversations/${encodeURIComponent(id)}`;
-export const conversationRoute = id => `/admin/conversations/${encodeURIComponent(id)}`;
+export const conversationPath = (id) => `/api/conversations/${encodeURIComponent(id)}`;
+export const conversationRoute = (id) => `/admin/conversations/${encodeURIComponent(id)}`;
 
 export function createConversationApi(request) {
   return {

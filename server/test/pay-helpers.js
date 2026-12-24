@@ -37,7 +37,10 @@ function gatewayResult(payment, { code = '00', amount = payment.amount * 100, se
   return params;
 }
 
-const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+const PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+  'base64',
+);
 
 async function upload(token, jobId, { bytes = PNG, filename = 'preview.png', type = 'image/png' } = {}) {
   const form = new FormData();
@@ -50,9 +53,24 @@ async function upload(token, jobId, { bytes = PNG, filename = 'preview.png', typ
   });
   const text = await res.text();
   let body = null;
-  try { body = JSON.parse(text); } catch { body = text; }
+  try {
+    body = JSON.parse(text);
+  } catch {
+    body = text;
+  }
   return { status: res.status, body };
 }
 
-module.exports = { sign, gatewayResult, PNG, upload, SECRET, startAppUrl: () => { throw new Error('call setBaseUrl first'); } };
-module.exports.setBaseUrl = (fn) => { module.exports.startAppUrl = fn; };
+module.exports = {
+  sign,
+  gatewayResult,
+  PNG,
+  upload,
+  SECRET,
+  startAppUrl: () => {
+    throw new Error('call setBaseUrl first');
+  },
+};
+module.exports.setBaseUrl = (fn) => {
+  module.exports.startAppUrl = fn;
+};

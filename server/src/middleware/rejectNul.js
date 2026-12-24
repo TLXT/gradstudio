@@ -23,7 +23,9 @@ function findNul(root, rootName) {
 function rejectNul(req, res, next) {
   const field = (req.originalUrl.includes('%00') && 'path') || findNul(req.body, 'body') || findNul(req.query, 'query');
   if (!field) return next();
-  return next(new AppError(400, 'VALIDATION_ERROR', 'Dữ liệu không hợp lệ.', { [field]: 'Không được chứa ký tự NUL.' }));
+  return next(
+    new AppError(400, 'VALIDATION_ERROR', 'Dữ liệu không hợp lệ.', { [field]: 'Không được chứa ký tự NUL.' }),
+  );
 }
 
 module.exports = { rejectNul };

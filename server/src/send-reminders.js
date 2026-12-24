@@ -17,4 +17,6 @@ async function main() {
   }
 }
 
-main().catch(() => { process.exitCode = 1; });
+main().catch(() => {
+  process.exitCode = 1;
+});

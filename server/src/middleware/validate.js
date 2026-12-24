@@ -31,20 +31,30 @@ function coerce(value, type) {
 
 function checkType(value, type) {
   switch (type) {
-    case 'string': return typeof value === 'string';
-    case 'integer': return Number.isInteger(value);
-    case 'number': return typeof value === 'number' && Number.isFinite(value);
-    case 'boolean': return typeof value === 'boolean';
-    case 'array': return Array.isArray(value);
-    case 'object': return isPlainObject(value);
-    default: return false;
+    case 'string':
+      return typeof value === 'string';
+    case 'integer':
+      return Number.isInteger(value);
+    case 'number':
+      return typeof value === 'number' && Number.isFinite(value);
+    case 'boolean':
+      return typeof value === 'boolean';
+    case 'array':
+      return Array.isArray(value);
+    case 'object':
+      return isPlainObject(value);
+    default:
+      return false;
   }
 }
 
 function checkField(raw, rule, convert) {
   const msg = (key) => (rule.messages && rule.messages[key]) || DEFAULT_MESSAGES[key];
   let value = convert ? coerce(raw, rule.type) : raw;
-  if (value === undefined || (rule.type === 'string' && typeof value === 'string' && value.trim() === '' && rule.required)) {
+  if (
+    value === undefined ||
+    (rule.type === 'string' && typeof value === 'string' && value.trim() === '' && rule.required)
+  ) {
     return rule.required ? { error: msg('required') } : { skip: true };
   }
   if (!checkType(value, rule.type)) return { error: msg('type') };
@@ -74,7 +84,9 @@ function validateSource(source, schema) {
     if (source === 'body') {
       if (input === undefined) input = {};
       if (!isPlainObject(input)) {
-        return next(new AppError(400, 'VALIDATION_ERROR', 'Dữ liệu không hợp lệ.', { body: 'Body phải là object JSON.' }));
+        return next(
+          new AppError(400, 'VALIDATION_ERROR', 'Dữ liệu không hợp lệ.', { body: 'Body phải là object JSON.' }),
+        );
       }
     }
     const fieldErrors = {};

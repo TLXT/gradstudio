@@ -24,11 +24,13 @@ before(async () => {
 
   const router = express.Router();
   router.get('/_t/ping', (req, res) => res.json({ pong: true }));
-  router.all('/_t/echo', (req, res) => res.json({
-    method: req.method,
-    authorization: req.get('authorization') || null,
-    body: req.body === undefined ? null : req.body,
-  }));
+  router.all('/_t/echo', (req, res) =>
+    res.json({
+      method: req.method,
+      authorization: req.get('authorization') || null,
+      body: req.body === undefined ? null : req.body,
+    }),
+  );
   app = await helpers.startApp({ routers: [router] });
 });
 
@@ -129,10 +131,13 @@ test('HELPERS db.query takes parameters, and db.tx commits on success and rolls 
   await db.tx(async (client) => {
     await client.query('insert into helper_probe (id, name) values ($1, $2)', [2, 'committed']);
   });
-  await assert.rejects(db.tx(async (client) => {
-    await client.query('insert into helper_probe (id, name) values ($1, $2)', [3, 'rolled back']);
-    throw new Error('stop here');
-  }), /stop here/);
+  await assert.rejects(
+    db.tx(async (client) => {
+      await client.query('insert into helper_probe (id, name) values ($1, $2)', [3, 'rolled back']);
+      throw new Error('stop here');
+    }),
+    /stop here/,
+  );
 
   const names = (await db.query('select name from helper_probe order by id')).rows.map((r) => r.name);
   assert.deepEqual(names, [hostile, 'committed']);

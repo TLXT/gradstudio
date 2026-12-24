@@ -60,7 +60,9 @@ function errorHandler(err, req, res, next) {
     status = 500;
     body = envelope('INTERNAL_ERROR', INTERNAL_MESSAGE);
     // Details go to the server log only, never to the client.
-    process.stderr.write(`Unhandled error on ${req.method} ${req.originalUrl}: ${err && err.stack ? err.stack : err}\n`);
+    process.stderr.write(
+      `Unhandled error on ${req.method} ${req.originalUrl}: ${err && err.stack ? err.stack : err}\n`,
+    );
   }
   return res.status(status).json(body);
 }

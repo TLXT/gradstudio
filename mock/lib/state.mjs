@@ -5,11 +5,13 @@ import { readdir, readFile } from 'node:fs/promises';
 const defaultData = new URL('../data/', import.meta.url);
 
 export async function createState(dataDirectory = defaultData) {
-  const files = (await readdir(dataDirectory)).filter(file => file.endsWith('.json')).sort();
-  const entries = await Promise.all(files.map(async file => {
-    const target = dataDirectory instanceof URL ? new URL(file, dataDirectory) : `${dataDirectory}/${file}`;
-    return [file.slice(0, -5), JSON.parse(await readFile(target, 'utf8'))];
-  }));
+  const files = (await readdir(dataDirectory)).filter((file) => file.endsWith('.json')).sort();
+  const entries = await Promise.all(
+    files.map(async (file) => {
+      const target = dataDirectory instanceof URL ? new URL(file, dataDirectory) : `${dataDirectory}/${file}`;
+      return [file.slice(0, -5), JSON.parse(await readFile(target, 'utf8'))];
+    }),
+  );
   const state = Object.fromEntries(entries);
   if (!Array.isArray(state.users) || !Array.isArray(state.catalogue?.packages)) {
     throw new Error('Cần seed users.json và catalogue.json chuẩn hóa trong mock/data/.');
@@ -25,19 +27,26 @@ export async function createState(dataDirectory = defaultData) {
   }
   for (const selectedPackage of state.catalogue.packages) {
     // One canonical package record; quoted booking price is derived, never a separate catalogue store.
-    selectedPackage.price = !selectedPackage.isStartingPrice && selectedPackage.priceUnit === 'booking'
-      && Number.isSafeInteger(selectedPackage.priceVnd) ? selectedPackage.priceVnd : null;
+    selectedPackage.price =
+      !selectedPackage.isStartingPrice &&
+      selectedPackage.priceUnit === 'booking' &&
+      Number.isSafeInteger(selectedPackage.priceVnd)
+        ? selectedPackage.priceVnd
+        : null;
   }
   if (state.m03) {
     const existing = state.bookings ?? [];
     const { bookings, payments, jobs, reminders, galleries } = state.m03;
     Object.assign(state, { bookings: [...existing, ...bookings], payments, jobs, reminders, galleries });
-    for (const booking of existing.filter(item => item.status === 'booked')) {
+    for (const booking of existing.filter((item) => item.status === 'booked')) {
       const work = planBookingWork({
-        state, previous: booking, next: booking, reminderAt: reminderAtForBooking(booking, state.settings),
+        state,
+        previous: booking,
+        next: booking,
+        reminderAt: reminderAtForBooking(booking, state.settings),
       });
       if (booking.photosReady) {
-        for (const job of work.jobs.filter(item => item.bookingId === booking.id)) job.status = 'completed';
+        for (const job of work.jobs.filter((item) => item.bookingId === booking.id)) job.status = 'completed';
         work.jobs.push({ ...createEditJob(booking), status: 'completed' });
       }
       Object.assign(state, work);
