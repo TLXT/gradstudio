@@ -8,12 +8,17 @@
     "test:server": "npm --prefix server test",
     "test:client": "npm --prefix client test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "lint": "eslint ."
   },
   "engines": {
     "node": ">=22.13.0"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
     "prettier": "3.10.3"
   }
 }
