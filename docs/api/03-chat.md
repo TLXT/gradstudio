@@ -57,7 +57,7 @@ Khi khởi tạo từ gói hoặc form, Vinh cần chốt ID dùng chung trong c
 | `unanswered` | Chưa trả lời | Khách đã gửi yêu cầu và Admin chưa phản hồi. |
 | `advising` | Đang tư vấn | Admin trả lời lần đầu, vừa gửi đề xuất, hoặc khách vừa từ chối đề xuất hiện hành. |
 | `confirmed` | Đã chốt lịch | Khách đồng ý đề xuất hiện hành. Gửi tin nhắn thường giữ nguyên trạng thái này. |
-| `completed` | Hoàn thành | Giá trị dùng cho bộ lọc. Thời điểm cập nhật hội thoại cần chốt với luồng giao ảnh của Tân. |
+| `completed` | Hoàn thành | Khách bấm **Nhận ảnh** và booking của hội thoại chuyển sang `completed`. Hai trạng thái đổi trong cùng một transaction. Gửi tin nhắn sau đó giữ nguyên trạng thái này. |
 
 ## Gửi đề xuất và lưu phản hồi
 
@@ -535,3 +535,5 @@ Bổ sung PA4 giữ method/path, payload và shape response PA3 ở trên; khôn
 Schema, trường dùng chung, test matrix và điểm chưa chốt ở [thiết kế N1](../plans/pa4-nguyen-n1-design.md). Đây là bổ sung draft cho review/commit trước code, chưa chứng nhận handler PA4 đã tồn tại.
 
 - 23/12/2026 · Nguyên — PA#4. Ví dụ dùng hội thoại seed `conv-linh-create-pa4` thay `conv-linh-01` (không có trong seed PA#4). ID đề xuất do server cấp theo thứ tự `proposal-01`, `proposal-02`.
+
+- 25/12/2026 · Tân — PA#5. Chốt thời điểm hội thoại thành `completed`: khi khách nhận ảnh. Trước đó server không ghi trạng thái này, nên bộ lọc "Hoàn thành" luôn trống. Không đổi endpoint và shape.
