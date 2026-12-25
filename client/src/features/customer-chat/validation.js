@@ -10,6 +10,11 @@ export const validateText = (value) =>
     : null;
 export const preselectedPackage = (id, catalogue) =>
   catalogue?.services.flatMap((service) => service.packages).some((item) => item.id === id) ? id : '';
+// The ID comes from the address bar, so only a booking ID may enter the message.
+export const bookingHelpText = (id) =>
+  /^GS-\d+$/u.test(id ?? '')
+    ? `Chào studio, lịch ${id} chưa thể cọc vì trùng giờ. Studio giúp mình kiểm tra khung giờ khác nhé.`
+    : '';
 export function validateOpening(mode, draft, catalogue) {
   const errors = {};
   if (
