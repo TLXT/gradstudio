@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { EmptyState, FieldError } from '../../components/DataState.jsx';
 import { MessageMediaTools } from '../conversations/MessageMedia.jsx';
 import { outgoingMessage } from '../conversations/message-media.js';
-import { validateOpening, openingBody, preselectedPackage } from './validation.js';
+import { validateOpening, openingBody, preselectedPackage, bookingHelpText } from './validation.js';
 import { chatApi } from './api.js';
 import { conversationPath } from './paths.js';
 import ResourceState from './ResourceState.jsx';
@@ -239,10 +239,7 @@ export default function OpeningForms({ catalogue, onCreated, headingLevel = 2 })
     controller = useRef(null);
   const navigate = useNavigate();
   const [query] = useSearchParams();
-  const bookingId = query.get('bookingId');
-  const initialText = /^GS-\d+$/u.test(bookingId ?? '')
-    ? `Chào studio, lịch ${bookingId} chưa thể cọc vì trùng giờ. Studio giúp mình kiểm tra khung giờ khác nhé.`
-    : '';
+  const initialText = bookingHelpText(query.get('bookingId'));
   useEffect(() => () => controller.current?.abort(), []);
   async function create(body) {
     if (lock.current) return;

@@ -2297,3 +2297,14 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Không đổi code. Run CI 8–13 trên trang Actions trỏ tới bản viết lại (c089485 đến 0d15f6f), không còn trong nhánh; code của bản đó giống bản gốc.
 - **Rejected:** Bản viết lại: mã commit không còn khớp với run đỏ, xanh ban đầu, và đề không tính lịch sử dựng lại.
 - **Checks:** Nhánh trùng bản lưu trước khi viết lại; `HARNESS.md` và `checks/ci-runs.png` khớp với run 1–6.
+
+### 2026-12-25 — PA#5 · Đi lại G1–G11 trên bản build mới, sửa hai lỗi (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), node:test, PostgreSQL 17 tạm, trình duyệt trong Claude Code, GitHub Actions.
+- **Asked for:** Đi hết G1–G11 trên `client/dist` mới; merge PR #54; sửa lỗi thuộc phần Tân theo thứ tự test đỏ trước, sửa sau.
+- **Kept:** Endpoint và shape không đổi. Tìm được bốn lỗi, Tân sửa hai:
+  - Khách nhận ảnh xong, hội thoại vẫn "Đã chốt lịch" và bộ lọc "Hoàn thành" luôn trống: contract cca173c, test đỏ febd40c (run 16), sửa 1c1dcfb (run 17).
+  - "Nhắn studio đổi lịch" mở tin nhắn trống với booking tạo từ chat, vì code chỉ nhận mã `GS-<số>` của seed: test đỏ 8f356df (run 18), sửa 5e45875; build lại a0b325a (run 19).
+- **Changed:** `npm test` của client chạy thêm `client/test/`. Câu nhắn soạn sẵn tách khỏi form (e0b4c6a) để `node:test` kiểm được.
+- **Rejected:** Trợ lý định sửa luôn hai lỗi còn lại trong module booking của Nguyên: chuyển cho Nguyên, để người viết code tự sửa. Chặn đặt lịch vào ngày đã qua: câu chuyện mẫu diễn ra ngày 24/10/2026, chặn theo đồng hồ thật thì buổi demo không chạy được.
+- **Checks:** Server 165/165, client 12/12, contract-check 81/81, format và lint sạch. Trên trình duyệt với seed mới: nhận ảnh GS-1032 thì hội thoại hiện "Hoàn thành" ở màn của Linh và trong bộ lọc của Thảo; tin nhắn đổi lịch có đủ mã `GS-<uuid>`. Ở 360 px, 23 trang của bốn vai không tràn ngang. Phần lớn thao tác chạy bằng script trên trang, kết quả VNPay ký bằng khóa thử. NOT RUN: trả tiền VNPay thật, gửi email nhắc.
