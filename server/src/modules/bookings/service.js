@@ -91,6 +91,12 @@ async function applyBookingTransition(bookingId, to, client) {
     to,
     config.now(),
   ]);
+  if (to === 'completed') {
+    await client.query("update conversations set status='completed',updated_at=$2 where id=$1", [
+      row.conversation_id,
+      config.now(),
+    ]);
+  }
   return rows[0];
 }
 
