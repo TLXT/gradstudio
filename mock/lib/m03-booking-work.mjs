@@ -4,7 +4,7 @@ const jobTitles = { makeup: 'Trang điểm', shoot: 'Chụp ảnh', edit: 'Chỉ
 const scheduleFields = ['taskType', 'assigneeId', 'startsAt', 'endsAt', 'location'];
 
 export function findJob(state, bookingId, taskType) {
-  return state.jobs.find(job => job.bookingId === bookingId && job.taskType === taskType);
+  return state.jobs.find((job) => job.bookingId === bookingId && job.taskType === taskType);
 }
 
 function bookingJob(booking, taskType) {
@@ -31,38 +31,38 @@ export function planBookingWork({ state, previous, next, reminderAt }) {
   const bookingId = next.id;
   if (next.status === 'cancelled') {
     return {
-      jobs: state.jobs.map(job => job.bookingId === bookingId && job.status !== 'completed'
-        ? { ...job, status: 'cancelled' }
-        : job),
-      reminders: state.reminders.map(reminder => reminder.bookingId === bookingId
-        ? { ...reminder, emailStatus: 'cancelled' }
-        : reminder),
+      jobs: state.jobs.map((job) =>
+        job.bookingId === bookingId && job.status !== 'completed' ? { ...job, status: 'cancelled' } : job,
+      ),
+      reminders: state.reminders.map((reminder) =>
+        reminder.bookingId === bookingId ? { ...reminder, emailStatus: 'cancelled' } : reminder,
+      ),
     };
   }
 
-  const oldJobs = state.jobs.filter(job => job.bookingId === bookingId);
+  const oldJobs = state.jobs.filter((job) => job.bookingId === bookingId);
   const currentJobs = [bookingJob(next, 'shoot')];
   if (next.schedule.makeup) {
     currentJobs.push(bookingJob(next, 'makeup'));
   } else {
-    const oldMakeup = oldJobs.find(job => job.taskType === 'makeup');
+    const oldMakeup = oldJobs.find((job) => job.taskType === 'makeup');
     if (oldMakeup) currentJobs.push({ ...oldMakeup, status: 'cancelled' });
   }
-  if (oldJobs.some(job => job.taskType === 'edit')) currentJobs.push(createEditJob(next));
+  if (oldJobs.some((job) => job.taskType === 'edit')) currentJobs.push(createEditJob(next));
 
-  const jobs = currentJobs.map(job => {
-    const old = oldJobs.find(item => item.taskType === job.taskType);
+  const jobs = currentJobs.map((job) => {
+    const old = oldJobs.find((item) => item.taskType === job.taskType);
     if (old && job.taskType !== 'shoot') job.location = old.location;
     if (previous.status !== 'booked' || !old || old.status === 'cancelled' || job.status === 'cancelled') {
       return job;
     }
-    return scheduleFields.every(field => old[field] === job[field]) ? { ...job, status: old.status } : job;
+    return scheduleFields.every((field) => old[field] === job[field]) ? { ...job, status: old.status } : job;
   });
 
   return {
-    jobs: [...state.jobs.filter(job => job.bookingId !== bookingId), ...jobs],
+    jobs: [...state.jobs.filter((job) => job.bookingId !== bookingId), ...jobs],
     reminders: [
-      ...state.reminders.filter(reminder => reminder.bookingId !== bookingId),
+      ...state.reminders.filter((reminder) => reminder.bookingId !== bookingId),
       createReminder(next, reminderAt),
     ],
   };

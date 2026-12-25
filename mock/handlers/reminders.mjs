@@ -16,12 +16,10 @@ export function createReminder(booking, scheduledAt) {
 }
 
 function listReminders({ state, user }) {
-  const ids = new Set(state.bookings.filter(booking => booking.customer.id === user.id).map(booking => booking.id));
-  const reminders = state.reminders.filter(reminder => ids.has(reminder.bookingId));
+  const ids = new Set(state.bookings.filter((booking) => booking.customer.id === user.id).map((booking) => booking.id));
+  const reminders = state.reminders.filter((reminder) => ids.has(reminder.bookingId));
   reminders.sort((a, b) => Date.parse(a.scheduledAt) - Date.parse(b.scheduledAt) || a.id.localeCompare(b.id));
   return response(reminders);
 }
 
-export const reminderRoutes = [
-  m03Route('GET', '/api/me/reminders', 'customer', listReminders),
-];
+export const reminderRoutes = [m03Route('GET', '/api/me/reminders', 'customer', listReminders)];

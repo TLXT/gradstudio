@@ -6,8 +6,8 @@
   display: grid;
   gap: var(--ap-4);
 }
-.appointments-page--react .appointments-ticket[data-status="booked"] .appointments-stamp,
-.appointments-page--react .appointments-ticket[data-status="completed"] .appointments-stamp {
+.appointments-page--react .appointments-ticket[data-status='booked'] .appointments-stamp,
+.appointments-page--react .appointments-ticket[data-status='completed'] .appointments-stamp {
   color: var(--ap-forest);
 }
 .appointments-page--react .appointments-ticket-payment .g7-button {
@@ -26,7 +26,9 @@
   flex-wrap: wrap;
   gap: 0 var(--ap-4);
 }
-.appointments-page--react.appointments-header { z-index: 3; }
+.appointments-page--react.appointments-header {
+  z-index: 3;
+}
 .appointments-page--react .appointments-gallery img {
   inline-size: 100%;
 }
@@ -36,15 +38,30 @@
   scroll-margin-block-start: var(--ap-5);
 }
 .appointments-page--react .appointments-studio :is(.appointments-studio-camera, .appointments-studio-film):active {
-  filter: brightness(.88);
+  filter: brightness(0.88);
 }
-.appointments-receipt { display: none; }
+.appointments-receipt {
+  display: none;
+}
 @media print {
-  body:has(> .appointments-receipt) > #root { display: none; }
-  body > .appointments-receipt { display: block; padding: 1cm; }
-  .appointments-page.appointments-receipt > * { display: block; }
-  .appointments-receipt dl > div { display: grid; grid-template-columns: 1fr 2fr; padding-block: var(--ap-2); }
-  .appointments-receipt dd { margin: 0; }
+  body:has(> .appointments-receipt) > #root {
+    display: none;
+  }
+  body > .appointments-receipt {
+    display: block;
+    padding: 1cm;
+  }
+  .appointments-page.appointments-receipt > * {
+    display: block;
+  }
+  .appointments-receipt dl > div {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    padding-block: var(--ap-2);
+  }
+  .appointments-receipt dd {
+    margin: 0;
+  }
 }
 /* A suggested day is navigation only. */
 .appointments-page--react .appointments-nearest {
@@ -61,50 +78,77 @@
 }
 
 /* Hung photos swing around the clip; the angle comes from mountStudio. */
-.appointments-page--react .appointments-studio-swing { transform: rotate(var(--ap-swing, 0deg)); }
+.appointments-page--react .appointments-studio-swing {
+  transform: rotate(var(--ap-swing, 0deg));
+}
 
 /* Picking a photo up: it rises, its shadow falls further away and softer,
    and it leans toward the pull. Putting it down brings the shadow back in. */
 .appointments-page--react .appointments-studio-photo {
-  transition: transform 160ms ease-out, box-shadow 200ms ease-out;
+  transition:
+    transform 160ms ease-out,
+    box-shadow 200ms ease-out;
 }
-.appointments-page--react .appointments-studio-card[data-ap-placement="dragging"] .appointments-studio-photo {
-  transform: perspective(600px) translateY(-4px) scale(1.045)
-    rotateX(var(--ap-tilt-x, 0deg)) rotateY(var(--ap-tilt-y, 0deg));
+.appointments-page--react .appointments-studio-card[data-ap-placement='dragging'] .appointments-studio-photo {
+  transform: perspective(600px) translateY(-4px) scale(1.045) rotateX(var(--ap-tilt-x, 0deg))
+    rotateY(var(--ap-tilt-y, 0deg));
   box-shadow:
     0 2px 3px color-mix(in srgb, var(--ap-ink) 10%, transparent),
     10px 22px 26px color-mix(in srgb, var(--ap-ink) 24%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
-  .appointments-page--react .appointments-studio-photo { transition: none; }
-  .appointments-page--react .appointments-studio-card[data-ap-placement="dragging"] .appointments-studio-photo {
+  .appointments-page--react .appointments-studio-photo {
+    transition: none;
+  }
+  .appointments-page--react .appointments-studio-card[data-ap-placement='dragging'] .appointments-studio-photo {
     transform: none;
   }
 }
 
-
-.ap-layout .appointments-studio-heading { align-items: center; }
-.ap-layout .appointments-studio-heading strong { font: italic 500 1.65rem var(--ap-display); }
-.ap-source, .ap-layout .ap-how { color: var(--ap-muted); font-size: .875rem; margin: 0; }
-.ap-layout .appointments-studio[data-ap-enhanced="true"] { grid-template-rows: auto; --ap-card-width: min(28%, 8rem); }
-.ap-layout .appointments-studio[data-ap-enhanced="true"] .appointments-studio-stage {
+.ap-layout .appointments-studio-heading {
+  align-items: center;
+}
+.ap-layout .appointments-studio-heading strong {
+  font: italic 500 1.65rem var(--ap-display);
+}
+.ap-source,
+.ap-layout .ap-how {
+  color: var(--ap-muted);
+  font-size: 0.875rem;
+  margin: 0;
+}
+.ap-layout .appointments-studio[data-ap-enhanced='true'] {
+  grid-template-rows: auto;
+  --ap-card-width: min(28%, 8rem);
+}
+.ap-layout .appointments-studio[data-ap-enhanced='true'] .appointments-studio-stage {
   --ap-studio-basket-top: 16rem;
   --tray: 11rem;
   min-block-size: calc(var(--ap-studio-basket-top) + var(--tray));
   block-size: auto;
 }
-.ap-layout .appointments-studio[data-rows="2"] .appointments-studio-stage { --tray: 19rem; }
-.ap-layout .appointments-studio[data-rows="3"] .appointments-studio-stage { --tray: 27rem; }
-.ap-layout .appointments-studio-basket p { font-size: .875rem; }
+.ap-layout .appointments-studio[data-rows='2'] .appointments-studio-stage {
+  --tray: 19rem;
+}
+.ap-layout .appointments-studio[data-rows='3'] .appointments-studio-stage {
+  --tray: 27rem;
+}
+.ap-layout .appointments-studio-basket p {
+  font-size: 0.875rem;
+}
 .ap-layout .appointments-studio-stage .appointments-studio-basket::before,
-.ap-layout .appointments-studio-stage .appointments-studio-basket::after { inset-block-start: 35%; }
-.ap-layout .appointments-photo-caption { font: italic .875rem/1.2 var(--ap-display); }
+.ap-layout .appointments-studio-stage .appointments-studio-basket::after {
+  inset-block-start: 35%;
+}
+.ap-layout .appointments-photo-caption {
+  font: italic 0.875rem/1.2 var(--ap-display);
+}
 .ap-layout .appointments-photo-back {
   position: absolute;
   inset: 0;
   overflow: clip;
   white-space: pre-wrap;
-  font-size: .875rem;
+  font-size: 0.875rem;
   font-style: italic;
   align-items: start;
 }
@@ -114,13 +158,25 @@
   left: 20%;
   top: calc(var(--ap-studio-basket-top) - 8.5rem);
   color: var(--ap-wine);
-  font: italic 500 clamp(.95rem, 1.6vw, 1.35rem)/1.45 "Segoe Print", var(--ap-display);
+  font:
+    italic 500 clamp(0.95rem, 1.6vw, 1.35rem)/1.45 'Segoe Print',
+    var(--ap-display);
   text-align: center;
   transform: rotate(-6deg);
   pointer-events: none;
 }
-.ap-camera-tip svg { position: absolute; left: 81%; top: 95%; width: 41%; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
-.appointments-studio-stage:has([data-ap-created="true"]) .ap-camera-tip { display: none; }
+.ap-camera-tip svg {
+  position: absolute;
+  left: 81%;
+  top: 95%;
+  width: 41%;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.appointments-studio-stage:has([data-ap-created='true']) .ap-camera-tip {
+  display: none;
+}
 .ap-flash {
   position: absolute;
   inset: -30% -5% auto auto;
@@ -145,15 +201,31 @@
   overflow: auto;
   overscroll-behavior: contain;
 }
-body:has(.ap-full[open]) { overflow: clip; }
-.ap-full .appointments-studio-heading { position: sticky; top: 0; z-index: 15; background: var(--ap-paper); }
-.ap-layout .ap-full .appointments-studio[data-ap-enhanced="true"] { max-inline-size: none; }
-.ap-layout .ap-full .appointments-studio[data-ap-enhanced="true"] .appointments-studio-stage {
+body:has(.ap-full[open]) {
+  overflow: clip;
+}
+.ap-full .appointments-studio-heading {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: var(--ap-paper);
+}
+.ap-layout .ap-full .appointments-studio[data-ap-enhanced='true'] {
+  max-inline-size: none;
+}
+.ap-layout .ap-full .appointments-studio[data-ap-enhanced='true'] .appointments-studio-stage {
   --ap-studio-basket-top: clamp(18rem, 42dvh, 26rem);
   block-size: calc(100dvh - 10rem);
 }
 @media (max-width: 63.99rem) {
-  .ap-layout .appointments-studio-basket p { font-size: .8125rem; }
-  .ap-camera-tip { left: 12%; }
-  .ap-camera-tip svg { top: 115%; transform: rotate(20deg); }
+  .ap-layout .appointments-studio-basket p {
+    font-size: 0.8125rem;
+  }
+  .ap-camera-tip {
+    left: 12%;
+  }
+  .ap-camera-tip svg {
+    top: 115%;
+    transform: rotate(20deg);
+  }
 }

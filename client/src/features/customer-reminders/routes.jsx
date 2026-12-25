@@ -3,7 +3,10 @@ import { bookingRoute, remindersRoute } from '../customer-bookings/g7-data.js';
 import { useResource } from '../customer-bookings/g7-state.js';
 import { CustomerRoute, DateTime, G7Page, ReadState } from '../customer-bookings/g7-ui.jsx';
 
-const channels = new Map([['account', 'Trong tài khoản'], ['email', 'Email']]);
+const channels = new Map([
+  ['account', 'Trong tài khoản'],
+  ['email', 'Email'],
+]);
 const emailStatuses = new Map([
   ['pending', 'Chờ gửi'],
   ['sent', 'Đã gửi'],
@@ -18,19 +21,36 @@ function Reminder({ entry }) {
         <h2>Lịch chụp {entry.bookingId}</h2>
         <p>{entry.message}</p>
         <dl className="g7-facts">
-          <div><dt>Thời điểm nhắc</dt><dd><DateTime value={entry.scheduledAt} /></dd></div>
-          <div><dt>Mốc chuẩn bị</dt><dd><DateTime value={entry.milestoneAt} /></dd></div>
+          <div>
+            <dt>Thời điểm nhắc</dt>
+            <dd>
+              <DateTime value={entry.scheduledAt} />
+            </dd>
+          </div>
+          <div>
+            <dt>Mốc chuẩn bị</dt>
+            <dd>
+              <DateTime value={entry.milestoneAt} />
+            </dd>
+          </div>
           <div>
             <dt>Kênh nhắc</dt>
             <dd>
               {entry.channels.length ? (
                 <ul>
-                  {entry.channels.map(channel => <li key={channel}>{channels.get(channel) ?? channel}</li>)}
+                  {entry.channels.map((channel) => (
+                    <li key={channel}>{channels.get(channel) ?? channel}</li>
+                  ))}
                 </ul>
-              ) : 'Không có kênh nhắc lịch.'}
+              ) : (
+                'Không có kênh nhắc lịch.'
+              )}
             </dd>
           </div>
-          <div><dt>Trạng thái email</dt><dd>{emailStatuses.get(entry.emailStatus) ?? 'Chưa rõ trạng thái'}</dd></div>
+          <div>
+            <dt>Trạng thái email</dt>
+            <dd>{emailStatuses.get(entry.emailStatus) ?? 'Chưa rõ trạng thái'}</dd>
+          </div>
         </dl>
         <Link className="g7-button g7-button--secondary" to={bookingRoute(entry.bookingId)}>
           Xem lịch chụp {entry.bookingId}
@@ -45,9 +65,11 @@ function Reminders({ request }) {
   return (
     <G7Page title="Nhắc lịch">
       <ReadState resource={resource} label="nhắc lịch" empty="Bạn chưa có lời nhắc lịch.">
-        {entries => (
+        {(entries) => (
           <ul className="g7-card-list">
-            {entries.map(entry => <Reminder key={entry.id} entry={entry} />)}
+            {entries.map((entry) => (
+              <Reminder key={entry.id} entry={entry} />
+            ))}
           </ul>
         )}
       </ReadState>
@@ -56,12 +78,14 @@ function Reminders({ request }) {
 }
 
 export function createCustomerReminderRoutes({ request, useAuth, signInPath }) {
-  return [{
-    path: remindersRoute,
-    element: (
-      <CustomerRoute useAuth={useAuth} signInPath={signInPath}>
-        <Reminders request={request} />
-      </CustomerRoute>
-    ),
-  }];
+  return [
+    {
+      path: remindersRoute,
+      element: (
+        <CustomerRoute useAuth={useAuth} signInPath={signInPath}>
+          <Reminders request={request} />
+        </CustomerRoute>
+      ),
+    },
+  ];
 }

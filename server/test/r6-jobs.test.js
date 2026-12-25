@@ -4,13 +4,21 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const ph = require('./pay-helpers');
 
-let helpers; let db; let app;
+let helpers;
+let db;
+let app;
 const as = (n) => helpers.api(helpers.tokenFor(n));
 before(async () => {
-  helpers = require('./helpers'); db = require('../src/db');
-  await helpers.resetDb(); app = await helpers.startApp(); ph.setBaseUrl(() => app.baseUrl);
+  helpers = require('./helpers');
+  db = require('../src/db');
+  await helpers.resetDb();
+  app = await helpers.startApp();
+  ph.setBaseUrl(() => app.baseUrl);
 });
-after(async () => { if (app) await app.close(); if (db) await db.close(); });
+after(async () => {
+  if (app) await app.close();
+  if (db) await db.close();
+});
 
 async function depositPaid() {
   const s = (await as('linh').post('/bookings/GS-1024/payments', { kind: 'deposit' })).body;
@@ -33,7 +41,8 @@ test('R6 job status moves pending -> in_progress -> completed; a jump is 409 and
 });
 
 test('R6 the 70% balance is refused until photos were shot and selected, then accepted', async () => {
-  await helpers.resetDb(); await depositPaid();
+  await helpers.resetDb();
+  await depositPaid();
   const early = await as('linh').post('/bookings/GS-1024/payments', { kind: 'balance' });
   assert.equal(early.status, 409);
   assert.equal(early.body.error.code, 'PAYMENT_NOT_ELIGIBLE');

@@ -2,7 +2,10 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { chatPath, conversationPath } from '../customer-chat/paths.js';
 import CataloguePage from './CataloguePage.jsx';
 
-const previousSections = new Map([['#goi-chup', '#packages'], ['#anh-tham-khao', '#gallery']]);
+const previousSections = new Map([
+  ['#goi-chup', '#packages'],
+  ['#anh-tham-khao', '#gallery'],
+]);
 
 function CatalogueRoute() {
   const { search, hash } = useLocation();

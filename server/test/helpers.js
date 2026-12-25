@@ -81,11 +81,13 @@ function api(token) {
 // name, so any other database is accepted only if it has no tables yet; it is then marked as disposable
 // (a schema outside public), so the next test file is allowed too. Cloud databases are never touched.
 const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
-const CLOUD_HOSTS = /(^|\.)(supabase\.(co|com)|neon\.tech|amazonaws\.com|azure\.com|render\.com|rlwy\.net|railway\.app|aivencloud\.com|elephantsql\.com)\.?$/i;
+const CLOUD_HOSTS =
+  /(^|\.)(supabase\.(co|com)|neon\.tech|amazonaws\.com|azure\.com|render\.com|rlwy\.net|railway\.app|aivencloud\.com|elephantsql\.com)\.?$/i;
 const MARKER = 'gradstudio_disposable';
 // Never prints the value: it may hold a password.
-const REFUSED = 'Tests delete all data, so DATABASE_URL must point to a disposable PostgreSQL database: '
-  + 'a local one whose name ends in _test, or an empty one that is not a cloud database (see server/.env.example).';
+const REFUSED =
+  'Tests delete all data, so DATABASE_URL must point to a disposable PostgreSQL database: ' +
+  'a local one whose name ends in _test, or an empty one that is not a cloud database (see server/.env.example).';
 
 function parseUrl(databaseUrl) {
   try {
@@ -115,7 +117,9 @@ function mayEmptyDb(databaseUrl, { hasTables, marked }) {
 // Empties the database (drops every table), then seeds it unless { seed: false }.
 async function resetDb({ seed = true } = {}) {
   assertDisposableDb();
-  const { rows: [found] } = await db.query(
+  const {
+    rows: [found],
+  } = await db.query(
     `select to_regnamespace($1) is not null as marked,
        exists(select 1 from information_schema.tables
                where table_schema not in ('pg_catalog', 'information_schema')) as "hasTables"`,

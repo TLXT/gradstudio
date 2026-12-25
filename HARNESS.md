@@ -1,0 +1,91 @@
+# HARNESS — GradStudio
+
+Hồ sơ harness của nhóm cho PA#5. Mỗi mục có một người chịu trách nhiệm; mục chưa viết ghi rõ là chưa viết.
+
+## 1. Team
+
+| Họ và tên | MSSV | Phần đã làm trong GradStudio | Tên trong `git log` |
+| --- | --- | --- | --- |
+| Trần Lê Xuân Tân | 24120136 | PA#2 màn Lịch chụp; PA#3 G7–G9; PA#4 thanh toán VNPay, việc nhân viên, ảnh (#35); PA#5 gate và CI | NeuS, tlxTan |
+| Lê Thái Vinh | 24120157 | PA#2 màn Dịch vụ; PA#3 nền chung, G1–G3, chat khách; PA#4 nền server, đăng nhập, catalogue, S1–S3 (#33, #36); file quy tắc | LE THAI VINH |
+| Nguyễn Đặng Khôi Nguyên | 24120394 | PA#2 màn Admin; PA#3 G4, G5, G10, G11; PA#4 chat, lịch, booking, Superadmin, email nhắc (#34) | ImSoul0511 |
+
+Bốn commit merge ngày 02/12/2026 (`ecfe215`, `fa2fee8`, `be64f48`, `1b6f907`) mang tên Codex: trợ lý ghép nhánh PA#3.
+
+## 2. The gates
+
+CI ở [.github/workflows/ci.yml](.github/workflows/ci.yml) chạy cả ba gate ở mỗi lần push lên mọi nhánh, mỗi gate một job, đúng lệnh trong bảng.
+
+| Gate | Kiểm gì | Công cụ | Lệnh | Chạy ở đâu | Commit thêm vào | Đã từng đỏ |
+| --- | --- | --- | --- | --- | --- | --- |
+| Định dạng | Code trong `server/`, `client/`, `mock/` đúng một kiểu | Prettier | `npm run format:check` | Máy cá nhân, CI | `f721638` | [Run 2](https://github.com/TLXT/gradstudio/actions/runs/51576038230), 206 file; xanh từ `39ede09` ([run 3](https://github.com/TLXT/gradstudio/actions/runs/51576695262)) |
+| Lint | Biến thừa, sai quy tắc React hook, `eslint-disable` không che gì | ESLint | `npm run lint` | Máy cá nhân, CI | `b75840f` | [Run 4](https://github.com/TLXT/gradstudio/actions/runs/51576825275), 21 lỗi; xanh từ `f73f801` |
+| Test | API, luật R1–R9, bảo mật S1–S5 (server); API client và phiên đăng nhập (client) | `node:test`, PostgreSQL 17 trong CI | `npm test` | Máy cá nhân, CI | Client `590a36d` (PA#3), server `226ebba` (PA#4), lệnh chung `1b6945b` | Commit `0531f93`: 5 test VNPay đỏ; xanh từ `287dd8c` |
+
+**CI có từ ngày 24/12/2026.** Ở PA#2–PA#4 nhóm chỉ chạy kiểm tra trên máy cá nhân, nên trang Actions không có run nào của các mốc đó. Ảnh trang Actions: [checks/ci-runs.png](checks/ci-runs.png), chụp 24/12, có hai run đỏ và run xanh sau mỗi lần sửa. Repo không có pre-commit hook.
+
+### Những gì gate không kiểm
+
+- Prettier bỏ qua Markdown, `docs/` và `checks/`: `AI-LOG.md`, `brief.md` và bằng chứng đã nộp phải giữ nguyên từng chữ. Bản tĩnh PA#2 (`index.html`, `css/`, `js/`...) và `client/dist/` cũng được bỏ qua; danh sách ở [.prettierignore](.prettierignore).
+- ESLint bỏ qua cùng các thư mục đó. Không rule nào trong bộ khuyến nghị bị tắt.
+- Test không gọi VNPay thật và không mở trình duyệt.
+
+### Những lần gate đã bị nới
+
+| Commit | Đổi gì | Lý do |
+| --- | --- | --- |
+| `a624278` | Test S2 chấp nhận chuỗi kết nối tới máy local, có tên người dùng và **không có** mật khẩu | Chuỗi đó không chứa secret. Chuỗi có mật khẩu vẫn làm test đỏ |
+| `f1e333f` | Máy không cài `git` thì hai test S2 bỏ phần quét file được theo dõi và lịch sử | Máy chấm PA#4 không có `git`. CI có `git` và lấy đủ lịch sử nên vẫn quét |
+| `f1e333f` | Test được chạy trên database rỗng có tên bất kỳ, không chỉ tên kết thúc bằng `_test` | Database của máy chấm có tên khác. Database cloud hoặc đã có dữ liệu vẫn bị từ chối |
+| `0531f93` | Ba assertion không còn đòi `vnp_TxnRef` bằng mã phiên | Contract đổi trước ở `940c18d`: mã giao dịch phải khác nhau sau mỗi lần seed |
+
+`b9b8b3d` (R4), `62a0450` và `7315745` (R7) sửa dữ liệu dựng sẵn bị sai của test; lý do nằm trong `AI-LOG.md`, mục 23/12/2026 "Giải trình test R4 và R7".
+
+## 3. How to run them
+
+Cần Node 22.13 trở lên, Git và PostgreSQL 17. Chạy từ thư mục gốc của repo.
+
+**Cài đặt, một lần:**
+
+```sh
+npm ci
+npm --prefix server ci --ignore-scripts
+npm --prefix client ci
+createdb -U postgres gradstudio_test
+cp server/.env.example server/.env
+```
+
+Trong `server/.env`, các gate chỉ cần sửa hai biến:
+
+- `DATABASE_URL`: tài khoản PostgreSQL của máy bạn và database `gradstudio_test` vừa tạo.
+- `JWT_SECRET`: một chuỗi bất kỳ, không rỗng.
+
+Các biến còn lại (VNPay, SMTP, `PORT`...) giữ như file mẫu; test không gọi dịch vụ ngoài.
+
+> `npm test` xóa toàn bộ dữ liệu trong `DATABASE_URL`. Chỉ dùng database dành riêng cho test.
+
+**Chạy gate:**
+
+```sh
+npm run format:check
+npm run lint
+npm test
+```
+
+Kết quả trên commit nộp nằm ở `checks/gates-final.txt`. Trang Actions: <https://github.com/TLXT/gradstudio/actions>
+
+## 4. Rules file timeline
+
+_Chưa viết (Vinh)._
+
+## 5. Self-review
+
+_Chưa viết (Nguyên tổng hợp, mỗi người góp ít nhất một sự cố)._
+
+## 6. Human gates
+
+_Chưa viết (Nguyên)._
+
+## 7. What we would change
+
+Ở dự án sau, gate đầu tiên nhóm dựng là CI chạy formatter và linter, ngay từ commit có code đầu tiên. Ở GradStudio hai gate này chỉ có từ 24/12, nên lần chạy đầu báo 206 file sai định dạng và 21 lỗi lint. Commit format vì thế chạm gần hết code, và từ đó `git blame` khó đọc hơn. Một trong 21 lỗi là dòng `eslint-disable` trợ lý viết ở `54b9b8b`, khi repo còn chưa có ESLint; nó nằm đó tám ngày mà không gate nào thấy. Test được viết từ sớm nhưng chỉ chạy trên máy từng người: đến ngày nộp PA#4 nhóm mới biết `npm test` hỏng khi database không ở `localhost` (`f1e333f`). Một CI có từ đầu sẽ chạy test trên một máy không phải của ai trong nhóm ngay từ tuần đầu.

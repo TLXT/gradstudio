@@ -235,9 +235,7 @@
           "alt": "Ảnh minh họa xem trước 1 của booking GS-1031"
         }
       ],
-      "selectedPhotoIds": [
-        "preview-GS-1031-1"
-      ]
+      "selectedPhotoIds": ["preview-GS-1031-1"]
     },
     {
       "bookingId": "GS-1032",
@@ -248,9 +246,7 @@
           "alt": "Ảnh minh họa xem trước 1 của booking GS-1032"
         }
       ],
-      "selectedPhotoIds": [
-        "preview-GS-1032-1"
-      ]
+      "selectedPhotoIds": ["preview-GS-1032-1"]
     },
     {
       "bookingId": "GS-1033",

@@ -10,17 +10,20 @@ async function seed(client) {
     ['GS-1032', '28', '14:00', '16:00', '13:00', '14:00', 'booked', 'paid', true, '/demo/gs-1027-final.webp'],
     ['GS-1033', '29', '14:00', '16:00', '13:00', '14:00', 'booked', 'pending', false, null],
   ]) {
-    const at = time => `2026-10-${day}T${time}:00+07:00`;
+    const at = (time) => `2026-10-${day}T${time}:00+07:00`;
     const conversationId = `conv-seed-${id}`;
     const proposalId = `proposal-seed-${id}`;
-    const schedule = { makeup: { staffId: 'staff-mai', startsAt: at(makeupStart), endsAt: at(makeupEnd) },
-      shoot: { staffId: 'staff-tuan', roomId: 'room-b', startsAt: at(shootStart), endsAt: at(shootEnd) } };
+    const schedule = {
+      makeup: { staffId: 'staff-mai', startsAt: at(makeupStart), endsAt: at(makeupEnd) },
+      shoot: { staffId: 'staff-tuan', roomId: 'room-b', startsAt: at(shootStart), endsAt: at(shootEnd) },
+    };
     await client.query(
       `insert into proposals (id, conversation_id, package_id, schedule, status, is_active, created_at, decided_at)
        values ($1, $2, $3, $4, 'accepted', true, $5, $5) on conflict (id) do update set
          schedule=excluded.schedule, status=excluded.status, is_active=true,
          created_at=excluded.created_at, decided_at=excluded.decided_at`,
-      [proposalId, conversationId, 'graduation-premium', JSON.stringify(schedule), now]);
+      [proposalId, conversationId, 'graduation-premium', JSON.stringify(schedule), now],
+    );
     await client.query(
       `insert into bookings (id, conversation_id, proposal_id, customer_id, package_id, package_name, photo_quota,
          status, total_amount, deposit_amount, balance_amount, deposit_status, balance_status,
@@ -36,8 +39,22 @@ async function seed(client) {
          makeup_starts_at=excluded.makeup_starts_at, makeup_ends_at=excluded.makeup_ends_at,
          final_file_url=excluded.final_file_url, photos_ready=excluded.photos_ready,
          created_at=excluded.created_at, updated_at=excluded.updated_at`,
-      [id, conversationId, proposalId, status, status === 'booked' ? 'paid' : 'pending', balance,
-        at(shootStart), at(shootEnd), at(makeupStart), at(makeupEnd), url, ready, now]);
+      [
+        id,
+        conversationId,
+        proposalId,
+        status,
+        status === 'booked' ? 'paid' : 'pending',
+        balance,
+        at(shootStart),
+        at(shootEnd),
+        at(makeupStart),
+        at(makeupEnd),
+        url,
+        ready,
+        now,
+      ],
+    );
   }
 }
 

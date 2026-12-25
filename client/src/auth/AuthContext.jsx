@@ -6,13 +6,26 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [session] = useState(() => {
     let storage;
-    try { storage = window.localStorage; }
-    catch { storage = { getItem() { throw new Error('Storage unavailable'); } }; }
+    try {
+      storage = window.localStorage;
+    } catch {
+      storage = {
+        getItem() {
+          throw new Error('Storage unavailable');
+        },
+      };
+    }
     return createSession(api, storage);
   });
   const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot);
-  useEffect(() => { void session.initialize(); return () => session.dispose(); }, [session]);
-  const value = useMemo(() => ({ ...snapshot, login: session.login, logout: session.logout, retry: session.retry }), [session, snapshot]);
+  useEffect(() => {
+    void session.initialize();
+    return () => session.dispose();
+  }, [session]);
+  const value = useMemo(
+    () => ({ ...snapshot, login: session.login, logout: session.logout, retry: session.retry }),
+    [session, snapshot],
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 export function useAuth() {

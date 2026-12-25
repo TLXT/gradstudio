@@ -10,12 +10,20 @@ const db = require('../src/db');
 const catalogue = path.resolve(__dirname, '../../checks/pa4/nguyen/fixtures/vinh-catalogue');
 const customer = () => api(tokenFor('linh'));
 const admin = () => api(tokenFor('thao'));
-const request = () => ({ shootTypeId: 'graduation-individual', preferredDate: '2026-10-24',
-  preferredTime: '09:00', extraIds: ['makeup', 'extra-costume'] });
+const request = () => ({
+  shootTypeId: 'graduation-individual',
+  preferredDate: '2026-10-24',
+  preferredTime: '09:00',
+  extraIds: ['makeup', 'extra-costume'],
+});
 const form = () => ({ packageId: 'graduation-premium', message: { type: 'booking_request', request: request() } });
 let app;
 function status(response, expected = 200) {
-  assert.equal(response.status, expected, `Expected HTTP ${expected}, got ${response.status}; inspect the real endpoint and catalogue controls before claiming business RED.`);
+  assert.equal(
+    response.status,
+    expected,
+    `Expected HTTP ${expected}, got ${response.status}; inspect the real endpoint and catalogue controls before claiming business RED.`,
+  );
   return response.body;
 }
 const count = async () => Number((await db.query('select count(*) as n from conversations')).rows[0].n);
@@ -25,19 +33,29 @@ before(async () => {
 });
 beforeEach(async () => {
   await resetDb();
-  await db.tx(async client => {
+  await db.tx(async (client) => {
     await client.query(fs.readFileSync(path.join(catalogue, 'schema.sql'), 'utf8'));
     await require(path.join(catalogue, 'seed.js')).seed(client);
   });
-  assert.equal((await db.query('select price_vnd from catalogue_packages where id=$1', ['graduation-premium'])).rows[0].price_vnd, 1800000);
+  assert.equal(
+    (await db.query('select price_vnd from catalogue_packages where id=$1', ['graduation-premium'])).rows[0].price_vnd,
+    1800000,
+  );
   status(await customer().post('/conversations', { message: { type: 'text', text: 'Endpoint control.' } }), 201);
 });
-after(async () => { if (app) await app.close(); await db.close(); });
+after(async () => {
+  if (app) await app.close();
+  await db.close();
+});
 
 test('G3 selected-package text conversation binds a real package and rejects an unknown ID without partial writes', async () => {
-  const opened = status(await customer().post('/conversations', {
-    packageId: 'graduation-premium', message: { type: 'text', text: '  Tư vấn gói Premium.  ' },
-  }), 201);
+  const opened = status(
+    await customer().post('/conversations', {
+      packageId: 'graduation-premium',
+      message: { type: 'text', text: '  Tư vấn gói Premium.  ' },
+    }),
+    201,
+  );
   assert.equal(opened.packageId, 'graduation-premium');
   assert.equal(opened.status, 'unanswered');
   assert.equal(opened.activeProposal, null);
@@ -45,7 +63,8 @@ test('G3 selected-package text conversation binds a real package and rejects an 
   assert.equal(opened.messages[0].text, 'Tư vấn gói Premium.');
   const before = await count();
   const bad = await customer().post('/conversations', {
-    packageId: 'missing-package', message: { type: 'text', text: 'Gói không tồn tại.' },
+    packageId: 'missing-package',
+    message: { type: 'text', text: 'Gói không tồn tại.' },
   });
   status(bad, 400);
   assert.ok(bad.body.error.fieldErrors.packageId);
@@ -60,7 +79,8 @@ test('G3 booking request persists catalogue IDs and fixed date/time for both rol
   assert.equal(opened.status, 'unanswered');
   const adminRead = status(await admin().get(`/conversations/${opened.id}`));
   assert.deepEqual(adminRead.messages, opened.messages);
-  await app.close(); app = await startApp();
+  await app.close();
+  app = await startApp();
   assert.deepEqual(status(await customer().get(`/conversations/${opened.id}`)).messages, opened.messages);
   const withoutPackage = form();
   delete withoutPackage.packageId;

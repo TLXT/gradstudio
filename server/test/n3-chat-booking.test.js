@@ -11,12 +11,15 @@ const config = require('../src/config/env');
 let app;
 const customer = () => api(tokenFor('linh'));
 const admin = () => api(tokenFor('thao'));
-const convPath = id => `/conversations/${encodeURIComponent(id)}`;
-const bookingPath = id => `/bookings/${encodeURIComponent(id)}`;
+const convPath = (id) => `/conversations/${encodeURIComponent(id)}`;
+const bookingPath = (id) => `/bookings/${encodeURIComponent(id)}`;
 
 function expectStatus(response, expected) {
-  assert.equal(response.status, expected,
-    `Expected HTTP ${expected}, got ${response.status}. Missing routes/404 are infrastructure failures, not business RED.`);
+  assert.equal(
+    response.status,
+    expected,
+    `Expected HTTP ${expected}, got ${response.status}. Missing routes/404 are infrastructure failures, not business RED.`,
+  );
 }
 
 function fieldError(response, field) {
@@ -40,7 +43,8 @@ async function pendingProposal(id = 'proposal-n3-pending', conversationId = 'con
   await db.query(
     `insert into proposals (id,conversation_id,package_id,schedule,status,is_active,created_at)
      values ($1,$2,$3,$4,'pending',true,$5)`,
-    [id, conversationId, 'graduation-premium', JSON.stringify(source.rows[0].schedule), config.now()]);
+    [id, conversationId, 'graduation-premium', JSON.stringify(source.rows[0].schedule), config.now()],
+  );
   return { id, conversationId, path: `${convPath(conversationId)}/proposals/${id}/decision` };
 }
 
@@ -60,12 +64,12 @@ test('N3 chat lists seeded conversations by ownership and reads an empty thread'
   const all = await admin().get('/conversations');
   expectStatus(all, 200);
   assert.ok(Array.isArray(all.body));
-  assert.ok(all.body.some(item => item.id === 'conv-customer2-pa4'));
+  assert.ok(all.body.some((item) => item.id === 'conv-customer2-pa4'));
   const own = await customer().get('/conversations');
   expectStatus(own, 200);
   assert.ok(own.body.length > 0);
-  assert.ok(own.body.every(item => item.customer.id === 'customer-linh'));
-  assert.ok(!own.body.some(item => item.id === 'conv-customer2-pa4'));
+  assert.ok(own.body.every((item) => item.customer.id === 'customer-linh'));
+  assert.ok(!own.body.some((item) => item.id === 'conv-customer2-pa4'));
   const read = await customer().get(convPath('conv-linh-create-pa4'));
   expectStatus(read, 200);
   assert.equal(read.body.activeProposal, null);
@@ -107,8 +111,11 @@ test('N3 chat replies are ordered and the first Admin reply changes unanswered t
   const read = await customer().get(convPath(conversation.id));
   expectStatus(read, 200);
   assert.equal(read.body.status, 'advising');
-  assert.deepEqual(read.body.messages.map(item => item.text), ['Tin đầu của Linh', 'Studio chào Linh.', 'Em cảm ơn.']);
-  assert.equal(new Set(read.body.messages.map(item => item.id)).size, 3);
+  assert.deepEqual(
+    read.body.messages.map((item) => item.text),
+    ['Tin đầu của Linh', 'Studio chào Linh.', 'Em cảm ơn.'],
+  );
+  assert.equal(new Set(read.body.messages.map((item) => item.id)).size, 3);
   // Plain messages must not erase an agreement/state already persisted.
   const seeded = await admin().post(convPath('conv-seed-GS-1024') + '/messages', { text: 'Hẹn gặp Linh.' });
   expectStatus(seeded, 201);
@@ -122,12 +129,12 @@ test('N3 chat filters reflect the stored state, support an empty list and reject
   const conversation = await openText();
   const initially = await admin().get('/conversations?status=unanswered');
   expectStatus(initially, 200);
-  assert.ok(initially.body.some(item => item.id === conversation.id));
+  assert.ok(initially.body.some((item) => item.id === conversation.id));
   expectStatus(await admin().post(convPath(conversation.id) + '/messages', { text: 'Studio hỗ trợ em nhé.' }), 201);
   const advising = await admin().get('/conversations?status=advising');
   expectStatus(advising, 200);
-  assert.ok(advising.body.some(item => item.id === conversation.id));
-  assert.ok(advising.body.every(item => item.status === 'advising'));
+  assert.ok(advising.body.some((item) => item.id === conversation.id));
+  assert.ok(advising.body.every((item) => item.status === 'advising'));
   const empty = await customer().get('/conversations?status=completed');
   expectStatus(empty, 200);
   assert.deepEqual(empty.body, []);
@@ -148,8 +155,12 @@ test('N3 chat validates nested fields and Unicode length without inserting parti
   ];
   for (const [body, field] of invalid) fieldError(await customer().post('/conversations', body), field);
   assert.equal((await db.query('select count(*)::int as n from conversations')).rows[0].n, beforeCount);
-  for (const [body, field] of [[{ text: '' }, 'text'], [{ text: 9 }, 'text'],
-    [{ text: 'a'.repeat(3001) }, 'text'], [{ text: 'Nội dung', senderId: 'admin-thao' }, 'senderId']]) {
+  for (const [body, field] of [
+    [{ text: '' }, 'text'],
+    [{ text: 9 }, 'text'],
+    [{ text: 'a'.repeat(3001) }, 'text'],
+    [{ text: 'Nội dung', senderId: 'admin-thao' }, 'senderId'],
+  ]) {
     fieldError(await customer().post(convPath(conversation.id) + '/messages', body), field);
   }
   const unicode = '📷'.repeat(3000);
@@ -167,14 +178,20 @@ test('N3 chat survives application restart and concurrent replies are not lost',
     admin().post(convPath(conversation.id) + '/messages', { text: 'Phản hồi A' }),
     admin().post(convPath(conversation.id) + '/messages', { text: 'Phản hồi B' }),
   ]);
-  replies.forEach(response => expectStatus(response, 201));
+  replies.forEach((response) => expectStatus(response, 201));
   await app.close();
   app = await startApp();
   const read = await customer().get(convPath(conversation.id));
   expectStatus(read, 200);
   assert.equal(read.body.messages.length, 3);
   assert.equal(read.body.messages[0].text, 'Tin mở đầu');
-  assert.deepEqual(read.body.messages.slice(1).map(item => item.text).sort(), ['Phản hồi A', 'Phản hồi B']);
+  assert.deepEqual(
+    read.body.messages
+      .slice(1)
+      .map((item) => item.text)
+      .sort(),
+    ['Phản hồi A', 'Phản hồi B'],
+  );
 });
 
 test('R2 decision accepts an owned pending proposal, is idempotent and rejects an opposite decision', async () => {
@@ -221,16 +238,25 @@ test('S4 chat and decision routes enforce ownership and role on reads and writes
   const proposal = await pendingProposal();
   const control = await customer().get(convPath(conversation.id));
   expectStatus(control, 200);
-  for (const [role, status] of [[null, 401], ['customer2', 404], ['mai', 403], ['superadmin', 403]]) {
+  for (const [role, status] of [
+    [null, 401],
+    ['customer2', 404],
+    ['mai', 403],
+    ['superadmin', 403],
+  ]) {
     const caller = api(role ? tokenFor(role) : undefined);
     for (const response of [
       await caller.get(convPath(conversation.id)),
       await caller.post(convPath(conversation.id) + '/messages', { text: 'Không được ghi.' }),
       await caller.post(proposal.path, { decision: 'accept' }),
-    ]) expectStatus(response, status);
+    ])
+      expectStatus(response, status);
   }
   expectStatus(await admin().post(proposal.path, { decision: 'accept' }), 403);
-  expectStatus(await admin().post('/conversations', { message: { type: 'text', text: 'Không được tạo như khách.' } }), 403);
+  expectStatus(
+    await admin().post('/conversations', { message: { type: 'text', text: 'Không được tạo như khách.' } }),
+    403,
+  );
   const untouched = await customer().get(convPath(conversation.id));
   expectStatus(untouched, 200);
   assert.equal(untouched.body.messages.length, 1);
@@ -243,7 +269,7 @@ test('N3 booking list and detail serialize persisted snapshots, labels and payme
   assert.equal(list.body.length, 5);
   const own = await customer().get('/bookings');
   expectStatus(own, 200);
-  assert.ok(own.body.every(item => item.customer.id === 'customer-linh'));
+  assert.ok(own.body.every((item) => item.customer.id === 'customer-linh'));
   const row = (await db.query('select * from bookings where id=$1', ['GS-1024'])).rows[0];
   const detail = await admin().get(bookingPath(row.id));
   expectStatus(detail, 200);
@@ -251,16 +277,21 @@ test('N3 booking list and detail serialize persisted snapshots, labels and payme
   assert.equal(detail.body.proposalId, row.proposal_id);
   assert.equal(detail.body.status, 'pending_deposit');
   assert.deepEqual(detail.body.resourceLabels, { makeupStaff: 'Mai', photographer: 'Tuấn', room: 'Phòng B' });
-  assert.deepEqual(detail.body.payment, { currency: 'VND', totalAmount: row.total_amount,
-    depositAmount: row.deposit_amount, balanceAmount: row.balance_amount,
-    depositStatus: row.deposit_status, balanceStatus: row.balance_status });
+  assert.deepEqual(detail.body.payment, {
+    currency: 'VND',
+    totalAmount: row.total_amount,
+    depositAmount: row.deposit_amount,
+    balanceAmount: row.balance_amount,
+    depositStatus: row.deposit_status,
+    balanceStatus: row.balance_status,
+  });
   assert.equal(detail.body.package.id, row.package_id);
   assert.equal(detail.body.package.name, row.package_name);
   assert.equal(Date.parse(detail.body.schedule.shoot.startsAt), new Date(row.shoot_starts_at).getTime());
   const customerDetail = await customer().get(bookingPath('GS-1032'));
   expectStatus(customerDetail, 200);
   assert.equal(Object.hasOwn(customerDetail.body, 'finalFileUrl'), false);
-  assert.ok(own.body.every(item => !Object.hasOwn(item, 'finalFileUrl')));
+  assert.ok(own.body.every((item) => !Object.hasOwn(item, 'finalFileUrl')));
   const adminDetail = await admin().get(bookingPath('GS-1032'));
   expectStatus(adminDetail, 200);
   assert.equal(adminDetail.body.finalFileUrl, '/demo/gs-1027-final.webp');
@@ -270,7 +301,7 @@ test('N3 booking list and detail serialize persisted snapshots, labels and payme
 test('N3 booking filters and errors match the contract and another customer has an empty list', async () => {
   const pending = await admin().get('/bookings?status=pending_deposit');
   expectStatus(pending, 200);
-  assert.deepEqual(pending.body.map(item => item.id).sort(), ['GS-1024', 'GS-1030']);
+  assert.deepEqual(pending.body.map((item) => item.id).sort(), ['GS-1024', 'GS-1030']);
   const complete = await admin().get('/bookings?status=completed');
   expectStatus(complete, 200);
   assert.deepEqual(complete.body, []);
@@ -283,7 +314,12 @@ test('N3 booking filters and errors match the contract and another customer has 
 
 test('S4 booking reads hide another customer entity and require the proper role', async () => {
   expectStatus(await customer().get(bookingPath('GS-1024')), 200);
-  for (const [role, status] of [[null, 401], ['customer2', 404], ['mai', 403], ['superadmin', 403]]) {
+  for (const [role, status] of [
+    [null, 401],
+    ['customer2', 404],
+    ['mai', 403],
+    ['superadmin', 403],
+  ]) {
     expectStatus(await api(role ? tokenFor(role) : undefined).get(bookingPath('GS-1024')), status);
   }
   for (const role of ['mai', 'superadmin']) {

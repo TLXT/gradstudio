@@ -49,8 +49,20 @@ async function seed(client) {
          src = excluded.src, alt = excluded.alt, caption = excluded.caption, width = excluded.width,
          height = excluded.height, author = excluded.author, source_url = excluded.source_url,
          license_name = excluded.license_name, license_url = excluded.license_url`,
-      [p.id, i, p.serviceId, p.src, p.alt, p.caption, p.width, p.height,
-        p.author, p.sourceUrl, p.licenseName, p.licenseUrl],
+      [
+        p.id,
+        i,
+        p.serviceId,
+        p.src,
+        p.alt,
+        p.caption,
+        p.width,
+        p.height,
+        p.author,
+        p.sourceUrl,
+        p.licenseName,
+        p.licenseUrl,
+      ],
     );
   }
   for (const [i, e] of extras.entries()) {
@@ -74,8 +86,21 @@ async function seed(client) {
          photo_quota = excluded.photo_quota, features = excluded.features,
          cover_photo_id = excluded.cover_photo_id, eyebrow = excluded.eyebrow,
          description = excluded.description`,
-      [p.id, p.serviceId, i, p.name, p.priceVnd, p.priceUnit, p.isStartingPrice,
-        p.durationMinutes, p.photoQuota, p.features, p.coverPhotoId, p.eyebrow, p.description],
+      [
+        p.id,
+        p.serviceId,
+        i,
+        p.name,
+        p.priceVnd,
+        p.priceUnit,
+        p.isStartingPrice,
+        p.durationMinutes,
+        p.photoQuota,
+        p.features,
+        p.coverPhotoId,
+        p.eyebrow,
+        p.description,
+      ],
     );
     for (const [j, extraId] of p.includedExtraIds.entries()) {
       await q(
@@ -110,9 +135,23 @@ async function seed(client) {
          source_photo_ids = excluded.source_photo_ids, creator = excluded.creator,
          provenance_url = excluded.provenance_url, license_name = excluded.license_name,
          license_url = excluded.license_url`,
-      [v.id, v.src, v.mimeType, v.width, v.height, v.durationSeconds, v.posterSrc, v.posterAlt,
-        v.posterWidth, v.posterHeight, v.sourcePhotoIds, v.creator, v.provenanceUrl,
-        v.licenseName, v.licenseUrl],
+      [
+        v.id,
+        v.src,
+        v.mimeType,
+        v.width,
+        v.height,
+        v.durationSeconds,
+        v.posterSrc,
+        v.posterAlt,
+        v.posterWidth,
+        v.posterHeight,
+        v.sourcePhotoIds,
+        v.creator,
+        v.provenanceUrl,
+        v.licenseName,
+        v.licenseUrl,
+      ],
     );
   }
   for (const [i, a] of presentation.albums.entries()) {
@@ -134,8 +173,18 @@ async function seed(client) {
          service_id = excluded.service_id, package_id = excluded.package_id, album_id = excluded.album_id,
          main_photo_id = excluded.main_photo_id, companion_photo_id = excluded.companion_photo_id,
          note_title = excluded.note_title, note_body = excluded.note_body`,
-      [s.id, i, s.title, s.serviceId, s.packageId, s.albumId, s.mainPhotoId, s.companionPhotoId,
-        s.note.title, s.note.body],
+      [
+        s.id,
+        i,
+        s.title,
+        s.serviceId,
+        s.packageId,
+        s.albumId,
+        s.mainPhotoId,
+        s.companionPhotoId,
+        s.note.title,
+        s.note.body,
+      ],
     );
   }
   for (const [i, f] of presentation.styleFrames.entries()) {

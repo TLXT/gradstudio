@@ -7,7 +7,7 @@ export function observeApi(request, nextIssue) {
   observed = request;
   if (nextIssue === issue) return;
   issue = nextIssue;
-  listeners.forEach(listener => listener());
+  listeners.forEach((listener) => listener());
 }
 
 export const getApiIssue = () => issue;

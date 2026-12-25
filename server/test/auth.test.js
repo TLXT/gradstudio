@@ -53,9 +53,13 @@ const b64url = (obj) => Buffer.from(JSON.stringify(obj)).toString('base64url');
 
 function assertUnauthenticated(res, label) {
   assert.equal(res.status, 401, label);
-  assert.deepEqual(res.body, {
-    error: { code: 'UNAUTHENTICATED', message: 'Vui lòng đăng nhập.', fieldErrors: {} },
-  }, label);
+  assert.deepEqual(
+    res.body,
+    {
+      error: { code: 'UNAUTHENTICATED', message: 'Vui lòng đăng nhập.', fieldErrors: {} },
+    },
+    label,
+  );
 }
 
 test('AUTH login: each of the 7 demo accounts gets a JWT and its own user; a wrong password does not', async () => {
@@ -63,7 +67,11 @@ test('AUTH login: each of the 7 demo accounts gets a JWT and its own user; a wro
     const res = await login({ email: `${short}@gradstudio.test`, password: `${short}-demo` });
     assert.equal(res.status, 200, short);
     assert.deepEqual(res.body.user, { id, name, email: `${short}@gradstudio.test`, role }, short);
-    assert.equal(JSON.stringify(res.body).match(/password|hash|\$2[aby]\$/i), null, 'no password or hash in the response');
+    assert.equal(
+      JSON.stringify(res.body).match(/password|hash|\$2[aby]\$/i),
+      null,
+      'no password or hash in the response',
+    );
 
     const payload = verify(res.body.token);
     assert.equal(payload.sub, id);
@@ -116,7 +124,10 @@ test('AUTH login: bad bodies get 400 with a message per field, never 500', async
 
   const wrongTypes = await login({ email: 123, password: ['x'] });
   assert.equal(wrongTypes.status, 400);
-  assert.deepEqual(wrongTypes.body.error.fieldErrors, { email: 'Email phải là chuỗi.', password: 'Mật khẩu phải là chuỗi.' });
+  assert.deepEqual(wrongTypes.body.error.fieldErrors, {
+    email: 'Email phải là chuỗi.',
+    password: 'Mật khẩu phải là chuỗi.',
+  });
 
   const tooLong = await login({ email: 'linh@gradstudio.test', password: 'x'.repeat(129) });
   assert.equal(tooLong.status, 400);
@@ -127,13 +138,17 @@ test('AUTH login: bad bodies get 400 with a message per field, never 500', async
   assert.deepEqual(notObject.body.error.fieldErrors, { body: 'Body phải là object JSON.' });
 
   const broken = await fetch(`${app.baseUrl}/api/auth/login`, {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"email": ',
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: '{"email": ',
   });
   assert.equal(broken.status, 400);
   assert.equal((await broken.json()).error.code, 'INVALID_JSON');
 
   const notJson = await fetch(`${app.baseUrl}/api/auth/login`, {
-    method: 'POST', headers: { 'content-type': 'text/plain' }, body: 'email=linh',
+    method: 'POST',
+    headers: { 'content-type': 'text/plain' },
+    body: 'email=linh',
   });
   assert.equal(notJson.status, 415);
 });
@@ -179,14 +194,20 @@ test('AUTH me: no token, malformed header, other secret, alg none, expired, edit
 
   assertUnauthenticated(await helpers.api().get('/auth/me'), 'no token');
 
-  const raw = (authorization) => fetch(`${app.baseUrl}/api/auth/me`, { headers: { authorization } })
-    .then(async (r) => ({ status: r.status, body: await r.json() }));
+  const raw = (authorization) =>
+    fetch(`${app.baseUrl}/api/auth/me`, { headers: { authorization } }).then(async (r) => ({
+      status: r.status,
+      body: await r.json(),
+    }));
   assertUnauthenticated(await raw(`Basic ${good}`), 'wrong scheme');
   assertUnauthenticated(await raw('Bearer'), 'no token after Bearer');
   assertUnauthenticated(await raw(`Bearer ${good} extra`), 'two tokens');
   assertUnauthenticated(await raw('Bearer not.a.jwt'), 'garbage');
 
-  assertUnauthenticated(await helpers.api(helpers.tokenFor('linh', { secret: 'another-secret' })).get('/auth/me'), 'other secret');
+  assertUnauthenticated(
+    await helpers.api(helpers.tokenFor('linh', { secret: 'another-secret' })).get('/auth/me'),
+    'other secret',
+  );
   assertUnauthenticated(await helpers.api(helpers.tokenFor('linh', { expiresIn: -60 })).get('/auth/me'), 'expired');
 
   const now = Math.floor(Date.now() / 1000);
@@ -197,7 +218,10 @@ test('AUTH me: no token, malformed header, other secret, alg none, expired, edit
   const edited = `${header}.${b64url({ sub: 'admin-thao', role: 'admin', iat: now, exp: now + 3600 })}.${signature}`;
   assertUnauthenticated(await helpers.api(edited).get('/auth/me'), 'edited payload, old signature');
 
-  const ghost = jwt.sign({ sub: 'user-deleted', role: 'admin' }, process.env.JWT_SECRET, { algorithm: 'HS256', expiresIn: '1h' });
+  const ghost = jwt.sign({ sub: 'user-deleted', role: 'admin' }, process.env.JWT_SECRET, {
+    algorithm: 'HS256',
+    expiresIn: '1h',
+  });
   assertUnauthenticated(await helpers.api(ghost).get('/auth/me'), 'user no longer exists');
 });
 

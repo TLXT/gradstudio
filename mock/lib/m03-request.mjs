@@ -43,7 +43,9 @@ export function rejectFields(fieldErrors) {
 export function readField(body, field, validate, message) {
   if (!isRecord(body)) rejectFields({ body: 'Cần gửi một object JSON.' });
   const errors = Object.fromEntries(
-    Object.keys(body).filter(key => key !== field).map(key => [key, 'Trường này không được hỗ trợ.']),
+    Object.keys(body)
+      .filter((key) => key !== field)
+      .map((key) => [key, 'Trường này không được hỗ trợ.']),
   );
   if (!validate(body[field])) errors[field] = message;
   rejectFields(errors);
@@ -51,7 +53,7 @@ export function readField(body, field, validate, message) {
 }
 
 export function findOwnedBooking(state, bookingId, userId) {
-  const booking = state.bookings.find(item => item.id === bookingId && item.customer.id === userId);
+  const booking = state.bookings.find((item) => item.id === bookingId && item.customer.id === userId);
   if (!booking) throw new M03Error(404, 'NOT_FOUND', 'Không tìm thấy booking.');
   return booking;
 }

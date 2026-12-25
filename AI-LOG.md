@@ -2259,3 +2259,41 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Contract (940c18d), test đỏ (0531f93), code (287dd8c). `vnp_TxnRef` = mã phiên + đuôi ngẫu nhiên. Ba assertion cũ đòi `vnp_TxnRef` bằng mã phiên được đổi theo contract; thêm hai test R8 và các ca mã sai.
 - **Rejected:** Cấp mã mới ở mỗi lần bấm: hai tab còn hạn sẽ trả được hai lần cho một phiên, nên link còn hạn giữ nguyên mã. Đổi luôn mã phiên thành ngẫu nhiên: ví dụ contract gọi thẳng `pay-GS-1024-deposit-1`.
 - **Checks:** `npm test` 164/164; contract-check `06-payments.md` 9/9 với `--strict-values`. Trên trình duyệt, seed mới, khóa sandbox thật: cọc GS-1024 mở được trang chọn cách trả, rời trang rồi bấm lại vẫn mở được. Trả đến cuối bằng thẻ thử NCB, Tân đồng ý cho trợ lý chấp nhận điều khoản: cọc GS-1024 540.000đ → booking "Đã đặt lịch", có lời nhắc; khoản 70% GS-1031 1.260.000đ → "Đã thanh toán". NOT RUN: PostgreSQL thật, hủy giao dịch và thẻ lỗi trên sandbox.
+
+## PA#5
+
+### 2026-12-24 — PA#5 · Đọc rubric, rà repo và chia việc (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), Git chỉ đọc, GitHub API công khai.
+- **Asked for:** Dịch đề PA#5, nêu hiện trạng repo, đề xuất chia việc cho ba người bằng issue; Tân làm phần nền.
+- **Kept:** Phân công: Tân dựng gate, CI và đóng gói; Vinh làm file quy tắc và rà `AI-LOG.md`; Nguyên làm Self-review, Human gates và chạy thử trên bản clone mới.
+- **Changed:** Chưa sửa code. Ghi nhận repo tới `344b758` chưa có formatter, linter và CI (GitHub Actions 0 lượt chạy).
+- **Rejected:** Dựng lại lịch sử để CI trông như có từ PA#2: rubric không tính, và không đúng sự thật.
+- **Checks:** Trước khi sửa: server 164/164 trên PostgreSQL 17 tạm, client 10/10.
+
+### 2026-12-24 — PA#5 · Dựng gate và CI (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), GitHub Actions, PostgreSQL 17 tạm, trình duyệt trong Claude Code.
+- **Asked for:** Làm phần của Tân trên nhánh mới: gate ở gốc repo, CI, các mục 1, 2, 3, 7 của `HARNESS.md`.
+- **Kept:** Prettier (f721638), ESLint (b75840f), CI chạy ba lệnh như trên máy (6828214). Hai gate mới được push trước khi sửa code nên có run đỏ thật: 206 file sai định dạng, 21 lỗi lint.
+- **Changed:** Format toàn bộ `server/`, `client/`, `mock/` (39ede09). Sửa 21 lỗi lint trong code (c5121f1, b9a977c, f73f801): `useAlternative` là hàm thường mang tên hook, đổi thành `applyAlternative`; `AlbumShelf` dùng `useEffectEvent`; bỏ import thừa.
+- **Rejected:** Bật `ignoreRestSiblings` hoặc tắt `no-control-regex` cho lint xanh: đó là nới gate, nên sửa code. Bỏ dòng `eslint-disable` trợ lý viết ở 54b9b8b vì không che lỗi nào. Để Prettier format Markdown: sẽ sửa các mục cũ của file này.
+- **Checks:** Sau khi sửa: server 164/164, client 10/10. So bản build trước và sau khi format: chỉ khác cách tách khoảng trắng JSX. Trên trình duyệt với seed mới: mở album (có và không giảm chuyển động), 7 trang của khách, Admin, Superadmin, nút "Chọn giờ này" khi Mai trùng giờ. NOT RUN: build lại `client/dist`.
+
+### 2026-12-24 — PA#5 · Build lại dist, ảnh CI, nháp tự chấm (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), PostgreSQL 17 tạm, trình duyệt trong Claude Code, Edge headless.
+- **Asked for:** Tạo issue PA#5 (#45–#53); làm nốt phần của Tân rồi mở một PR.
+- **Kept:** Build lại `client/dist` từ code đã format và sửa lint (508ec08); `checks/ci-runs.png` (cda8064); bản nháp tự chấm PA#5 (e164b80).
+- **Changed:** Tự chấm chỉ ghi điểm đề xuất cho tiêu chí 2 (20/25) và 6 (3/5), vì CI chỉ có từ 24/12. Bốn tiêu chí còn lại để "chưa chấm".
+- **Rejected:** Commit build đầu tiên của trợ lý thiếu file JS mới, vì `client/.gitignore` chặn `git add`; phát hiện khi xem lại commit, sửa trước khi push. Gắn tag `final` và đóng zip lúc này: phần của Vinh và Nguyên chưa có.
+- **Checks:** contract-check 81/81, mỗi file trên seed mới. Bản `dist` mới trên seed mới: 24 lượt mở trang của bốn vai; 4 lượt báo 404 vì `FRONTEND.md` còn ghi ID của mock PA#3 (`conv-linh-01`, `GS-1026`), mở lại bằng ID có trong seed thì đúng. NOT RUN: đi hết luồng G1–G11 trên `dist` mới, trả tiền VNPay thật.
+
+### 2026-12-25 — PA#5 · Viết lại message commit rồi khôi phục (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), Git, GitHub Actions.
+- **Asked for:** Tối 24/12: bỏ dòng `Co-Authored-By` khỏi 17 commit của PR #54 và force push. Ngày 25/12: đưa lại như cũ.
+- **Kept:** 17 commit gốc, từ 19ddcd2 đến c13a37f, đúng mã commit ban đầu.
+- **Changed:** Không đổi code. Run CI 8–13 trên trang Actions trỏ tới bản viết lại (c089485 đến 0d15f6f), không còn trong nhánh; code của bản đó giống bản gốc.
+- **Rejected:** Bản viết lại: mã commit không còn khớp với run đỏ, xanh ban đầu, và đề không tính lịch sử dựng lại.
+- **Checks:** Nhánh trùng bản lưu trước khi viết lại; `HARNESS.md` và `checks/ci-runs.png` khớp với run 1–6.

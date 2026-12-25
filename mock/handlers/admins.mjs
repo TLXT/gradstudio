@@ -13,13 +13,13 @@ function createAdmin({ state, body }) {
   rejectFields({
     ...rejectUnknownFields(input, ['name', 'email', 'password']),
     name: (!name || name.length > 100) && 'Nhập tên từ 1 đến 100 ký tự.',
-    email: (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      && 'Nhập địa chỉ email hợp lệ.',
-    password: (typeof password !== 'string' || password.length < 8
-      || password.length > 128 || !password.trim()) && 'Nhập mật khẩu từ 8 đến 128 ký tự.',
+    email: (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && 'Nhập địa chỉ email hợp lệ.',
+    password:
+      (typeof password !== 'string' || password.length < 8 || password.length > 128 || !password.trim()) &&
+      'Nhập mật khẩu từ 8 đến 128 ký tự.',
   });
 
-  if (state.users.some(existing => existing.email?.trim().toLowerCase() === email)) {
+  if (state.users.some((existing) => existing.email?.trim().toLowerCase() === email)) {
     throw new M02Error(409, 'Email đã được sử dụng.', { fieldErrors: { email: 'Email đã được sử dụng.' } });
   }
   const admin = { id: `user-${randomUUID()}`, name, email, password, role: 'admin' };
@@ -30,7 +30,7 @@ function createAdmin({ state, body }) {
 export const adminRoutes = [
   m02Route('GET', '/api/admins', ['superadmin'], ({ state }) => ({
     status: 200,
-    body: state.users.filter(user => user.role === 'admin').map(adminView),
+    body: state.users.filter((user) => user.role === 'admin').map(adminView),
   })),
   m02Route('POST', '/api/admins', ['superadmin'], createAdmin),
 ];

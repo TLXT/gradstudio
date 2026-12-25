@@ -33,11 +33,12 @@ function jsFiles(dir) {
 // ---- startup ---------------------------------------------------------------------------
 
 test('S2 an empty or blank JWT_SECRET stops the server just like a missing one; a real one lets it load', () => {
-  const run = (secret) => spawnSync(process.execPath, ['-e', "require('./src/config/env.js'); console.log('LOADED')"], {
-    cwd: SERVER_DIR,
-    env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, JWT_SECRET: secret },
-    encoding: 'utf8',
-  });
+  const run = (secret) =>
+    spawnSync(process.execPath, ['-e', "require('./src/config/env.js'); console.log('LOADED')"], {
+      cwd: SERVER_DIR,
+      env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, JWT_SECRET: secret },
+      encoding: 'utf8',
+    });
   const good = run('test-only-value-for-s2-test');
   assert.equal(good.status, 0, good.stderr);
   assert.match(good.stdout, /LOADED/);
@@ -60,14 +61,17 @@ function findSecretsInCode(source, file) {
     const at = `${file}:${i + 1}`;
     // A fallback is a default for the environment variable, or a secret-named value followed by || 'text'.
     const NAME = '(?:SECRET|PASS(?:WORD)?|API_?KEY|TOKEN|_KEY)';
-    if (new RegExp(`process\\.env\\.\\w*${NAME}\\w*\\s*(?:\\|\\||\\?\\?)`, 'i').test(text)
-      || new RegExp(`\\w*${NAME}\\w*\\s*(?:\\|\\||\\?\\?)\\s*['"\`\\d]`, 'i').test(text)) {
+    if (
+      new RegExp(`process\\.env\\.\\w*${NAME}\\w*\\s*(?:\\|\\||\\?\\?)`, 'i').test(text) ||
+      new RegExp(`\\w*${NAME}\\w*\\s*(?:\\|\\||\\?\\?)\\s*['"\`\\d]`, 'i').test(text)
+    ) {
       problems.push(`${at} fallback value for a secret`);
     }
     if (/(?:secret|password|apikey|api_key|private_?key)\w*\s*[:=]\s*(['"`])[^'"`\s]{4,}\1/i.test(text)) {
       problems.push(`${at} secret written as a literal`);
     }
-    if (/jwt\.(?:sign|verify)\([^;]*,\s*(['"`])[^'"`]+\1\s*[,)]/.test(text)) problems.push(`${at} literal key given to jwt`);
+    if (/jwt\.(?:sign|verify)\([^;]*,\s*(['"`])[^'"`]+\1\s*[,)]/.test(text))
+      problems.push(`${at} literal key given to jwt`);
   });
   return problems;
 }
@@ -78,7 +82,8 @@ test('S2 scan: server/src/ has no fallback for a secret and no secret written as
   const problems = files.flatMap((f) => findSecretsInCode(fs.readFileSync(f, 'utf8'), path.relative(SRC, f)));
   assert.deepEqual(problems, []);
   // process.env is read in one module only, so the check above has one place to look at.
-  const readers = files.filter((f) => /process\.env/.test(fs.readFileSync(f, 'utf8')))
+  const readers = files
+    .filter((f) => /process\.env/.test(fs.readFileSync(f, 'utf8')))
     .map((f) => path.relative(SRC, f).replace(/\\/g, '/'));
   assert.deepEqual(readers, ['config/env.js']);
 });
@@ -97,7 +102,7 @@ test('S2 scan: the scanner itself catches bad code and accepts good code', () =>
   const good = [
     'const s = process.env.JWT_SECRET;',
     'jwt.sign({ sub: id }, config.jwtSecret, { algorithm: "HS256" });',
-    "const password = req.body.password;",
+    'const password = req.body.password;',
     "databaseUrl: process.env.DATABASE_URL || '',",
     "if (!jwtSecret || jwtSecret.trim() === '') {",
   ];
@@ -136,17 +141,26 @@ test('S2 .env.example lists every variable the server reads, and holds placehold
 test('S2 .gitignore blocks .env, marking.env and uploads/, and none of them is tracked', (t) => {
   if (!hasGit()) {
     const rules = fs.readFileSync(path.join(REPO, '.gitignore'), 'utf8').split(/\r?\n/);
-    for (const rule of ['.env', 'marking.env', 'uploads/']) assert.ok(rules.includes(rule), `${rule} must be in .gitignore`);
+    for (const rule of ['.env', 'marking.env', 'uploads/'])
+      assert.ok(rules.includes(rule), `${rule} must be in .gitignore`);
     t.diagnostic(NO_GIT);
     return;
   }
-  const blocked = ['.env', 'server/.env', 'marking.env', 'server/marking.env', 'server/uploads/photo.jpg', 'uploads/photo.jpg'];
+  const blocked = [
+    '.env',
+    'server/.env',
+    'marking.env',
+    'server/marking.env',
+    'server/uploads/photo.jpg',
+    'uploads/photo.jpg',
+  ];
   for (const p of blocked) {
     const res = git(['check-ignore', '-q', p]);
     assert.equal(res.status, 0, `${p} must be ignored by git`);
   }
   assert.notEqual(git(['check-ignore', '-q', 'server/.env.example']).status, 0, '.env.example must stay tracked');
-  const tracked = git(['ls-files']).stdout.split('\n')
+  const tracked = git(['ls-files'])
+    .stdout.split('\n')
     .filter((f) => /(^|\/)(?:\.env|marking\.env)$|(^|\/)uploads\//.test(f));
   assert.deepEqual(tracked, []);
 });
@@ -156,7 +170,8 @@ test('S2 .gitignore blocks .env, marking.env and uploads/, and none of them is t
 // Connection strings found in history are allowed only when the password is a placeholder, the
 // address is a port that nothing listens on (127.0.0.1:1, used by boot.test.js to start without a DB),
 // or it is a loopback address with a user name and no password (the isolated test runners).
-const SAFE_URL = /^postgres(?:ql)?:\/\/(?:USER:PASSWORD@|[^@]*@127\.0\.0\.1:1\/|[^:@/?]+@(?:127\.0\.0\.1|localhost)[:/][^?]*$)/;
+const SAFE_URL =
+  /^postgres(?:ql)?:\/\/(?:USER:PASSWORD@|[^@]*@127\.0\.0\.1:1\/|[^:@/?]+@(?:127\.0\.0\.1|localhost)[:/][^?]*$)/;
 
 test('S2 history: git log -p --all has no secret file, connection string with a password, JWT or private key', (t) => {
   if (!hasGit()) {

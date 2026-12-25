@@ -7,17 +7,23 @@ const chatRoles = ['admin', 'customer'];
 const now = () => new Date().toISOString();
 
 const senderView = ({ id, name, role }) => ({ id, name, role });
-const summary = ({ id, customer, packageId, status, bookingId, updatedAt }) =>
-  ({ id, customer, packageId, status, bookingId, updatedAt });
+const summary = ({ id, customer, packageId, status, bookingId, updatedAt }) => ({
+  id,
+  customer,
+  packageId,
+  status,
+  bookingId,
+  updatedAt,
+});
 
 const withResourceLabels = (state, item) => ({ ...item, resourceLabels: scheduleLabels(state, item.schedule) });
 
 function detail(state, conversation) {
-  const proposal = conversation.proposals.find(item => item.id === conversation.activeProposalId);
+  const proposal = conversation.proposals.find((item) => item.id === conversation.activeProposalId);
   return {
     ...summary(conversation),
     activeProposal: proposal ? withResourceLabels(state, proposal) : null,
-    messages: conversation.messages.map(item => item.type === 'proposal' ? withResourceLabels(state, item) : item),
+    messages: conversation.messages.map((item) => (item.type === 'proposal' ? withResourceLabels(state, item) : item)),
   };
 }
 
@@ -26,7 +32,7 @@ function allowed(conversation, user) {
 }
 
 function getConversation(state, id, user) {
-  const conversation = state.conversations.find(item => item.id === id);
+  const conversation = state.conversations.find((item) => item.id === id);
   if (!conversation || !allowed(conversation, user)) throw new M02Error(404, 'Không tìm thấy hội thoại.');
   return conversation;
 }
@@ -38,21 +44,26 @@ function validateText(value, field = 'text') {
 }
 
 function validatePackage(state, value) {
-  rejectFields({ packageId: !state.catalogue.packages.some(item => item.id === value) && 'Chọn gói có trong danh mục.' });
+  rejectFields({
+    packageId: !state.catalogue.packages.some((item) => item.id === value) && 'Chọn gói có trong danh mục.',
+  });
   return value;
 }
 
 function validateShootRequest(state, value) {
   const request = requireObject(value, 'message.request');
   const { shootTypeId, preferredDate, preferredTime, extraIds } = request;
-  const validExtras = Array.isArray(extraIds) && new Set(extraIds).size === extraIds.length
-    && extraIds.every(id => state.catalogue.extras.some(item => item.id === id));
+  const validExtras =
+    Array.isArray(extraIds) &&
+    new Set(extraIds).size === extraIds.length &&
+    extraIds.every((id) => state.catalogue.extras.some((item) => item.id === id));
   rejectFields({
-    'message.request.shootTypeId': !state.catalogue.shootTypes.some(item => item.id === shootTypeId)
-      && 'Chọn loại buổi chụp.',
+    'message.request.shootTypeId':
+      !state.catalogue.shootTypes.some((item) => item.id === shootTypeId) && 'Chọn loại buổi chụp.',
     'message.request.preferredDate': !validDate(preferredDate) && 'Chọn ngày hợp lệ.',
-    'message.request.preferredTime': (typeof preferredTime !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(preferredTime))
-      && 'Nhập giờ theo HH:mm.',
+    'message.request.preferredTime':
+      (typeof preferredTime !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(preferredTime)) &&
+      'Nhập giờ theo HH:mm.',
     'message.request.extraIds': !validExtras && 'Chọn dịch vụ thêm có trong danh mục, mỗi dịch vụ một lần.',
   });
   return { shootTypeId, preferredDate, preferredTime, extraIds };
@@ -76,8 +87,9 @@ function appendMessage(conversation, user, content, createdAt = now()) {
 
 function listConversations({ state, user, query }) {
   const filter = statusFilter(query, statuses);
-  const conversations = state.conversations.filter(item =>
-    allowed(item, user) && (filter === null || item.status === filter));
+  const conversations = state.conversations.filter(
+    (item) => allowed(item, user) && (filter === null || item.status === filter),
+  );
   conversations.sort((first, second) => Date.parse(second.updatedAt) - Date.parse(first.updatedAt));
   return { status: 200, body: conversations.map(summary) };
 }
@@ -135,7 +147,7 @@ function sendProposal({ state, user, params, body }) {
 
 function decideProposal({ state, user, params, body }) {
   const conversation = getConversation(state, params.conversationId, user);
-  const proposal = conversation.proposals.find(item => item.id === params.proposalId);
+  const proposal = conversation.proposals.find((item) => item.id === params.proposalId);
   if (!proposal) throw new M02Error(404, 'Không tìm thấy đề xuất.');
   const { decision } = requireObject(body);
   rejectFields({ decision: !['accept', 'decline'].includes(decision) && 'Chọn đồng ý hoặc từ chối.' });

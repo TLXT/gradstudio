@@ -49,8 +49,15 @@ test('CAT GET /api/catalogue is public and returns exactly the contract example'
   const res = await get('/catalogue');
   assert.equal(res.status, 200, 'a request without a token must succeed');
   assert.match(res.headers.get('content-type'), /application\/json/);
-  assert.deepEqual(Object.keys(res.body).sort(),
-    ['extras', 'photos', 'presentation', 'reviews', 'services', 'shootTypes', 'studio']);
+  assert.deepEqual(Object.keys(res.body).sort(), [
+    'extras',
+    'photos',
+    'presentation',
+    'reviews',
+    'services',
+    'shootTypes',
+    'studio',
+  ]);
   assert.deepEqual(res.body, expected);
 });
 
@@ -138,14 +145,20 @@ test('CAT a GET with a body gets 400 at "body"', async () => {
   // fetch() refuses a GET with a body, so this request is made with node:http.
   const payload = JSON.stringify({ a: 1 });
   const res = await new Promise((resolve, reject) => {
-    const req = http.request(`${app.baseUrl}/api/catalogue`, {
-      method: 'GET',
-      headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(payload) },
-    }, (r) => {
-      let text = '';
-      r.on('data', (d) => { text += d; });
-      r.on('end', () => resolve({ status: r.statusCode, body: JSON.parse(text) }));
-    });
+    const req = http.request(
+      `${app.baseUrl}/api/catalogue`,
+      {
+        method: 'GET',
+        headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(payload) },
+      },
+      (r) => {
+        let text = '';
+        r.on('data', (d) => {
+          text += d;
+        });
+        r.on('end', () => resolve({ status: r.statusCode, body: JSON.parse(text) }));
+      },
+    );
     req.on('error', reject);
     req.end(payload);
   });

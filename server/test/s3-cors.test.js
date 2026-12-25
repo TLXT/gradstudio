@@ -136,8 +136,11 @@ test('S3 with CORS_ORIGIN empty or missing, no origin gets a CORS header (a list
   const configured = run('http://localhost:4173');
   assert.equal(configured.status, 0, configured.stderr);
   const withOrigin = JSON.parse(configured.stdout);
-  assert.deepEqual(withOrigin['http://localhost:4173'].cors.includes('access-control-allow-origin'), true,
-    'a configured origin is answered');
+  assert.deepEqual(
+    withOrigin['http://localhost:4173'].cors.includes('access-control-allow-origin'),
+    true,
+    'a configured origin is answered',
+  );
   assert.deepEqual(withOrigin['http://attacker.example'].cors, []);
 
   for (const value of [undefined, '', '   ']) {
@@ -158,7 +161,8 @@ function findOpenCors(source, file) {
   source.split('\n').forEach((text, i) => {
     const at = `${file}:${i + 1}`;
     if (/\bcors\(\s*\)/.test(text)) problems.push(`${at} cors() with no options is open to every origin`);
-    if (/allow-origin['"]?\s*[,:]\s*['"`]\*['"`]/i.test(text)) problems.push(`${at} Access-Control-Allow-Origin set to *`);
+    if (/allow-origin['"]?\s*[,:]\s*['"`]\*['"`]/i.test(text))
+      problems.push(`${at} Access-Control-Allow-Origin set to *`);
     if (/origin\s*:\s*(?:true|['"`]\*['"`])/.test(text)) problems.push(`${at} origin option allows everybody`);
     if (/allow-origin['"]?\s*[,:]\s*req\.(?:get\(['"]origin['"]\)|headers\.origin)/i.test(text)) {
       problems.push(`${at} the request Origin is copied into Access-Control-Allow-Origin`);
@@ -178,9 +182,14 @@ function jsFiles(dir) {
 test('S3 scan: server/src/ has no bare cors(), no "*" origin and no echoed Origin', () => {
   const files = jsFiles(SRC);
   assert.ok(files.length >= 8);
-  assert.deepEqual(files.flatMap((f) => findOpenCors(fs.readFileSync(f, 'utf8'), path.relative(SRC, f))), []);
-  assert.ok(files.some((f) => /access-control-allow-origin/i.test(fs.readFileSync(f, 'utf8'))),
-    'the CORS middleware must exist in server/src/ (it reads CORS_ORIGIN from config)');
+  assert.deepEqual(
+    files.flatMap((f) => findOpenCors(fs.readFileSync(f, 'utf8'), path.relative(SRC, f))),
+    [],
+  );
+  assert.ok(
+    files.some((f) => /access-control-allow-origin/i.test(fs.readFileSync(f, 'utf8'))),
+    'the CORS middleware must exist in server/src/ (it reads CORS_ORIGIN from config)',
+  );
 });
 
 test('S3 scan: the scanner itself catches open CORS and accepts a closed one', () => {
@@ -192,9 +201,6 @@ test('S3 scan: the scanner itself catches open CORS and accepts a closed one', (
     "res.header('access-control-allow-origin', req.get('origin'));",
   ];
   for (const code of bad) assert.ok(findOpenCors(code, 'x.js').length >= 1, `must flag: ${code}`);
-  const good = [
-    "res.set('Access-Control-Allow-Origin', origin);",
-    'app.use(cors({ origin: config.corsOrigins }));',
-  ];
+  const good = ["res.set('Access-Control-Allow-Origin', origin);", 'app.use(cors({ origin: config.corsOrigins }));'];
   for (const code of good) assert.deepEqual(findOpenCors(code, 'x.js'), [], `must accept: ${code}`);
 });

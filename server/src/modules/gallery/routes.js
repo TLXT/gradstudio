@@ -28,37 +28,55 @@ router.get('/bookings/:bookingId/gallery', ...customer, async (req, res) => {
   res.json(await readGallery(db, booking));
 });
 
-router.put('/bookings/:bookingId/gallery/selection', ...customer, validateBody({
-  photoIds: { type: 'array', required: true },
-}), async (req, res) => {
-  const { photoIds } = req.valid.body;
-  const out = await db.tx(async (client) => {
-    const booking = await bookings.ownedBooking(client, req.params.bookingId, req.user.id, { lock: true });
-    const gallery = await readGallery(client, booking);
-    // R5: only previews of this booking, no duplicates, at most the package quota.
-    const own = new Set(gallery.photos.map((p) => p.id));
-    if (photoIds.length > gallery.selectionLimit || new Set(photoIds).size !== photoIds.length
-        || !photoIds.every((id) => own.has(id))) {
-      throw new AppError(400, 'VALIDATION_ERROR', 'Dữ liệu không hợp lệ.',
-        { photoIds: `Chọn tối đa ${gallery.selectionLimit} ảnh khác nhau thuộc booking này.` });
-    }
-    if (!gallery.canSelect) throw new AppError(409, 'SELECTION_NOT_ALLOWED', gallery.blockingReasons.select[0].message);
+router.put(
+  '/bookings/:bookingId/gallery/selection',
+  ...customer,
+  validateBody({
+    photoIds: { type: 'array', required: true },
+  }),
+  async (req, res) => {
+    const { photoIds } = req.valid.body;
+    const out = await db.tx(async (client) => {
+      const booking = await bookings.ownedBooking(client, req.params.bookingId, req.user.id, { lock: true });
+      const gallery = await readGallery(client, booking);
+      // R5: only previews of this booking, no duplicates, at most the package quota.
+      const own = new Set(gallery.photos.map((p) => p.id));
+      if (
+        photoIds.length > gallery.selectionLimit ||
+        new Set(photoIds).size !== photoIds.length ||
+        !photoIds.every((id) => own.has(id))
+      ) {
+        throw new AppError(400, 'VALIDATION_ERROR', 'Dữ liệu không hợp lệ.', {
+          photoIds: `Chọn tối đa ${gallery.selectionLimit} ảnh khác nhau thuộc booking này.`,
+        });
+      }
+      if (!gallery.canSelect)
+        throw new AppError(409, 'SELECTION_NOT_ALLOWED', gallery.blockingReasons.select[0].message);
 
-    await client.query('delete from gallery_selections where booking_id = $1', [booking.id]);
-    for (const [position, id] of photoIds.entries()) {
-      await client.query('insert into gallery_selections (booking_id, photo_id, position) values ($1, $2, $3)',
-        [booking.id, id, position]);
-    }
-    if (photoIds.length && !(await jobOfType(client, booking.id, 'edit'))) {
-      await addJob(client, {
-        booking, taskType: 'edit', assigneeId: booking.photographer_id, title: 'Chỉnh ảnh',
-        startsAt: null, endsAt: null, location: 'Studio',
-      });
-    }
-    return readGallery(client, booking);
-  });
-  res.json(out);
-});
+      await client.query('delete from gallery_selections where booking_id = $1', [booking.id]);
+      for (const [position, id] of photoIds.entries()) {
+        await client.query('insert into gallery_selections (booking_id, photo_id, position) values ($1, $2, $3)', [
+          booking.id,
+          id,
+          position,
+        ]);
+      }
+      if (photoIds.length && !(await jobOfType(client, booking.id, 'edit'))) {
+        await addJob(client, {
+          booking,
+          taskType: 'edit',
+          assigneeId: booking.photographer_id,
+          title: 'Chỉnh ảnh',
+          startsAt: null,
+          endsAt: null,
+          location: 'Studio',
+        });
+      }
+      return readGallery(client, booking);
+    });
+    res.json(out);
+  },
+);
 
 router.post('/bookings/:bookingId/receive', ...customer, async (req, res) => {
   const out = await db.tx(async (client) => {
@@ -81,12 +99,19 @@ router.get('/previews/:previewId/file', requireAuth, async (req, res) => {
             exists (select 1 from jobs j where j.booking_id = p.booking_id and j.assignee_id = $2) as assigned
        from previews p join bookings b on b.id = p.booking_id
       where p.id = $1`,
-    [req.params.previewId, id]);
+    [req.params.previewId, id],
+  );
   const file = rows[0];
-  const allowed = file && ((role === 'customer' && file.customer_id === id) || (role === 'staff' && file.assigned) || role === 'admin');
+  const allowed =
+    file &&
+    ((role === 'customer' && file.customer_id === id) || (role === 'staff' && file.assigned) || role === 'admin');
   if (!allowed) throw new AppError(404, 'NOT_FOUND', 'Không tìm thấy ảnh.');
   if (file.storage_key.startsWith('seed:')) {
-    res.set({ 'Content-Type': seedImage.type, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, no-store' });
+    res.set({
+      'Content-Type': seedImage.type,
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'private, no-store',
+    });
     return res.send(seedImage.bytes);
   }
   return sendStoredImage(res, file.storage_key);

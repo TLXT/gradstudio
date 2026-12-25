@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { conversationRoute } from '../admin-conversations/api.js';
 import { ScheduleForm } from '../admin-scheduling/schedule-form.jsx';
@@ -8,7 +8,7 @@ import { useAction, useResource } from '../m02/state.js';
 import { Field, FormNotice, Page, Panel, ReadState, ScheduleSummary, Status } from '../m02/ui.jsx';
 import { bookingPath, bookingRoute, createBookingApi } from './api.js';
 
-const paid = value => value === 'paid' ? 'Đã thanh toán' : 'Chưa thanh toán';
+const paid = (value) => (value === 'paid' ? 'Đã thanh toán' : 'Chưa thanh toán');
 
 function BookingList({ api }) {
   const { status, params, setFilter } = useListFilters(bookingStates);
@@ -20,33 +20,72 @@ function BookingList({ api }) {
     <Page title="Lịch và booking">
       <Panel title="Danh sách booking">
         <div className="m02-filterbar">
-          <Field label="Tìm booking, khách hoặc gói" name="query" type="search" value={query} onChange={event => setQuery(event.target.value)} />
-          <Field as="select" label="Lọc booking" name="status" value={status} onChange={event => setFilter('status', event.target.value)}>
+          <Field
+            label="Tìm booking, khách hoặc gói"
+            name="query"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <Field
+            as="select"
+            label="Lọc booking"
+            name="status"
+            value={status}
+            onChange={(event) => setFilter('status', event.target.value)}
+          >
             <option value="">Tất cả trạng thái</option>
-            {Object.entries(bookingStates).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            {Object.entries(bookingStates).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
           </Field>
-          <Field as="select" label="Lọc thanh toán" name="payment" value={payment} onChange={event => setFilter('payment', event.target.value)}>
+          <Field
+            as="select"
+            label="Lọc thanh toán"
+            name="payment"
+            value={payment}
+            onChange={(event) => setFilter('payment', event.target.value)}
+          >
             <option value="">Tất cả thanh toán</option>
             <option value="paid">Đã thanh toán đủ</option>
           </Field>
         </div>
-        <ReadState resource={resource} label="booking">{items => {
-          const matches = items.filter(item => (!payment || isFullyPaid(item.payment)) &&
-            matchesSearch(query, item.id, item.customer.name, item.package.name));
-          return matches.length ? (
-            <ul className="m02-list">
-              {matches.map(booking => <li key={booking.id}>
-                <Link className="m02-list-link" to={bookingRoute(booking.id)}>
-                  <strong>{booking.id} · {booking.customer.name}</strong>
-                  <Status values={bookingStates} value={booking.status} />
-                  <span className="m02-muted">{booking.package.name}</span>
-                  <span className="m02-muted">{formatDateTime(booking.schedule.shoot.startsAt)} · {booking.resourceLabels.room}</span>
-                  <span className="m02-muted">Cọc: {paid(booking.payment.depositStatus)} · Phần còn lại: {paid(booking.payment.balanceStatus)}</span>
-                </Link>
-              </li>)}
-            </ul>
-          ) : <p className="m02-muted">{items.length ? 'Không tìm thấy booking phù hợp.' : 'Chưa có booking trong danh sách này.'}</p>;
-        }}</ReadState>
+        <ReadState resource={resource} label="booking">
+          {(items) => {
+            const matches = items.filter(
+              (item) =>
+                (!payment || isFullyPaid(item.payment)) &&
+                matchesSearch(query, item.id, item.customer.name, item.package.name),
+            );
+            return matches.length ? (
+              <ul className="m02-list">
+                {matches.map((booking) => (
+                  <li key={booking.id}>
+                    <Link className="m02-list-link" to={bookingRoute(booking.id)}>
+                      <strong>
+                        {booking.id} · {booking.customer.name}
+                      </strong>
+                      <Status values={bookingStates} value={booking.status} />
+                      <span className="m02-muted">{booking.package.name}</span>
+                      <span className="m02-muted">
+                        {formatDateTime(booking.schedule.shoot.startsAt)} · {booking.resourceLabels.room}
+                      </span>
+                      <span className="m02-muted">
+                        Cọc: {paid(booking.payment.depositStatus)} · Phần còn lại: {paid(booking.payment.balanceStatus)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="m02-muted">
+                {items.length ? 'Không tìm thấy booking phù hợp.' : 'Chưa có booking trong danh sách này.'}
+              </p>
+            );
+          }}
+        </ReadState>
       </Panel>
     </Page>
   );
@@ -56,13 +95,30 @@ function BookingOverview({ booking }) {
   const { payment } = booking;
   return (
     <Panel title="Lịch và thanh toán">
-      <p><Status values={bookingStates} value={booking.status} /></p>
-      <p><strong>{booking.customer.name}</strong> · {booking.package.name}</p>
+      <p>
+        <Status values={bookingStates} value={booking.status} />
+      </p>
+      <p>
+        <strong>{booking.customer.name}</strong> · {booking.package.name}
+      </p>
       <ScheduleSummary schedule={booking.schedule} labels={booking.resourceLabels} />
       <dl className="m02-summary">
-        <div><dt>Tổng giá</dt><dd>{formatMoney(payment.totalAmount)}</dd></div>
-        <div><dt>Cọc 30%</dt><dd>{formatMoney(payment.depositAmount)} · {paid(payment.depositStatus)}</dd></div>
-        <div><dt>Phần còn lại</dt><dd>{formatMoney(payment.balanceAmount)} · {paid(payment.balanceStatus)}</dd></div>
+        <div>
+          <dt>Tổng giá</dt>
+          <dd>{formatMoney(payment.totalAmount)}</dd>
+        </div>
+        <div>
+          <dt>Cọc 30%</dt>
+          <dd>
+            {formatMoney(payment.depositAmount)} · {paid(payment.depositStatus)}
+          </dd>
+        </div>
+        <div>
+          <dt>Phần còn lại</dt>
+          <dd>
+            {formatMoney(payment.balanceAmount)} · {paid(payment.balanceStatus)}
+          </dd>
+        </div>
       </dl>
     </Panel>
   );
@@ -80,14 +136,33 @@ function CancelBooking({ api, booking, reload }) {
   return (
     <Panel title="Hủy booking">
       <FormNotice action={action} />
-      {confirming ? <>
-        <p>Xác nhận hủy {booking.id} và giải phóng phần lịch đã giữ.</p>
-        <div className="m02-actions">
-          <button className="m02-button m02-button--danger" type="button" disabled={action.pending} onClick={confirm}>Xác nhận hủy</button>
-          <button className="m02-button m02-button--quiet" type="button" disabled={action.pending}
-            onClick={() => { setConfirming(false); action.clear(); }}>Giữ booking</button>
+      {confirming ? (
+        <>
+          <p>Xác nhận hủy {booking.id} và giải phóng phần lịch đã giữ.</p>
+          <div className="m02-actions">
+            <button className="m02-button m02-button--danger" type="button" disabled={action.pending} onClick={confirm}>
+              Xác nhận hủy
+            </button>
+            <button
+              className="m02-button m02-button--quiet"
+              type="button"
+              disabled={action.pending}
+              onClick={() => {
+                setConfirming(false);
+                action.clear();
+              }}
+            >
+              Giữ booking
+            </button>
+          </div>
+        </>
+      ) : (
+        <div>
+          <button className="m02-button m02-button--danger" type="button" onClick={() => setConfirming(true)}>
+            Hủy booking
+          </button>
         </div>
-      </> : <div><button className="m02-button m02-button--danger" type="button" onClick={() => setConfirming(true)}>Hủy booking</button></div>}
+      )}
     </Panel>
   );
 }
@@ -124,17 +199,43 @@ function FinalLinkForm({ api, booking, reload }) {
 
   return (
     <Panel title="Giao ảnh">
-      {booking.finalFileUrl && <p><a className="m02-external-link" href={booking.finalFileUrl} target="_blank" rel="noreferrer">Mở ảnh đã lưu</a></p>}
+      {booking.finalFileUrl && (
+        <p>
+          <a className="m02-external-link" href={booking.finalFileUrl} target="_blank" rel="noreferrer">
+            Mở ảnh đã lưu
+          </a>
+        </p>
+      )}
       {canSave ? (
         <form className="m02-form" noValidate onSubmit={submit}>
           <FormNotice action={action} />
-          <Field label="Link ảnh cuối" name="finalFileUrl" type="text" required value={link} disabled={action.pending}
-            hint="Đường dẫn cục bộ hoặc địa chỉ HTTPS." error={action.error}
-            onChange={event => { setLink(event.target.value); action.clear(); }} />
-          <div><button className="m02-button" type="submit" disabled={action.pending}>Lưu link ảnh</button></div>
+          <Field
+            label="Link ảnh cuối"
+            name="finalFileUrl"
+            type="text"
+            required
+            value={link}
+            disabled={action.pending}
+            hint="Đường dẫn cục bộ hoặc địa chỉ HTTPS."
+            error={action.error}
+            onChange={(event) => {
+              setLink(event.target.value);
+              action.clear();
+            }}
+          />
+          <div>
+            <button className="m02-button" type="submit" disabled={action.pending}>
+              Lưu link ảnh
+            </button>
+          </div>
         </form>
-      ) : <p className="m02-muted">{booking.status === 'completed'
-        ? 'Khách đã nhận ảnh.' : 'Có thể lưu link khi booking đã đặt và hoàn tất thanh toán.'}</p>}
+      ) : (
+        <p className="m02-muted">
+          {booking.status === 'completed'
+            ? 'Khách đã nhận ảnh.'
+            : 'Có thể lưu link khi booking đã đặt và hoàn tất thanh toán.'}
+        </p>
+      )}
     </Panel>
   );
 }
@@ -143,29 +244,49 @@ function BookingDetail({ api }) {
   const { bookingId } = useParams();
   const resource = useResource(api.read, bookingPath(bookingId));
   return (
-    <Page title={resource.data?.id ?? 'Chi tiết booking'} tools={
-      <>
-        <Link className="m02-button m02-button--quiet" to="/admin/bookings">Danh sách booking</Link>
-        {resource.data?.conversationId && (
-          <Link className="m02-button m02-button--quiet" to={conversationRoute(resource.data.conversationId)}>Về hội thoại</Link>
-        )}
-      </>
-    }>
-      <ReadState resource={resource} label="booking">{booking => {
-        const editable = ['pending_deposit', 'booked'].includes(booking.status);
-        return <div className="m02-grid" key={booking.id}>
-          <div className="m02-stack">
-            <BookingOverview booking={booking} />
-            {editable && <CancelBooking api={api} booking={booking} reload={resource.reload} />}
-            <FinalLinkForm api={api} booking={booking} reload={resource.reload} />
-          </div>
-          {editable && <Panel title="Đổi lịch chụp">
-            <ScheduleForm api={api} initialSchedule={booking.schedule} submitLabel="Lưu lịch mới"
-              onSave={async schedule => { await api.reschedule(booking.id, schedule); resource.reload(); }}
-              afterSaveMessage="Đã cập nhật lịch chụp." />
-          </Panel>}
-        </div>;
-      }}</ReadState>
+    <Page
+      title={resource.data?.id ?? 'Chi tiết booking'}
+      tools={
+        <>
+          <Link className="m02-button m02-button--quiet" to="/admin/bookings">
+            Danh sách booking
+          </Link>
+          {resource.data?.conversationId && (
+            <Link className="m02-button m02-button--quiet" to={conversationRoute(resource.data.conversationId)}>
+              Về hội thoại
+            </Link>
+          )}
+        </>
+      }
+    >
+      <ReadState resource={resource} label="booking">
+        {(booking) => {
+          const editable = ['pending_deposit', 'booked'].includes(booking.status);
+          return (
+            <div className="m02-grid" key={booking.id}>
+              <div className="m02-stack">
+                <BookingOverview booking={booking} />
+                {editable && <CancelBooking api={api} booking={booking} reload={resource.reload} />}
+                <FinalLinkForm api={api} booking={booking} reload={resource.reload} />
+              </div>
+              {editable && (
+                <Panel title="Đổi lịch chụp">
+                  <ScheduleForm
+                    api={api}
+                    initialSchedule={booking.schedule}
+                    submitLabel="Lưu lịch mới"
+                    onSave={async (schedule) => {
+                      await api.reschedule(booking.id, schedule);
+                      resource.reload();
+                    }}
+                    afterSaveMessage="Đã cập nhật lịch chụp."
+                  />
+                </Panel>
+              )}
+            </div>
+          );
+        }}
+      </ReadState>
     </Page>
   );
 }

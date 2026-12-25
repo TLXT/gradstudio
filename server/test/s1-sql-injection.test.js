@@ -139,15 +139,18 @@ test('S1 scan: sort and filter names come from a fixed list, never straight from
   // A request value may only reach SQL as a $n parameter. These patterns put it inside the text.
   const risky = /(?:order by|group by|where|limit|offset)[^`'";]*\$\{/i;
   const bad = jsFiles(SRC).filter((f) => risky.test(fs.readFileSync(f, 'utf8')));
-  assert.deepEqual(bad.map((f) => path.relative(SRC, f)), []);
+  assert.deepEqual(
+    bad.map((f) => path.relative(SRC, f)),
+    [],
+  );
 });
 
 test('S1 scan: the scanner itself catches bad code and accepts good code', () => {
   const bad = [
-    'db.query(`select * from users where email = \'${email}\'`);',
+    "db.query(`select * from users where email = '${email}'`);",
     "db.query('select * from users where email = ' + email);",
     'const sql = build(email);\ndb.query(sql);',
-    "client.query(`insert into t values (${id})`, []);",
+    'client.query(`insert into t values (${id})`, []);',
   ];
   for (const code of bad) assert.ok(findBuiltSql(code, 'x.js').length >= 1, `must flag: ${code}`);
 

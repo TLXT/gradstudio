@@ -4,13 +4,20 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const ph = require('./pay-helpers');
 
-let helpers; let db; let app;
+let helpers;
+let db;
+let app;
 const linh = () => helpers.api(helpers.tokenFor('linh'));
 before(async () => {
-  helpers = require('./helpers'); db = require('../src/db');
-  await helpers.resetDb(); app = await helpers.startApp();
+  helpers = require('./helpers');
+  db = require('../src/db');
+  await helpers.resetDb();
+  app = await helpers.startApp();
 });
-after(async () => { if (app) await app.close(); if (db) await db.close(); });
+after(async () => {
+  if (app) await app.close();
+  if (db) await db.close();
+});
 
 async function pay(bookingId) {
   const s = await linh().post(`/bookings/${bookingId}/payments`, { kind: 'deposit' });

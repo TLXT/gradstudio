@@ -5,7 +5,9 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const ph = require('./pay-helpers');
 
-let helpers; let db; let app;
+let helpers;
+let db;
+let app;
 const linh = () => helpers.api(helpers.tokenFor('linh'));
 
 before(async () => {
@@ -15,7 +17,10 @@ before(async () => {
   app = await helpers.startApp();
   ph.setBaseUrl(() => app.baseUrl);
 });
-after(async () => { if (app) await app.close(); if (db) await db.close(); });
+after(async () => {
+  if (app) await app.close();
+  if (db) await db.close();
+});
 
 async function newDeposit(bookingId = 'GS-1024') {
   const res = await linh().post(`/bookings/${bookingId}/payments`, { kind: 'deposit' });
@@ -48,12 +53,28 @@ test('R8 starting again while a session is pending returns the same session with
   assert.equal(again.status, 200, 'a pending session is reused, not duplicated');
   assert.equal(again.body.id, first.id);
   const q = Object.fromEntries(new URL(again.body.gatewayUrl).searchParams);
-  const vn = (s) => Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10) - 7, +s.slice(10, 12), +s.slice(12, 14));
+  const vn = (s) =>
+    Date.UTC(
+      +s.slice(0, 4),
+      +s.slice(4, 6) - 1,
+      +s.slice(6, 8),
+      +s.slice(8, 10) - 7,
+      +s.slice(10, 12),
+      +s.slice(12, 14),
+    );
   assert.ok(Math.abs(vn(q.vnp_CreateDate) - Date.now()) < 120000, `created now, not reused: ${q.vnp_CreateDate}`);
   assert.equal(vn(q.vnp_ExpireDate) - vn(q.vnp_CreateDate), 15 * 60000);
-  assert.equal(q.vnp_TxnRef, ref(first), 'the link was still payable: same reference, so the session cannot be paid twice');
+  assert.equal(
+    q.vnp_TxnRef,
+    ref(first),
+    'the link was still payable: same reference, so the session cannot be paid twice',
+  );
   assert.equal(q.vnp_SecureHash, ph.sign(q));
-  assert.equal((await linh().get(`/payments/${first.id}`)).body.gatewayUrl, again.body.gatewayUrl, 'the fresh link is stored');
+  assert.equal(
+    (await linh().get(`/payments/${first.id}`)).body.gatewayUrl,
+    again.body.gatewayUrl,
+    'the fresh link is stored',
+  );
 });
 
 test('R8 the same session id on a reseeded database gets a new VNPay reference, and its result is accepted', async () => {
@@ -93,8 +114,12 @@ test('R8 a wrong, missing or altered-amount signature is rejected and changes no
   await helpers.resetDb();
   const p = await newDeposit();
   const before = await booking();
-  const wrongSig = await linh().post(`/payments/${p.id}/gateway-result`, ph.gatewayResult(p, { secret: 'not-the-secret' }));
-  const { vnp_SecureHash, ...noSig } = ph.gatewayResult(p);
+  const wrongSig = await linh().post(
+    `/payments/${p.id}/gateway-result`,
+    ph.gatewayResult(p, { secret: 'not-the-secret' }),
+  );
+  const noSig = ph.gatewayResult(p);
+  delete noSig.vnp_SecureHash;
   const missing = await linh().post(`/payments/${p.id}/gateway-result`, noSig);
   const tampered = await linh().post(`/payments/${p.id}/gateway-result`, ph.gatewayResult(p, { amount: 100 }));
   const otherRef = await linh().post(`/payments/${p.id}/gateway-result`, ph.gatewayResult({ ...p, id: 'pay-other' }));

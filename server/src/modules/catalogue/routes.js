@@ -6,8 +6,9 @@ const { AppError } = require('../../errors');
 
 const router = express.Router();
 
-const isEmptyBody = (body) => body === undefined || (body !== null && typeof body === 'object'
-  && !Array.isArray(body) && Object.keys(body).length === 0);
+const isEmptyBody = (body) =>
+  body === undefined ||
+  (body !== null && typeof body === 'object' && !Array.isArray(body) && Object.keys(body).length === 0);
 
 // The contract names the key as query.<name> and body, so this is checked here and not with validateQuery.
 function refuseQueryAndBody(req, res, next) {
@@ -25,8 +26,21 @@ function refuseQueryAndBody(req, res, next) {
 const all = async (text) => (await db.query(text)).rows;
 
 async function loadCatalogue() {
-  const [studioRows, steps, shootTypes, services, photos, extras, packages, packageExtras, reviews,
-    videos, albums, slides, frames] = await Promise.all([
+  const [
+    studioRows,
+    steps,
+    shootTypes,
+    services,
+    photos,
+    extras,
+    packages,
+    packageExtras,
+    reviews,
+    videos,
+    albums,
+    slides,
+    frames,
+  ] = await Promise.all([
     all('select * from catalogue_studio order by id'),
     all('select * from catalogue_process_steps order by position'),
     all('select * from catalogue_shoot_types order by position'),
@@ -49,7 +63,8 @@ async function loadCatalogue() {
     headline: s.headline,
     description: s.description,
     heroPhotoId: s.hero_photo_id,
-    processSteps: steps.filter((x) => x.studio_id === s.id)
+    processSteps: steps
+      .filter((x) => x.studio_id === s.id)
       .map((x) => ({ id: x.id, title: x.title, description: x.description })),
   };
 
@@ -83,7 +98,11 @@ async function loadCatalogue() {
     })),
     shootTypes: shootTypes.map((x) => ({ id: x.id, name: x.name })),
     extras: extras.map((x) => ({
-      id: x.id, name: x.name, description: x.description, priceVnd: x.price_vnd, pricingNote: x.pricing_note,
+      id: x.id,
+      name: x.name,
+      description: x.description,
+      priceVnd: x.price_vnd,
+      pricingNote: x.pricing_note,
     })),
     photos: photos.map((x) => ({
       id: x.id,
@@ -108,23 +127,25 @@ async function loadCatalogue() {
     })),
     presentation: {
       styleFrames: frames.map((x) => ({ photoId: x.photo_id, title: x.title })),
-      heroVideo: video ? {
-        id: video.id,
-        src: video.src,
-        mimeType: video.mime_type,
-        width: video.width,
-        height: video.height,
-        durationSeconds: Number(video.duration_seconds),
-        posterSrc: video.poster_src,
-        posterAlt: video.poster_alt,
-        posterWidth: video.poster_width,
-        posterHeight: video.poster_height,
-        sourcePhotoIds: video.source_photo_ids,
-        creator: video.creator,
-        provenanceUrl: video.provenance_url,
-        licenseName: video.license_name,
-        licenseUrl: video.license_url,
-      } : null,
+      heroVideo: video
+        ? {
+            id: video.id,
+            src: video.src,
+            mimeType: video.mime_type,
+            width: video.width,
+            height: video.height,
+            durationSeconds: Number(video.duration_seconds),
+            posterSrc: video.poster_src,
+            posterAlt: video.poster_alt,
+            posterWidth: video.poster_width,
+            posterHeight: video.poster_height,
+            sourcePhotoIds: video.source_photo_ids,
+            creator: video.creator,
+            provenanceUrl: video.provenance_url,
+            licenseName: video.license_name,
+            licenseUrl: video.license_url,
+          }
+        : null,
       slides: slides.map((x) => ({
         id: x.id,
         title: x.title,

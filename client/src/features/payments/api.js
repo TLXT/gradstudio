@@ -2,8 +2,8 @@ import { bookingApiPath } from '../customer-bookings/g7-data.js';
 
 export const paymentTestRoute = '/payments/test';
 export const paymentResultRoute = '/payments/result';
-export const paymentApiPath = id => '/api/payments/' + encodeURIComponent(id);
-export const paymentKindLabel = kind => kind === 'balance' ? 'Khoản còn lại' : 'Cọc 30%';
+export const paymentApiPath = (id) => '/api/payments/' + encodeURIComponent(id);
+export const paymentKindLabel = (kind) => (kind === 'balance' ? 'Khoản còn lại' : 'Cọc 30%');
 
 export function startPayment(request, bookingId, kind, signal) {
   return request(bookingApiPath(bookingId) + '/payments', { method: 'POST', body: { kind }, signal });
@@ -18,7 +18,8 @@ export function submitGatewayResult(request, paymentId, params, signal) {
 export function gatewayDestination(session) {
   try {
     const url = new URL(session.targetUrl);
-    if (url.protocol === 'https:' && ['sandbox.vnpaytest.vn', 'sandbox.vnpayment.vn'].includes(url.hostname)) return url.href;
+    if (url.protocol === 'https:' && ['sandbox.vnpaytest.vn', 'sandbox.vnpayment.vn'].includes(url.hostname))
+      return url.href;
   } catch {
     // A missing or invalid URL is handled by the caller.
   }

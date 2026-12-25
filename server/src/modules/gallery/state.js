@@ -7,12 +7,12 @@ const reason = (code, message) => ({ code, message });
 const previewUrl = (id) => `/api/previews/${encodeURIComponent(id)}/file`;
 
 async function readGallery(client, booking) {
-  const photos = (await client.query(
-    'select id, alt from previews where booking_id = $1 order by position', [booking.id])).rows
-    .map((p) => ({ id: p.id, url: previewUrl(p.id), alt: p.alt }));
-  const selected = (await client.query(
-    'select photo_id from gallery_selections where booking_id = $1 order by position', [booking.id])).rows
-    .map((r) => r.photo_id);
+  const photos = (
+    await client.query('select id, alt from previews where booking_id = $1 order by position', [booking.id])
+  ).rows.map((p) => ({ id: p.id, url: previewUrl(p.id), alt: p.alt }));
+  const selected = (
+    await client.query('select photo_id from gallery_selections where booking_id = $1 order by position', [booking.id])
+  ).rows.map((r) => r.photo_id);
   const shoot = await jobOfType(client, booking.id, 'shoot');
   const edit = await jobOfType(client, booking.id, 'edit');
 

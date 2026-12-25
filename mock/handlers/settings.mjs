@@ -17,8 +17,9 @@ function updateSettings({ state, body }) {
     'openingHours.closesAt': !validClosing
       ? 'Nhập giờ đóng cửa theo HH:mm.'
       : validOpening && closesAt <= opensAt && 'Giờ đóng cửa phải sau giờ mở cửa.',
-    reminderOffsetHours: (!Number.isInteger(reminderOffsetHours)
-      || reminderOffsetHours < 1 || reminderOffsetHours > 168) && 'Nhập từ 1 đến 168 giờ.',
+    reminderOffsetHours:
+      (!Number.isInteger(reminderOffsetHours) || reminderOffsetHours < 1 || reminderOffsetHours > 168) &&
+      'Nhập từ 1 đến 168 giờ.',
   });
 
   state.settings = {

@@ -30,8 +30,15 @@ async function readUpload(request, contentType) {
   }
   const entries = [...form];
   const [key, file] = entries[0] ?? [];
-  if (entries.length !== 1 || key !== 'file' || !(file instanceof Blob) || !file.name
-      || file.size < 1 || file.size > maxFileBytes) throw invalidFile;
+  if (
+    entries.length !== 1 ||
+    key !== 'file' ||
+    !(file instanceof Blob) ||
+    !file.name ||
+    file.size < 1 ||
+    file.size > maxFileBytes
+  )
+    throw invalidFile;
   return { file: { mimeType: file.type, size: file.size } };
 }
 
@@ -43,8 +50,11 @@ export async function readBody(request, route) {
   if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
     throw new MockError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Chỉ chấp nhận application/json.');
   }
-  const bytes = await readBytes(request, maxJsonBytes,
-    new MockError(413, 'PAYLOAD_TOO_LARGE', 'Nội dung JSON quá lớn.'));
+  const bytes = await readBytes(
+    request,
+    maxJsonBytes,
+    new MockError(413, 'PAYLOAD_TOO_LARGE', 'Nội dung JSON quá lớn.'),
+  );
   try {
     return JSON.parse(bytes.toString('utf8'));
   } catch {

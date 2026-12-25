@@ -15,15 +15,22 @@ const uploads = require('../src/modules/jobs/uploads');
 const { errorHandler } = require('../src/middleware/errorHandler');
 const { PNG } = require('./pay-helpers');
 
-let server; let base;
+let server;
+let base;
 before(async () => {
   const app = express();
   app.post('/up', uploads.readImage, async (req, res, next) => {
-    try { res.status(201).json({ key: await uploads.saveImage(req.image), mime: req.image.mime }); } catch (e) { next(e); }
+    try {
+      res.status(201).json({ key: await uploads.saveImage(req.image), mime: req.image.mime });
+    } catch (e) {
+      next(e);
+    }
   });
   app.get('/img/:key', (req, res, next) => uploads.sendStoredImage(res, req.params.key).catch(next));
   app.use(errorHandler);
-  server = await new Promise((r) => { const s = app.listen(0, '127.0.0.1', () => r(s)); });
+  server = await new Promise((r) => {
+    const s = app.listen(0, '127.0.0.1', () => r(s));
+  });
   base = `http://127.0.0.1:${server.address().port}`;
 });
 after(async () => {
@@ -77,7 +84,11 @@ test('S5 empty, missing, oversized, extra-field and wrong-field uploads are refu
   const exact = Buffer.concat([PNG, Buffer.alloc(uploads.MAX_BYTES - PNG.length)]);
   assert.equal((await send(exact)).status, 201, 'exactly 5 MiB passes');
   assert.equal(stored().length, before + 1);
-  const notMultipart = await fetch(`${base}/up`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+  const notMultipart = await fetch(`${base}/up`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: '{}',
+  });
   assert.equal(notMultipart.status, 400);
 });
 

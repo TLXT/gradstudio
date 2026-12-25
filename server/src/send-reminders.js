@@ -8,7 +8,7 @@ async function main() {
     const counts = await sendDueReminders();
     process.stdout.write(`${JSON.stringify(counts)}\n`);
     if (counts.failed) process.exitCode = 1;
-  } catch (_) {
+  } catch {
     // Do not echo DB connection strings or SMTP credentials from library errors.
     process.stderr.write('Reminder worker failed. Check database schema/connectivity and SMTP configuration.\n');
     process.exitCode = 1;
@@ -17,4 +17,6 @@ async function main() {
   }
 }
 
-main().catch(() => { process.exitCode = 1; });
+main().catch(() => {
+  process.exitCode = 1;
+});

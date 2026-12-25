@@ -17,14 +17,23 @@ export function useOwnFrames(gallery) {
           if (!src) continue;
           if (src.startsWith('/api/previews/')) {
             const token = localStorage.getItem(tokenKey);
-            const response = await fetch(src, { headers: { Authorization: 'Bearer ' + token }, signal: controller.signal });
+            const response = await fetch(src, {
+              headers: { Authorization: 'Bearer ' + token },
+              signal: controller.signal,
+            });
             if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) continue;
             const blob = await response.blob();
             if (controller.signal.aborted) return;
             src = URL.createObjectURL(blob);
             urls.push(src);
           }
-          frames.push({ src, id: photo.id, own: true, demo: src.startsWith('/demo/'), title: photo.alt || 'Ảnh ' + gallery.bookingId });
+          frames.push({
+            src,
+            id: photo.id,
+            own: true,
+            demo: src.startsWith('/demo/'),
+            title: photo.alt || 'Ảnh ' + gallery.bookingId,
+          });
         } catch {
           if (controller.signal.aborted) return;
         }
@@ -34,7 +43,7 @@ export function useOwnFrames(gallery) {
     void load();
     return () => {
       controller.abort();
-      urls.forEach(url => URL.revokeObjectURL(url));
+      urls.forEach((url) => URL.revokeObjectURL(url));
     };
   }, [gallery]);
   return result?.gallery === gallery ? result?.frames : null;

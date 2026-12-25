@@ -8,8 +8,16 @@ const db = require('./db');
 // Order matters: later modules may point to earlier ones (users first).
 // A module without a folder yet is skipped, so each owner adds theirs without touching this list's logic.
 const MODULES = [
-  'users', 'catalogue', 'chat', 'schedule', 'bookings',
-  'settings', 'payments', 'jobs', 'gallery', 'reminders',
+  'users',
+  'catalogue',
+  'chat',
+  'schedule',
+  'bookings',
+  'settings',
+  'payments',
+  'jobs',
+  'gallery',
+  'reminders',
 ];
 
 async function seedAll() {

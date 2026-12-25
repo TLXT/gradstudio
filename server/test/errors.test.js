@@ -23,28 +23,56 @@ before(async () => {
   const { createApp } = require('../src/app');
 
   const router = express.Router();
-  router.get('/_t/items', validateQuery({
-    limit: { type: 'integer', min: 1, max: 50 },
-    sort: { type: 'string', enum: ['name', 'createdAt'] },
-  }), (req, res) => res.json({ query: req.valid.query }));
+  router.get(
+    '/_t/items',
+    validateQuery({
+      limit: { type: 'integer', min: 1, max: 50 },
+      sort: { type: 'string', enum: ['name', 'createdAt'] },
+    }),
+    (req, res) => res.json({ query: req.valid.query }),
+  );
 
-  router.post('/_t/items', validateBody({
-    name: { type: 'string', required: true, minLength: 1, maxLength: 20, messages: { required: 'Vui lòng nhập tên.' } },
-    kind: { type: 'string', enum: ['a', 'b'] },
-    qty: { type: 'integer', min: 1, max: 10 },
-  }), (req, res) => res.status(201).json({ item: req.valid.body }));
+  router.post(
+    '/_t/items',
+    validateBody({
+      name: {
+        type: 'string',
+        required: true,
+        minLength: 1,
+        maxLength: 20,
+        messages: { required: 'Vui lòng nhập tên.' },
+      },
+      kind: { type: 'string', enum: ['a', 'b'] },
+      qty: { type: 'integer', min: 1, max: 10 },
+    }),
+    (req, res) => res.status(201).json({ item: req.valid.body }),
+  );
 
-  router.get('/_t/items/:id', validateParams({
-    id: { type: 'string', pattern: /^item-\d+$/ },
-  }), (req, res) => res.json({ id: req.valid.params.id }));
+  router.get(
+    '/_t/items/:id',
+    validateParams({
+      id: { type: 'string', pattern: /^item-\d+$/ },
+    }),
+    (req, res) => res.json({ id: req.valid.params.id }),
+  );
 
   router.get('/_t/conflict', () => {
-    throw new AppError(409, 'RESOURCE_CONFLICT', 'Trùng lịch.', {}, {
-      conflicts: [{ resourceType: 'room', resourceId: 'room-b' }],
-    });
+    throw new AppError(
+      409,
+      'RESOURCE_CONFLICT',
+      'Trùng lịch.',
+      {},
+      {
+        conflicts: [{ resourceType: 'room', resourceId: 'room-b' }],
+      },
+    );
   });
-  router.get('/_t/boom', () => { throw new Error('secret-internal-detail'); });
-  router.get('/_t/async-boom', async () => { throw new Error('secret-internal-detail'); });
+  router.get('/_t/boom', () => {
+    throw new Error('secret-internal-detail');
+  });
+  router.get('/_t/async-boom', async () => {
+    throw new Error('secret-internal-detail');
+  });
 
   const app = createApp({ routers: [router] });
   server = http.createServer(app);
@@ -54,11 +82,12 @@ before(async () => {
 
 after(() => new Promise((resolve) => (server ? server.close(resolve) : resolve())));
 
-const json = (method, path, body, headers = {}) => fetch(base + path, {
-  method,
-  headers: { 'Content-Type': 'application/json', ...headers },
-  body: body === undefined ? undefined : (typeof body === 'string' ? body : JSON.stringify(body)),
-});
+const json = (method, path, body, headers = {}) =>
+  fetch(base + path, {
+    method,
+    headers: { 'Content-Type': 'application/json', ...headers },
+    body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body),
+  });
 
 function assertEnvelope(body, code) {
   assert.equal(typeof body.error, 'object');
@@ -173,7 +202,10 @@ test('ERR a real path with an unsupported method gets 405 with an Allow header',
 
   const res = await json('DELETE', '/_t/items');
   assert.equal(res.status, 405);
-  const allow = (res.headers.get('allow') || '').split(',').map((s) => s.trim()).sort();
+  const allow = (res.headers.get('allow') || '')
+    .split(',')
+    .map((s) => s.trim())
+    .sort();
   assert.deepEqual(allow, ['GET', 'POST']);
   assertEnvelope(await res.json(), 'METHOD_NOT_ALLOWED');
 });

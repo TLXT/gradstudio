@@ -13,17 +13,27 @@ function BalancePanel({ gallery, hasDraft, pending, request, onRecheck }) {
   return (
     <section className="g7-card" aria-labelledby="gallery-balance">
       <h2 id="gallery-balance">Khoản còn lại 70%</h2>
-      <p><strong className="gallery-amount">{formatMoney(payment.balanceAmount)}</strong></p>
+      <p>
+        <strong className="gallery-amount">{formatMoney(payment.balanceAmount)}</strong>
+      </p>
       <p>{paid ? 'Đã thanh toán' : 'Chờ thanh toán'}</p>
-      {!paid && (
-        canPayBalance && selectedPhotoIds.length > 0 ? (
-          hasDraft ? <p>Lưu hoặc khôi phục lựa chọn đã lưu trước khi thanh toán.</p> : (
-            <PaymentStart request={request} bookingId={gallery.bookingId} kind="balance" amount={payment.balanceAmount} disabled={pending} onRecheck={onRecheck} />
+      {!paid &&
+        (canPayBalance && selectedPhotoIds.length > 0 ? (
+          hasDraft ? (
+            <p>Lưu hoặc khôi phục lựa chọn đã lưu trước khi thanh toán.</p>
+          ) : (
+            <PaymentStart
+              request={request}
+              bookingId={gallery.bookingId}
+              kind="balance"
+              amount={payment.balanceAmount}
+              disabled={pending}
+              onRecheck={onRecheck}
+            />
           )
         ) : (
           <BlockingReasons reasons={blockingReasons.payBalance} fallback="Chưa có lựa chọn ảnh đã lưu để thanh toán." />
-        )
-      )}
+        ))}
     </section>
   );
 }
@@ -39,15 +49,21 @@ function DeliveryPanel({ gallery, pending, error, focusOnReceive, onReceive }) {
 
   return (
     <section className="g7-card" aria-labelledby="gallery-delivery">
-      <h2 id="gallery-delivery" ref={heading} tabIndex={-1}>Nhận ảnh</h2>
+      <h2 id="gallery-delivery" ref={heading} tabIndex={-1}>
+        Nhận ảnh
+      </h2>
       <p>{gallery.photosReady ? 'Ảnh đã chỉnh sẵn sàng.' : 'Ảnh đã chỉnh chưa sẵn sàng.'}</p>
       <MutationError error={error} />
       {received ? (
         <>
           <p>Đã nhận ảnh · Hoàn thành</p>
           {filePath ? (
-            <a className="g7-button" href={filePath} target="_blank" rel="noopener">Mở file ảnh (tab mới)</a>
-          ) : <p className="g7-notice">Chưa mở được đường dẫn file ảnh. Liên hệ studio để kiểm tra.</p>}
+            <a className="g7-button" href={filePath} target="_blank" rel="noopener">
+              Mở file ảnh (tab mới)
+            </a>
+          ) : (
+            <p className="g7-notice">Chưa mở được đường dẫn file ảnh. Liên hệ studio để kiểm tra.</p>
+          )}
         </>
       ) : gallery.canReceive ? (
         <button className="g7-button" type="button" disabled={pending} onClick={onReceive}>
@@ -76,18 +92,21 @@ export function Gallery({ initialGallery, request }) {
   const feedback = action && !error ? actionLabels[action][pending ? 0 : 1] : null;
 
   function update(kind, send) {
-    void run(signal => {
-      setAction(kind);
-      return send(signal);
-    }, data => {
-      if (data?.bookingId !== bookingId) throw new Error('Chưa đọc được thư viện của lịch chụp này.');
-      setGallery(data);
-      if (kind === 'save') setDraft(null);
-    });
+    void run(
+      (signal) => {
+        setAction(kind);
+        return send(signal);
+      },
+      (data) => {
+        if (data?.bookingId !== bookingId) throw new Error('Chưa đọc được thư viện của lịch chụp này.');
+        setGallery(data);
+        if (kind === 'save') setDraft(null);
+      },
+    );
   }
 
   function onRecheck() {
-    update('reload', signal => request(galleryApiPath(bookingId), { signal }));
+    update('reload', (signal) => request(galleryApiPath(bookingId), { signal }));
   }
 
   return (
@@ -105,7 +124,9 @@ export function Gallery({ initialGallery, request }) {
         </div>
       </div>
       <MutationError error={reloadError} />
-      <p className="gallery-feedback" role="status">{action !== 'save' && feedback}</p>
+      <p className="gallery-feedback" role="status">
+        {action !== 'save' && feedback}
+      </p>
       <div className="gallery-layout">
         <SelectionForm
           gallery={gallery}
@@ -114,16 +135,22 @@ export function Gallery({ initialGallery, request }) {
           pending={pending}
           error={action === 'save' ? error : null}
           feedback={action === 'save' ? feedback : null}
-          onSave={photoIds => update('save', signal => saveGallerySelection(request, bookingId, photoIds, signal))}
+          onSave={(photoIds) => update('save', (signal) => saveGallerySelection(request, bookingId, photoIds, signal))}
         />
         <div className="g7-stack gallery-next">
-          <BalancePanel gallery={gallery} hasDraft={draft !== null} pending={pending} request={request} onRecheck={onRecheck} />
+          <BalancePanel
+            gallery={gallery}
+            hasDraft={draft !== null}
+            pending={pending}
+            request={request}
+            onRecheck={onRecheck}
+          />
           <DeliveryPanel
             gallery={gallery}
             pending={pending}
             error={action === 'receive' ? error : null}
             focusOnReceive={action === 'receive' && !error && !pending}
-            onReceive={() => update('receive', signal => receiveGalleryFiles(request, bookingId, signal))}
+            onReceive={() => update('receive', (signal) => receiveGalleryFiles(request, bookingId, signal))}
           />
         </div>
       </div>

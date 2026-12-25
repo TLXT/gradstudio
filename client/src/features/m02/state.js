@@ -5,25 +5,28 @@ const emptyLoad = { status: 'idle', data: null, error: null };
 export function useResource(read, path) {
   const [snapshot, setSnapshot] = useState({ path: null, ...emptyLoad });
   const [revision, setRevision] = useState(0);
-  const reload = useCallback(() => setRevision(value => value + 1), []);
+  const reload = useCallback(() => setRevision((value) => value + 1), []);
 
   useEffect(() => {
     if (!path) return undefined;
     const controller = new AbortController();
-    setSnapshot(previous => ({
+    setSnapshot((previous) => ({
       path,
       status: 'loading',
       data: previous.path === path ? previous.data : null,
       error: null,
     }));
-    Promise.resolve().then(() => {
-      if (!controller.signal.aborted) return read(path, { signal: controller.signal });
-      return undefined;
-    }).then(data => {
-      if (!controller.signal.aborted) setSnapshot({ path, status: 'ready', data, error: null });
-    }).catch(error => {
-      if (!controller.signal.aborted) setSnapshot({ path, status: 'error', data: null, error });
-    });
+    Promise.resolve()
+      .then(() => {
+        if (!controller.signal.aborted) return read(path, { signal: controller.signal });
+        return undefined;
+      })
+      .then((data) => {
+        if (!controller.signal.aborted) setSnapshot({ path, status: 'ready', data, error: null });
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted) setSnapshot({ path, status: 'error', data: null, error });
+      });
     return () => controller.abort();
   }, [read, path, revision]);
 

@@ -1,0 +1,22 @@
+# Built by Vite.
+client/dist/
+
+# Records: what was logged, asked or handed in must stay byte for byte.
+*.md
+checks/
+docs/
+screenshots/
+
+# The PA#2 prototype, frozen since 11/11 with its own W3C evidence.
+/index.html
+/admin-scheduling.html
+/my-appointments.html
+/css/
+/js/
+
+# Handed out by the course.
+tools/contract-check.mjs
+
+# Uploads and local secrets.
+uploads/
+server/uploads/

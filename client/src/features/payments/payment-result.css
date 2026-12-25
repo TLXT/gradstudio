@@ -1,6 +1,8 @@
 /* Result page: an ink stamp lands on the receipt when the gateway has answered. */
 .payment-summary,
-.g7-card.payment-receipt { position: relative; }
+.g7-card.payment-receipt {
+  position: relative;
+}
 .payment-stamp {
   position: absolute;
   z-index: 1;
@@ -14,26 +16,46 @@
   font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   transform: rotate(-8deg);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-.payment-stamp[data-state="failed"] { color: var(--color-wine); }
+.payment-stamp[data-state='failed'] {
+  color: var(--color-wine);
+}
 /* Keep the heading clear of the stamp. */
 .payment-summary h2,
-.payment-receipt h2 { padding-inline-end: 10rem; }
+.payment-receipt h2 {
+  padding-inline-end: 10rem;
+}
 @media (max-width: 30rem) {
-  .payment-stamp { position: static; justify-self: start; margin: var(--space-3) var(--space-4) 0; }
+  .payment-stamp {
+    position: static;
+    justify-self: start;
+    margin: var(--space-3) var(--space-4) 0;
+  }
   .payment-summary h2,
-  .payment-receipt h2 { padding-inline-end: var(--space-4); }
+  .payment-receipt h2 {
+    padding-inline-end: var(--space-4);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .payment-stamp { animation: payment-stamp-press 420ms cubic-bezier(.3, 1.4, .5, 1) 250ms both; }
+  .payment-stamp {
+    animation: payment-stamp-press 420ms cubic-bezier(0.3, 1.4, 0.5, 1) 250ms both;
+  }
 }
 @keyframes payment-stamp-press {
-  from { opacity: 0; transform: rotate(-14deg) scale(1.8); }
-  70% { opacity: 1; }
-  to { opacity: 1; transform: rotate(-8deg) scale(1); }
+  from {
+    opacity: 0;
+    transform: rotate(-14deg) scale(1.8);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
 }

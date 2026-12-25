@@ -29,7 +29,7 @@ export function useResource(request, path) {
   const current = snapshot && snapshot.path === path && snapshot.request === request && snapshot.revision === revision;
   return {
     ...(current ? snapshot : { status: 'loading' }),
-    retry: () => setRevision(value => value + 1),
+    retry: () => setRevision((value) => value + 1),
   };
 }
 

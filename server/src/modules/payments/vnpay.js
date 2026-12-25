@@ -16,7 +16,10 @@ function canonical(params) {
 
 function sign(params, secret = config.vnpay.hashSecret) {
   if (!secret) throw new Error('VNP_HASH_SECRET is not set.');
-  return crypto.createHmac('sha512', secret).update(Buffer.from(canonical(params), 'utf-8')).digest('hex');
+  return crypto
+    .createHmac('sha512', secret)
+    .update(Buffer.from(canonical(params), 'utf-8'))
+    .digest('hex');
 }
 
 // yyyyMMddHHmmss in Vietnam time (UTC+7), the format VNPay expects.
@@ -40,7 +43,7 @@ function isRefOf(ref, paymentId) {
 function payableTxnRef(gatewayUrl, now = new Date()) {
   if (!URL.canParse(gatewayUrl)) return undefined;
   const q = new URL(gatewayUrl).searchParams;
-  return (q.get('vnp_ExpireDate') ?? '') > vnpDate(now) ? q.get('vnp_TxnRef') ?? undefined : undefined;
+  return (q.get('vnp_ExpireDate') ?? '') > vnpDate(now) ? (q.get('vnp_TxnRef') ?? undefined) : undefined;
 }
 
 // amount is whole VND from the booking; VNPay wants it x100.
@@ -87,7 +90,8 @@ function verifyResult(params, { paymentId, amount }) {
     clean[k] = v;
   }
   if (!clean.vnp_SecureHash) return { valid: false, reason: 'missing_signature' };
-  if (!safeEqual(sign(clean).toLowerCase(), clean.vnp_SecureHash.toLowerCase())) return { valid: false, reason: 'bad_signature' };
+  if (!safeEqual(sign(clean).toLowerCase(), clean.vnp_SecureHash.toLowerCase()))
+    return { valid: false, reason: 'bad_signature' };
   if (!isRefOf(clean.vnp_TxnRef, paymentId)) return { valid: false, reason: 'wrong_payment' };
   if (clean.vnp_Amount !== String(amount * 100)) return { valid: false, reason: 'wrong_amount' };
   if (clean.vnp_TmnCode !== config.vnpay.tmnCode) return { valid: false, reason: 'wrong_merchant' };
