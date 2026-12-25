@@ -2308,3 +2308,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** `npm test` của client chạy thêm `client/test/`. Câu nhắn soạn sẵn tách khỏi form (e0b4c6a) để `node:test` kiểm được.
 - **Rejected:** Trợ lý định sửa luôn hai lỗi còn lại trong module booking của Nguyên: chuyển cho Nguyên, để người viết code tự sửa. Chặn đặt lịch vào ngày đã qua: câu chuyện mẫu diễn ra ngày 24/10/2026, chặn theo đồng hồ thật thì buổi demo không chạy được.
 - **Checks:** Server 165/165, client 12/12, contract-check 81/81, format và lint sạch. Trên trình duyệt với seed mới: nhận ảnh GS-1032 thì hội thoại hiện "Hoàn thành" ở màn của Linh và trong bộ lọc của Thảo; tin nhắn đổi lịch có đủ mã `GS-<uuid>`. Ở 360 px, 23 trang của bốn vai không tràn ngang. Phần lớn thao tác chạy bằng script trên trang, kết quả VNPay ký bằng khóa thử. NOT RUN: trả tiền VNPay thật, gửi email nhắc.
+
+### 2026-12-25 — PA#5 · Bảo vệ `main`, bằng chứng CI, rà issue của Tân
+
+- **Tool:** Claude Code (Claude Opus 5.6), GitHub CLI, GitHub Actions, Edge headless.
+- **Asked for:** Làm hết các issue đang mở của Tân, gắn reviewer, mỗi giờ kiểm tra review.
+- **Kept:** Điểm đề xuất ở tiêu chí 2 và 6 không đổi (20/25, 3/5). Điểm cuối do cả nhóm chốt.
+- **Changed:** Bật bảo vệ `main`: bắt buộc PR và ba job CI xanh, không force push. Chụp lại `checks/ci-runs.png` (run 1–21) và cập nhật `HARNESS.md` mục 2, bản nháp tự chấm. Issue #35 đối chiếu với code rồi đóng; hai mục để trống vì lịch sử không đủ để khẳng định.
+- **Rejected:** Gắn tag `final` và đóng zip lúc này: còn thiếu mục 4, 5, 6 của `HARNESS.md`, `checks/gates-final.txt` và bản sửa #55, #56. Trợ lý gắn reviewer cho PR #57 khi PR đã merge, nên review đó không còn chặn được gì; phần hồ sơ này đi PR riêng để được xem trước khi merge.
+- **Checks:** Bản clone thử để đóng zip: có `.git`, không có `node_modules`, `.env`, `marking.env`, file upload; lịch sử chỉ từng có `server/.env.example`. Bản giải nén nặng 373 MB. NOT RUN: đóng zip thật, chạy gate trên bản clone mới (#51).
