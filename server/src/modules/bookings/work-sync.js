@@ -3,6 +3,8 @@ const { AppError } = require('../../errors');
 const config = require('../../config/env');
 const { getReminderOffsetHours } = require('../settings/service');
 
+const sameTime = (a, b) => new Date(a).getTime() === new Date(b).getTime();
+
 // Booking-side adapter for Tan's published tables. Caller owns transaction and
 // holds studio/booking locks. Never creates peer schema or calls SMTP here.
 async function syncBookingWork(client, previous, next) {
@@ -46,10 +48,19 @@ async function syncBookingWork(client, previous, next) {
       const ends = type === 'makeup' ? next.makeup_ends_at : next.shoot_ends_at;
       const location = type === 'makeup' ? 'Phòng trang điểm' : resources.find((r) => r.id === next.room_id)?.name;
       if (!location) throw new Error('Missing room');
+      // Contract 08-jobs.md: progress is kept unless this job's own staff, time or place changed.
+      // Times and room come from the previous booking, because seeded jobs have no times of their own.
+      const unchanged =
+        existing &&
+        existing.status !== 'cancelled' &&
+        existing.assignee_id === assignee &&
+        (type === 'makeup' || previous.room_id === next.room_id) &&
+        sameTime(type === 'makeup' ? previous.makeup_starts_at : previous.shoot_starts_at, starts) &&
+        sameTime(type === 'makeup' ? previous.makeup_ends_at : previous.shoot_ends_at, ends);
       if (existing) {
         await client.query(
-          `update jobs set assignee_id=$2,status='pending',starts_at=$3,ends_at=$4,location=$5,updated_at=$6 where id=$1`,
-          [existing.id, assignee, starts, ends, location, now],
+          `update jobs set assignee_id=$2,status=$7,starts_at=$3,ends_at=$4,location=$5,updated_at=$6 where id=$1`,
+          [existing.id, assignee, starts, ends, location, now, unchanged ? existing.status : 'pending'],
         );
       } else {
         await client.query(
