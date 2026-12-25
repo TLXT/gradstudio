@@ -69,3 +69,22 @@ test('R6 quick receive needs both payments and a final link, and then completes 
   assert.equal(ok.body.bookingStatus, 'completed');
   assert.ok(ok.body.finalFileUrl);
 });
+
+// Contract: docs/api/03-chat.md, the conversation status table.
+test('R6 receiving the photos also completes the conversation of the booking, and only that one', async () => {
+  await helpers.resetDb();
+  const statuses = async () =>
+    Object.fromEntries((await as('thao').get('/conversations')).body.map((c) => [c.id, c.status]));
+  const start = await statuses();
+  assert.equal(start['conv-seed-GS-1032'], 'confirmed', 'control: not completed yet');
+  assert.equal((await as('linh').post('/bookings/GS-1032/receive')).status, 200, 'control: received');
+  assert.deepEqual(await statuses(), { ...start, 'conv-seed-GS-1032': 'completed' });
+  const filtered = await as('thao').get('/conversations?status=completed');
+  assert.deepEqual(
+    filtered.body.map((c) => c.id),
+    ['conv-seed-GS-1032'],
+  );
+  const thanks = await as('linh').post('/conversations/conv-seed-GS-1032/messages', { text: 'Cảm ơn studio.' });
+  assert.equal(thanks.status, 201);
+  assert.equal((await statuses())['conv-seed-GS-1032'], 'completed', 'a later message keeps it completed');
+});
