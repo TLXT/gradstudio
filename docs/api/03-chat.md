@@ -12,7 +12,7 @@ Mọi request dùng đường dẫn tương đối `/api` và `Authorization: Be
 | `POST /api/conversations` | Khách | Body gồm `message` và `packageId` tùy chọn. | `201` và chi tiết hội thoại mới, gồm nội dung Khách vừa gửi. |
 | `GET /api/conversations/{conversationId}` | Admin, Khách sở hữu | ID hội thoại | `200` và chi tiết hội thoại, gồm các trường trong danh sách, `activeProposal` và `messages`. |
 | `POST /api/conversations/{conversationId}/messages` | Admin, Khách sở hữu | `{ "text": "..." }` | `201` và tin nhắn vừa ghi. Tin nhắn xuất hiện trong chi tiết hội thoại của cả hai phía. |
-| `POST /api/conversations/{conversationId}/proposals` | Admin | `{ "schedule": { ... }, "packageId": "..." }`. Gửi `packageId` khi hội thoại chưa có gói. | `201` và đề xuất mới ở `pending`. API đồng thời thêm một mục đề xuất vào hội thoại. |
+| `POST /api/conversations/{conversationId}/proposals` | Admin | `{ "schedule": { ... }, "packageId": "..." }`. Gửi `packageId` khi hội thoại chưa có gói, hoặc khi cần đổi sang gói khác. | `201` và đề xuất mới ở `pending`. API đồng thời thêm một mục đề xuất vào hội thoại. |
 | `POST /api/conversations/{conversationId}/proposals/{proposalId}/decision` | Khách sở hữu | `{ "decision": "accept" }` hoặc `{ "decision": "decline" }` | `200` và đề xuất sau khi hệ thống ghi nhận phản hồi. |
 
 Endpoint khởi tạo và payload G3 bên dưới là đề xuất để Vinh đối chiếu với catalogue và UI khách trước baseline. [Rubric PA3 · G3](../pa3/requirements/PA3-rubric-react-front-end.pdf) · [Phần khách · Issue #25](https://github.com/TLXT/gradstudio/issues/25)
@@ -31,7 +31,9 @@ Endpoint lấy danh tính Khách từ token và lưu hội thoại mới với `
 | `message.request.preferredTime` | Bắt buộc với loại `booking_request`. Giờ `HH:mm` từ 00:00 đến 23:59, theo múi giờ studio. |
 | `message.request.extraIds` | Bắt buộc với loại `booking_request`. Mảng ID dịch vụ thêm có trong catalogue, từng ID xuất hiện một lần. Dùng `[]` khi Khách chưa chọn dịch vụ thêm. |
 
-Khi khởi tạo từ gói hoặc form, Vinh cần chốt ID dùng chung trong catalogue. Với hội thoại chưa có gói, bản triển khai M02 nhận `packageId` từ Admin lúc gửi đề xuất. Mã phải tồn tại trong catalogue. Sau khi gắn, các đề xuất sau dùng lại gói hội thoại. Vinh cần đối chiếu cách này với form G3/G6.
+Khi khởi tạo từ gói hoặc form, Vinh cần chốt ID dùng chung trong catalogue. Với hội thoại chưa có gói, bản triển khai M02 nhận `packageId` từ Admin lúc gửi đề xuất. Mã phải tồn tại trong catalogue. Sau khi gắn, đề xuất không gửi `packageId` dùng lại gói của hội thoại.
+
+Đề xuất chỉ nhận gói có giá cố định: `priceUnit` là `booking`, `isStartingPrice` là `false`, có `priceVnd` và `photoQuota`. Gói khác trả `400` với lỗi ở trường `packageId`, không ghi đề xuất, tin nhắn hay gói. Khi hội thoại chưa có booking, Admin gửi `packageId` khác để đổi gói. Gói mới gắn vào hội thoại cùng lúc với đề xuất mới, và Khách phải đồng ý đề xuất đó. Khách vẫn mở được hội thoại từ mọi gói trong catalogue.
 
 ## Dữ liệu và kiểm tra đầu vào
 
@@ -141,6 +143,34 @@ Content-Type: application/json
   "text": "Để mình kiểm tra lịch cho bạn nhé.",
   "createdAt": "…"
 }
+```
+
+### Admin gửi đề xuất với gói chưa có giá cố định
+
+```http
+POST /api/conversations/conv-customer2-pa4/proposals
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "packageId": "package-yearbook",
+  "schedule": {
+    "makeup": null,
+    "shoot": {
+      "staffId": "staff-tuan",
+      "roomId": "room-b",
+      "startsAt": "2026-10-30T14:00:00+07:00",
+      "endsAt": "2026-10-30T16:00:00+07:00"
+    }
+  }
+}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error":{"code":"VALIDATION_ERROR","message":"…","fieldErrors":{"packageId":"…"}}}
 ```
 
 ### Admin gửi đề xuất thứ nhất
@@ -474,7 +504,7 @@ Content-Type: application/json
 
 | HTTP | Trường hợp |
 | --- | --- |
-| `400` | Body/field sai hoặc thiếu, giá trị `status`, `message.type` hoặc `decision` ngoài enum, tin nhắn rỗng/quá dài, ID catalogue hoặc ngày/giờ không hợp lệ. Trả lỗi theo trường, ví dụ `message.request.preferredDate`, `message.request.extraIds`, `text`, `decision` hoặc `schedule.shoot.endsAt`. |
+| `400` | Body/field sai hoặc thiếu, giá trị `status`, `message.type` hoặc `decision` ngoài enum, tin nhắn rỗng/quá dài, ID catalogue hoặc ngày/giờ không hợp lệ. Trả lỗi theo trường, ví dụ `message.request.preferredDate`, `message.request.extraIds`, `text`, `decision`, `packageId` hoặc `schedule.shoot.endsAt`. |
 | `401` | Thiếu token hoặc token không hợp lệ. |
 | `403` | Token hợp lệ nhưng role không được thực hiện hành động, ví dụ Admin gọi endpoint phản hồi của khách. |
 | `404` | Không có hội thoại/proposal, proposal thuộc hội thoại khác, hoặc khách truy cập hội thoại của người khác. |
@@ -537,3 +567,5 @@ Schema, trường dùng chung, test matrix và điểm chưa chốt ở [thiết
 - 23/12/2026 · Nguyên — PA#4. Ví dụ dùng hội thoại seed `conv-linh-create-pa4` thay `conv-linh-01` (không có trong seed PA#4). ID đề xuất do server cấp theo thứ tự `proposal-01`, `proposal-02`.
 
 - 25/12/2026 · Tân — PA#5. Chốt thời điểm hội thoại thành `completed`: khi khách nhận ảnh. Trước đó server không ghi trạng thái này, nên bộ lọc "Hoàn thành" luôn trống. Không đổi endpoint và shape.
+
+- 26/12/2026 · Tân — PA#5/#56, Vinh đồng ý. Đề xuất chỉ nhận gói có giá cố định, và Admin đổi được gói khi chưa có booking. Trước đó hội thoại hỏi gói "giá từ" bị kẹt sau khi Khách đồng ý. Không đổi endpoint và shape.
