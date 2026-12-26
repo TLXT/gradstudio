@@ -6,12 +6,14 @@ import { proposalStates } from '../m02/format.js';
 import { useAction, useResource } from '../m02/state.js';
 import { Field, FormNotice, Page, Panel, ReadState, ScheduleSummary, Status } from '../m02/ui.jsx';
 import { createSchedulingApi } from './api.js';
+import { hasFixedPrice, packageProblem } from './packages.js';
 import { ScheduleForm } from './schedule-form.jsx';
 
-function reasonForBooking(conversation, dirty, reloading) {
+function reasonForBooking(conversation, dirty, reloading, problem) {
   if (conversation.bookingId) return 'Booking đã được tạo cho hội thoại này.';
   if (reloading) return 'Đang cập nhật trạng thái hội thoại.';
   if (dirty) return 'Lịch trong form đã đổi. Hãy gửi đề xuất mới.';
+  if (conversation.packageId && problem) return problem;
   if (!conversation.activeProposal) return 'Cần gửi đề xuất lịch.';
   if (conversation.activeProposal.status === 'declined') return 'Khách đã từ chối. Hãy gửi đề xuất mới.';
   if (conversation.activeProposal.status !== 'accepted') return 'Đang chờ khách phản hồi.';
@@ -25,17 +27,18 @@ function ConversationSchedule({ conversation, api, reload, reloading, loadPackag
   const action = useAction();
   const [createdBookingId, setCreatedBookingId] = useState(null);
   const bookingId = conversation.bookingId ?? createdBookingId;
-  const needsPackage = !conversation.packageId;
-  const packages = useResource(loadPackages, needsPackage && loadPackages ? 'packages' : null);
+  const packages = useResource(loadPackages, !bookingId && loadPackages ? 'packages' : null);
+  const problem = packageProblem(conversation.packageId, packages.data);
+  const needsPackage = !bookingId && Boolean(problem);
   const proposal = conversation.activeProposal;
   const preferences = conversation.messages.find((message) => message.type === 'booking_request')?.request;
-  const reason = reasonForBooking(conversation, dirty, reloading);
+  const reason = reasonForBooking(conversation, dirty, reloading, problem);
   const hasAnyPackage =
     !needsPackage || (packages.status === 'ready' && packages.data.some((item) => item.id === selectedPackage));
   const blocked = bookingId
     ? 'Booking này đã được tạo. Mở booking để đổi lịch nếu cần.'
     : !hasAnyPackage
-      ? 'Chọn gói dịch vụ trước khi gửi.'
+      ? problem
       : '';
 
   async function propose(schedule) {
@@ -69,8 +72,9 @@ function ConversationSchedule({ conversation, api, reload, reloading, loadPackag
             needsPackage &&
             (loadPackages ? (
               <ReadState resource={packages} label="gói dịch vụ">
-                {(items) =>
-                  items.length ? (
+                {(all) => {
+                  const items = all.filter(hasFixedPrice);
+                  return items.length ? (
                     <Field
                       as="select"
                       label="Gói dịch vụ"
@@ -93,9 +97,9 @@ function ConversationSchedule({ conversation, api, reload, reloading, loadPackag
                       ))}
                     </Field>
                   ) : (
-                    <p className="m02-muted">Danh mục chưa có gói dịch vụ.</p>
-                  )
-                }
+                    <p className="m02-muted">Danh mục chưa có gói có giá cố định.</p>
+                  );
+                }}
               </ReadState>
             ) : (
               <p className="m02-muted">Danh mục gói chưa có trong phiên này.</p>
