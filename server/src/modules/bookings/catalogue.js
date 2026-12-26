@@ -3,6 +3,16 @@
 // No seed fallback: production must integrate the owner's catalogue module.
 const { AppError } = require('../../errors');
 
+// Only these packages give a booking total: a fixed price per booking and a photo quota.
+const hasFixedPrice = (row) =>
+  Number.isSafeInteger(row.price_vnd) &&
+  row.price_vnd >= 2 &&
+  row.price_vnd <= 2147483647 &&
+  Number.isInteger(row.photo_quota) &&
+  row.photo_quota >= 1 &&
+  row.price_unit === 'booking' &&
+  !row.is_starting_price;
+
 async function readPackage(client, id, { quote = false } = {}) {
   const table = (await client.query("select to_regclass('public.catalogue_packages') as name")).rows[0];
   if (!table.name)
@@ -20,16 +30,7 @@ async function readPackage(client, id, { quote = false } = {}) {
       packageId: 'Chọn gói có trong danh mục.',
     });
   }
-  if (
-    quote &&
-    (!Number.isSafeInteger(row.price_vnd) ||
-      row.price_vnd < 2 ||
-      row.price_vnd > 2147483647 ||
-      !Number.isInteger(row.photo_quota) ||
-      row.photo_quota < 1 ||
-      row.price_unit !== 'booking' ||
-      row.is_starting_price)
-  ) {
+  if (quote && !hasFixedPrice(row)) {
     throw new AppError(
       409,
       'CONFLICT',
@@ -59,4 +60,4 @@ async function validateOpeningChoices(client, request) {
   if (Object.keys(errors).length) throw new AppError(400, 'VALIDATION_ERROR', 'Dữ liệu không hợp lệ.', errors);
 }
 
-module.exports = { readPackage, validateOpeningChoices };
+module.exports = { hasFixedPrice, readPackage, validateOpeningChoices };

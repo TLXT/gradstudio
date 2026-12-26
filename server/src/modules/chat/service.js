@@ -3,7 +3,7 @@ const { randomUUID } = require('node:crypto');
 const { AppError } = require('../../errors');
 const config = require('../../config/env');
 const { studioTime, checkSchedule, validateSchedule, validDate } = require('../schedule/service');
-const { readPackage, validateOpeningChoices } = require('../bookings/catalogue');
+const { hasFixedPrice, readPackage, validateOpeningChoices } = require('../bookings/catalogue');
 
 const fail = (fields) => new AppError(400, 'VALIDATION_ERROR', 'Dữ liệu không hợp lệ.', fields);
 const plain = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -241,13 +241,12 @@ async function nextProposalId(client) {
 async function propose(client, id, user, input) {
   const row = await conversation(client, id, user, true);
   if (row.booking_id) throw new AppError(409, 'CONFLICT', 'Hội thoại đã có booking. Hãy dùng thao tác đổi lịch.');
-  const packageId = row.package_id || input.packageId;
-  if (!packageId || (row.package_id && input.packageId && row.package_id !== input.packageId)) {
-    throw fail({
-      packageId: row.package_id ? 'Đề xuất phải dùng gói đã gắn với hội thoại.' : 'Chọn gói dịch vụ cho hội thoại.',
-    });
+  // Without a booking, Admin may move the conversation to another package. The customer agrees to it with the proposal.
+  const packageId = input.packageId || row.package_id;
+  if (!packageId) throw fail({ packageId: 'Chọn gói dịch vụ cho hội thoại.' });
+  if (!hasFixedPrice(await readPackage(client, packageId))) {
+    throw fail({ packageId: 'Gói này chưa có giá cố định. Chọn gói có giá cố định để gửi đề xuất.' });
   }
-  await readPackage(client, packageId);
   const schedule = await validateSchedule(client, input.schedule);
   const { conflicts } = await checkSchedule(client, schedule, { suggest: false });
   if (conflicts.length) throw new AppError(409, 'RESOURCE_CONFLICT', conflicts[0].reason, {}, { conflicts });
