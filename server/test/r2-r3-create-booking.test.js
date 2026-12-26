@@ -199,6 +199,63 @@ test('R2 proposal binds a valid catalogue package to an unassigned conversation 
   assert.equal(unchanged.messages.length, 1);
 });
 
+// #56. Contract docs/api/03-chat.md: a proposal needs a package with a fixed price per booking.
+const askAbout = async (packageId) =>
+  status(
+    await customer().post('/conversations', { packageId, message: { type: 'text', text: 'Tư vấn giúp tôi.' } }),
+    201,
+  );
+
+test('R2 a proposal for a "from" price package is refused on packageId and writes nothing', async () => {
+  for (const packageId of ['package-yearbook', 'package-portrait']) {
+    const opened = await askAbout(packageId);
+    for (const body of [{ schedule: schedule() }, { schedule: schedule(), packageId }]) {
+      const refused = await admin().post(proposalsPath(opened.id), body);
+      status(refused, 400);
+      assert.ok(refused.body.error.fieldErrors.packageId);
+    }
+    assert.deepEqual(status(await customer().get(`/conversations/${opened.id}`)), opened);
+  }
+  const unassigned = await askAbout(null);
+  status(
+    await admin().post(proposalsPath(unassigned.id), { schedule: schedule(), packageId: 'package-yearbook' }),
+    400,
+  );
+  assert.deepEqual(status(await customer().get(`/conversations/${unassigned.id}`)), unassigned);
+});
+
+test('R2 Admin moves a conversation without a booking to a fixed-price package and reaches the booking', async () => {
+  const opened = await askAbout('package-yearbook');
+  const sent = status(
+    await admin().post(proposalsPath(opened.id), { schedule: schedule(), packageId: 'graduation-premium' }),
+    201,
+  );
+  assert.equal(status(await customer().get(`/conversations/${opened.id}`)).packageId, 'graduation-premium');
+  status(await customer().post(decisionPath(sent.id, opened.id), { decision: 'accept' }));
+  const booking = status(await admin().post('/bookings', { conversationId: opened.id, proposalId: sent.id }), 201);
+  assert.equal(booking.payment.totalAmount, 1800000);
+  status(
+    await admin().post(proposalsPath(opened.id), { schedule: schedule('31'), packageId: 'graduation-premium' }),
+    409,
+  );
+});
+
+test('R2 a conversation already stuck on an accepted "from" price package can be moved to another package', async () => {
+  const old = await accepted();
+  await db.query("update conversations set package_id='package-yearbook' where id=$1", [conversationId]);
+  await db.query("update proposals set package_id='package-yearbook' where id=$1", [old.id]);
+  status(await create(old.id), 409);
+  const next = status(
+    await admin().post(proposalsPath(conversationId), { schedule: schedule(), packageId: 'graduation-premium' }),
+    201,
+  );
+  assert.equal(status(await admin().get(`/conversations/${conversationId}`)).status, 'advising');
+  status(await create(next.id), 409);
+  status(await customer().post(decisionPath(old.id), { decision: 'accept' }), 409);
+  status(await customer().post(decisionPath(next.id), { decision: 'accept' }));
+  status(await create(next.id), 201);
+});
+
 test('S4 proposal and create require Admin, while another customer cannot decide the proposal', async () => {
   const value = await proposal();
   const body = { schedule: schedule() };
