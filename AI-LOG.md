@@ -2317,3 +2317,11 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Bật bảo vệ `main`: bắt buộc PR và ba job CI xanh, không force push. Chụp lại `checks/ci-runs.png` (run 1–21) và cập nhật `HARNESS.md` mục 2, bản nháp tự chấm. Issue #35 đối chiếu với code rồi đóng; hai mục để trống vì lịch sử không đủ để khẳng định.
 - **Rejected:** Gắn tag `final` và đóng zip lúc này: còn thiếu mục 4, 5, 6 của `HARNESS.md`, `checks/gates-final.txt` và bản sửa #55, #56. Trợ lý gắn reviewer cho PR #57 khi PR đã merge, nên review đó không còn chặn được gì; phần hồ sơ này đi PR riêng để được xem trước khi merge.
 - **Checks:** Bản clone thử để đóng zip: có `.git`, không có `node_modules`, `.env`, `marking.env`, file upload; lịch sử chỉ từng có `server/.env.example`. Bản giải nén nặng 373 MB. NOT RUN: đóng zip thật, chạy gate trên bản clone mới (#51).
+
+### 2026-12-27 — PA#5 · Human gates và rà secret (#50) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, Git, GitHub CLI ở chế độ đọc, Python và Node.js 22.
+- **Asked:** Hỗ trợ hoàn thành [issue #50](https://github.com/TLXT/gradstudio/issues/50).
+- **Changed:** Hoàn thiện `HARNESS.md` mục 6 với người chịu trách nhiệm và bằng chứng cho reset DB, đưa thay đổi lên `main`, gửi email nhắc và giao dịch VNPay. Dẫn mục `Rejected` ngày 23/12 cho quyết định để Vinh tự commit bản sửa seed.
+- **Kept:** Ghi rõ thử email bằng SMTP loopback và thanh toán bằng thẻ thử trên VNPay sandbox. Không chạy test hoặc seed trên Supabase, không gửi email hay tạo giao dịch trong lượt này.
+- **Checks:** Xác nhận `main` được bảo vệ và `.env.example` đủ 16 biến server đọc. Rà 269 commit local, 1.840 blob văn bản và 473 blob nhị phân, thông điệp commit và phần mới ở đầu nhánh công khai `ee48648`. Không phát hiện thông tin xác thực thật theo các mẫu đã kiểm. Không in giá trị xác thực và không đổi khóa. `node --test server/test/s2-secrets.test.js` đạt 6/6 với Git, gồm cả ca kiểm lịch sử, mà không nạp `server/.env` hay kết nối database.
