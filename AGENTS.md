@@ -28,6 +28,9 @@ npm test
 `npm test` và `npm run seed` **xóa toàn bộ dữ liệu** trong `DATABASE_URL`: chỉ
 dùng database local dành riêng, tên kết thúc bằng `_test`.
 
+Test không được phụ thuộc tên máy, tên database hay công cụ chỉ có trên máy của
+nhóm.
+
 Chạy thử: `npm --prefix server run seed`, `npm --prefix server start`,
 `npm --prefix client run dev`. Đối chiếu API với contract, trên seed mới:
 `node tools/contract-check.mjs`.
