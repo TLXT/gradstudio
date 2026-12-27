@@ -2317,3 +2317,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Bật bảo vệ `main`: bắt buộc PR và ba job CI xanh, không force push. Chụp lại `checks/ci-runs.png` (run 1–21) và cập nhật `HARNESS.md` mục 2, bản nháp tự chấm. Issue #35 đối chiếu với code rồi đóng; hai mục để trống vì lịch sử không đủ để khẳng định.
 - **Rejected:** Gắn tag `final` và đóng zip lúc này: còn thiếu mục 4, 5, 6 của `HARNESS.md`, `checks/gates-final.txt` và bản sửa #55, #56. Trợ lý gắn reviewer cho PR #57 khi PR đã merge, nên review đó không còn chặn được gì; phần hồ sơ này đi PR riêng để được xem trước khi merge.
 - **Checks:** Bản clone thử để đóng zip: có `.git`, không có `node_modules`, `.env`, `marking.env`, file upload; lịch sử chỉ từng có `server/.env.example`. Bản giải nén nặng 373 MB. NOT RUN: đóng zip thật, chạy gate trên bản clone mới (#51).
+
+### 2026-12-25 — PA#5 · Đổi lịch giữ tiến độ công việc không đổi, #55 (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), node:test, PostgreSQL 17 tạm, GitHub CLI, GitHub Actions.
+- **Asked for:** Làm tiếp các issue khác trong lúc chờ review. Tân nhận #55 thay Nguyên; Nguyên và Vinh review PR #59.
+- **Kept:** Quy tắc trong `docs/api/08-jobs.md` không đổi: việc giữ tiến độ khi người, giờ và phòng của nó không đổi. Test đỏ 0d96495 (run 23), sửa b7be13a (run 24).
+- **Changed:** So lịch trước và lịch mới của booking thay vì so các trường của job, vì việc trong seed không có giờ. Ví dụ "Chuẩn bị công việc" trong contract đang dựa vào chính lỗi này, nên dời lịch một giờ (9e6108f).
+- **Rejected:** So thẳng giờ lưu ở job: đúng câu chữ của contract, nhưng `GS-1031` trong seed vẫn mất tiến độ.
+- **Checks:** Server 169/169, client 12/12, contract-check 81/81, format và lint sạch. NOT RUN: thử trên trình duyệt. Chưa sửa: khi hủy booking, code đổi cả việc đã xong thành `cancelled`, còn contract ghi việc đã xong giữ lịch sử (thấy khi đọc code, chưa chạy thử).
