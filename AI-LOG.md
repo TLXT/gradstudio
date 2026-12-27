@@ -2317,3 +2317,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Bật bảo vệ `main`: bắt buộc PR và ba job CI xanh, không force push. Chụp lại `checks/ci-runs.png` (run 1–21) và cập nhật `HARNESS.md` mục 2, bản nháp tự chấm. Issue #35 đối chiếu với code rồi đóng; hai mục để trống vì lịch sử không đủ để khẳng định.
 - **Rejected:** Gắn tag `final` và đóng zip lúc này: còn thiếu mục 4, 5, 6 của `HARNESS.md`, `checks/gates-final.txt` và bản sửa #55, #56. Trợ lý gắn reviewer cho PR #57 khi PR đã merge, nên review đó không còn chặn được gì; phần hồ sơ này đi PR riêng để được xem trước khi merge.
 - **Checks:** Bản clone thử để đóng zip: có `.git`, không có `node_modules`, `.env`, `marking.env`, file upload; lịch sử chỉ từng có `server/.env.example`. Bản giải nén nặng 373 MB. NOT RUN: đóng zip thật, chạy gate trên bản clone mới (#51).
+
+### 2026-12-27 — PA#5 · Rút gọn AGENTS.md và lịch sử file quy tắc (Vinh, #47)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Làm issue #47: rút gọn `AGENTS.md`, thêm hai quy tắc Tân đề nghị, viết `HARNESS.md` mục 4, mở PR.
+- **Kept:** Stack, ba lệnh gate và các dòng never của PA#4; bản cũ giữ nguyên văn trong `docs/history/AGENTS-pa02-pa04.md`.
+- **Changed:** `AGENTS.md` rút gọn (`c23be4c`); quy tắc `APP_NOW` (`4709c38`) và quy tắc test không phụ thuộc máy (`c4253ce`); `HARNESS.md` mục 4.
+- **Rejected:** Chờ xong mục Self-review (#49) mới viết mục 4: các sự cố đã có commit sửa nên dẫn thẳng vào commit.
+- **Checks:** `format:check` và `lint` sạch ở `c23be4c`; các commit sau chỉ sửa Markdown, gate chạy lại bằng CI của PR. Chưa chạy `npm test` trên máy.
