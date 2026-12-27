@@ -8,12 +8,12 @@ Submitted by (group work):
 
 **Total I claim: chưa chốt / 100**
 
-Bản nháp ngày 24/12/2026. Tiêu chí 2 và 6 là điểm đề xuất trên phần Tân đã làm. Các dòng còn lại chờ issue tương ứng; cả nhóm chốt điểm trước khi gắn tag `final`.
+Bản nháp ngày 25/12/2026. Tiêu chí 2 và 6 là điểm đề xuất trên phần Tân đã làm. Các dòng còn lại chờ issue tương ứng; cả nhóm chốt điểm trước khi gắn tag `final`.
 
 | Criterion | Max | I claim | Evidence |
 | --- | ---: | ---: | --- |
 | 1. The rules file | 15 | chưa chấm | `AGENTS.md`; `HARNESS.md` mục 4 (chưa viết, issue #47) |
-| 2. Gates that run and can fail | 25 | 20 (đề xuất) | `HARNESS.md` mục 2, 3; `.github/workflows/ci.yml`; `checks/ci-runs.png`: run 2 và 4 đỏ, run 3 và 5 xanh |
+| 2. Gates that run and can fail | 25 | 20 (đề xuất) | `HARNESS.md` mục 2, 3; `.github/workflows/ci.yml`; `checks/ci-runs.png`: run 2, 4, 16, 18 đỏ, run 3, 5, 17, 19 xanh. Run 16–19 sửa lỗi cho bản build cuối; `main` bắt buộc ba job xanh |
 | 3. Self-review | 25 | chưa chấm | `HARNESS.md` mục 5 (chưa viết, issue #49) |
 | 4. AI-LOG.md | 20 | chưa chấm | `AI-LOG.md`, đang rà ở issue #48 |
 | 5. Human gates | 10 | chưa chấm | `HARNESS.md` mục 6 (chưa viết, issue #50) |
@@ -21,7 +21,7 @@ Bản nháp ngày 24/12/2026. Tiêu chí 2 và 6 là điểm đề xuất trên 
 
 ## What we did not manage
 
-- Formatter, linter và CI chỉ có từ ngày 24/12/2026, sau PA#4. Trang Actions không có run nào của PA#2–PA#4, nên tiêu chí 2 và 6 không ở mức cao nhất.
+- Formatter, linter và CI chỉ có từ ngày 24/12/2026, sau PA#4. Trang Actions không có run nào của PA#2–PA#4, nên tiêu chí 2 và 6 không ở mức cao nhất. Run của PA#5 và của bản build cuối đều trong hai ngày 24 và 25/12.
 - `checks/gates-final.txt` chưa có: chạy trên commit cuối, ở bản clone mới (issue #51).
 
 ## What we would do differently

@@ -28,7 +28,7 @@ Công việc có `id`, `bookingId`, `assigneeId` (string ID của Staff trong au
 
 ## Ví dụ cho checker
 
-Chạy trên seed mới. Admin lưu lại lịch `GS-1031` để công việc chụp về trạng thái chờ thực hiện.
+Chạy trên seed mới. Admin dời lịch `GS-1031` muộn hơn một giờ để công việc chụp về trạng thái chờ thực hiện (lưu lại đúng lịch cũ thì tiến độ được giữ).
 
 ### Chuẩn bị công việc
 
@@ -37,7 +37,7 @@ PATCH /api/bookings/GS-1031/schedule
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
-{"schedule": {"makeup": {"staffId": "staff-mai", "startsAt": "2026-10-27T13:00:00+07:00", "endsAt": "2026-10-27T14:00:00+07:00"}, "shoot": {"staffId": "staff-tuan", "roomId": "room-b", "startsAt": "2026-10-27T14:00:00+07:00", "endsAt": "2026-10-27T16:00:00+07:00"}}}
+{"schedule": {"makeup": {"staffId": "staff-mai", "startsAt": "2026-10-27T14:00:00+07:00", "endsAt": "2026-10-27T15:00:00+07:00"}, "shoot": {"staffId": "staff-tuan", "roomId": "room-b", "startsAt": "2026-10-27T15:00:00+07:00", "endsAt": "2026-10-27T17:00:00+07:00"}}}
 ```
 
 ```http
@@ -162,3 +162,5 @@ Content-Type: application/json
 - 18/12/2026 · Tân — PA4/#35. Upload preview (S5): server kiểm 8 byte đầu (JPEG `FF D8 FF`, PNG `89 50 4E 47 0D 0A 1A 0A`), không tin tên hoặc `Content-Type` khai báo. File sai nội dung trả `400` với field error `file` và không được lưu. File lưu trong `UPLOAD_DIR` (ngoài `server/src/`) với tên do server đặt. URL `previews[].url` là `/api/previews/{previewId}/file`, đọc cần Bearer của staff được giao, khách sở hữu booking hoặc admin, trả `Content-Type` `image/jpeg` hoặc `image/png` cùng `X-Content-Type-Options: nosniff`, không bao giờ HTML. Người khác hoặc không token: `401`/`404`. Giới hạn giữ 1 byte đến 5 MiB, `image/jpeg`, `image/png`. Staff không được giao job trả `404` ở GET/PATCH/upload.
 
 - 23/12/2026 · Tân — PA#4/R6. Ví dụ dùng `GS-1031` và tự đưa công việc chụp về `pending` qua API, vì `GS-1024` chưa cọc nên không có công việc.
+
+- 25/12/2026 · Tân — PA#5/#55. Quy tắc giữ tiến độ không đổi. Ví dụ chuẩn bị trước đây lưu lại đúng lịch cũ và dựa vào lỗi luôn đưa việc về `pending`; nay dời lịch một giờ. Năm trường được so giữa lịch trước và lịch mới của booking, vì việc trong seed chưa có `startsAt`, `endsAt`.
