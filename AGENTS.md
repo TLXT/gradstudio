@@ -43,6 +43,8 @@ ghi vào `## Changes` của file đó và báo người sở hữu trước.
   đọc `process.env`.
 - Lỗi trả theo một shape chung ở `docs/api/README.md`.
 - Vai trò và quyền sở hữu lấy từ token, không tin body.
+- `APP_NOW` chỉ dùng cho dữ liệu và nghiệp vụ demo; thời gian gửi cho dịch vụ
+  ngoài lấy đồng hồ thật.
 
 **Client**
 
