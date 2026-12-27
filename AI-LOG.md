@@ -2326,3 +2326,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** So lịch trước và lịch mới của booking thay vì so các trường của job, vì việc trong seed không có giờ. Ví dụ "Chuẩn bị công việc" trong contract đang dựa vào chính lỗi này, nên dời lịch một giờ (9e6108f).
 - **Rejected:** So thẳng giờ lưu ở job: đúng câu chữ của contract, nhưng `GS-1031` trong seed vẫn mất tiến độ.
 - **Checks:** Server 169/169, client 12/12, contract-check 81/81, format và lint sạch. NOT RUN: thử trên trình duyệt. Chưa sửa: khi hủy booking, code đổi cả việc đã xong thành `cancelled`, còn contract ghi việc đã xong giữ lịch sử (thấy khi đọc code, chưa chạy thử).
+
+### 2026-12-26 — PA#5 · Chỉ đề xuất gói có giá cố định, #56 (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), node:test, PostgreSQL 17 tạm, trình duyệt trong Claude Code, GitHub Actions.
+- **Asked for:** Sửa hội thoại bị kẹt khi khách hỏi gói "giá từ". Vinh (26/12) và Nguyên (27/12) đồng ý cả hai hướng ở #56; Tân nhận issue thay Nguyên.
+- **Kept:** Endpoint và shape không đổi. Khách vẫn mở được hội thoại từ mọi gói. Contract a2e6bbd, test đỏ 29de50a (run 27, đỏ đúng ba test mới), sửa server 9ce9b58, form G6 13859af, build lại 0ed406c.
+- **Changed:** Trợ lý viết code ở máy ngày 26/12, trước khi Nguyên trả lời; ngày 27/12, khi cả nhóm đã chốt, mới push.
+- **Rejected:** Luôn hiện ô chọn gói trên form: chỉ hiện khi gói hiện tại không có giá cố định, để luồng gói Premium như cũ. Tự đặt giá cho hai gói kia: giá là quyết định của nhóm, nên hiện chỉ đổi được sang Tốt nghiệp Premium.
+- **Checks:** Server 168/168, client 14/14, contract-check 82/82, format và lint sạch. Trên trình duyệt với seed mới: khách hỏi gói kỷ yếu, Admin đổi sang Premium, khách thấy gói mới và giá 1.800.000 ₫ rồi đồng ý, tạo booking được. Sau khi gộp `main` có #55: server 172/172, client 14/14, contract-check 82/82.
