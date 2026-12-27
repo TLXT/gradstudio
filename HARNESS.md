@@ -82,7 +82,19 @@ Kết quả trên commit nộp nằm ở `checks/gates-final.txt`. Trang Actions
 
 ## 4. Rules file timeline
 
-_Chưa viết (Vinh)._
+File quy tắc là [AGENTS.md](AGENTS.md). Xem lại bằng `git log --follow -p -- AGENTS.md`.
+
+| Ngày | Commit | Dòng thêm, đổi hoặc bỏ | Vì sao đổi |
+| --- | --- | --- | --- |
+| 04/11/2026 | `c0e01ea` | Tạo file: quy tắc PA#2 (HTML/CSS tĩnh, không framework, phân công, cách kiểm) | Quyết định của nhóm khi bắt đầu PA#2 |
+| 04/11/2026 | `891d2bd` | Thêm bảng màu và token dùng chung trong `css/common.css` | Ba trang cần cùng một bảng màu khi có CSS chung |
+| 06/11/2026 | `b200387` | Viết lại: nhóm tự thiết kế, chuyển quy ước thiết kế sang `DESIGN.md` | Quyết định của nhóm: thống nhất thiết kế, bỏ giao diện prototype cũ |
+| 06/11/2026 | `cd3be63` | Một chữ: "kiểm" thành "ki1ểm" | Lỗi gõ nhầm, không đổi quy tắc |
+| 02/12/2026 | `137560b` | Thêm quy tắc React cho PA#3: contract trước, chỉ gọi `/api`, phân công; hạ quy tắc PA#2 thành lịch sử | Bắt đầu PA#3, viết lại bằng React |
+| 23/12/2026 | `b1c5691` | Thêm mục PA#4: stack server, contract → test đỏ → code, danh sách never | PA#4 có back end; `AI-LOG.md`, mục 23/12/2026 "Rules file và ghi chú nới test S2" |
+| 26/12/2026 | `c23be4c` | Rút từ 368 còn khoảng 100 dòng; trợ lý được commit khi được yêu cầu; never thêm gate, lịch sử, sandbox, email thật | Issue #47: file phải đọc được trong hai phút, quy tắc Git cũ không còn đúng |
+| 27/12/2026 | `4709c38` | Thêm: `APP_NOW` chỉ dùng cho demo, dịch vụ ngoài lấy đồng hồ thật | Sự cố: sandbox VNPay báo quá hạn vì `vnp_CreateDate` lấy `APP_NOW`; sửa ở `8d3918e`; `AI-LOG.md`, mục 21/12/2026 "Cấu hình VNPay sandbox" |
+| 27/12/2026 | `c4253ce` | Thêm: test không phụ thuộc tên máy, tên database, công cụ riêng | Sự cố: `npm test` chỉ đạt 36/158 trên máy giả lập máy chấm; sửa ở `f1e333f` (#49) |
 
 ## 5. Self-review
 
