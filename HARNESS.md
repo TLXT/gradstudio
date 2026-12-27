@@ -50,6 +50,7 @@ Giải trình đầy đủ nằm trong `AI-LOG.md`, mục 23/12/2026 "Giải tr�
 ## 3. How to run them
 
 Cần Node 22.13 trở lên, Git và PostgreSQL 17. Chạy từ thư mục gốc của repo.
+Nếu PowerShell không tìm thấy `createdb`, thêm thư mục `bin` của PostgreSQL vào `PATH` của phiên làm việc hoặc gọi `createdb.exe` bằng đường dẫn đầy đủ.
 
 **Cài đặt, một lần:**
 
@@ -57,11 +58,11 @@ Cần Node 22.13 trở lên, Git và PostgreSQL 17. Chạy từ thư mục gốc
 npm ci
 npm --prefix server ci --ignore-scripts
 npm --prefix client ci
-createdb -U postgres gradstudio_test
+createdb -h 127.0.0.1 -p 5432 -U postgres gradstudio_test
 cp server/.env.example server/.env
 ```
 
-Trong `server/.env`, các gate chỉ cần sửa hai biến:
+Nếu PostgreSQL local dùng cổng khác, thay `5432` bằng cổng đó trong cả lệnh `createdb` và `DATABASE_URL`. Với bản clone sạch, tạo `server/.env` từ file mẫu. Trong file mới, các gate chỉ cần sửa hai biến:
 
 - `DATABASE_URL`: tài khoản PostgreSQL của máy bạn và database `gradstudio_test` vừa tạo.
 - `JWT_SECRET`: một chuỗi bất kỳ, không rỗng.
