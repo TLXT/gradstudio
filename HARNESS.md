@@ -14,15 +14,15 @@ Bốn commit merge ngày 02/12/2026 (`ecfe215`, `fa2fee8`, `be64f48`, `1b6f907`)
 
 ## 2. The gates
 
-CI ở [.github/workflows/ci.yml](.github/workflows/ci.yml) chạy cả ba gate ở mỗi lần push lên mọi nhánh, mỗi gate một job, đúng lệnh trong bảng.
+CI ở [.github/workflows/ci.yml](.github/workflows/ci.yml) chạy cả ba gate ở mỗi lần push lên mọi nhánh, mỗi gate một job, đúng lệnh trong bảng. Từ 25/12, nhánh `main` chỉ nhận PR có đủ ba job xanh và không nhận force push; tài khoản quản trị repo (Tân) vẫn có thể bỏ qua.
 
 | Gate | Kiểm gì | Công cụ | Lệnh | Chạy ở đâu | Commit thêm vào | Đã từng đỏ |
 | --- | --- | --- | --- | --- | --- | --- |
 | Định dạng | Code trong `server/`, `client/`, `mock/` đúng một kiểu | Prettier | `npm run format:check` | Máy cá nhân, CI | `f721638` | [Run 2](https://github.com/TLXT/gradstudio/actions/runs/51576038230), 206 file; xanh từ `39ede09` ([run 3](https://github.com/TLXT/gradstudio/actions/runs/51576695262)) |
 | Lint | Biến thừa, sai quy tắc React hook, `eslint-disable` không che gì | ESLint | `npm run lint` | Máy cá nhân, CI | `b75840f` | [Run 4](https://github.com/TLXT/gradstudio/actions/runs/51576825275), 21 lỗi; xanh từ `f73f801` |
-| Test | API, luật R1–R9, bảo mật S1–S5 (server); API client, phiên đăng nhập và câu nhắn soạn sẵn (client) | `node:test`, PostgreSQL 17 trong CI | `npm test` | Máy cá nhân, CI | Client `590a36d` (PA#3), server `226ebba` (PA#4), lệnh chung `1b6945b` | Commit `0531f93`: 5 test VNPay đỏ; xanh từ `287dd8c` |
+| Test | API, luật R1–R9, bảo mật S1–S5 (server); API client, phiên đăng nhập và câu nhắn soạn sẵn (client) | `node:test`, PostgreSQL 17 trong CI | `npm test` | Máy cá nhân, CI | Client `590a36d` (PA#3), server `226ebba` (PA#4), lệnh chung `1b6945b` | Commit `0531f93`: 5 test VNPay đỏ; xanh từ `287dd8c`. Trong CI: [run 16](https://github.com/TLXT/gradstudio/actions/runs/51718916383) và [run 18](https://github.com/TLXT/gradstudio/actions/runs/51719074239), mỗi run một test; xanh từ `1c1dcfb` và `5e45875` |
 
-**CI có từ ngày 24/12/2026.** Ở PA#2–PA#4 nhóm chỉ chạy kiểm tra trên máy cá nhân, nên trang Actions không có run nào của các mốc đó. Ảnh trang Actions: [checks/ci-runs.png](checks/ci-runs.png), chụp 24/12, có hai run đỏ và run xanh sau mỗi lần sửa. Repo không có pre-commit hook.
+**CI có từ ngày 24/12/2026.** Ở PA#2–PA#4 nhóm chỉ chạy kiểm tra trên máy cá nhân, nên trang Actions không có run nào của các mốc đó. Ảnh trang Actions: [checks/ci-runs.png](checks/ci-runs.png), chụp 25/12, có bốn lần đỏ rồi xanh ngay sau khi sửa: run 2–3, 4–5, 16–17 và 18–19. Run 8–13 thuộc bản lịch sử viết lại đã bỏ (`AI-LOG.md`, ngày 25/12). Repo không có pre-commit hook.
 
 ### Những gì gate không kiểm
 
@@ -39,7 +39,13 @@ CI ở [.github/workflows/ci.yml](.github/workflows/ci.yml) chạy cả ba gate 
 | `f1e333f` | Test được chạy trên database rỗng có tên bất kỳ, không chỉ tên kết thúc bằng `_test` | Database của máy chấm có tên khác. Database cloud hoặc đã có dữ liệu vẫn bị từ chối |
 | `0531f93` | Ba assertion không còn đòi `vnp_TxnRef` bằng mã phiên | Contract đổi trước ở `940c18d`: mã giao dịch phải khác nhau sau mỗi lần seed |
 
-`b9b8b3d` (R4), `62a0450` và `7315745` (R7) sửa dữ liệu dựng sẵn bị sai của test; lý do nằm trong `AI-LOG.md`, mục 23/12/2026 "Giải trình test R4 và R7".
+Ba commit khác sửa dữ liệu dựng sẵn bị sai của test và giữ nguyên kỳ vọng nghiệp vụ, nên không phải nới gate:
+
+- `b9b8b3d`: test R4 dùng `GS-1024` làm ca cọc thành công và `GS-1030` làm ca trùng lịch.
+- `62a0450`: test R7 đặt giờ nhắc bằng Superadmin, đúng quyền của `/api/settings`.
+- `7315745`: test R7 dùng bảng `jobs` và `reminders` của module #35, xóa dữ liệu seed liên quan trước khi dựng ca.
+
+Giải trình đầy đủ nằm trong `AI-LOG.md`, mục 23/12/2026 "Giải trình test R4 và R7".
 
 ## 3. How to run them
 
