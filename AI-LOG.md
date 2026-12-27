@@ -2338,3 +2338,8 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 2. Mục "2026-12-22 · PA#4 · Cấu hình PostgreSQL trên máy (Prompt 22–37)" mô tả việc cấu hình trên máy của Vinh (cổng PostgreSQL trong WSL, `server/.env` không đưa lên Git), nên không có commit mã nguồn tương ứng. Mục được ghi vào repo ở `0778454`.
 
 **Về thứ tự ngày:** nhật ký xếp theo thành viên (PA#2) và theo nhánh được merge (PA#3, PA#4), nên một số mục không theo thứ tự ngày.
+
+### 2026-12-27 — PA#5 · Bổ sung lý do cho mục "Seed đưa database về đúng trạng thái gốc" ngày 23/12 (Vinh)
+
+- **Tool:** none.
+- **Bổ sung:** Ở lượt đó tôi tự commit, không để trợ lý commit, vì `npm run seed` xóa dữ liệu; tôi muốn tự kiểm test đỏ và bản sửa rồi mới nhận thay đổi. Mục cũ giữ nguyên.
