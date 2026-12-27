@@ -2326,3 +2326,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** So lịch trước và lịch mới của booking thay vì so các trường của job, vì việc trong seed không có giờ. Ví dụ "Chuẩn bị công việc" trong contract đang dựa vào chính lỗi này, nên dời lịch một giờ (9e6108f).
 - **Rejected:** So thẳng giờ lưu ở job: đúng câu chữ của contract, nhưng `GS-1031` trong seed vẫn mất tiến độ.
 - **Checks:** Server 169/169, client 12/12, contract-check 81/81, format và lint sạch. NOT RUN: thử trên trình duyệt. Chưa sửa: khi hủy booking, code đổi cả việc đã xong thành `cancelled`, còn contract ghi việc đã xong giữ lịch sử (thấy khi đọc code, chưa chạy thử).
+
+### 2026-12-27 — PA#5 · Merge theo review, trả lời góp ý, trả #56 (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), GitHub CLI, GitHub Actions.
+- **Asked for:** Merge PR đã được cả hai bạn đồng ý; trả lời câu hỏi của Vinh và Nguyên; sau đó chỉ làm phần của Tân.
+- **Kept:** PR #59 và #58 merge bằng merge commit sau khi CI xanh. Nguyên approve cả hai; Vinh approve #59 và đồng ý #58 bằng bình luận.
+- **Changed:** `HARNESS.md` mục 2 ghi rõ ba commit sửa dữ liệu test theo góp ý của Nguyên (cccdb83), thêm run 23–24.
+- **Rejected / lỗi của trợ lý:** Trợ lý viết bản sửa #56 trong phần của Nguyên và chuyển issue sang Tân khi chưa ai hỏi Nguyên, trong khi Nguyên đã có code ở máy. Tân trả issue lại cho Nguyên; PR #60 chuyển về draft, không merge.
+- **Checks:** Build lại từ code trên `main` ra đúng `client/dist` đang có. NOT RUN: đi lại G1–G11 trên code cuối, tag `final`, zip nộp.
