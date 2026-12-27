@@ -131,6 +131,71 @@ test('R7 makeup removal/restoration and actual resource user mapping synchronize
   assert.equal(saved.reminders[0].milestone_at.getTime(), Date.parse(at('31', '13')));
 });
 
+// #55. Contract docs/api/08-jobs.md: a job keeps its progress unless its own staff, time or place changes.
+const jobOf = (saved, type) => saved.jobs.find((j) => j.task_type === type);
+const complete = (id = 'GS-1031') => db.query("update jobs set status='completed' where booking_id=$1", [id]);
+
+test('R7 saving the seeded schedule unchanged keeps the finished shoot', async () => {
+  await resetDb();
+  assert.equal(jobOf(await snapshot(), 'shoot').status, 'completed');
+  status(await change('GS-1031', schedule('27')));
+  assert.equal(jobOf(await snapshot(), 'shoot').status, 'completed');
+});
+
+test('R7 only the job whose own schedule changed goes back to pending', async () => {
+  status(await change());
+  await complete();
+  const makeupMoved = schedule();
+  makeupMoved.makeup.startsAt = at('30', '12');
+  status(await change('GS-1031', makeupMoved));
+  let saved = await snapshot();
+  assert.equal(jobOf(saved, 'makeup').status, 'pending');
+  assert.equal(jobOf(saved, 'shoot').status, 'completed');
+
+  await complete();
+  const shootMoved = structuredClone(makeupMoved);
+  shootMoved.shoot.endsAt = at('30', '17');
+  status(await change('GS-1031', shootMoved));
+  saved = await snapshot();
+  assert.equal(jobOf(saved, 'makeup').status, 'completed');
+  assert.equal(jobOf(saved, 'shoot').status, 'pending');
+});
+
+test('R7 a job moved to another room or person goes back to pending', async () => {
+  await db.query("insert into studio_resources (id,name,kind) values ('room-r7','Phòng R7','room')");
+  await db.query(
+    "insert into studio_resources (id,name,kind,user_id) values ('makeup-other','Người khác','makeup','staff-tuan')",
+  );
+  status(await change());
+  await complete();
+  const next = schedule();
+  next.shoot.roomId = 'room-r7';
+  status(await change('GS-1031', next));
+  let saved = await snapshot();
+  assert.equal(jobOf(saved, 'shoot').status, 'pending');
+  assert.equal(jobOf(saved, 'shoot').location, 'Phòng R7');
+  assert.equal(jobOf(saved, 'makeup').status, 'completed');
+
+  await complete();
+  next.makeup.staffId = 'makeup-other';
+  status(await change('GS-1031', next));
+  saved = await snapshot();
+  assert.equal(jobOf(saved, 'makeup').status, 'pending');
+  assert.equal(jobOf(saved, 'makeup').assignee_id, 'staff-tuan');
+  assert.equal(jobOf(saved, 'shoot').status, 'completed');
+});
+
+test('R7 makeup removed then added back at the same time starts again from pending', async () => {
+  status(await change());
+  await complete();
+  status(await change('GS-1031', schedule('30', false)));
+  assert.equal(jobOf(await snapshot(), 'makeup').status, 'cancelled');
+  status(await change());
+  const saved = await snapshot();
+  assert.equal(jobOf(saved, 'makeup').status, 'pending');
+  assert.equal(jobOf(saved, 'shoot').status, 'completed');
+});
+
 test('R7 two booked reschedules competing for the same slot commit only one aggregate', async () => {
   const results = await Promise.all([change('GS-1031'), change('GS-1033')]);
   assert.deepEqual(results.map((r) => r.status).sort(), [200, 409]);
