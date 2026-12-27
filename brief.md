@@ -6164,6 +6164,8 @@ commit hai bản sửa lên nhánh mới, thực hiện sửa lỗi 4, 5, 6, 7, 
 commit phần sửa lỗi 4–8, merge vào main rồi push
 ~~~~
 
+## PA#5
+
 ### 2026-12-27 · PA#5 · Prompt 1 — Làm issue #48 (Vinh)
 
 ~~~~text
