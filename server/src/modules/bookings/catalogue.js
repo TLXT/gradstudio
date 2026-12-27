@@ -3,7 +3,7 @@
 // No seed fallback: production must integrate the owner's catalogue module.
 const { AppError } = require('../../errors');
 
-async function readPackage(client, id, { quote = false } = {}) {
+async function readPackage(client, id, { forAction } = {}) {
   const table = (await client.query("select to_regclass('public.catalogue_packages') as name")).rows[0];
   if (!table.name)
     throw new AppError(503, 'CATALOGUE_UNAVAILABLE', 'Danh mục dịch vụ chưa được kết nối. Vui lòng thử lại sau.');
@@ -15,13 +15,13 @@ async function readPackage(client, id, { quote = false } = {}) {
     )
   ).rows[0];
   if (!row) {
-    if (quote) throw new AppError(409, 'CONFLICT', 'Gói của hội thoại không còn hợp lệ.');
+    if (forAction === 'booking') throw new AppError(409, 'CONFLICT', 'Gói của hội thoại không còn hợp lệ.');
     throw new AppError(400, 'VALIDATION_ERROR', 'Gói dịch vụ không hợp lệ.', {
       packageId: 'Chọn gói có trong danh mục.',
     });
   }
   if (
-    quote &&
+    forAction &&
     (!Number.isSafeInteger(row.price_vnd) ||
       row.price_vnd < 2 ||
       row.price_vnd > 2147483647 ||
@@ -30,6 +30,11 @@ async function readPackage(client, id, { quote = false } = {}) {
       row.price_unit !== 'booking' ||
       row.is_starting_price)
   ) {
+    if (forAction === 'proposal') {
+      throw new AppError(400, 'VALIDATION_ERROR', 'Gói dịch vụ chưa đủ điều kiện để gửi đề xuất.', {
+        packageId: 'Chọn gói có giá cố định theo booking và số lượng ảnh hợp lệ.',
+      });
+    }
     throw new AppError(
       409,
       'CONFLICT',
