@@ -8,7 +8,7 @@ Hồ sơ harness của nhóm cho PA#5. Mỗi mục có một người chịu tr�
 | --- | --- | --- | --- |
 | Trần Lê Xuân Tân | 24120136 | PA#2 màn Lịch chụp; PA#3 G7–G9; PA#4 thanh toán VNPay, việc nhân viên, ảnh (#35); PA#5 gate và CI | NeuS, tlxTan |
 | Lê Thái Vinh | 24120157 | PA#2 màn Dịch vụ; PA#3 nền chung, G1–G3, chat khách; PA#4 nền server, đăng nhập, catalogue, S1–S3 (#33, #36); file quy tắc | LE THAI VINH |
-| Nguyễn Đặng Khôi Nguyên | 24120394 | PA#2 màn Admin; PA#3 G4, G5, G10, G11; PA#4 chat, lịch, booking, Superadmin, email nhắc (#34) | ImSoul0511 |
+| Nguyễn Đặng Khôi Nguyên | 24120394 | PA#2 màn Admin; PA#3 G4, G5, phần Admin của G6, G10, G11; PA#4 chat, lịch, booking, Superadmin, email nhắc (#34) | ImSoul0511 |
 
 Bốn commit merge ngày 02/12/2026 (`ecfe215`, `fa2fee8`, `be64f48`, `1b6f907`) mang tên Codex: trợ lý ghép nhánh PA#3.
 
@@ -20,7 +20,7 @@ CI ở [.github/workflows/ci.yml](.github/workflows/ci.yml) chạy cả ba gate 
 | --- | --- | --- | --- | --- | --- | --- |
 | Định dạng | Code trong `server/`, `client/`, `mock/` đúng một kiểu | Prettier | `npm run format:check` | Máy cá nhân, CI | `f721638` | [Run 2](https://github.com/TLXT/gradstudio/actions/runs/51576038230), 206 file; xanh từ `39ede09` ([run 3](https://github.com/TLXT/gradstudio/actions/runs/51576695262)) |
 | Lint | Biến thừa, sai quy tắc React hook, `eslint-disable` không che gì | ESLint | `npm run lint` | Máy cá nhân, CI | `b75840f` | [Run 4](https://github.com/TLXT/gradstudio/actions/runs/51576825275), 21 lỗi; xanh từ `f73f801` |
-| Test | API, luật R1–R9, bảo mật S1–S5 (server); API client, phiên đăng nhập và câu nhắn soạn sẵn (client) | `node:test`, PostgreSQL 17 trong CI | `npm test` | Máy cá nhân, CI | Client `590a36d` (PA#3), server `226ebba` (PA#4), lệnh chung `1b6945b` | Commit `0531f93`: 5 test VNPay đỏ; xanh từ `287dd8c`. Trong CI: [run 16](https://github.com/TLXT/gradstudio/actions/runs/51718916383) và [run 18](https://github.com/TLXT/gradstudio/actions/runs/51719074239), mỗi run một test; xanh từ `1c1dcfb` và `5e45875` |
+| Test | API, luật R1–R9, bảo mật S1–S5 (server); API client, phiên đăng nhập và câu nhắn soạn sẵn (client) | `node:test`, PostgreSQL 17 trong CI | `npm test` | Máy cá nhân, CI | Client `590a36d` (PA#3), server `226ebba` (PA#4), lệnh chung `1b6945b` | Commit `0531f93`: 5 test VNPay đỏ; xanh từ `287dd8c`. Trong CI: [run 16](https://github.com/TLXT/gradstudio/actions/runs/51718916383) và [run 18](https://github.com/TLXT/gradstudio/actions/runs/51719074239), mỗi run một test; xanh từ `1c1dcfb` và `5e45875`. [Run 23](https://github.com/TLXT/gradstudio/actions/runs/51783870748), bốn test đổi lịch; xanh từ `b7be13a` ([run 24](https://github.com/TLXT/gradstudio/actions/runs/51784244439)) |
 
 **CI có từ ngày 24/12/2026.** Ở PA#2–PA#4 nhóm chỉ chạy kiểm tra trên máy cá nhân, nên trang Actions không có run nào của các mốc đó. Ảnh trang Actions: [checks/ci-runs.png](checks/ci-runs.png), chụp 25/12, có bốn lần đỏ rồi xanh ngay sau khi sửa: run 2–3, 4–5, 16–17 và 18–19. Run 8–13 thuộc bản lịch sử viết lại đã bỏ (`AI-LOG.md`, ngày 25/12). Repo không có pre-commit hook.
 
