@@ -2308,3 +2308,23 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** `npm test` của client chạy thêm `client/test/`. Câu nhắn soạn sẵn tách khỏi form (e0b4c6a) để `node:test` kiểm được.
 - **Rejected:** Trợ lý định sửa luôn hai lỗi còn lại trong module booking của Nguyên: chuyển cho Nguyên, để người viết code tự sửa. Chặn đặt lịch vào ngày đã qua: câu chuyện mẫu diễn ra ngày 24/10/2026, chặn theo đồng hồ thật thì buổi demo không chạy được.
 - **Checks:** Server 165/165, client 12/12, contract-check 81/81, format và lint sạch. Trên trình duyệt với seed mới: nhận ảnh GS-1032 thì hội thoại hiện "Hoàn thành" ở màn của Linh và trong bộ lọc của Thảo; tin nhắn đổi lịch có đủ mã `GS-<uuid>`. Ở 360 px, 23 trang của bốn vai không tràn ngang. Phần lớn thao tác chạy bằng script trên trang, kết quả VNPay ký bằng khóa thử. NOT RUN: trả tiền VNPay thật, gửi email nhắc.
+
+<a id="pa5-n5-issue-56"></a>
+
+### 2026-12-27 — PA#5 · Contract đề xuất gói giá cố định (#56) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, Git, GitHub trên Chrome và GitHub CLI ở chế độ đọc issue.
+- **Asked:** Rà repo, tạo nhánh và xử lý các thay đổi đã được nhóm đồng ý trong #56. [Lời nhắn gốc và xác nhận commit](brief.md#pa5-n5-issue-56)
+- **Kept:** Khách vẫn mở chat được từ gói “giá từ”. Admin gửi đề xuất mới sau khi đã có booking vẫn nhận `409`. Dựa trên [đề xuất của Tân](https://github.com/TLXT/gradstudio/issues/56#issuecomment-8057029653), [đồng ý của Vinh](https://github.com/TLXT/gradstudio/issues/56#issuecomment-8087266610) và [đồng ý của Nguyên](https://github.com/TLXT/gradstudio/issues/56#issuecomment-8113978511).
+- **Changed:** Tạo nhánh `fix/56-fixed-price-proposals` từ `defc9d8`. Sửa `docs/api/03-chat.md` và mục `## Changes` để ghi điều kiện giá, lỗi `400` ở `packageId`, quy tắc đổi gói trước booking và cách xử lý hội thoại đã chấp nhận đề xuất cũ với gói “giá từ”.
+- **Checks:** Đối chiếu contract với điều kiện chốt giá của API booking và envelope lỗi hiện hành. `git diff --check` sạch. Contract được commit riêng ở `cdf97dc` theo yêu cầu của Nguyên.
+
+### 2026-12-27 — PA#5 · Kiểm hồi quy và sửa luồng G6 (#56) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, Git, Node.js 22, PostgreSQL 18 local và Vite.
+- **Asked:** Commit contract trước rồi sửa code. Nguyên cho phép commit test đỏ riêng sau khi xác nhận lỗi.
+- **Changed:** Test đỏ ở `ce4280a`. Server và mock từ chối gói chưa đủ điều kiện tại `packageId` trước khi ghi đề xuất. Admin có thể thay gói trước booking và phải chờ khách đồng ý với đề xuất mới. Form G6 lấy danh mục qua API, chỉ cho chọn gói đủ điều kiện và khóa tạo booking với đề xuất cũ dùng gói “giá từ”. Dựng lại `client/dist`.
+- **Kept:** Khách tiếp tục mở hội thoại được với gói “giá từ”. Bước tạo booking vẫn kiểm lại giá và đề xuất đã được đồng ý. Đổi lịch sau khi đã có booking vẫn qua luồng G10.
+- **Rejected:** Lượt test đầu thiếu dependency `multer` nên không được tính là test đỏ nghiệp vụ. Sau `npm ci --ignore-scripts`, hai ca mới đỏ đúng lỗi: server trả `201` cho gói “giá từ” và `400` khi đổi sang Premium. Cụm PostgreSQL test chỉ nghe loopback, dùng hai database mới tên đuôi `_test` cho test và contract-check.
+- **Checks:** `npm test` cuối đạt server 167/167 và client 12/12. Lượt trước đạt server 163/167 do PostgreSQL báo `out of memory` lúc seed ở bốn ca R9. R9 chạy riêng đạt 7/7, rồi chạy lại toàn bộ không song song với contract-check. Smoke test HTTP trên mock từ chối cả hai gói “giá từ” và đổi được sang Premium. Trên PostgreSQL, ca bổ sung với đề xuất Chân dung/CV cũ đã được chấp nhận chỉ tạo được booking sau khi khách đồng ý với đề xuất Premium mới. Format, lint và build đã qua. Contract-check đạt 81/81 khi seed mới cho từng file như các lượt kiểm trước. Chạy nối các file trên một seed đạt 71/81 do trạng thái từ ví dụ trước ảnh hưởng ví dụ sau. Kiểm trình duyệt G6 **NOT RUN** vì công cụ dừng khi không xác minh được URL của cửa sổ Chrome.
+- **Bàn giao:** Đã commit riêng contract (`cdf97dc`) và test đỏ (`ce4280a`). Code, bản build và log #56 còn ở working tree tại thời điểm bàn giao. Bundle mới `client/dist/assets/index-D24w1xz7.js` nằm trong vùng Git ignore và cần được thêm bằng `git add -f` khi commit bản build. Push và CI **NOT RUN**.
