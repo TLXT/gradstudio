@@ -86,7 +86,40 @@ _Chưa viết (Vinh)._
 
 ## 5. Self-review
 
-_Chưa viết (Nguyên tổng hợp, mỗi người góp ít nhất một sự cố)._
+### PA#4 · Bộ test trên máy chấm (Vinh)
+
+- **Lỗi của trợ lý:** Chốt an toàn tại `0778454` yêu cầu host thuộc danh sách `localhost`, `127.0.0.1` hoặc `[::1]` và tên database kết thúc bằng `_test`. Hai test S2 còn giả định máy nào cũng có Git.
+- **Bị bắt bởi:** `npm test` đạt 36/158 khi giả lập máy chấm với host `127.0.0.2` và tên database không có đuôi `_test`. Khi bỏ Git khỏi `PATH`, hai test S2 cũng đỏ. [Ghi nhận của Vinh ở #49](https://github.com/TLXT/gradstudio/issues/49#issuecomment-8088793120)
+- **Sửa:** `11f844a` thêm test đỏ cho chốt database. `f1e333f` xử lý cả database máy chấm và máy thiếu Git. Lượt giả lập sau sửa đạt 162/162. Hai thay đổi về phạm vi kiểm tra có trong [bảng nới gate](#những-lần-gate-đã-bị-nới).
+- **Quy tắc:** Test phải chạy được trên môi trường máy chấm, với chốt an toàn trước khi reset database và bước quét Git vẫn chạy trong CI. Vinh đã đưa quy tắc tránh phụ thuộc tên máy, tên database hoặc công cụ riêng của nhóm vào `AGENTS.md` ở `c4253ce`. [Trao đổi #47](https://github.com/TLXT/gradstudio/issues/47#issuecomment-8117066991) · [PR #62](https://github.com/TLXT/gradstudio/pull/62)
+
+### PA#4 · SQL và cấu hình SMTP trong gói backend của Nguyên
+
+- **Lỗi của trợ lý:** Ghép các đoạn SQL cố định trong route booking và service chat trước khi gọi `query`, dù dữ liệu đầu vào đã dùng tham số. Cấu hình SMTP đặt chuỗi rỗng làm giá trị dự phòng cho `SMTP_PASS`.
+- **Bị bắt bởi:** Test S1 và S2 khi chạy bản ghép PR #41 với `main`. [AI-LOG, lượt chạy test bản ghép #41](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L2069)
+- **Sửa:** Vinh commit `a624278` khi kiểm bản ghép PR #41. Bản sửa viết câu SQL đầy đủ ngay trong `query`, giữ tham số và bỏ giá trị dự phòng của `SMTP_PASS`. Bản ghép đạt 120/120. Cùng commit đó, S2 được nới để nhận URL loopback không chứa mật khẩu. Xem [bảng nới gate](#những-lần-gate-đã-bị-nới).
+- **Quy tắc hiện hành:** `AGENTS.md` đã cấm ghép chuỗi SQL và đặt giá trị dự phòng cho secret. `b1c5691` bổ sung dấu vết thay đổi S2 vào contract.
+
+### PA#4 · Thời gian gửi sang VNPay sandbox trong phần thanh toán của Tân
+
+- **Lỗi của trợ lý:** Dùng `config.now()` để lấy `vnp_CreateDate`. Khi demo đặt `APP_NOW` về ngày trong câu chuyện, thời điểm gửi VNPay cũng bị lùi theo.
+- **Bị bắt bởi:** Tân cho thử thanh toán qua sandbox thật và cổng báo quá thời gian chờ. Test unit truyền ngày cố định nên chưa kiểm được đồng hồ mà request thanh toán thực tế sử dụng. [AI-LOG, giao dịch sandbox ngày 21/12](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L1694)
+- **Sửa:** `8d3918e` lấy thời gian thực khi tạo giao dịch. Sau sửa, thử cọc GS-1024 trên sandbox thành công và server test đạt 67/67 trên PGlite. `r8-payments.test.js` hiện đối chiếu `vnp_CreateDate` với `Date.now()` khi tạo lại link cho phiên đang chờ. [Xác nhận của Tân ở #49](https://github.com/TLXT/gradstudio/issues/49#issuecomment-8117065764)
+- **Quy tắc:** `APP_NOW` chỉ dùng cho dữ liệu và nghiệp vụ demo. Thời gian gửi cho dịch vụ ngoài lấy từ đồng hồ thật. Tân đã chuyển đề xuất cho Vinh ở #47. Vinh đưa quy tắc vào `AGENTS.md` ở `4709c38`. [Trao đổi #47](https://github.com/TLXT/gradstudio/issues/47#issuecomment-8117066991) · [PR #62](https://github.com/TLXT/gradstudio/pull/62)
+
+### PA#5 · Dòng tắt ESLint thừa trong middleware lỗi
+
+- **Lỗi của trợ lý:** Thêm `eslint-disable` trong middleware lỗi ở `54b9b8b`, commit thuộc phần nền server của Vinh. Dòng này không che lỗi nào.
+- **Bị bắt bởi:** Sau khi Tân dựng gate, [lint CI run 4](https://github.com/TLXT/gradstudio/actions/runs/51576825275) báo ở `errorHandler.js` dòng 38. [Xác nhận của Tân ở #49](https://github.com/TLXT/gradstudio/issues/49#issuecomment-8117065764)
+- **Sửa:** Tân bỏ dòng thừa ở `b9a977c`. Gate lint xanh sau `f73f801`.
+- **Quy tắc:** ESLint đã phát hiện dòng tắt rule thừa và bản `AGENTS.md` trong PR #62 đã cấm dùng `eslint-disable` để qua gate. Hai lớp kiểm tra này đủ cho ca trên. Quyết định dựng lint từ commit có code đầu tiên đã ghi ở mục 7. [PR #62](https://github.com/TLXT/gradstudio/pull/62)
+
+### PA#5 · Đổi lịch làm mất tiến độ công việc trong gói booking của Nguyên
+
+- **Lỗi của trợ lý:** `work-sync.js` ở `fe05d1c` đưa công việc đang có về `pending` khi lưu lịch, kể cả công việc đã hoàn thành và giữ nguyên người, giờ, địa điểm.
+- **Bị bắt bởi:** Khi đi lại G1–G11, Tân lưu lại lịch của GS-1031 và thấy việc chụp đã xong bị đưa về chờ thực hiện. Bộ test cũ thiếu ca lưu mà giữ nguyên lịch. [Issue #55](https://github.com/TLXT/gradstudio/issues/55) · [Xác nhận của Tân ở #49](https://github.com/TLXT/gradstudio/issues/49#issuecomment-8117065764)
+- **Sửa:** `0d96495` thêm test hồi quy, đỏ ở [CI run 23](https://github.com/TLXT/gradstudio/actions/runs/51783870748). `b7be13a` giữ tiến độ cho công việc không đổi, xanh ở [CI run 24](https://github.com/TLXT/gradstudio/actions/runs/51784244439) và đã vào `main` qua [PR #59](https://github.com/TLXT/gradstudio/pull/59).
+- **Quy tắc:** Khi sửa luồng R7, giữ test hồi quy cho cả trường hợp lưu lịch cũ và chỉ đổi một phần lịch. Quy tắc giữ tiến độ đã ghi trong contract [08-jobs.md](docs/api/08-jobs.md).
 
 ## 6. Human gates
 
