@@ -39,7 +39,13 @@ CI ở [.github/workflows/ci.yml](.github/workflows/ci.yml) chạy cả ba gate 
 | `f1e333f` | Test được chạy trên database rỗng có tên bất kỳ, không chỉ tên kết thúc bằng `_test` | Database của máy chấm có tên khác. Database cloud hoặc đã có dữ liệu vẫn bị từ chối |
 | `0531f93` | Ba assertion không còn đòi `vnp_TxnRef` bằng mã phiên | Contract đổi trước ở `940c18d`: mã giao dịch phải khác nhau sau mỗi lần seed |
 
-`b9b8b3d` (R4), `62a0450` và `7315745` (R7) sửa dữ liệu dựng sẵn bị sai của test; lý do nằm trong `AI-LOG.md`, mục 23/12/2026 "Giải trình test R4 và R7".
+Ba commit khác sửa dữ liệu dựng sẵn bị sai của test và giữ nguyên kỳ vọng nghiệp vụ, nên không phải nới gate:
+
+- `b9b8b3d`: test R4 dùng `GS-1024` làm ca cọc thành công và `GS-1030` làm ca trùng lịch.
+- `62a0450`: test R7 đặt giờ nhắc bằng Superadmin, đúng quyền của `/api/settings`.
+- `7315745`: test R7 dùng bảng `jobs` và `reminders` của module #35, xóa dữ liệu seed liên quan trước khi dựng ca.
+
+Giải trình đầy đủ nằm trong `AI-LOG.md`, mục 23/12/2026 "Giải trình test R4 và R7".
 
 ## 3. How to run them
 
