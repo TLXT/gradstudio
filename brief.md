@@ -6166,6 +6166,18 @@ commit phần sửa lỗi 4–8, merge vào main rồi push
 
 ## PA#5
 
+### 2026-12-27 · PA#5 · Prompt 1 — Làm issue #48 (Vinh)
+
+~~~~text
+Thực hiện làm issues #48, có cần tạo nhánh mới không, nếu có thì tạo, chưa commit để tôi kiểm tra
+~~~~
+
+### 2026-12-27 · PA#5 · Prompt 2 — Commit và comment (Vinh)
+
+~~~~text
+thực hiện commit, comment
+~~~~
+
 <a id="pa5-n5-issue-56"></a>
 
 ### 2026-12-27 · PA#5-N5 · Issue #56 · Nguyễn Đặng Khôi Nguyên (24120394)

@@ -2318,6 +2318,59 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Rejected:** Gắn tag `final` và đóng zip lúc này: còn thiếu mục 4, 5, 6 của `HARNESS.md`, `checks/gates-final.txt` và bản sửa #55, #56. Trợ lý gắn reviewer cho PR #57 khi PR đã merge, nên review đó không còn chặn được gì; phần hồ sơ này đi PR riêng để được xem trước khi merge.
 - **Checks:** Bản clone thử để đóng zip: có `.git`, không có `node_modules`, `.env`, `marking.env`, file upload; lịch sử chỉ từng có `server/.env.example`. Bản giải nén nặng 373 MB. NOT RUN: đóng zip thật, chạy gate trên bản clone mới (#51).
 
+### 2026-12-25 — PA#5 · Đổi lịch giữ tiến độ công việc không đổi, #55 (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), node:test, PostgreSQL 17 tạm, GitHub CLI, GitHub Actions.
+- **Asked for:** Làm tiếp các issue khác trong lúc chờ review. Tân nhận #55 thay Nguyên; Nguyên và Vinh review PR #59.
+- **Kept:** Quy tắc trong `docs/api/08-jobs.md` không đổi: việc giữ tiến độ khi người, giờ và phòng của nó không đổi. Test đỏ 0d96495 (run 23), sửa b7be13a (run 24).
+- **Changed:** So lịch trước và lịch mới của booking thay vì so các trường của job, vì việc trong seed không có giờ. Ví dụ "Chuẩn bị công việc" trong contract đang dựa vào chính lỗi này, nên dời lịch một giờ (9e6108f).
+- **Rejected:** So thẳng giờ lưu ở job: đúng câu chữ của contract, nhưng `GS-1031` trong seed vẫn mất tiến độ.
+- **Checks:** Server 169/169, client 12/12, contract-check 81/81, format và lint sạch. NOT RUN: thử trên trình duyệt. Chưa sửa: khi hủy booking, code đổi cả việc đã xong thành `cancelled`, còn contract ghi việc đã xong giữ lịch sử (thấy khi đọc code, chưa chạy thử).
+
+### 2026-12-27 — PA#5 · Merge theo review, trả lời góp ý, trả #56 (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), GitHub CLI, GitHub Actions.
+- **Asked for:** Merge PR đã được cả hai bạn đồng ý; trả lời câu hỏi của Vinh và Nguyên; sau đó chỉ làm phần của Tân.
+- **Kept:** PR #59 và #58 merge bằng merge commit sau khi CI xanh. Nguyên approve cả hai; Vinh approve #59 và đồng ý #58 bằng bình luận.
+- **Changed:** `HARNESS.md` mục 2 ghi rõ ba commit sửa dữ liệu test theo góp ý của Nguyên (cccdb83), thêm run 23–24.
+- **Rejected / lỗi của trợ lý:** Trợ lý viết bản sửa #56 trong phần của Nguyên và chuyển issue sang Tân khi chưa ai hỏi Nguyên, trong khi Nguyên đã có code ở máy. Tân trả issue lại cho Nguyên; PR #60 chuyển về draft, không merge.
+- **Checks:** Build lại từ code trên `main` ra đúng `client/dist` đang có. NOT RUN: đi lại G1–G11 trên code cuối, tag `final`, zip nộp.
+
+### 2026-12-27 — PA#5 · Rút gọn AGENTS.md và lịch sử file quy tắc (Vinh, #47)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Làm issue #47: rút gọn `AGENTS.md`, thêm hai quy tắc Tân đề nghị, viết `HARNESS.md` mục 4, mở PR.
+- **Kept:** Stack, ba lệnh gate và các dòng never của PA#4; bản cũ giữ nguyên văn trong `docs/history/AGENTS-pa02-pa04.md`.
+- **Changed:** `AGENTS.md` rút gọn (`c23be4c`); quy tắc `APP_NOW` (`4709c38`) và quy tắc test không phụ thuộc máy (`c4253ce`); `HARNESS.md` mục 4.
+- **Rejected:** Chờ xong mục Self-review (#49) mới viết mục 4: các sự cố đã có commit sửa nên dẫn thẳng vào commit.
+- **Checks:** `format:check` và `lint` sạch ở `c23be4c`; các commit sau chỉ sửa Markdown, gate chạy lại bằng CI của PR. Chưa chạy `npm test` trên máy.
+
+### 2026-12-27 — PA#5 · Rà AI-LOG.md, đối chiếu bản đã nộp (Vinh, #48)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6), Git chỉ đọc, script Python so từng mục.
+- **Asked for:** Làm issue #48; chưa commit để Vinh kiểm tra. [Prompt](brief.md#2026-12-27--pa5--prompt-1--làm-issue-48-vinh)
+- **Kept:** Các mục cũ giữ nguyên, chỉ viết thêm ở cuối file.
+- **Changed:** Thêm mục này và các đính chính bên dưới.
+- **Rejected:** Chép mục bị thiếu vào giữa phần PA#3, hoặc chèn ghi chú thứ tự ở đầu file: đều là sửa phần đã viết.
+- **Checks:**
+  - PA#3, so với `AI-LOG.md` trong zip đã nộp: 372/374 đoạn còn nguyên (so theo đoạn, bỏ khác biệt khoảng trắng); 2 đoạn thiếu cùng thuộc một mục (đính chính 1).
+  - PA#4, so với zip đã nộp: 535/535 đoạn còn nguyên.
+  - PA#2, so với `AI-LOG.md` trong zip đã nộp (`pa02-responsive-prototype/`): 242/242 đoạn còn nguyên.
+  - PA#2, PA#3, PA#4 đều có mục của cả ba người. PA#5 lúc rà chưa có mục của Nguyên. Phần lớn mục M03 của PA#3 không ghi tên; theo `git blame` là commit của Tân (NeuS).
+  - Lấy ngẫu nhiên 5 mục (trước PA#5) và tìm commit: "Lối tạo booking tĩnh và chỉnh nhãn demo, FAQ" → `cc6b027`; "PA03 · Cầm và lắc Polaroid" → `54605f8`; "PA4-N · Contract R7 booked work-sync" → `773d34c`; "PA4-N · Chốt kiểm UI độc lập và bàn giao" → `d23692d`; "PA#4 · Cấu hình PostgreSQL trên máy" → không có commit mã nguồn (đính chính 2).
+
+**Đính chính ngày 27/12/2026**
+
+1. Zip PA#3 đã nộp có mục "2026-12-02 · PA03 · Kiểm toàn bài và đóng gói" mà repo không có: mục này chưa từng được commit (`git log --all -S` không ra kết quả). Nội dung theo zip: kiểm bản tích hợp G1–G11; sửa tên loại chụp và dịch vụ thêm ở Admin, nút Retry ở hội thoại khách, bảng endpoint trong README của API; checker 81/81 ví dụ. Bản đóng gói đó dựa trên `main` tại `a6deded` kèm các sửa chỉ có trong gói; thư mục `checks/pa3/final/` mà mục dẫn tới cũng không có trong repo.
+2. Mục "2026-12-22 · PA#4 · Cấu hình PostgreSQL trên máy (Prompt 22–37)" mô tả việc cấu hình trên máy của Vinh (cổng PostgreSQL trong WSL, `server/.env` không đưa lên Git), nên không có commit mã nguồn tương ứng. Mục được ghi vào repo ở `0778454`.
+
+**Về thứ tự ngày:** nhật ký xếp theo thành viên (PA#2) và theo nhánh được merge (PA#3, PA#4), nên một số mục không theo thứ tự ngày.
+
+### 2026-12-27 — PA#5 · Bổ sung lý do cho mục "Seed đưa database về đúng trạng thái gốc" ngày 23/12 (Vinh)
+
+- **Tool:** none.
+- **Bổ sung:** Ở lượt đó tôi tự commit, không để trợ lý commit, vì `npm run seed` xóa dữ liệu; tôi muốn tự kiểm test đỏ và bản sửa rồi mới nhận thay đổi. Mục cũ giữ nguyên.
+
 <a id="pa5-n5-issue-56"></a>
 
 ### 2026-12-27 — PA#5 · Contract đề xuất gói giá cố định (#56) · Nguyễn Đặng Khôi Nguyên (24120394)
