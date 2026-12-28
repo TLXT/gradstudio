@@ -23,7 +23,7 @@ const m02 = createM02Routes({
   request,
   async loadPackages(_key, { signal } = {}) {
     const { services } = await request('/api/catalogue', { signal });
-    return services.flatMap((service) => service.packages.map(({ id, name }) => ({ id, name })));
+    return services.flatMap((service) => service.packages);
   },
 });
 const featureRoutes = {

@@ -2318,6 +2318,104 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Rejected:** Gắn tag `final` và đóng zip lúc này: còn thiếu mục 4, 5, 6 của `HARNESS.md`, `checks/gates-final.txt` và bản sửa #55, #56. Trợ lý gắn reviewer cho PR #57 khi PR đã merge, nên review đó không còn chặn được gì; phần hồ sơ này đi PR riêng để được xem trước khi merge.
 - **Checks:** Bản clone thử để đóng zip: có `.git`, không có `node_modules`, `.env`, `marking.env`, file upload; lịch sử chỉ từng có `server/.env.example`. Bản giải nén nặng 373 MB. NOT RUN: đóng zip thật, chạy gate trên bản clone mới (#51).
 
+### 2026-12-25 — PA#5 · Đổi lịch giữ tiến độ công việc không đổi, #55 (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), node:test, PostgreSQL 17 tạm, GitHub CLI, GitHub Actions.
+- **Asked for:** Làm tiếp các issue khác trong lúc chờ review. Tân nhận #55 thay Nguyên; Nguyên và Vinh review PR #59.
+- **Kept:** Quy tắc trong `docs/api/08-jobs.md` không đổi: việc giữ tiến độ khi người, giờ và phòng của nó không đổi. Test đỏ 0d96495 (run 23), sửa b7be13a (run 24).
+- **Changed:** So lịch trước và lịch mới của booking thay vì so các trường của job, vì việc trong seed không có giờ. Ví dụ "Chuẩn bị công việc" trong contract đang dựa vào chính lỗi này, nên dời lịch một giờ (9e6108f).
+- **Rejected:** So thẳng giờ lưu ở job: đúng câu chữ của contract, nhưng `GS-1031` trong seed vẫn mất tiến độ.
+- **Checks:** Server 169/169, client 12/12, contract-check 81/81, format và lint sạch. NOT RUN: thử trên trình duyệt. Chưa sửa: khi hủy booking, code đổi cả việc đã xong thành `cancelled`, còn contract ghi việc đã xong giữ lịch sử (thấy khi đọc code, chưa chạy thử).
+
+### 2026-12-27 — PA#5 · Merge theo review, trả lời góp ý, trả #56 (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), GitHub CLI, GitHub Actions.
+- **Asked for:** Merge PR đã được cả hai bạn đồng ý; trả lời câu hỏi của Vinh và Nguyên; sau đó chỉ làm phần của Tân.
+- **Kept:** PR #59 và #58 merge bằng merge commit sau khi CI xanh. Nguyên approve cả hai; Vinh approve #59 và đồng ý #58 bằng bình luận.
+- **Changed:** `HARNESS.md` mục 2 ghi rõ ba commit sửa dữ liệu test theo góp ý của Nguyên (cccdb83), thêm run 23–24.
+- **Rejected / lỗi của trợ lý:** Trợ lý viết bản sửa #56 trong phần của Nguyên và chuyển issue sang Tân khi chưa ai hỏi Nguyên, trong khi Nguyên đã có code ở máy. Tân trả issue lại cho Nguyên; PR #60 chuyển về draft, không merge.
+- **Checks:** Build lại từ code trên `main` ra đúng `client/dist` đang có. NOT RUN: đi lại G1–G11 trên code cuối, tag `final`, zip nộp.
+
+### 2026-12-27 — PA#5 · Rút gọn AGENTS.md và lịch sử file quy tắc (Vinh, #47)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Làm issue #47: rút gọn `AGENTS.md`, thêm hai quy tắc Tân đề nghị, viết `HARNESS.md` mục 4, mở PR.
+- **Kept:** Stack, ba lệnh gate và các dòng never của PA#4; bản cũ giữ nguyên văn trong `docs/history/AGENTS-pa02-pa04.md`.
+- **Changed:** `AGENTS.md` rút gọn (`c23be4c`); quy tắc `APP_NOW` (`4709c38`) và quy tắc test không phụ thuộc máy (`c4253ce`); `HARNESS.md` mục 4.
+- **Rejected:** Chờ xong mục Self-review (#49) mới viết mục 4: các sự cố đã có commit sửa nên dẫn thẳng vào commit.
+- **Checks:** `format:check` và `lint` sạch ở `c23be4c`; các commit sau chỉ sửa Markdown, gate chạy lại bằng CI của PR. Chưa chạy `npm test` trên máy.
+
+### 2026-12-27 — PA#5 · Rà AI-LOG.md, đối chiếu bản đã nộp (Vinh, #48)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6), Git chỉ đọc, script Python so từng mục.
+- **Asked for:** Làm issue #48; chưa commit để Vinh kiểm tra. [Prompt](brief.md#2026-12-27--pa5--prompt-1--làm-issue-48-vinh)
+- **Kept:** Các mục cũ giữ nguyên, chỉ viết thêm ở cuối file.
+- **Changed:** Thêm mục này và các đính chính bên dưới.
+- **Rejected:** Chép mục bị thiếu vào giữa phần PA#3, hoặc chèn ghi chú thứ tự ở đầu file: đều là sửa phần đã viết.
+- **Checks:**
+  - PA#3, so với `AI-LOG.md` trong zip đã nộp: 372/374 đoạn còn nguyên (so theo đoạn, bỏ khác biệt khoảng trắng); 2 đoạn thiếu cùng thuộc một mục (đính chính 1).
+  - PA#4, so với zip đã nộp: 535/535 đoạn còn nguyên.
+  - PA#2, so với `AI-LOG.md` trong zip đã nộp (`pa02-responsive-prototype/`): 242/242 đoạn còn nguyên.
+  - PA#2, PA#3, PA#4 đều có mục của cả ba người. PA#5 lúc rà chưa có mục của Nguyên. Phần lớn mục M03 của PA#3 không ghi tên; theo `git blame` là commit của Tân (NeuS).
+  - Lấy ngẫu nhiên 5 mục (trước PA#5) và tìm commit: "Lối tạo booking tĩnh và chỉnh nhãn demo, FAQ" → `cc6b027`; "PA03 · Cầm và lắc Polaroid" → `54605f8`; "PA4-N · Contract R7 booked work-sync" → `773d34c`; "PA4-N · Chốt kiểm UI độc lập và bàn giao" → `d23692d`; "PA#4 · Cấu hình PostgreSQL trên máy" → không có commit mã nguồn (đính chính 2).
+
+**Đính chính ngày 27/12/2026**
+
+1. Zip PA#3 đã nộp có mục "2026-12-02 · PA03 · Kiểm toàn bài và đóng gói" mà repo không có: mục này chưa từng được commit (`git log --all -S` không ra kết quả). Nội dung theo zip: kiểm bản tích hợp G1–G11; sửa tên loại chụp và dịch vụ thêm ở Admin, nút Retry ở hội thoại khách, bảng endpoint trong README của API; checker 81/81 ví dụ. Bản đóng gói đó dựa trên `main` tại `a6deded` kèm các sửa chỉ có trong gói; thư mục `checks/pa3/final/` mà mục dẫn tới cũng không có trong repo.
+2. Mục "2026-12-22 · PA#4 · Cấu hình PostgreSQL trên máy (Prompt 22–37)" mô tả việc cấu hình trên máy của Vinh (cổng PostgreSQL trong WSL, `server/.env` không đưa lên Git), nên không có commit mã nguồn tương ứng. Mục được ghi vào repo ở `0778454`.
+
+**Về thứ tự ngày:** nhật ký xếp theo thành viên (PA#2) và theo nhánh được merge (PA#3, PA#4), nên một số mục không theo thứ tự ngày.
+
+### 2026-12-27 — PA#5 · Bổ sung lý do cho mục "Seed đưa database về đúng trạng thái gốc" ngày 23/12 (Vinh)
+
+- **Tool:** none.
+- **Bổ sung:** Ở lượt đó tôi tự commit, không để trợ lý commit, vì `npm run seed` xóa dữ liệu; tôi muốn tự kiểm test đỏ và bản sửa rồi mới nhận thay đổi. Mục cũ giữ nguyên.
+
+<a id="pa5-n5-issue-56"></a>
+
+### 2026-12-27 — PA#5 · Contract đề xuất gói giá cố định (#56) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, Git, GitHub trên Chrome và GitHub CLI ở chế độ đọc issue.
+- **Asked:** Rà repo, tạo nhánh và xử lý các thay đổi đã được nhóm đồng ý trong #56. [Lời nhắn gốc và xác nhận commit](brief.md#pa5-n5-issue-56)
+- **Kept:** Khách vẫn mở chat được từ gói “giá từ”. Admin gửi đề xuất mới sau khi đã có booking vẫn nhận `409`. Dựa trên [đề xuất của Tân](https://github.com/TLXT/gradstudio/issues/56#issuecomment-8057029653), [đồng ý của Vinh](https://github.com/TLXT/gradstudio/issues/56#issuecomment-8087266610) và [đồng ý của Nguyên](https://github.com/TLXT/gradstudio/issues/56#issuecomment-8113978511).
+- **Changed:** Tạo nhánh `fix/56-fixed-price-proposals` từ `defc9d8`. Sửa `docs/api/03-chat.md` và mục `## Changes` để ghi điều kiện giá, lỗi `400` ở `packageId`, quy tắc đổi gói trước booking và cách xử lý hội thoại đã chấp nhận đề xuất cũ với gói “giá từ”.
+- **Checks:** Đối chiếu contract với điều kiện chốt giá của API booking và envelope lỗi hiện hành. `git diff --check` sạch. Contract được commit riêng ở `cdf97dc` theo yêu cầu của Nguyên.
+
+### 2026-12-27 — PA#5 · Kiểm hồi quy và sửa luồng G6 (#56) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, Git, Node.js 22, PostgreSQL 18 local và Vite.
+- **Asked:** Commit contract trước rồi sửa code. Nguyên cho phép commit test đỏ riêng sau khi xác nhận lỗi.
+- **Changed:** Test đỏ ở `ce4280a`. Server và mock từ chối gói chưa đủ điều kiện tại `packageId` trước khi ghi đề xuất. Admin có thể thay gói trước booking và phải chờ khách đồng ý với đề xuất mới. Form G6 lấy danh mục qua API, chỉ cho chọn gói đủ điều kiện và khóa tạo booking với đề xuất cũ dùng gói “giá từ”. Dựng lại `client/dist`.
+- **Kept:** Khách tiếp tục mở hội thoại được với gói “giá từ”. Bước tạo booking vẫn kiểm lại giá và đề xuất đã được đồng ý. Đổi lịch sau khi đã có booking vẫn qua luồng G10.
+- **Rejected:** Lượt test đầu thiếu dependency `multer` nên không được tính là test đỏ nghiệp vụ. Sau `npm ci --ignore-scripts`, hai ca mới đỏ đúng lỗi: server trả `201` cho gói “giá từ” và `400` khi đổi sang Premium. Cụm PostgreSQL test chỉ nghe loopback, dùng hai database mới tên đuôi `_test` cho test và contract-check.
+- **Checks:** `npm test` cuối đạt server 167/167 và client 12/12. Lượt trước đạt server 163/167 do PostgreSQL báo `out of memory` lúc seed ở bốn ca R9. R9 chạy riêng đạt 7/7, rồi chạy lại toàn bộ không song song với contract-check. Smoke test HTTP trên mock từ chối cả hai gói “giá từ” và đổi được sang Premium. Trên PostgreSQL, ca bổ sung với đề xuất Chân dung/CV cũ đã được chấp nhận chỉ tạo được booking sau khi khách đồng ý với đề xuất Premium mới. Format, lint và build đã qua. Contract-check đạt 81/81 khi seed mới cho từng file như các lượt kiểm trước. Chạy nối các file trên một seed đạt 71/81 do trạng thái từ ví dụ trước ảnh hưởng ví dụ sau. Kiểm trình duyệt G6 **NOT RUN** vì công cụ dừng khi không xác minh được URL của cửa sổ Chrome.
+- **Bàn giao:** Đã commit riêng contract (`cdf97dc`) và test đỏ (`ce4280a`). Code, bản build và log #56 còn ở working tree tại thời điểm bàn giao. Bundle mới `client/dist/assets/index-D24w1xz7.js` nằm trong vùng Git ignore và cần được thêm bằng `git add -f` khi commit bản build. Push và CI **NOT RUN**.
+
+### 2026-12-27 — PA#5 · Xử lý góp ý trên PR #64 (#56) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, GitHub CLI ở chế độ đọc và Node.js 22.
+- **Asked:** Cập nhật theo góp ý của Vinh ở PR #64 và lưu nhật ký cùng lời nhắn gốc. [Prompt](brief.md#pa5-n5-review-pr-64)
+- **Changed:** Bổ sung vào `docs/api/03-chat.md` và `## Changes` rằng khi khách từ chối đề xuất, gói Admin đã đổi vẫn gắn với hội thoại. Admin cần gửi đề xuất mới và được khách đồng ý trước khi tạo booking. Góp ý từ [PR #60](https://github.com/TLXT/gradstudio/pull/60) được Tân nhắc lại trên [PR #64](https://github.com/TLXT/gradstudio/pull/64#pullrequestreview-6521346054).
+- **Kept:** Server và mock đã giữ `packageId` khi xử lý `decline`, nên thay đổi chỉ nằm ở tài liệu. Điều kiện `priceVnd` từ 2 và `photoQuota` dương, cùng hướng dẫn chọn gói khi hội thoại chưa có gói, đã có trong contract trước lượt này.
+- **Checks:** Smoke test trực tiếp các handler mock với state mới. Sau khi khách từ chối đề xuất Premium, hội thoại giữ Premium, ở `advising`, và yêu cầu tạo booking trả `409`. Gửi đề xuất mới rồi để khách đồng ý thì tạo booking thành công. Không chạy lại bộ test PostgreSQL.
+- **CI bổ sung sau bàn giao trước:** [Run 38](https://github.com/TLXT/gradstudio/actions/runs/52108286250) đỏ ở `ce4280a` với hai ca hồi quy mới, theo review của Tân. [Run 39](https://github.com/TLXT/gradstudio/actions/runs/52108526848) xanh cả format, lint và test ở `209f303`. Giữ nguyên ghi nhận CI tại thời điểm bàn giao cũ.
+
+### 2026-12-27 — PA#5 · Self-review (#49) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, Git và GitHub API ở chế độ đọc.
+- **Asked:** Hoàn thiện #49 theo nội dung đã chốt với Vinh và Tân.
+- **Changed:** Hoàn thiện mục 5 của `HARNESS.md` với năm sự cố PA#4–PA#5. Ghi ca máy chấm do Vinh góp, ca SQL/SMTP và ca đổi lịch trong gói backend của Nguyên, ca VNPay của Tân và ca ESLint Tân phát hiện trong CI. Ghi đúng `54b9b8b` thuộc phần nền server của Vinh và `b9a977c` là bản sửa của Tân.
+- **Kept:** Ghi việc `a624278` và `f1e333f` nới gate, dẫn lại bảng ở mục 2. Dẫn trao đổi #47 và hai commit của Vinh trong PR #62 cho quy tắc về môi trường test và `APP_NOW`.
+- **Checks:** Đối chiếu lịch sử Git, phản hồi của Vinh và Tân ở #49, ca kiểm `vnp_CreateDate` trong `r8-payments.test.js` và kết quả CI run 23 đỏ, run 24 xanh cho #55. Lượt này kiểm tài liệu và bằng chứng đã có, không chạy lại test nghiệp vụ.
+
+### 2026-12-27 — PA#5 · Human gates và rà secret (#50) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, Git, GitHub CLI ở chế độ đọc, Python và Node.js 22.
+- **Asked:** Hỗ trợ hoàn thành [issue #50](https://github.com/TLXT/gradstudio/issues/50).
+- **Changed:** Hoàn thiện `HARNESS.md` mục 6 với người chịu trách nhiệm và bằng chứng cho reset DB, đưa thay đổi lên `main`, gửi email nhắc và giao dịch VNPay. Dẫn mục `Rejected` ngày 23/12 cho quyết định để Vinh tự commit bản sửa seed.
+- **Kept:** Ghi rõ thử email bằng SMTP loopback và thanh toán bằng thẻ thử trên VNPay sandbox. Không chạy test hoặc seed trên Supabase, không gửi email hay tạo giao dịch trong lượt này.
+- **Checks:** Xác nhận `main` được bảo vệ và `.env.example` đủ 16 biến server đọc. Rà 269 commit local, 1.840 blob văn bản và 473 blob nhị phân, thông điệp commit và phần mới ở đầu nhánh công khai `ee48648`. Không phát hiện thông tin xác thực thật theo các mẫu đã kiểm. Không in giá trị xác thực và không đổi khóa. `node --test server/test/s2-secrets.test.js` đạt 6/6 với Git, gồm cả ca kiểm lịch sử, mà không nạp `server/.env` hay kết nối database.
+
 <a id="pa5-n3-issue-51"></a>
 
 ### 2026-12-27 — PA#5 · Chạy thử gate từ clone sạch (#51) · Nguyễn Đặng Khôi Nguyên (24120394)

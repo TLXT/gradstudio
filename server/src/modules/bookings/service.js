@@ -195,7 +195,7 @@ async function createBooking(client, conversationId, proposalId) {
       existing ? 'Hội thoại đã có booking.' : 'Cần Khách đồng ý với đề xuất hiện tại và chốt gói hợp lệ.',
     );
   }
-  const item = await readPackage(client, conversation.package_id, { quote: true });
+  const item = await readPackage(client, conversation.package_id, { forAction: 'booking' });
   const schedule = await validateSchedule(client, proposal.schedule);
   const deposit = Math.round((item.price_vnd * 30) / 100);
   const id = `GS-${randomUUID()}`;
