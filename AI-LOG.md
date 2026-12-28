@@ -2344,3 +2344,29 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** `AGENTS.md` rút gọn (`c23be4c`); quy tắc `APP_NOW` (`4709c38`) và quy tắc test không phụ thuộc máy (`c4253ce`); `HARNESS.md` mục 4.
 - **Rejected:** Chờ xong mục Self-review (#49) mới viết mục 4: các sự cố đã có commit sửa nên dẫn thẳng vào commit.
 - **Checks:** `format:check` và `lint` sạch ở `c23be4c`; các commit sau chỉ sửa Markdown, gate chạy lại bằng CI của PR. Chưa chạy `npm test` trên máy.
+
+### 2026-12-27 — PA#5 · Rà AI-LOG.md, đối chiếu bản đã nộp (Vinh, #48)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6), Git chỉ đọc, script Python so từng mục.
+- **Asked for:** Làm issue #48; chưa commit để Vinh kiểm tra. [Prompt](brief.md#2026-12-27--pa5--prompt-1--làm-issue-48-vinh)
+- **Kept:** Các mục cũ giữ nguyên, chỉ viết thêm ở cuối file.
+- **Changed:** Thêm mục này và các đính chính bên dưới.
+- **Rejected:** Chép mục bị thiếu vào giữa phần PA#3, hoặc chèn ghi chú thứ tự ở đầu file: đều là sửa phần đã viết.
+- **Checks:**
+  - PA#3, so với `AI-LOG.md` trong zip đã nộp: 372/374 đoạn còn nguyên (so theo đoạn, bỏ khác biệt khoảng trắng); 2 đoạn thiếu cùng thuộc một mục (đính chính 1).
+  - PA#4, so với zip đã nộp: 535/535 đoạn còn nguyên.
+  - PA#2, so với `AI-LOG.md` trong zip đã nộp (`pa02-responsive-prototype/`): 242/242 đoạn còn nguyên.
+  - PA#2, PA#3, PA#4 đều có mục của cả ba người. PA#5 lúc rà chưa có mục của Nguyên. Phần lớn mục M03 của PA#3 không ghi tên; theo `git blame` là commit của Tân (NeuS).
+  - Lấy ngẫu nhiên 5 mục (trước PA#5) và tìm commit: "Lối tạo booking tĩnh và chỉnh nhãn demo, FAQ" → `cc6b027`; "PA03 · Cầm và lắc Polaroid" → `54605f8`; "PA4-N · Contract R7 booked work-sync" → `773d34c`; "PA4-N · Chốt kiểm UI độc lập và bàn giao" → `d23692d`; "PA#4 · Cấu hình PostgreSQL trên máy" → không có commit mã nguồn (đính chính 2).
+
+**Đính chính ngày 27/12/2026**
+
+1. Zip PA#3 đã nộp có mục "2026-12-02 · PA03 · Kiểm toàn bài và đóng gói" mà repo không có: mục này chưa từng được commit (`git log --all -S` không ra kết quả). Nội dung theo zip: kiểm bản tích hợp G1–G11; sửa tên loại chụp và dịch vụ thêm ở Admin, nút Retry ở hội thoại khách, bảng endpoint trong README của API; checker 81/81 ví dụ. Bản đóng gói đó dựa trên `main` tại `a6deded` kèm các sửa chỉ có trong gói; thư mục `checks/pa3/final/` mà mục dẫn tới cũng không có trong repo.
+2. Mục "2026-12-22 · PA#4 · Cấu hình PostgreSQL trên máy (Prompt 22–37)" mô tả việc cấu hình trên máy của Vinh (cổng PostgreSQL trong WSL, `server/.env` không đưa lên Git), nên không có commit mã nguồn tương ứng. Mục được ghi vào repo ở `0778454`.
+
+**Về thứ tự ngày:** nhật ký xếp theo thành viên (PA#2) và theo nhánh được merge (PA#3, PA#4), nên một số mục không theo thứ tự ngày.
+
+### 2026-12-27 — PA#5 · Bổ sung lý do cho mục "Seed đưa database về đúng trạng thái gốc" ngày 23/12 (Vinh)
+
+- **Tool:** none.
+- **Bổ sung:** Ở lượt đó tôi tự commit, không để trợ lý commit, vì `npm run seed` xóa dữ liệu; tôi muốn tự kiểm test đỏ và bản sửa rồi mới nhận thay đổi. Mục cũ giữ nguyên.
