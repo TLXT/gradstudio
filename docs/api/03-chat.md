@@ -12,7 +12,7 @@ Mọi request dùng đường dẫn tương đối `/api` và `Authorization: Be
 | `POST /api/conversations` | Khách | Body gồm `message` và `packageId` tùy chọn. | `201` và chi tiết hội thoại mới, gồm nội dung Khách vừa gửi. |
 | `GET /api/conversations/{conversationId}` | Admin, Khách sở hữu | ID hội thoại | `200` và chi tiết hội thoại, gồm các trường trong danh sách, `activeProposal` và `messages`. |
 | `POST /api/conversations/{conversationId}/messages` | Admin, Khách sở hữu | `{ "text": "..." }` | `201` và tin nhắn vừa ghi. Tin nhắn xuất hiện trong chi tiết hội thoại của cả hai phía. |
-| `POST /api/conversations/{conversationId}/proposals` | Admin | `{ "schedule": { ... }, "packageId": "..." }`. Gửi `packageId` khi hội thoại chưa có gói. | `201` và đề xuất mới ở `pending`. API đồng thời thêm một mục đề xuất vào hội thoại. |
+| `POST /api/conversations/{conversationId}/proposals` | Admin | `{ "schedule": { ... }, "packageId": "..." }`. Bỏ `packageId` để dùng lại gói hiện tại nếu gói đó có giá cố định hợp lệ. | `201` và đề xuất mới ở `pending`. API đồng thời cập nhật gói và thêm mục đề xuất vào hội thoại. |
 | `POST /api/conversations/{conversationId}/proposals/{proposalId}/decision` | Khách sở hữu | `{ "decision": "accept" }` hoặc `{ "decision": "decline" }` | `200` và đề xuất sau khi hệ thống ghi nhận phản hồi. |
 
 Endpoint khởi tạo và payload G3 bên dưới là đề xuất để Vinh đối chiếu với catalogue và UI khách trước baseline. [Rubric PA3 · G3](../pa3/requirements/PA3-rubric-react-front-end.pdf) · [Phần khách · Issue #25](https://github.com/TLXT/gradstudio/issues/25)
@@ -31,7 +31,7 @@ Endpoint lấy danh tính Khách từ token và lưu hội thoại mới với `
 | `message.request.preferredTime` | Bắt buộc với loại `booking_request`. Giờ `HH:mm` từ 00:00 đến 23:59, theo múi giờ studio. |
 | `message.request.extraIds` | Bắt buộc với loại `booking_request`. Mảng ID dịch vụ thêm có trong catalogue, từng ID xuất hiện một lần. Dùng `[]` khi Khách chưa chọn dịch vụ thêm. |
 
-Khi khởi tạo từ gói hoặc form, Vinh cần chốt ID dùng chung trong catalogue. Với hội thoại chưa có gói, bản triển khai M02 nhận `packageId` từ Admin lúc gửi đề xuất. Mã phải tồn tại trong catalogue. Sau khi gắn, các đề xuất sau dùng lại gói hội thoại. Vinh cần đối chiếu cách này với form G3/G6.
+Khách có thể mở hội thoại với bất kỳ gói nào có trong catalogue, kể cả gói “giá từ”. Điều kiện về giá cố định chỉ áp dụng khi Admin gửi đề xuất lịch.
 
 ## Dữ liệu và kiểm tra đầu vào
 
@@ -61,10 +61,11 @@ Khi khởi tạo từ gói hoặc form, Vinh cần chốt ID dùng chung trong c
 
 ## Gửi đề xuất và lưu phản hồi
 
-1. Khi Admin gửi đề xuất, API kiểm tra lại tài nguyên theo cùng quy tắc trong [API kiểm tra lịch](04-schedule.md). Nếu hợp lệ, lưu lịch vào đề xuất, thêm mục chat có `proposalId` và đặt đề xuất mới làm `activeProposal` ở `pending`. Tài nguyên vẫn chưa được giữ.
-2. Hội thoại có tối đa một đề xuất hiệu lực. Trước khi có booking, đề xuất mới thay đề xuất hiệu lực cũ. Mục chat cũ vẫn ở lịch sử. UI chỉ hiện **Đồng ý** và **Từ chối** trên mục trỏ tới `activeProposal.id` ở `pending`.
-3. Khách gửi phản hồi với ID của đề xuất đó. API kiểm tra quyền, liên kết với hội thoại và tình trạng hiệu lực trước khi cập nhật. `accept` chuyển đề xuất sang `accepted` và hội thoại sang `confirmed`. `decline` chuyển đề xuất sang `declined` và hội thoại sang `advising`. Kết quả hiện trên mục đề xuất khi hai phía đọc lại hội thoại.
-4. Gửi lại đúng quyết định cho đề xuất còn hiệu lực trả kết quả đã ghi với `200`. Gửi quyết định ngược lại, phản hồi đề xuất đã bị thay thế hoặc gửi đề xuất mới sau khi hội thoại đã có booking trả `409`. Lịch mới sau khi đã tạo booking đi qua luồng đổi lịch G10.
+1. Khi hội thoại chưa có booking, Admin có thể truyền `packageId` (chuỗi dài 1–64 ký tự) để chọn một gói có giá cố định, kể cả để thay gói đang gắn. Nếu bỏ trường này, API dùng gói hiện tại. Gói phải tồn tại trong catalogue, có `isStartingPrice: false`, `priceUnit: "booking"`, `priceVnd` là số nguyên từ 2 đến 2.147.483.647 và `photoQuota` là số nguyên dương. Thiếu gói, gói không tồn tại hoặc không đáp ứng điều kiện giá trả `400 VALIDATION_ERROR` với `error.fieldErrors.packageId`. API giữ nguyên hội thoại, đề xuất và tin nhắn khi từ chối.
+2. API kiểm tra lại tài nguyên theo cùng quy tắc trong [API kiểm tra lịch](04-schedule.md). Nếu hợp lệ, API lưu lịch và gói vào đề xuất, cập nhật `packageId` của hội thoại, thêm mục chat có `proposalId` và đặt đề xuất mới làm `activeProposal` ở `pending` trong cùng thao tác. Tài nguyên vẫn chưa được giữ.
+3. Hội thoại có tối đa một đề xuất hiệu lực. Trước khi có booking, đề xuất mới thay đề xuất hiệu lực cũ. Mục chat cũ vẫn ở lịch sử. UI chỉ hiện **Đồng ý** và **Từ chối** trên mục trỏ tới `activeProposal.id` ở `pending`.
+4. Khách gửi phản hồi với ID của đề xuất đó. API kiểm tra quyền, liên kết với hội thoại và tình trạng hiệu lực trước khi cập nhật. `accept` chuyển đề xuất sang `accepted` và hội thoại sang `confirmed`. `decline` chuyển đề xuất sang `declined` và hội thoại sang `advising`. Gói Admin đã chọn khi gửi đề xuất vẫn gắn với hội thoại sau khi khách từ chối. Admin phải gửi đề xuất mới và được khách đồng ý trước khi tạo booking. Kết quả hiện trên mục đề xuất khi hai phía đọc lại hội thoại.
+5. Gửi lại đúng quyết định cho đề xuất còn hiệu lực trả kết quả đã ghi với `200`. Gửi quyết định ngược lại, phản hồi đề xuất đã bị thay thế hoặc gửi đề xuất mới sau khi hội thoại đã có booking trả `409`. Lịch mới sau khi đã tạo booking đi qua luồng đổi lịch G10.
 
 Khung hợp lệ của story là **24/10/2026**, makeup với **Mai 13:00–14:00** và chụp với **Tuấn 14:00–16:00 tại Phòng B**. Nếu khung chụp **09:00** cần makeup trong giờ Mai bận **08:00–12:00**, API gửi đề xuất trả `409` cùng lý do, giữ nguyên hội thoại và đề xuất hiệu lực trước đó.
 
@@ -77,8 +78,8 @@ Admin gọi lại `GET /api/conversations/{conversationId}` để đọc trạng
 | `activeProposal: null` | Khóa nút. Hiện “Cần gửi đề xuất lịch”. |
 | `activeProposal.status: "pending"` | Khóa nút. Hiện “Đang chờ khách phản hồi”. |
 | `activeProposal.status: "declined"` | Khóa nút. Hiện “Khách đã từ chối. Hãy gửi đề xuất mới”. |
-| `activeProposal.status: "accepted"`, `bookingId: null`, hội thoại đã gắn gói | Mở nút cho lịch trong đề xuất đã được đồng ý. Nếu Admin đổi lịch trong form, cần gửi đề xuất mới và có phản hồi mới. |
-| `activeProposal.status: "accepted"`, `bookingId: null`, `packageId: null` | Khóa nút và báo cần chốt gói. Cách gắn gói vào hội thoại chờ Vinh xác nhận trong G3. |
+| `activeProposal.status: "accepted"`, `bookingId: null`, hội thoại đã gắn gói có giá cố định hợp lệ | Mở nút cho lịch và gói của đề xuất đã được đồng ý. Nếu Admin đổi lịch hoặc gói trong form, cần gửi đề xuất mới và được khách đồng ý lại. |
+| `activeProposal.status: "accepted"`, `bookingId: null`, hội thoại chưa gắn gói hoặc gói không còn đủ điều kiện | Khóa nút. Admin chọn gói có giá cố định, gửi đề xuất mới và chờ khách đồng ý. Áp dụng cả cho đề xuất cũ đã được chấp nhận với gói “giá từ”. |
 | `bookingId` có giá trị | Khóa tạo lại và hiển thị lối vào booking đã tạo. |
 
 Contract booking nhận `conversationId` và `proposalId`, kiểm tra lại quyền Admin và điều kiện ngay khi ghi. Proposal phải là đề xuất hiệu lực, đã được khách đồng ý và hội thoại đã gắn gói nhưng chưa có booking. Giờ, người và phòng đến từ đề xuất đã lưu. Request cũ hoặc tạo lặp trả `409` và giữ nguyên booking đã có. Thành công tạo **GS-1024 · Chờ cọc 30%** trong story. Việc giữ slot và phân công chỉ diễn ra sau khi cọc thành công và kiểm tra lại tài nguyên thành công. [Contract tạo booking](05-bookings.md) · [Issue #26](https://github.com/TLXT/gradstudio/issues/26)
@@ -518,6 +519,8 @@ Các cặp HTTP phía trên đã chạy qua bộ kiểm thử M02. Bảng này h
 | 30/11/2026 | Thêm cặp HTTP cho danh sách, tin nhắn, đề xuất, phản hồi và chi tiết theo trình tự checker. |
 | 30/11/2026 | Bổ sung đề xuất endpoint G3 và hai ví dụ HTTP cho tin nhắn mở đầu và form yêu cầu. |
 | 30/11/2026 | Ghi cách Admin gắn gói cho hội thoại G3 khi gửi đề xuất đầu tiên. |
+| 27/12/2026 | PA#5 [#56](https://github.com/TLXT/gradstudio/issues/56). Kiểm tra giá ngay khi gửi đề xuất và cho Admin đổi sang gói có giá cố định trước khi có booking, để khách không đồng ý với đề xuất chưa thể tạo booking. |
+| 27/12/2026 | Theo góp ý ở [PR #60](https://github.com/TLXT/gradstudio/pull/60), ghi rõ trạng thái hội thoại sau khi khách từ chối đề xuất ở [PR #64](https://github.com/TLXT/gradstudio/pull/64): gói đã đổi vẫn gắn với hội thoại và Admin cần một đề xuất mới được khách đồng ý trước khi tạo booking. |
 
 - 02/12/2026 · Lượt sửa sau audit PA3. Trả tên tài nguyên trong activeProposal, lịch sử tin đề xuất và phản hồi gửi/quyết định. Thêm body cho đề xuất đã bị thay.
 

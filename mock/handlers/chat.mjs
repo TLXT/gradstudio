@@ -44,10 +44,9 @@ function validateText(value, field = 'text') {
 }
 
 function validatePackage(state, value) {
-  rejectFields({
-    packageId: !state.catalogue.packages.some((item) => item.id === value) && 'Chọn gói có trong danh mục.',
-  });
-  return value;
+  const pkg = state.catalogue.packages.find((item) => item.id === value);
+  rejectFields({ packageId: !pkg && 'Chọn gói có trong danh mục.' });
+  return pkg;
 }
 
 function validateShootRequest(state, value) {
@@ -96,7 +95,7 @@ function listConversations({ state, user, query }) {
 
 function createConversation({ state, user, body }) {
   const input = requireObject(body);
-  const packageId = input.packageId == null ? null : validatePackage(state, input.packageId);
+  const packageId = input.packageId == null ? null : validatePackage(state, input.packageId).id;
   const firstMessage = initialMessage(state, input.message);
   const conversation = {
     id: `conv-${randomUUID()}`,
@@ -124,9 +123,17 @@ function sendProposal({ state, user, params, body }) {
   const conversation = getConversation(state, params.conversationId, user);
   if (conversation.bookingId) throw new M02Error(409, 'Hội thoại đã có booking. Hãy dùng chức năng đổi lịch.');
   const input = requireObject(body);
-  const packageId = validatePackage(state, input.packageId ?? conversation.packageId);
-  if (conversation.packageId && conversation.packageId !== packageId) {
-    rejectFields({ packageId: 'Gói cần khớp với gói của hội thoại.' });
+  const pkg = validatePackage(state, input.packageId ?? conversation.packageId);
+  if (
+    pkg.isStartingPrice ||
+    pkg.priceUnit !== 'booking' ||
+    !Number.isInteger(pkg.priceVnd) ||
+    pkg.priceVnd < 2 ||
+    pkg.priceVnd > 2147483647 ||
+    !Number.isInteger(pkg.photoQuota) ||
+    pkg.photoQuota < 1
+  ) {
+    rejectFields({ packageId: 'Chọn gói có giá cố định theo booking và số lượng ảnh hợp lệ.' });
   }
   const schedule = validateSchedule(state, input.schedule);
   requireAvailableSchedule(state, schedule);
@@ -137,7 +144,7 @@ function sendProposal({ state, user, params, body }) {
     createdAt: now(),
     decidedAt: null,
   };
-  conversation.packageId = packageId;
+  conversation.packageId = pkg.id;
   conversation.activeProposalId = proposal.id;
   conversation.proposals.push(proposal);
   conversation.status = 'advising';
