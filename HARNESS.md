@@ -135,7 +135,21 @@ File quy tắc là [AGENTS.md](AGENTS.md). Xem lại bằng `git log --follow -p
 
 ## 6. Human gates
 
-_Chưa viết (Nguyên)._
+| Thao tác | Ai quyết định và thực hiện | Bằng chứng |
+| --- | --- | --- |
+| Chạy `npm test` hoặc `npm run seed`, có thể xóa dữ liệu | Người chạy kiểm tra `DATABASE_URL` và chọn database local `_test` trước khi chạy. Vinh đã kiểm seed trên database tạm. Nguyên dùng PostgreSQL tạm cho test phần booking và SMTP. | [Cảnh báo trong BACKEND](BACKEND.md#how-to-run-it), [seed đưa database về trạng thái gốc](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L2131), [kiểm worker R9](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L1948). |
+| Đưa thay đổi lên `main` | Người sở hữu PR quyết định merge. Với PR của Tân, trợ lý chạy lệnh merge khi Tân yêu cầu. Riêng #58 và #59, Tân yêu cầu Vinh và Nguyên đồng ý và CI xanh trước khi merge. Phạm vi Tân giao cho trợ lý chỉ gồm PR của Tân. | [AI-LOG, lượt kiểm và merge ngày 25/12](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L2301), [nhật ký merge #58 và #59](https://github.com/TLXT/gradstudio/pull/61/files), [ghi nhận bảo vệ `main`](https://github.com/TLXT/gradstudio/commit/1f40f60). |
+| Gửi email nhắc qua SMTP đến người nhận thật | Người vận hành kiểm tra cấu hình SMTP và danh sách người nhận trước khi chạy `npm run reminders`. Nguyên phụ trách chức năng gửi nhắc lịch. Nhóm mới thử gửi qua SMTP cục bộ với database tạm và chưa gửi email đến người nhận thật. | [Cách chạy reminders](BACKEND.md#payments-and-reminders), [AI-LOG R9](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L1948). |
+| Xác nhận giao dịch trên VNPay | Tân quyết định phạm vi thử, cung cấp cấu hình và cho phép trợ lý thao tác bằng thẻ thử. Nhóm đã thử cả khoản cọc và khoản còn lại 70% trên VNPay sandbox. | [Lượt thử cọc 21/12](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L1694), [lượt thử 70% ngày 23/12](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L2212). |
+
+**Quyết định con người giữ lại:** Ngày 23/12, Vinh tự commit bản sửa seed. Vì `npm run seed` xóa dữ liệu, Vinh muốn tự kiểm test đỏ và bản sửa trước khi chấp nhận thay đổi. [AI-LOG, mục Rejected của lượt sửa seed](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L2137), [xác nhận của Vinh ở PR #66](https://github.com/TLXT/gradstudio/pull/66#issuecomment-8122076427).
+
+### Rà secret ngày 27/12/2026 (#50)
+
+- Dùng `git rev-list --objects --all` và `git cat-file --batch` rà **269 commit** từ các ref local, gồm **1.840 blob văn bản** và byte thô của **473 blob nhị phân**. Rà thêm thông điệp commit và thay đổi `HARNESS.md` ở `ee48648`, đầu nhánh công khai chưa có trong local tại thời điểm kiểm. Cha của commit này đã nằm trong phạm vi rà local.
+- Tìm URL PostgreSQL/SMTP có mật khẩu, các phép gán biến secret và mẫu token. Đối chiếu mật khẩu DB đang cấu hình chỉ trong bộ nhớ. Không phát hiện thông tin xác thực thật của VNPay, SMTP hoặc Supabase theo phạm vi trên. Các kết quả cần đối chiếu thuộc fixture, giá trị CI hoặc placeholder. Lượt rà không phát sinh đổi khóa. Quét byte thô không nhận dạng chữ trong ảnh hoặc nội dung mã hóa.
+- [`server/.env.example`](server/.env.example) có đủ 16 biến mà [`config/env.js`](server/src/config/env.js) đọc. URL PostgreSQL dùng loopback với user/password mẫu, thông tin SMTP để trống, JWT và mã/khóa VNPay dùng placeholder. Các đường dẫn `server/.env`, `marking.env` và `server/marking.env` đều được Git ignore.
+- Chạy riêng `node --test server/test/s2-secrets.test.js` từ root với Node 22 và Git, đạt **6/6**. Hai ca kiểm file theo dõi và lịch sử Git đều chạy. Lệnh này kiểm source, cấu hình mẫu và lịch sử mà không nạp `server/.env` hoặc kết nối database.
 
 ## 7. What we would change
 

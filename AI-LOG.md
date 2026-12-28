@@ -2407,3 +2407,11 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Hoàn thiện mục 5 của `HARNESS.md` với năm sự cố PA#4–PA#5. Ghi ca máy chấm do Vinh góp, ca SQL/SMTP và ca đổi lịch trong gói backend của Nguyên, ca VNPay của Tân và ca ESLint Tân phát hiện trong CI. Ghi đúng `54b9b8b` thuộc phần nền server của Vinh và `b9a977c` là bản sửa của Tân.
 - **Kept:** Ghi việc `a624278` và `f1e333f` nới gate, dẫn lại bảng ở mục 2. Dẫn trao đổi #47 và hai commit của Vinh trong PR #62 cho quy tắc về môi trường test và `APP_NOW`.
 - **Checks:** Đối chiếu lịch sử Git, phản hồi của Vinh và Tân ở #49, ca kiểm `vnp_CreateDate` trong `r8-payments.test.js` và kết quả CI run 23 đỏ, run 24 xanh cho #55. Lượt này kiểm tài liệu và bằng chứng đã có, không chạy lại test nghiệp vụ.
+
+### 2026-12-27 — PA#5 · Human gates và rà secret (#50) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, Git, GitHub CLI ở chế độ đọc, Python và Node.js 22.
+- **Asked:** Hỗ trợ hoàn thành [issue #50](https://github.com/TLXT/gradstudio/issues/50).
+- **Changed:** Hoàn thiện `HARNESS.md` mục 6 với người chịu trách nhiệm và bằng chứng cho reset DB, đưa thay đổi lên `main`, gửi email nhắc và giao dịch VNPay. Dẫn mục `Rejected` ngày 23/12 cho quyết định để Vinh tự commit bản sửa seed.
+- **Kept:** Ghi rõ thử email bằng SMTP loopback và thanh toán bằng thẻ thử trên VNPay sandbox. Không chạy test hoặc seed trên Supabase, không gửi email hay tạo giao dịch trong lượt này.
+- **Checks:** Xác nhận `main` được bảo vệ và `.env.example` đủ 16 biến server đọc. Rà 269 commit local, 1.840 blob văn bản và 473 blob nhị phân, thông điệp commit và phần mới ở đầu nhánh công khai `ee48648`. Không phát hiện thông tin xác thực thật theo các mẫu đã kiểm. Không in giá trị xác thực và không đổi khóa. `node --test server/test/s2-secrets.test.js` đạt 6/6 với Git, gồm cả ca kiểm lịch sử, mà không nạp `server/.env` hay kết nối database.
