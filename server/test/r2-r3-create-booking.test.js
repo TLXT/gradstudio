@@ -199,6 +199,46 @@ test('R2 proposal binds a valid catalogue package to an unassigned conversation 
   assert.equal(unchanged.messages.length, 1);
 });
 
+test('PA5 #56 rejects starting-price proposals without changing the conversation or writing a proposal', async () => {
+  for (const packageId of ['package-yearbook', 'package-portrait']) {
+    const opened = status(
+      await customer().post('/conversations', { packageId, message: { type: 'text', text: 'Em muốn hỏi gói này.' } }),
+      201,
+    );
+    const rejected = await admin().post(proposalsPath(opened.id), { schedule: schedule() });
+    status(rejected, 400);
+    assert.equal(rejected.body.error.code, 'VALIDATION_ERROR');
+    assert.ok(rejected.body.error.fieldErrors.packageId);
+    assert.deepEqual(status(await admin().get(`/conversations/${opened.id}`)), opened);
+    assert.equal((await db.query('select id from proposals where conversation_id=$1', [opened.id])).rowCount, 0);
+  }
+});
+
+test('PA5 #56 replaces a starting-price package with Premium and creates a booking after customer agreement', async () => {
+  const opened = status(
+    await customer().post('/conversations', {
+      packageId: 'package-yearbook',
+      message: { type: 'text', text: 'Em muốn hỏi gói kỷ yếu.' },
+    }),
+    201,
+  );
+  const sent = status(
+    await admin().post(proposalsPath(opened.id), { packageId: 'graduation-premium', schedule: schedule() }),
+    201,
+  );
+  const detail = status(await customer().get(`/conversations/${opened.id}`));
+  assert.equal(detail.packageId, 'graduation-premium');
+  assert.equal(detail.activeProposal.id, sent.id);
+  const bookingRequest = { conversationId: opened.id, proposalId: sent.id };
+  status(await admin().post('/bookings', bookingRequest), 409);
+  status(await customer().post(decisionPath(sent.id, opened.id), { decision: 'accept' }));
+  const booking = status(await admin().post('/bookings', bookingRequest), 201);
+  assert.equal(booking.package.id, 'graduation-premium');
+  assert.equal(booking.status, 'pending_deposit');
+  assert.equal(booking.payment.totalAmount, 1800000);
+  status(await admin().post(proposalsPath(opened.id), { packageId: 'graduation-premium', schedule: schedule() }), 409);
+});
+
 test('S4 proposal and create require Admin, while another customer cannot decide the proposal', async () => {
   const value = await proposal();
   const body = { schedule: schedule() };

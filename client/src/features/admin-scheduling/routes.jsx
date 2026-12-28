@@ -8,38 +8,53 @@ import { Field, FormNotice, Page, Panel, ReadState, ScheduleSummary, Status } fr
 import { createSchedulingApi } from './api.js';
 import { ScheduleForm } from './schedule-form.jsx';
 
-function reasonForBooking(conversation, dirty, reloading) {
+function hasFixedBookingPrice(pkg) {
+  return (
+    pkg.isStartingPrice === false &&
+    pkg.priceUnit === 'booking' &&
+    Number.isInteger(pkg.priceVnd) &&
+    pkg.priceVnd >= 2 &&
+    pkg.priceVnd <= 2147483647 &&
+    Number.isInteger(pkg.photoQuota) &&
+    pkg.photoQuota > 0
+  );
+}
+
+function reasonForBooking(conversation, dirty, reloading, packages, currentPackageIsEligible) {
   if (conversation.bookingId) return 'Booking đã được tạo cho hội thoại này.';
   if (reloading) return 'Đang cập nhật trạng thái hội thoại.';
-  if (dirty) return 'Lịch trong form đã đổi. Hãy gửi đề xuất mới.';
+  if (dirty) return 'Lịch hoặc gói trong form đã đổi. Hãy gửi đề xuất mới.';
   if (!conversation.activeProposal) return 'Cần gửi đề xuất lịch.';
   if (conversation.activeProposal.status === 'declined') return 'Khách đã từ chối. Hãy gửi đề xuất mới.';
   if (conversation.activeProposal.status !== 'accepted') return 'Đang chờ khách phản hồi.';
-  if (!conversation.packageId) return 'Cần chốt gói trước khi tạo booking.';
+  if (packages.status !== 'ready') return 'Cần tải danh mục để kiểm tra gói của đề xuất.';
+  if (!currentPackageIsEligible) return 'Hãy chọn gói có giá cố định và gửi đề xuất mới.';
   return '';
 }
 
 function ConversationSchedule({ conversation, api, reload, reloading, loadPackages }) {
   const [dirty, setDirty] = useState(false);
-  const [selectedPackage, setSelectedPackage] = useState('');
+  const [selectedPackage, setSelectedPackage] = useState(null);
   const action = useAction();
   const [createdBookingId, setCreatedBookingId] = useState(null);
   const bookingId = conversation.bookingId ?? createdBookingId;
-  const needsPackage = !conversation.packageId;
-  const packages = useResource(loadPackages, needsPackage && loadPackages ? 'packages' : null);
+  const packages = useResource(loadPackages, !bookingId && loadPackages ? 'packages' : null);
+  const eligiblePackages = (packages.data ?? []).filter(hasFixedBookingPrice);
+  const currentPackageIsEligible = eligiblePackages.some((item) => item.id === conversation.packageId);
+  const packageId = selectedPackage ?? (currentPackageIsEligible ? conversation.packageId : '');
   const proposal = conversation.activeProposal;
   const preferences = conversation.messages.find((message) => message.type === 'booking_request')?.request;
-  const reason = reasonForBooking(conversation, dirty, reloading);
-  const hasAnyPackage =
-    !needsPackage || (packages.status === 'ready' && packages.data.some((item) => item.id === selectedPackage));
+  const reason = reasonForBooking(conversation, dirty, reloading, packages, currentPackageIsEligible);
+  const canPropose =
+    packages.status === 'ready' && eligiblePackages.some((item) => item.id === packageId) && !reloading;
   const blocked = bookingId
     ? 'Booking này đã được tạo. Mở booking để đổi lịch nếu cần.'
-    : !hasAnyPackage
-      ? 'Chọn gói dịch vụ trước khi gửi.'
+    : !canPropose
+      ? 'Cần chọn gói có giá cố định trước khi gửi.'
       : '';
 
   async function propose(schedule) {
-    await api.propose(conversation.id, schedule, needsPackage ? selectedPackage : null);
+    await api.propose(conversation.id, schedule, packageId);
     setDirty(false);
     reload();
   }
@@ -66,19 +81,24 @@ function ConversationSchedule({ conversation, api, reload, reloading, loadPackag
           onDraftChange={() => setDirty(true)}
           saveBlockedReason={blocked}
           leadingFields={(form) =>
-            needsPackage &&
+            !bookingId &&
             (loadPackages ? (
               <ReadState resource={packages} label="gói dịch vụ">
-                {(items) =>
-                  items.length ? (
+                {() =>
+                  eligiblePackages.length ? (
                     <Field
                       as="select"
                       label="Gói dịch vụ"
                       name="packageId"
-                      value={selectedPackage}
+                      value={packageId}
                       required
                       disabled={form.pending}
                       error={form.error}
+                      hint={
+                        conversation.packageId && !currentPackageIsEligible
+                          ? 'Gói hiện tại chưa có giá cố định hợp lệ. Chọn gói khác để gửi đề xuất.'
+                          : undefined
+                      }
                       onChange={(event) => {
                         setSelectedPackage(event.target.value);
                         setDirty(true);
@@ -86,14 +106,14 @@ function ConversationSchedule({ conversation, api, reload, reloading, loadPackag
                       }}
                     >
                       <option value="">Chọn gói</option>
-                      {items.map((item) => (
+                      {eligiblePackages.map((item) => (
                         <option key={item.id} value={item.id}>
                           {item.name}
                         </option>
                       ))}
                     </Field>
                   ) : (
-                    <p className="m02-muted">Danh mục chưa có gói dịch vụ.</p>
+                    <p className="m02-muted">Danh mục chưa có gói có giá cố định hợp lệ.</p>
                   )
                 }
               </ReadState>
