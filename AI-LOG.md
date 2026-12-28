@@ -2426,3 +2426,14 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Kept:** Hai clone đều lấy đầy đủ lịch sử từ `main` ở `212991f`, cài dependencies mới và tạo `server/.env` từ file mẫu. Mỗi lượt dùng database `gradstudio_test` trong một cụm riêng chỉ nghe trên `127.0.0.1`. Cả hai cụm đã dừng sau khi kiểm. Repo làm việc và database Supabase không được dùng để chạy test.
 - **Checks:** Cả hai lượt đều chạy thành công ba lệnh `npm ci`, rồi `npm run format:check`, `npm run lint` và `npm test`. Mỗi lượt đạt server 169/169 và client 12/12. Ở lần kiểm lại, bộ chạy trên Windows chưa tìm được `createdb.exe` qua `PATH`; cụm tạm được dừng và lượt thử lại dùng đường dẫn đầy đủ đến `createdb.exe`, đúng cách hướng dẫn bổ sung. Output thử giữ ngoài repo.
 - **Còn lại:** Đây là lượt thử trước khi tích hợp trên PostgreSQL 18.3. Lượt chính thức cần chạy trên bản đã tích hợp với PostgreSQL 17 và lưu `checks/gates-final.txt`. Khi Tân tạo tag `final`, chạy lại trên tag và đối chiếu kết quả. Lúc kiểm, các PR PA#5 vẫn mở và GitHub chưa có tag `final`.
+
+<a id="pa5-n3-issue-51-final"></a>
+
+### 2026-12-28 — PA#5 · Gate chính thức trên clone sạch (#51) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, Git, GitHub CLI, Python, Node 22.20.0, npm 10.9.3 và PostgreSQL 17.12 dạng portable.
+- **Asked:** Rà và hoàn thành các việc PA#5 còn lại của Nguyên. [Yêu cầu gốc](brief.md#pa5-n3-issue-51-final)
+- **Changed:** Lưu output ba gate vào [`checks/gates-final.txt`](checks/gates-final.txt). Sửa dòng đưa thay đổi lên `main` ở mục 6 của `HARNESS.md` để ghi phạm vi Tân giao cho trợ lý ngày 28/12, gồm lượt merge #62–#67 sau review và CI. Ghi bổ sung lời nhắn vào `brief.md`.
+- **Kept:** Clone đầy đủ lịch sử của `main` ở `216628c`, cài lại dependencies theo mục 3 của `HARNESS.md` và tạo `server/.env` từ mẫu. PostgreSQL 17.12 tải từ kho binary của EDB và kiểm SHA-256 trước khi chạy. Database `gradstudio_test` trong cụm tạm chỉ nghe trên loopback, đã dừng sau lượt chạy.
+- **Checks:** Cả ba lệnh cài dependencies và ba gate thành công. `npm test` đạt server 171/171 và client 12/12, gồm hai ca hồi quy #56. Smoke test mock trên bản đã merge cũng xác nhận giữ gói sau khi từ chối và chỉ tạo booking sau khi khách đồng ý đề xuất mới. [Đã đóng #56](https://github.com/TLXT/gradstudio/issues/56#issuecomment-8151036111). [Đã approve #68](https://github.com/TLXT/gradstudio/pull/68#pullrequestreview-6530661325) sau khi đối chiếu commit và CI.
+- **Còn lại:** Chạy lại bộ gate và đối chiếu khi Tân gắn tag `final`. Lúc ghi mục này, tag chưa có.
