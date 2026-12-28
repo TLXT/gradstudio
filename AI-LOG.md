@@ -2415,3 +2415,14 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Hoàn thiện `HARNESS.md` mục 6 với người chịu trách nhiệm và bằng chứng cho reset DB, đưa thay đổi lên `main`, gửi email nhắc và giao dịch VNPay. Dẫn mục `Rejected` ngày 23/12 cho quyết định để Vinh tự commit bản sửa seed.
 - **Kept:** Ghi rõ thử email bằng SMTP loopback và thanh toán bằng thẻ thử trên VNPay sandbox. Không chạy test hoặc seed trên Supabase, không gửi email hay tạo giao dịch trong lượt này.
 - **Checks:** Xác nhận `main` được bảo vệ và `.env.example` đủ 16 biến server đọc. Rà 269 commit local, 1.840 blob văn bản và 473 blob nhị phân, thông điệp commit và phần mới ở đầu nhánh công khai `ee48648`. Không phát hiện thông tin xác thực thật theo các mẫu đã kiểm. Không in giá trị xác thực và không đổi khóa. `node --test server/test/s2-secrets.test.js` đạt 6/6 với Git, gồm cả ca kiểm lịch sử, mà không nạp `server/.env` hay kết nối database.
+
+<a id="pa5-n3-issue-51"></a>
+
+### 2026-12-27 — PA#5 · Chạy thử gate từ clone sạch (#51) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, Git, GitHub CLI ở chế độ đọc, Python, Node 22.20.0, npm 10.9.3 và PostgreSQL 18.3 local.
+- **Asked:** Đọc và thực hiện [issue #51](https://github.com/TLXT/gradstudio/issues/51), lưu lời nhắn vào [brief.md](brief.md#pa5-n3-issue-51) và ghi kết quả vào nhật ký.
+- **Changed:** Bổ sung vào mục 3 của `HARNESS.md` cách tìm `createdb.exe` trên PowerShell và cách chỉ rõ host, cổng cho PostgreSQL local. Dùng cùng cổng trong `DATABASE_URL`. Kiểm lại thay đổi hướng dẫn trên một clone mới.
+- **Kept:** Hai clone đều lấy đầy đủ lịch sử từ `main` ở `212991f`, cài dependencies mới và tạo `server/.env` từ file mẫu. Mỗi lượt dùng database `gradstudio_test` trong một cụm riêng chỉ nghe trên `127.0.0.1`. Cả hai cụm đã dừng sau khi kiểm. Repo làm việc và database Supabase không được dùng để chạy test.
+- **Checks:** Cả hai lượt đều chạy thành công ba lệnh `npm ci`, rồi `npm run format:check`, `npm run lint` và `npm test`. Mỗi lượt đạt server 169/169 và client 12/12. Ở lần kiểm lại, bộ chạy trên Windows chưa tìm được `createdb.exe` qua `PATH`; cụm tạm được dừng và lượt thử lại dùng đường dẫn đầy đủ đến `createdb.exe`, đúng cách hướng dẫn bổ sung. Output thử giữ ngoài repo.
+- **Còn lại:** Đây là lượt thử trước khi tích hợp trên PostgreSQL 18.3. Lượt chính thức cần chạy trên bản đã tích hợp với PostgreSQL 17 và lưu `checks/gates-final.txt`. Khi Tân tạo tag `final`, chạy lại trên tag và đối chiếu kết quả. Lúc kiểm, các PR PA#5 vẫn mở và GitHub chưa có tag `final`.
