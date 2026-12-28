@@ -1,4 +1,4 @@
-PA#5 ? #51 ? Clean-clone gate results
+PA#5 | #51 | Clean-clone gate results
 Source commit: 216628ccec035e1689f4ab831f59a9d19e5159d1 (main, full clone)
 Windows, Node v22.20.0, npm 10.9.3, postgres (PostgreSQL) 17.12
 Dependencies installed from the three lockfiles using HARNESS.md section 3.
