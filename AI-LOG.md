@@ -2399,3 +2399,11 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Kept:** Server và mock đã giữ `packageId` khi xử lý `decline`, nên thay đổi chỉ nằm ở tài liệu. Điều kiện `priceVnd` từ 2 và `photoQuota` dương, cùng hướng dẫn chọn gói khi hội thoại chưa có gói, đã có trong contract trước lượt này.
 - **Checks:** Smoke test trực tiếp các handler mock với state mới. Sau khi khách từ chối đề xuất Premium, hội thoại giữ Premium, ở `advising`, và yêu cầu tạo booking trả `409`. Gửi đề xuất mới rồi để khách đồng ý thì tạo booking thành công. Không chạy lại bộ test PostgreSQL.
 - **CI bổ sung sau bàn giao trước:** [Run 38](https://github.com/TLXT/gradstudio/actions/runs/52108286250) đỏ ở `ce4280a` với hai ca hồi quy mới, theo review của Tân. [Run 39](https://github.com/TLXT/gradstudio/actions/runs/52108526848) xanh cả format, lint và test ở `209f303`. Giữ nguyên ghi nhận CI tại thời điểm bàn giao cũ.
+
+### 2026-12-27 — PA#5 · Self-review (#49) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, Git và GitHub API ở chế độ đọc.
+- **Asked:** Hoàn thiện #49 theo nội dung đã chốt với Vinh và Tân.
+- **Changed:** Hoàn thiện mục 5 của `HARNESS.md` với năm sự cố PA#4–PA#5. Ghi ca máy chấm do Vinh góp, ca SQL/SMTP và ca đổi lịch trong gói backend của Nguyên, ca VNPay của Tân và ca ESLint Tân phát hiện trong CI. Ghi đúng `54b9b8b` thuộc phần nền server của Vinh và `b9a977c` là bản sửa của Tân.
+- **Kept:** Ghi việc `a624278` và `f1e333f` nới gate, dẫn lại bảng ở mục 2. Dẫn trao đổi #47 và hai commit của Vinh trong PR #62 cho quy tắc về môi trường test và `APP_NOW`.
+- **Checks:** Đối chiếu lịch sử Git, phản hồi của Vinh và Tân ở #49, ca kiểm `vnp_CreateDate` trong `r8-payments.test.js` và kết quả CI run 23 đỏ, run 24 xanh cho #55. Lượt này kiểm tài liệu và bằng chứng đã có, không chạy lại test nghiệp vụ.
