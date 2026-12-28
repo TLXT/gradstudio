@@ -2426,3 +2426,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Kept:** Hai clone đều lấy đầy đủ lịch sử từ `main` ở `212991f`, cài dependencies mới và tạo `server/.env` từ file mẫu. Mỗi lượt dùng database `gradstudio_test` trong một cụm riêng chỉ nghe trên `127.0.0.1`. Cả hai cụm đã dừng sau khi kiểm. Repo làm việc và database Supabase không được dùng để chạy test.
 - **Checks:** Cả hai lượt đều chạy thành công ba lệnh `npm ci`, rồi `npm run format:check`, `npm run lint` và `npm test`. Mỗi lượt đạt server 169/169 và client 12/12. Ở lần kiểm lại, bộ chạy trên Windows chưa tìm được `createdb.exe` qua `PATH`; cụm tạm được dừng và lượt thử lại dùng đường dẫn đầy đủ đến `createdb.exe`, đúng cách hướng dẫn bổ sung. Output thử giữ ngoài repo.
 - **Còn lại:** Đây là lượt thử trước khi tích hợp trên PostgreSQL 18.3. Lượt chính thức cần chạy trên bản đã tích hợp với PostgreSQL 17 và lưu `checks/gates-final.txt`. Khi Tân tạo tag `final`, chạy lại trên tag và đối chiếu kết quả. Lúc kiểm, các PR PA#5 vẫn mở và GitHub chưa có tag `final`.
+
+### 2026-12-28 — PA#5 · Gỡ xung đột và merge PR #62–#67 (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), GitHub CLI, GitHub Actions.
+- **Asked for:** Soát mọi PR, merge PR đã đủ approve; PR bị xung đột thì gỡ rồi merge luôn.
+- **Kept:** Commit của Vinh và Nguyên giữ nguyên; merge bằng merge commit, không force push. PR #60 để draft vì #64 đã thay.
+- **Changed:** Trợ lý thêm một commit gộp vào nhánh của #63–#67 (`f7f0a30`, `4870829`, `7401f83`, `80e2b7c`, `e6173c0`). `AI-LOG.md` nối đủ phần của mọi người; `brief.md` bỏ hai heading `## PA#5` trùng.
+- **Rejected:** Merge khi chưa có CI cho commit gộp: các approve có từ trước commit đó, nên chờ CI xanh trên từng nhánh rồi mới merge. Trợ lý sửa dòng merge ở `HARNESS.md` mục 6 (câu cũ nói trợ lý chỉ merge PR của Tân, nay không còn đúng); Tân bỏ thay đổi đó khỏi PR để Nguyên, người viết mục 6, tự sửa.
+- **Checks:** So từng nhánh trước và sau khi gộp: không mất dòng nào ngoài hai heading trùng và dòng trống đi kèm. CI năm nhánh xanh (run 52–56), `main` xanh ở `216628c` (run 61). NOT RUN: đi lại G1–G11 trên `main` mới, lượt chính thức của #51.
