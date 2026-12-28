@@ -2370,3 +2370,32 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 
 - **Tool:** none.
 - **Bổ sung:** Ở lượt đó tôi tự commit, không để trợ lý commit, vì `npm run seed` xóa dữ liệu; tôi muốn tự kiểm test đỏ và bản sửa rồi mới nhận thay đổi. Mục cũ giữ nguyên.
+
+<a id="pa5-n5-issue-56"></a>
+
+### 2026-12-27 — PA#5 · Contract đề xuất gói giá cố định (#56) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, Git, GitHub trên Chrome và GitHub CLI ở chế độ đọc issue.
+- **Asked:** Rà repo, tạo nhánh và xử lý các thay đổi đã được nhóm đồng ý trong #56. [Lời nhắn gốc và xác nhận commit](brief.md#pa5-n5-issue-56)
+- **Kept:** Khách vẫn mở chat được từ gói “giá từ”. Admin gửi đề xuất mới sau khi đã có booking vẫn nhận `409`. Dựa trên [đề xuất của Tân](https://github.com/TLXT/gradstudio/issues/56#issuecomment-8057029653), [đồng ý của Vinh](https://github.com/TLXT/gradstudio/issues/56#issuecomment-8087266610) và [đồng ý của Nguyên](https://github.com/TLXT/gradstudio/issues/56#issuecomment-8113978511).
+- **Changed:** Tạo nhánh `fix/56-fixed-price-proposals` từ `defc9d8`. Sửa `docs/api/03-chat.md` và mục `## Changes` để ghi điều kiện giá, lỗi `400` ở `packageId`, quy tắc đổi gói trước booking và cách xử lý hội thoại đã chấp nhận đề xuất cũ với gói “giá từ”.
+- **Checks:** Đối chiếu contract với điều kiện chốt giá của API booking và envelope lỗi hiện hành. `git diff --check` sạch. Contract được commit riêng ở `cdf97dc` theo yêu cầu của Nguyên.
+
+### 2026-12-27 — PA#5 · Kiểm hồi quy và sửa luồng G6 (#56) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, Git, Node.js 22, PostgreSQL 18 local và Vite.
+- **Asked:** Commit contract trước rồi sửa code. Nguyên cho phép commit test đỏ riêng sau khi xác nhận lỗi.
+- **Changed:** Test đỏ ở `ce4280a`. Server và mock từ chối gói chưa đủ điều kiện tại `packageId` trước khi ghi đề xuất. Admin có thể thay gói trước booking và phải chờ khách đồng ý với đề xuất mới. Form G6 lấy danh mục qua API, chỉ cho chọn gói đủ điều kiện và khóa tạo booking với đề xuất cũ dùng gói “giá từ”. Dựng lại `client/dist`.
+- **Kept:** Khách tiếp tục mở hội thoại được với gói “giá từ”. Bước tạo booking vẫn kiểm lại giá và đề xuất đã được đồng ý. Đổi lịch sau khi đã có booking vẫn qua luồng G10.
+- **Rejected:** Lượt test đầu thiếu dependency `multer` nên không được tính là test đỏ nghiệp vụ. Sau `npm ci --ignore-scripts`, hai ca mới đỏ đúng lỗi: server trả `201` cho gói “giá từ” và `400` khi đổi sang Premium. Cụm PostgreSQL test chỉ nghe loopback, dùng hai database mới tên đuôi `_test` cho test và contract-check.
+- **Checks:** `npm test` cuối đạt server 167/167 và client 12/12. Lượt trước đạt server 163/167 do PostgreSQL báo `out of memory` lúc seed ở bốn ca R9. R9 chạy riêng đạt 7/7, rồi chạy lại toàn bộ không song song với contract-check. Smoke test HTTP trên mock từ chối cả hai gói “giá từ” và đổi được sang Premium. Trên PostgreSQL, ca bổ sung với đề xuất Chân dung/CV cũ đã được chấp nhận chỉ tạo được booking sau khi khách đồng ý với đề xuất Premium mới. Format, lint và build đã qua. Contract-check đạt 81/81 khi seed mới cho từng file như các lượt kiểm trước. Chạy nối các file trên một seed đạt 71/81 do trạng thái từ ví dụ trước ảnh hưởng ví dụ sau. Kiểm trình duyệt G6 **NOT RUN** vì công cụ dừng khi không xác minh được URL của cửa sổ Chrome.
+- **Bàn giao:** Đã commit riêng contract (`cdf97dc`) và test đỏ (`ce4280a`). Code, bản build và log #56 còn ở working tree tại thời điểm bàn giao. Bundle mới `client/dist/assets/index-D24w1xz7.js` nằm trong vùng Git ignore và cần được thêm bằng `git add -f` khi commit bản build. Push và CI **NOT RUN**.
+
+### 2026-12-27 — PA#5 · Xử lý góp ý trên PR #64 (#56) · Nguyễn Đặng Khôi Nguyên (24120394)
+
+- **Tool:** Codex, PowerShell, GitHub CLI ở chế độ đọc và Node.js 22.
+- **Asked:** Cập nhật theo góp ý của Vinh ở PR #64 và lưu nhật ký cùng lời nhắn gốc. [Prompt](brief.md#pa5-n5-review-pr-64)
+- **Changed:** Bổ sung vào `docs/api/03-chat.md` và `## Changes` rằng khi khách từ chối đề xuất, gói Admin đã đổi vẫn gắn với hội thoại. Admin cần gửi đề xuất mới và được khách đồng ý trước khi tạo booking. Góp ý từ [PR #60](https://github.com/TLXT/gradstudio/pull/60) được Tân nhắc lại trên [PR #64](https://github.com/TLXT/gradstudio/pull/64#pullrequestreview-6521346054).
+- **Kept:** Server và mock đã giữ `packageId` khi xử lý `decline`, nên thay đổi chỉ nằm ở tài liệu. Điều kiện `priceVnd` từ 2 và `photoQuota` dương, cùng hướng dẫn chọn gói khi hội thoại chưa có gói, đã có trong contract trước lượt này.
+- **Checks:** Smoke test trực tiếp các handler mock với state mới. Sau khi khách từ chối đề xuất Premium, hội thoại giữ Premium, ở `advising`, và yêu cầu tạo booking trả `409`. Gửi đề xuất mới rồi để khách đồng ý thì tạo booking thành công. Không chạy lại bộ test PostgreSQL.
+- **CI bổ sung sau bàn giao trước:** [Run 38](https://github.com/TLXT/gradstudio/actions/runs/52108286250) đỏ ở `ce4280a` với hai ca hồi quy mới, theo review của Tân. [Run 39](https://github.com/TLXT/gradstudio/actions/runs/52108526848) xanh cả format, lint và test ở `209f303`. Giữ nguyên ghi nhận CI tại thời điểm bàn giao cũ.
