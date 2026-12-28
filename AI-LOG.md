@@ -2335,3 +2335,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** `HARNESS.md` mục 2 ghi rõ ba commit sửa dữ liệu test theo góp ý của Nguyên (cccdb83), thêm run 23–24.
 - **Rejected / lỗi của trợ lý:** Trợ lý viết bản sửa #56 trong phần của Nguyên và chuyển issue sang Tân khi chưa ai hỏi Nguyên, trong khi Nguyên đã có code ở máy. Tân trả issue lại cho Nguyên; PR #60 chuyển về draft, không merge.
 - **Checks:** Build lại từ code trên `main` ra đúng `client/dist` đang có. NOT RUN: đi lại G1–G11 trên code cuối, tag `final`, zip nộp.
+
+### 2026-12-27 — PA#5 · Rút gọn AGENTS.md và lịch sử file quy tắc (Vinh, #47)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **Asked for:** Làm issue #47: rút gọn `AGENTS.md`, thêm hai quy tắc Tân đề nghị, viết `HARNESS.md` mục 4, mở PR.
+- **Kept:** Stack, ba lệnh gate và các dòng never của PA#4; bản cũ giữ nguyên văn trong `docs/history/AGENTS-pa02-pa04.md`.
+- **Changed:** `AGENTS.md` rút gọn (`c23be4c`); quy tắc `APP_NOW` (`4709c38`) và quy tắc test không phụ thuộc máy (`c4253ce`); `HARNESS.md` mục 4.
+- **Rejected:** Chờ xong mục Self-review (#49) mới viết mục 4: các sự cố đã có commit sửa nên dẫn thẳng vào commit.
+- **Checks:** `format:check` và `lint` sạch ở `c23be4c`; các commit sau chỉ sửa Markdown, gate chạy lại bằng CI của PR. Chưa chạy `npm test` trên máy.
