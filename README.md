@@ -46,7 +46,8 @@ không tự tạo booking/giữ lịch. HTTP G6/Admin NOT RUN, W3C bị429; cầ
 Dependencies Vinh đã cho phép được khóa trong client/package.json/package-lock.json;
 không cài thêm framework/form/icon library.
 
-- [AGENTS](AGENTS.md), [DESIGN](DESIGN.md): giữ lịch sử/diện mạo PA02.
+- [AGENTS](AGENTS.md): quy tắc hiện hành ([bản cũ PA#2–PA#4](docs/history/AGENTS-pa02-pa04.md)).
+- [DESIGN](DESIGN.md): giữ lịch sử/diện mạo PA02.
 - [API index](docs/api/README.md): contract đã commit; P05–P07 không sửa docs/api/ hoặc mock/.
 - [Handoff P07 và blocker](docs/handoffs/vinh.md#pa3-m01-p07), [prompt](brief.md#pa3-m01-p07), [AI-LOG](AI-LOG.md#pa3-m01-p07).
 - Kiểm bản tích hợp bằng checker trên một mock mới và smoke test các route theo vai trò. Xem [FRONTEND](FRONTEND.md) để lấy tài khoản và URL.
