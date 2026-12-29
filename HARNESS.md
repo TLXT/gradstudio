@@ -1,6 +1,6 @@
 # HARNESS — GradStudio
 
-Hồ sơ harness của nhóm cho PA#5. Mỗi mục có một người chịu trách nhiệm; mục chưa viết ghi rõ là chưa viết.
+Hồ sơ harness của nhóm cho PA#5. Mỗi mục có một người chịu trách nhiệm.
 
 ## 1. Team
 
@@ -27,13 +27,14 @@ CI ở [.github/workflows/ci.yml](.github/workflows/ci.yml) chạy cả ba gate 
 ### Những gì gate không kiểm
 
 - Prettier bỏ qua Markdown, `docs/` và `checks/`: `AI-LOG.md`, `brief.md` và bằng chứng đã nộp phải giữ nguyên từng chữ. Bản tĩnh PA#2 (`index.html`, `css/`, `js/`...) và `client/dist/` cũng được bỏ qua; danh sách ở [.prettierignore](.prettierignore).
-- ESLint bỏ qua cùng các thư mục đó. Không rule nào trong bộ khuyến nghị bị tắt.
+- ESLint bỏ qua cùng các thư mục đó và `tools/contract-check.mjs`, file môn học phát. Không rule nào trong bộ khuyến nghị bị tắt.
 - Test không gọi VNPay thật và không mở trình duyệt.
 
 ### Những lần gate đã bị nới
 
 | Commit | Đổi gì | Lý do |
 | --- | --- | --- |
+| `0778454` | Bảy chỗ chốt trong test đòi đúng database `gradstudio_nguyen_test`, đổi thành hàm chung `assertDisposableDb`: máy local và tên kết thúc bằng `_test` | Tên cũ chỉ có trên máy Nguyên nên người khác chạy là đỏ. Database không ở máy local vẫn bị từ chối |
 | `a624278` | Test S2 chấp nhận chuỗi kết nối tới máy local, có tên người dùng và **không có** mật khẩu | Chuỗi đó không chứa secret. Chuỗi có mật khẩu vẫn làm test đỏ |
 | `f1e333f` | Máy không cài `git` thì hai test S2 bỏ phần quét file được theo dõi và lịch sử | Máy chấm PA#4 không có `git`. CI có `git` và lấy đủ lịch sử nên vẫn quét |
 | `f1e333f` | Test được chạy trên database rỗng có tên bất kỳ, không chỉ tên kết thúc bằng `_test` | Database của máy chấm có tên khác. Database cloud hoặc đã có dữ liệu vẫn bị từ chối |
