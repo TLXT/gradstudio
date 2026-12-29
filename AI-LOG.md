@@ -2465,3 +2465,48 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** `HARNESS.md` mục 2 khai thêm `0778454`, lần nới tên database trong test mà bảng còn thiếu; ghi rõ ESLint bỏ qua `tools/contract-check.mjs`; bỏ câu nói còn mục chưa viết.
 - **Rejected:** Tăng điểm tiêu chí 2 và 6 bằng cách dựng thêm run hay tách lại commit cũ: rubric tính theo lịch sử thật và không tính lịch sử dựng lại.
 - **Checks:** Xem mọi commit không phải merge có xóa dòng `assert` hoặc `test(` trong test, trừ commit format `39ede09`: chỉ có `b9b8b3d`, `0778454`, `f1e333f`, `0531f93`. Repo không có `.skip`, `.only` hay `eslint-disable`, CI không có bước nào bỏ qua lỗi. 40 mã commit trong `HARNESS.md` đều nằm trong lịch sử `main`; sáu link theo dòng ở mục 5 và 6 trỏ đúng mục nhật ký.
+
+### 2026-12-29 — PA#5 · Bổ sung cho nhật ký PA#3 và PA#4 (ghi sau) (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), Git chỉ đọc, PowerShell để đọc zip PA#3 đã nộp.
+- **Asked for:** Tìm cách bù mục PA#3 bị thiếu và các mục không có dòng `Rejected` mà không sửa mục cũ.
+- **Kept:** Mọi mục cũ giữ nguyên, kể cả thứ tự ngày; lý do về thứ tự đã ghi ở đính chính ngày 27/12.
+- **Changed:** Thêm mục này: chép nguyên văn mục bị thiếu, và ghi `Rejected` cho các mục cũ của Tân ở chỗ còn bằng chứng.
+- **Rejected:** Viết `Rejected` cho đủ mọi mục: 11 mục không còn dấu vết đề xuất nào bị bỏ, nên ghi đúng như vậy chứ không đoán. Các mục thiếu của Vinh và Nguyên không ghi thay.
+- **Checks:** Nguồn là chính mục cũ, lời nhắn trong `brief.md` và commit; phần này viết ngày 29/12, không phải lúc làm. So tiêu đề trong zip PA#3 với repo: chỉ thiếu đúng một mục dưới đây.
+
+**1. Mục có trong zip PA#3 đã nộp nhưng chưa từng được commit**
+
+Chép nguyên văn từ `gradstudio/AI-LOG.md` trong zip nộp ngày 02/12. Thư mục `checks/pa3/final/` và mục `brief.md` mà nó dẫn tới chỉ có trong zip đó.
+
+```text
+### 2026-12-02 · PA03 · Kiểm toàn bài và đóng gói
+
+- **Asked** Kiểm bản tích hợp từ G1 đến G11, sửa lỗi rõ ràng, build và kiểm độc lập gói ZIP. [Prompt thực tế](brief.md#pa03--kiểm-toàn-bài-và-đóng-gói--02122026)
+- **Tool** Codex, PowerShell, Git chỉ đọc ở repo gốc, Node, Vite, Playwright với Edge và Nu HTML Checker.
+- **Changed** Admin lấy tên loại chụp và dịch vụ thêm từ catalogue. Hội thoại khách hiện Retry cho lỗi catalogue kể cả khi chưa có đề xuất. Bảng endpoint ở API README được nối lại thành một bảng Markdown. [Hồi quy Admin trước](checks/pa3/final/admin-catalogue-before.txt) · [Hồi quy Admin sau](checks/pa3/final/admin-catalogue-after.txt) · [Retry trước](checks/pa3/final/customer-retry-before.txt)
+- **Rejected** Worktree đang mở chỉ có M03 ở `0396564`. Bản nộp dùng `main` ở `a6deded` đã tích hợp và giữ các sửa cuối trong bản đóng gói riêng. Lượt đầu của phép kiểm Retry có race khi đọc log trước khi request hoàn tất. Lượt kế chờ đúng HTTP response và xác nhận lỗi thật chỉ còn ở catalogue của hội thoại khách.
+- **Checks** Build exit 0. Checker strict trên mock normal mới đạt 81/81 ví dụ, phủ 32/32 endpoint. Edge đi GS-1024 liên tục qua bốn vai trò, thử cả hai kết quả ở hai khoản thanh toán và lưu/bỏ chọn qua F5. Ma trận 105 ca route, 78 ca bốn mode và 22 DOM Nu có kết quả trong [báo cáo kiểm cuối](checks/pa3/final/README.md). Zoom 200% và điện thoại thật **NOT RUN**.
+```
+
+**2. `Rejected` bổ sung cho các mục cũ của Tân**
+
+| Mục | Điều bị bỏ hoặc phải làm lại | Bằng chứng |
+| --- | --- | --- |
+| 01/12 · Kiểm điều kiện bắt đầu mock | Không viết mock khi contract còn chưa commit | Contract `003c0d1` có trước mock `bb00afe` |
+| 02/12 · Commit contract và triển khai mock | Giờ nhắc lịch trợ lý viết trong test lệch 7 giờ (01:00Z ngày 24/10), sửa thành 18:00Z ngày 23/10 | Dòng `Checks` của mục: 9 đạt, 1 đỏ, sau khi sửa 10 đạt |
+| 02/12 · Frontend G7 | Không gửi DOM có dữ liệu booking lên W3C Nu | Dòng `HTML` của mục |
+| 02/12 · Frontend G8 | Phép thử của trợ lý tìm chữ "Phòng B" khớp nhầm ở danh sách; viết lại để chờ URL rồi chỉ tìm trong trang chi tiết | Dòng `Checks` của mục |
+| 02/12 · Frontend G9 | Phép thử focus ban đầu không dùng phím Tab thật, phải viết lại | Dòng `Checks` của mục |
+| 02/12 · Nối frontend tại test/pa3-integration | Bỏ lệnh điều hướng riêng ở nút logout vì tranh với route guard | Dòng `Kiểm` của mục, `cb3cf2c` |
+| 02/12 · Góc studio và album tương tác | Tân không nhận bản trước đó vì "vẫn chưa giống", "còn quá đơn sơ", thiếu máy ảnh và chỗ treo ảnh | Lời nhắn trong `brief.md`, `54605f8` |
+| 02/12 · Bỏ chữ thừa trên dải ngày | Tân yêu cầu bỏ bộ đếm khung và dòng hướng dẫn kéo | Hai lời nhắn trong `brief.md`, `54605f8` |
+| 02/12 · Không gian làm việc studio và màn đăng nhập | Tân không nhận trang quản trị trước đó vì "quá đơn giản chưa thể hiện rõ toàn bộ nội dung cần thiết" | Lời nhắn trong `brief.md`, `54605f8` |
+| 01/12 · Áp dụng quyết định đã chốt cho contract | Các mục "chờ xác nhận" ở bản nháp trước, thay bằng quyết định Tân đã chốt | Dòng `Review` của mục |
+
+Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều tra lần chạy checker HTTP; Review và commit mock; Khôi phục nền frontend; Review và commit React G7; Rà soát trước commit Bước 5; Chạy mock tại worktree tích hợp; Tự kiểm Bước 6; Bàn giao tích hợp Bước 7; Căn chỉnh giao diện theo PA02; Cầm và lắc Polaroid; Thử trả 70% trên sandbox VNPay (23/12).
+
+**3. `Changed` bổ sung cho hai mục PA#4**
+
+- 21/12 · Sửa nhãn thẻ booking: `0c29a4d` cho nhãn giữ độ rộng, không còn ngắt giữa từ.
+- 22/12 · Trả màn lịch chụp về giao diện FE PA3: `29157bf` trả màn lịch về bản `main` và xóa `booking-board.css`.
