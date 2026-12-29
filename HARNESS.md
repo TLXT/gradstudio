@@ -7,7 +7,7 @@ Hồ sơ harness của nhóm cho PA#5. Mỗi mục có một người chịu tr�
 | Họ và tên | MSSV | Phần đã làm trong GradStudio | Tên trong `git log` |
 | --- | --- | --- | --- |
 | Trần Lê Xuân Tân | 24120136 | PA#2 màn Lịch chụp; PA#3 G7–G9; PA#4 thanh toán VNPay, việc nhân viên, ảnh (#35); PA#5 gate và CI | NeuS, tlxTan |
-| Lê Thái Vinh | 24120157 | PA#2 màn Dịch vụ; PA#3 nền chung, G1–G3, chat khách; PA#4 nền server, đăng nhập, catalogue, S1–S3 (#33, #36); file quy tắc | LE THAI VINH |
+| Lê Thái Vinh | 24120157 | PA#2 màn Dịch vụ; PA#3 nền chung, G1–G3, chat khách, phần Customer của G6; PA#4 nền server, đăng nhập, catalogue, S1–S3 (#33, #36); file quy tắc | LE THAI VINH |
 | Nguyễn Đặng Khôi Nguyên | 24120394 | PA#2 màn Admin; PA#3 G4, G5, phần Admin của G6, G10, G11; PA#4 chat, lịch, booking, Superadmin, email nhắc (#34) | ImSoul0511 |
 
 Bốn commit merge ngày 02/12/2026 (`ecfe215`, `fa2fee8`, `be64f48`, `1b6f907`) mang tên Codex: trợ lý ghép nhánh PA#3.
