@@ -1,4 +1,4 @@
-# HARNESS — GradStudio
+# HARNESS - GradStudio
 
 Hồ sơ harness của nhóm cho PA#5. Mỗi mục có một người chịu trách nhiệm.
 
@@ -6,8 +6,8 @@ Hồ sơ harness của nhóm cho PA#5. Mỗi mục có một người chịu tr�
 
 | Họ và tên | MSSV | Phần đã làm trong GradStudio | Tên trong `git log` |
 | --- | --- | --- | --- |
-| Trần Lê Xuân Tân | 24120136 | PA#2 màn Lịch chụp; PA#3 G7–G9; PA#4 thanh toán VNPay, việc nhân viên, ảnh (#35); PA#5 gate và CI | NeuS, tlxTan |
-| Lê Thái Vinh | 24120157 | PA#2 màn Dịch vụ; PA#3 nền chung, G1–G3, chat khách, phần Customer của G6; PA#4 nền server, đăng nhập, catalogue, S1–S3 (#33, #36); file quy tắc | LE THAI VINH |
+| Trần Lê Xuân Tân | 24120136 | PA#2 màn Lịch chụp; PA#3 G7-G9; PA#4 thanh toán VNPay, việc nhân viên, ảnh (#35); PA#5 gate và CI | NeuS, tlxTan |
+| Lê Thái Vinh | 24120157 | PA#2 màn Dịch vụ; PA#3 nền chung, G1-G3, chat khách, phần Customer của G6; PA#4 nền server, đăng nhập, catalogue, S1-S3 (#33, #36); file quy tắc | LE THAI VINH |
 | Nguyễn Đặng Khôi Nguyên | 24120394 | PA#2 màn Admin; PA#3 G4, G5, phần Admin của G6, G10, G11; PA#4 chat, lịch, booking, Superadmin, email nhắc (#34) | ImSoul0511 |
 
 Bốn commit merge ngày 02/12/2026 (`ecfe215`, `fa2fee8`, `be64f48`, `1b6f907`) mang tên Codex: trợ lý ghép nhánh PA#3.
@@ -20,9 +20,9 @@ CI ở [.github/workflows/ci.yml](.github/workflows/ci.yml) chạy cả ba gate 
 | --- | --- | --- | --- | --- | --- | --- |
 | Định dạng | Code trong `server/`, `client/`, `mock/` đúng một kiểu | Prettier | `npm run format:check` | Máy cá nhân, CI | `f721638` | [Run 2](https://github.com/TLXT/gradstudio/actions/runs/51576038230), 206 file; xanh từ `39ede09` ([run 3](https://github.com/TLXT/gradstudio/actions/runs/51576695262)) |
 | Lint | Biến thừa, sai quy tắc React hook, `eslint-disable` không che gì | ESLint | `npm run lint` | Máy cá nhân, CI | `b75840f` | [Run 4](https://github.com/TLXT/gradstudio/actions/runs/51576825275), 21 lỗi; xanh từ `f73f801` |
-| Test | API, luật R1–R9, bảo mật S1–S5 (server); API client, phiên đăng nhập và câu nhắn soạn sẵn (client) | `node:test`, PostgreSQL 17 trong CI | `npm test` | Máy cá nhân, CI | Client `590a36d` (PA#3), server `226ebba` (PA#4), lệnh chung `1b6945b` | Commit `0531f93`: 5 test VNPay đỏ; xanh từ `287dd8c`. Trong CI: [run 16](https://github.com/TLXT/gradstudio/actions/runs/51718916383) và [run 18](https://github.com/TLXT/gradstudio/actions/runs/51719074239), mỗi run một test; xanh từ `1c1dcfb` và `5e45875`. [Run 23](https://github.com/TLXT/gradstudio/actions/runs/51783870748), bốn test đổi lịch; xanh từ `b7be13a` ([run 24](https://github.com/TLXT/gradstudio/actions/runs/51784244439)). [Run 38](https://github.com/TLXT/gradstudio/actions/runs/52108286250), test đề xuất gói giá "từ"; xanh ở `209f303` ([run 39](https://github.com/TLXT/gradstudio/actions/runs/52108526848)) |
+| Test | API, luật R1-R9, bảo mật S1-S5 (server); API client, phiên đăng nhập và câu nhắn soạn sẵn (client) | `node:test`, PostgreSQL 17 trong CI | `npm test` | Máy cá nhân, CI | Client `590a36d` (PA#3), server `226ebba` (PA#4), lệnh chung `1b6945b` | Commit `0531f93`: 5 test VNPay đỏ; xanh từ `287dd8c`. Trong CI: [run 16](https://github.com/TLXT/gradstudio/actions/runs/51718916383) và [run 18](https://github.com/TLXT/gradstudio/actions/runs/51719074239), mỗi run một test; xanh từ `1c1dcfb` và `5e45875`. [Run 23](https://github.com/TLXT/gradstudio/actions/runs/51783870748), bốn test đổi lịch; xanh từ `b7be13a` ([run 24](https://github.com/TLXT/gradstudio/actions/runs/51784244439)). [Run 38](https://github.com/TLXT/gradstudio/actions/runs/52108286250), test đề xuất gói giá "từ"; xanh ở `209f303` ([run 39](https://github.com/TLXT/gradstudio/actions/runs/52108526848)) |
 
-**CI có từ ngày 24/12/2026.** Ở PA#2–PA#4 nhóm chỉ chạy kiểm tra trên máy cá nhân, nên trang Actions không có run nào của các mốc đó. Ảnh trang Actions: [checks/ci-runs.png](checks/ci-runs.png), chụp 25/12, có bốn lần đỏ rồi xanh ngay sau khi sửa: run 2–3, 4–5, 16–17 và 18–19. Trang tiếp theo, run 18–42: [checks/ci-runs-2.png](checks/ci-runs-2.png), chụp 29/12, có thêm run 23–24 (#55) và 38–39 (#56). Run 27 và 30 thuộc PR #60, bản sửa không dùng. Run 8–13 thuộc bản lịch sử viết lại đã bỏ (`AI-LOG.md`, ngày 25/12). Repo không có pre-commit hook.
+**CI có từ ngày 24/12/2026.** Ở PA#2-PA#4 nhóm chỉ chạy kiểm tra trên máy cá nhân, nên trang Actions không có run nào của các mốc đó. Ảnh trang Actions: [checks/ci-runs.png](checks/ci-runs.png), chụp 25/12, có bốn lần đỏ rồi xanh ngay sau khi sửa: run 2-3, 4-5, 16-17 và 18-19. Trang tiếp theo, run 18-42: [checks/ci-runs-2.png](checks/ci-runs-2.png), chụp 29/12, có thêm run 23-24 (#55) và 38-39 (#56). Run 27 và 30 thuộc PR #60, bản sửa không dùng. Run 8-13 thuộc bản lịch sử viết lại đã bỏ (`AI-LOG.md`, ngày 25/12).
 
 ### Những gì gate không kiểm
 
@@ -131,7 +131,7 @@ File quy tắc là [AGENTS.md](AGENTS.md). Xem lại bằng `git log --follow -p
 ### PA#5 · Đổi lịch làm mất tiến độ công việc trong gói booking của Nguyên
 
 - **Lỗi của trợ lý:** `work-sync.js` ở `fe05d1c` đưa công việc đang có về `pending` khi lưu lịch, kể cả công việc đã hoàn thành và giữ nguyên người, giờ, địa điểm.
-- **Bị bắt bởi:** Khi đi lại G1–G11, Tân lưu lại lịch của GS-1031 và thấy việc chụp đã xong bị đưa về chờ thực hiện. Bộ test cũ thiếu ca lưu mà giữ nguyên lịch. [Issue #55](https://github.com/TLXT/gradstudio/issues/55) · [Xác nhận của Tân ở #49](https://github.com/TLXT/gradstudio/issues/49#issuecomment-8117065764)
+- **Bị bắt bởi:** Khi đi lại G1-G11, Tân lưu lại lịch của GS-1031 và thấy việc chụp đã xong bị đưa về chờ thực hiện. Bộ test cũ thiếu ca lưu mà giữ nguyên lịch. [Issue #55](https://github.com/TLXT/gradstudio/issues/55) · [Xác nhận của Tân ở #49](https://github.com/TLXT/gradstudio/issues/49#issuecomment-8117065764)
 - **Sửa:** `0d96495` thêm test hồi quy, đỏ ở [CI run 23](https://github.com/TLXT/gradstudio/actions/runs/51783870748). `b7be13a` giữ tiến độ cho công việc không đổi, xanh ở [CI run 24](https://github.com/TLXT/gradstudio/actions/runs/51784244439) và đã vào `main` qua [PR #59](https://github.com/TLXT/gradstudio/pull/59).
 - **Quy tắc:** Khi sửa luồng R7, giữ test hồi quy cho cả trường hợp lưu lịch cũ và chỉ đổi một phần lịch. Quy tắc giữ tiến độ đã ghi trong contract [08-jobs.md](docs/api/08-jobs.md).
 
@@ -140,7 +140,7 @@ File quy tắc là [AGENTS.md](AGENTS.md). Xem lại bằng `git log --follow -p
 | Thao tác | Ai quyết định và thực hiện | Bằng chứng |
 | --- | --- | --- |
 | Chạy `npm test` hoặc `npm run seed`, có thể xóa dữ liệu | Người chạy kiểm tra `DATABASE_URL` và chọn database local `_test` trước khi chạy. Vinh đã kiểm seed trên database tạm. Nguyên dùng PostgreSQL tạm cho test phần booking và SMTP. | [Cảnh báo trong BACKEND](BACKEND.md#how-to-run-it), [seed đưa database về trạng thái gốc](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L2131), [kiểm worker R9](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L1948). |
-| Đưa thay đổi lên `main` | Người có trách nhiệm trong nhóm quyết định merge. Với #58 và #59, Tân yêu cầu Vinh và Nguyên đồng ý và CI xanh rồi mới cho trợ lý thực hiện. Đến 27/12, Tân chỉ giao cho trợ lý merge các PR của mình. Ngày 28/12, Tân yêu cầu trợ lý gỡ xung đột và merge #62–#67 của Vinh và Nguyên sau khi mỗi PR có hai approve và CI xanh. | [Nhật ký merge #58 và #59](https://github.com/TLXT/gradstudio/pull/61/files), [lượt merge #62–#67](https://github.com/TLXT/gradstudio/issues/53#issuecomment-8146813092), [ghi nhận bảo vệ `main`](https://github.com/TLXT/gradstudio/commit/1f40f60). |
+| Đưa thay đổi lên `main` | Người có trách nhiệm trong nhóm quyết định merge. Với #58 và #59, Tân yêu cầu Vinh và Nguyên đồng ý và CI xanh rồi mới cho trợ lý thực hiện. Đến 27/12, Tân chỉ giao cho trợ lý merge các PR của mình. Ngày 28/12, Tân yêu cầu trợ lý gỡ xung đột và merge #62-#67 của Vinh và Nguyên sau khi mỗi PR có hai approve và CI xanh. | [Nhật ký merge #58 và #59](https://github.com/TLXT/gradstudio/pull/61/files), [lượt merge #62-#67](https://github.com/TLXT/gradstudio/issues/53#issuecomment-8146813092), [ghi nhận bảo vệ `main`](https://github.com/TLXT/gradstudio/commit/1f40f60). |
 | Gửi email nhắc qua SMTP đến người nhận thật | Người vận hành kiểm tra cấu hình SMTP và danh sách người nhận trước khi chạy `npm run reminders`. Nguyên phụ trách chức năng gửi nhắc lịch. Nhóm mới thử gửi qua SMTP cục bộ với database tạm và chưa gửi email đến người nhận thật. | [Cách chạy reminders](BACKEND.md#payments-and-reminders), [AI-LOG R9](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L1948). |
 | Xác nhận giao dịch trên VNPay | Tân quyết định phạm vi thử, cung cấp cấu hình và cho phép trợ lý thao tác bằng thẻ thử. Nhóm đã thử cả khoản cọc và khoản còn lại 70% trên VNPay sandbox. | [Lượt thử cọc 21/12](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L1694), [lượt thử 70% ngày 23/12](https://github.com/TLXT/gradstudio/blob/defc9d8/AI-LOG.md#L2212). |
 
