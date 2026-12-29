@@ -2456,3 +2456,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Changed:** Thêm `checks/ci-runs-2.png` (run 18–42). `HARNESS.md` mục 1 thêm phần Customer của G6 cho Vinh theo issue #25, mục 2 thêm run 38–39. `SELF_ASSESSMENT_REPORT.md` có điểm đề xuất và bằng chứng cho cả sáu tiêu chí.
 - **Rejected:** Ghi tổng điểm vào bản tự chấm: điểm do cả nhóm chốt. Sửa việc hủy booking làm mất trạng thái của công việc đã xong: thuộc module của Nguyên, nên chỉ ghi vào phần chưa làm được.
 - **Checks:** G1–G11 đạt trên seed mới, không tìm thấy lỗi mới. Có thử gói Kỷ yếu phải đổi sang Premium rồi khách từ chối ở màn chat, cọc thất bại, thành công và trùng lịch, đổi lịch, giao và nhận ảnh. Ở 360 px, 23 trang của bốn vai không tràn ngang. Phần lớn thao tác chạy bằng script trên trang, kết quả VNPay ký bằng khóa thử. NOT RUN: trang VNPay thật, gửi email nhắc, gate trên tag `final`.
+
+### 2026-12-29 — PA#5 · Soi lại gate và bằng chứng theo rubric (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), Git chỉ đọc.
+- **Asked for:** Nâng điểm thật của hồ sơ: tìm chỗ người chấm có thể trừ rồi sửa phần của Tân.
+- **Kept:** Test, cấu hình ESLint, Prettier và CI không đổi. Bốn dòng cũ của bảng nới gate giữ nguyên.
+- **Changed:** `HARNESS.md` mục 2 khai thêm `0778454`, lần nới tên database trong test mà bảng còn thiếu; ghi rõ ESLint bỏ qua `tools/contract-check.mjs`; bỏ câu nói còn mục chưa viết.
+- **Rejected:** Tăng điểm tiêu chí 2 và 6 bằng cách dựng thêm run hay tách lại commit cũ: rubric tính theo lịch sử thật và không tính lịch sử dựng lại.
+- **Checks:** Xem mọi commit không phải merge có xóa dòng `assert` hoặc `test(` trong test, trừ commit format `39ede09`: chỉ có `b9b8b3d`, `0778454`, `f1e333f`, `0531f93`. Repo không có `.skip`, `.only` hay `eslint-disable`, CI không có bước nào bỏ qua lỗi. 40 mã commit trong `HARNESS.md` đều nằm trong lịch sử `main`; sáu link theo dòng ở mục 5 và 6 trỏ đúng mục nhật ký.
