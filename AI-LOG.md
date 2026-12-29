@@ -2519,3 +2519,12 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** `SELF_ASSESSMENT_REPORT.md` có điểm cho cả sáu tiêu chí. `FRONTEND.md` ghi đường dẫn có mã thật thay cho `/payments/test/{paymentId}` và `/payments/result/{paymentId}`, bỏ endpoint `test-result` đã gỡ từ PA#4.
 - **Rejected:** Ví dụ `pay-GS-1031-balance-1` trợ lý đề nghị lúc đầu: mã này chỉ có sau khi mở phiên trả 70%. Dùng `pay-GS-1031-deposit-1` vì có sẵn trong seed.
 - **Checks:** Trên seed mới, tài khoản Linh: `GET /api/payments/pay-GS-1031-deposit-1` trả 200; `pay-GS-1024-deposit-1` trả 404 rồi có sau khi mở cọc (201); `test-result` trả 404. Phần chuyển hướng của `/payments/test` chỉ đọc trong code. NOT RUN: mở hai route trên trình duyệt trong lượt này.
+
+### 2026-12-29 — PA#5 · Tân đổi tổng tự chấm thành 90 (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), GitHub CLI.
+- **Asked for:** Tân muốn nâng tổng lên 95, sau đó chọn 90. Đóng PR #60.
+- **Kept:** Bốn tiêu chí 1, 2, 3, 6 giữ 14, 21, 24, 3. Phần "What we did not manage" không đổi.
+- **Changed:** Tiêu chí 4 từ 17 lên 18, tiêu chí 5 từ 9 lên 10, tổng 90. Con số này thay cho 88 ở mục trước. PR #60 đã đóng vì #64 đã thay.
+- **Rejected:** Tổng 95: hồ sơ còn thiếu run CI của nhiều mốc và một mục nhật ký PA#3, nên không có bằng chứng cho mức đó. Trợ lý khuyên giữ 88; Tân quyết định 90.
+- **Checks:** Cộng sáu dòng trong bảng ra 90, trùng tổng. NOT RUN: Vinh và Nguyên chưa duyệt con số này lúc ghi mục.
