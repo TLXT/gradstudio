@@ -2510,3 +2510,12 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 
 - 21/12 · Sửa nhãn thẻ booking: `0c29a4d` cho nhãn giữ độ rộng, không còn ngắt giữa từ.
 - 22/12 · Trả màn lịch chụp về giao diện FE PA3: `29157bf` trả màn lịch về bản `main` và xóa `booking-board.css`.
+
+### 2026-12-29 — PA#5 · Chốt điểm tự chấm, sửa hai route thanh toán theo góp ý PA#3 (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), curl, PostgreSQL tạm trên máy, GitHub CLI.
+- **Asked for:** Chấm lại theo rubric và ghi điểm chính thức; đối chiếu nhận xét của thầy ở PA#2 và PA#3; sửa hai dòng route thanh toán trong `FRONTEND.md`.
+- **Kept:** Tổng 88 không tăng thêm: PA#3 nhóm khai 100, thầy chấm 88 nên bị trừ 3. Hai dòng route chat cũng ghi dạng mẫu, thuộc phần của Vinh nên không sửa.
+- **Changed:** `SELF_ASSESSMENT_REPORT.md` có điểm cho cả sáu tiêu chí. `FRONTEND.md` ghi đường dẫn có mã thật thay cho `/payments/test/{paymentId}` và `/payments/result/{paymentId}`, bỏ endpoint `test-result` đã gỡ từ PA#4.
+- **Rejected:** Ví dụ `pay-GS-1031-balance-1` trợ lý đề nghị lúc đầu: mã này chỉ có sau khi mở phiên trả 70%. Dùng `pay-GS-1031-deposit-1` vì có sẵn trong seed.
+- **Checks:** Trên seed mới, tài khoản Linh: `GET /api/payments/pay-GS-1031-deposit-1` trả 200; `pay-GS-1024-deposit-1` trả 404 rồi có sau khi mở cọc (201); `test-result` trả 404. Phần chuyển hướng của `/payments/test` chỉ đọc trong code. NOT RUN: mở hai route trên trình duyệt trong lượt này.
