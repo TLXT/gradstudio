@@ -2447,3 +2447,12 @@ Lịch sử Git cục bộ chưa có commit xác định người thực hiện 
 - **Rejected:** Dùng kết quả chạy thử trên PostgreSQL 18.3 làm bằng chứng chính thức. File kết quả lấy từ lượt chạy trên PostgreSQL 17.12.
 - **Checks:** Cả ba lệnh cài dependencies và ba gate thành công. `npm test` đạt server 171/171 và client 12/12, gồm hai ca hồi quy #56. Smoke test mock trên bản đã merge cũng xác nhận giữ gói sau khi từ chối và chỉ tạo booking sau khi khách đồng ý đề xuất mới. [Đã đóng #56](https://github.com/TLXT/gradstudio/issues/56#issuecomment-8151036111). [Đã approve #68](https://github.com/TLXT/gradstudio/pull/68#pullrequestreview-6530661325) sau khi đối chiếu commit và CI.
 - **Còn lại:** Chạy lại bộ gate và đối chiếu khi Tân gắn tag `final`. Lúc ghi mục này, tag chưa có.
+
+### 2026-12-29 — PA#5 · Đi lại G1–G11 trên `main` mới, hồ sơ cuối #52 (Tân)
+
+- **Tool:** Claude Code (Claude Opus 5.6), trình duyệt trong Claude Code, PostgreSQL 17 tạm, Microsoft Edge headless, GitHub CLI.
+- **Asked for:** Kiểm tra PR #69 rồi merge vì Vinh đã approve; đi lại G1–G11 và mở PR hồ sơ cuối.
+- **Kept:** `client/dist` không đổi: bản trong Git trùng từng byte với bản build lại từ `f31a978`. `checks/ci-runs.png` (run 1–21) giữ nguyên.
+- **Changed:** Thêm `checks/ci-runs-2.png` (run 18–42). `HARNESS.md` mục 1 thêm phần Customer của G6 cho Vinh theo issue #25, mục 2 thêm run 38–39. `SELF_ASSESSMENT_REPORT.md` có điểm đề xuất và bằng chứng cho cả sáu tiêu chí.
+- **Rejected:** Ghi tổng điểm vào bản tự chấm: điểm do cả nhóm chốt. Sửa việc hủy booking làm mất trạng thái của công việc đã xong: thuộc module của Nguyên, nên chỉ ghi vào phần chưa làm được.
+- **Checks:** G1–G11 đạt trên seed mới, không tìm thấy lỗi mới. Có thử gói Kỷ yếu phải đổi sang Premium rồi khách từ chối ở màn chat, cọc thất bại, thành công và trùng lịch, đổi lịch, giao và nhận ảnh. Ở 360 px, 23 trang của bốn vai không tràn ngang. Phần lớn thao tác chạy bằng script trên trang, kết quả VNPay ký bằng khóa thử. NOT RUN: trang VNPay thật, gửi email nhắc, gate trên tag `final`.
