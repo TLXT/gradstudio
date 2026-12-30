@@ -60,8 +60,8 @@ Dữ liệu demo từ mock/data/users.json. Đổi vai qua menu Đăng xuất v�
 | /bookings | customer | G7 | GET /api/bookings; GET /api/catalogue; POST /api/bookings/{id}/payments khi cọc | Ưu tiên booking vừa cập nhật, có lọc ngày |
 | /bookings/GS-1030 | customer sở hữu | G7 | GET /api/bookings/{id}; POST /api/bookings/{id}/payments | GS-1030 là seed phụ. GS-1024 tồn tại sau G6 |
 | /account/reminders | customer | G7 | GET /api/me/reminders | Có lời nhắc sau cọc |
-| /payments/test/{paymentId} | customer sở hữu | G7/G9 | GET /api/payments/{id}; POST /api/payments/{id}/test-result | Sau khi mở phiên. ID chưa tồn tại hiện 404 và Retry |
-| /payments/result/{paymentId} | customer sở hữu | G7/G9 | GET /api/payments/{id}; GET booking hoặc gallery | Sau khi mở phiên. Trạng thái chỉ đọc từ API |
+| /payments/test/pay-GS-1031-deposit-1 | customer sở hữu | G7/G9 | Chuyển đến /payments/result/pay-GS-1031-deposit-1 | Tương thích link cũ |
+| /payments/result/pay-GS-1031-deposit-1 | customer sở hữu | G7/G9 | GET /api/payments/{id}; POST /api/payments/{id}/gateway-result khi VNPay trả về; GET booking hoặc gallery | Linh mở được ngay sau seed của server. Phiên mới, ví dụ pay-GS-1024-deposit-1, chỉ có sau khi mở cọc. Mã chưa tồn tại hiện 404 và Retry |
 | /bookings/GS-1031/gallery | customer sở hữu | G9 | GET /api/bookings/{id}/gallery; PUT /api/bookings/{id}/gallery/selection; POST payments và receive dưới booking | GS-1031 đến GS-1033 là seed. GS-1024 đi theo luồng chính |
 | /staff | staff | G2/G8 | GET /api/me/jobs | Trang vai trò |
 | /staff/jobs | staff | G8 | GET /api/me/jobs | Cùng danh sách với /staff |
