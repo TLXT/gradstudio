@@ -2548,3 +2548,12 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** Bước kiểm chạy sau `npm test`, kể cả khi test đỏ. Script so từ gốc repo nên chạy ở `server/` cũng đúng, thêm 1 test. `HARNESS.md` ghi seed chưa được kiểm. Máy không có git thì chỉ còn một test báo NOT RUN, thay cho 10 test báo qua.
 - **Rejected:** Dùng `t.skip` cho trường hợp không có git: `AGENTS.md` cấm `.skip`.
 - **Checks:** Test chạy từ `server/` đỏ trước khi sửa. Trên máy, `format:check` (sau khi format lại script), `lint`, `npm test` đều qua: server 182/182, client 12/12. NOT RUN: CI lúc ghi mục, trường hợp máy không có git.
+
+### 2027-01-01 — PA#6 · README hướng dẫn chạy bản hiện tại, #77 (Vinh)
+
+- **Tool:** Claude Code (Claude Opus 5.6), PostgreSQL tạm trên máy, trình duyệt trong app.
+- **Asked for:** Làm issue #77.
+- **Kept:** Nội dung phần PA03 và PA02 giữ nguyên, chuyển xuống dưới và ghi rõ là lịch sử. `BACKEND.md`, `HARNESS.md` không đổi.
+- **Changed:** Phần đầu `README.md`: cài đặt, tạo database, `server/.env`, seed, server, client, ba gate, cảnh báo xóa dữ liệu, link tài liệu.
+- **Rejected:** Không có đề xuất nào bị bỏ.
+- **Checks:** Chạy các lệnh trong README trên bản clone mới của `main` (`b0b738a`), PostgreSQL 18.7 tạm ở cổng 55432, có mật khẩu: ba gate qua, server 182/182, client 12/12; seed xong thì Thảo đăng nhập và xem được danh sách booking ở cổng 5173, bản build mở được ở `localhost:4173`. Link và anchor ở phần đầu đều có đích. NOT RUN: PostgreSQL 17, thanh toán VNPay sandbox, macOS và Linux.
