@@ -54,3 +54,14 @@ test('R4 if the person or room was taken meanwhile, the booking stays Cho coc wi
   const jobs = (await helpers.api(helpers.tokenFor('tuan')).get('/me/jobs')).body;
   assert.equal(jobs.filter((j) => j.bookingId === 'GS-1030').length, 0);
 });
+
+test('R4 the shoot job is placed in the room that was booked', async () => {
+  await helpers.resetDb();
+  await db.query("insert into studio_resources (id,name,kind) values ('room-a','Phòng A','room')");
+  await db.query("update bookings set room_id='room-a' where id='GS-1024'");
+  const { res } = await pay('GS-1024');
+  assert.equal(res.status, 200);
+  const jobs = (await helpers.api(helpers.tokenFor('tuan')).get('/me/jobs')).body;
+  const shoot = jobs.find((j) => j.bookingId === 'GS-1024' && j.taskType === 'shoot');
+  assert.equal(shoot.location, 'Phòng A');
+});
