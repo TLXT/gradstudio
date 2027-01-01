@@ -2539,3 +2539,12 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Checks:** Test đỏ trước khi có script (8 trong 10), xanh sau đó. `npm run format:check`, `npm run lint`, `npm test` đều thoát mã 0 trên máy: server 181/181, client 12/12. NOT RUN: CI, run đỏ trên nhánh cố ý sửa test, người khác review.
 
 - **Bổ sung 01/01, sau khi push:** CI xanh ở [run 53088395382](https://github.com/TLXT/gradstudio/actions/runs/53088395382); nhánh thử `tan/pa6-t2-red-demo` đỏ đúng ở bước mới ([run 53088402449](https://github.com/TLXT/gradstudio/actions/runs/53088402449)). Người khác review: NOT RUN.
+
+### 2027-01-01 — PA#6 · Sửa bước kiểm Test-change theo góp ý của Vinh ở PR #79 (Tân)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6), PostgreSQL tạm trên máy, GitHub CLI.
+- **Asked for:** Sửa theo bốn góp ý của Vinh; bỏ dòng ghi công cụ trong mô tả hai PR của Tân.
+- **Kept:** Cách tính của script không đổi: một dòng `Test-change:` được tính cho mọi file.
+- **Changed:** Bước kiểm chạy sau `npm test`, kể cả khi test đỏ. Script so từ gốc repo nên chạy ở `server/` cũng đúng, thêm 1 test. `HARNESS.md` ghi seed chưa được kiểm. Máy không có git thì chỉ còn một test báo NOT RUN, thay cho 10 test báo qua.
+- **Rejected:** Dùng `t.skip` cho trường hợp không có git: `AGENTS.md` cấm `.skip`.
+- **Checks:** Test chạy từ `server/` đỏ trước khi sửa. Trên máy, `format:check` (sau khi format lại script), `lint`, `npm test` đều qua: server 182/182, client 12/12. NOT RUN: CI lúc ghi mục, trường hợp máy không có git.
