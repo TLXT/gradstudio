@@ -2548,3 +2548,12 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** Bước kiểm chạy sau `npm test`, kể cả khi test đỏ. Script so từ gốc repo nên chạy ở `server/` cũng đúng, thêm 1 test. `HARNESS.md` ghi seed chưa được kiểm. Máy không có git thì chỉ còn một test báo NOT RUN, thay cho 10 test báo qua.
 - **Rejected:** Dùng `t.skip` cho trường hợp không có git: `AGENTS.md` cấm `.skip`.
 - **Checks:** Test chạy từ `server/` đỏ trước khi sửa. Trên máy, `format:check` (sau khi format lại script), `lint`, `npm test` đều qua: server 182/182, client 12/12. NOT RUN: CI lúc ghi mục, trường hợp máy không có git.
+
+### 2027-01-01 — PA#6 · Admin thấy tên dịch vụ thay cho `extra-costume`, #76 (Vinh)
+
+- **Tool:** Claude Code (Claude Opus 5.6), PostgreSQL tạm trên máy, trình duyệt trong app.
+- **Asked for:** Làm issue #76.
+- **Kept:** Khi chưa có danh mục, tin nhắn hiện mã thay cho tên, giống `Transcript.jsx` bên khách. Contract và test cũ không đổi.
+- **Changed:** `thread.jsx` bỏ hai bảng tên viết sẵn, lấy tên dịch vụ thêm và loại buổi chụp từ `/api/catalogue`. Trang chi tiết hội thoại của Admin tải danh mục; tải lỗi thì hiện thông báo kèm Thử lại, tin nhắn vẫn đọc được. Thêm `client/test/request-names.test.js`, dùng Vite có sẵn để render component thật. Build lại `client/dist`.
+- **Rejected:** Chỉ thêm `extra-costume` vào bảng viết sẵn: tên vẫn nằm trong component và sẽ lệch lần nữa khi danh mục đổi.
+- **Checks:** Hai test mới đỏ trước khi sửa (nhận `Makeup, extra-costume`), xanh sau khi sửa. Ba gate qua trên máy: server 171/171, client 15/15, dùng PostgreSQL 18.7 tạm vì `DATABASE_URL` trong `server/.env` không có mật khẩu nên lượt đầu không kết nối được. Trên bản build với seed mới: Linh gửi yêu cầu qua API, Thảo thấy "Makeup, Thuê trang phục"; giả lập `/api/catalogue` trả 500 thì tin nhắn vẫn hiện, bấm Thử lại ra đúng tên; 360, 768, 1280 px không tràn ngang. NOT RUN: CI, PostgreSQL 17.

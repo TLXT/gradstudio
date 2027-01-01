@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import { bookingRoute } from '../admin-bookings/api.js';
+import { getCatalogue } from '../catalogue/api.js';
 import { Message, ReplyForm } from '../conversations/thread.jsx';
 import { conversationStates, formatDateTime } from '../m02/format.js';
 import { matchesSearch, useListFilters } from '../m02/list-filter.js';
 import { useResource } from '../m02/state.js';
 import { Field, Page, Panel, ReadState, ScheduleSummary, Status } from '../m02/ui.jsx';
 import { conversationPath, conversationRoute, createConversationApi } from './api.js';
+
+const readCatalogue = (_path, { signal }) => getCatalogue(signal);
 
 function ConversationInbox({ api, className }) {
   const { status, setFilter } = useListFilters(conversationStates);
@@ -84,6 +87,7 @@ function ConversationList({ api }) {
 function ConversationDetail({ api }) {
   const { conversationId } = useParams();
   const resource = useResource(api.read, conversationPath(conversationId));
+  const catalogue = useResource(readCatalogue, '/api/catalogue');
   const links = (
     <>
       <Link className="m02-button m02-button--quiet" to="/admin/conversations">
@@ -103,10 +107,16 @@ function ConversationDetail({ api }) {
           <div className="m02-consultation">
             <ConversationInbox api={api} className="m02-inbox-side" />
             <Panel title="Tin nhắn" className="m02-thread">
+              {catalogue.status === 'error' && <ReadState resource={catalogue} label="danh mục dịch vụ" />}
               {conversation.messages.length ? (
                 <ol className="m02-list m02-stack">
                   {conversation.messages.map((message) => (
-                    <Message key={message.id} message={message} activeProposal={conversation.activeProposal} />
+                    <Message
+                      key={message.id}
+                      message={message}
+                      activeProposal={conversation.activeProposal}
+                      catalogue={catalogue.data}
+                    />
                   ))}
                 </ol>
               ) : (
