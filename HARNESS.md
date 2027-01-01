@@ -24,8 +24,13 @@ CI ở [.github/workflows/ci.yml](.github/workflows/ci.yml) chạy cả ba gate 
 
 **CI có từ ngày 24/12/2026.** Ở PA#2-PA#4 nhóm chỉ chạy kiểm tra trên máy cá nhân, nên trang Actions không có run nào của các mốc đó. Ảnh trang Actions: [checks/ci-runs.png](checks/ci-runs.png), chụp 25/12, có bốn lần đỏ rồi xanh ngay sau khi sửa: run 2-3, 4-5, 16-17 và 18-19. Trang tiếp theo, run 18-42: [checks/ci-runs-2.png](checks/ci-runs-2.png), chụp 29/12, có thêm run 23-24 (#55) và 38-39 (#56). Run 27 và 30 thuộc PR #60, bản sửa không dùng. Run 8-13 thuộc bản lịch sử viết lại đã bỏ (`AI-LOG.md`, ngày 25/12).
 
+### Bước kiểm sửa test và contract
+
+Job `npm test` chạy thêm `node tools/check-test-changes.mjs` trước `npm test` (#75). Bước này so nhánh với điểm rẽ khỏi `origin/main`: file đã có trong `server/test`, `client/test`, `checks` hoặc `docs/api` mà bị sửa, xóa hay đổi tên thì ít nhất một commit của nhánh phải có dòng `Test-change: <lý do>`. Thiếu thì job đỏ. File mới không cần dòng này. Có thể chạy lệnh đó trên máy sau `git fetch`; `npm test` không tự chạy nó.
+
 ### Những gì gate không kiểm
 
+- Bước kiểm `Test-change` không đọc lý do đúng hay sai, và một dòng trong nhánh được tính cho mọi file bị sửa. Người review vẫn phải đọc diff của test. Trên `main` nó luôn qua vì không còn commit nào để so.
 - Prettier bỏ qua Markdown, `docs/` và `checks/`: `AI-LOG.md`, `brief.md` và bằng chứng đã nộp phải giữ nguyên từng chữ. Bản tĩnh PA#2 (`index.html`, `css/`, `js/`...) và `client/dist/` cũng được bỏ qua; danh sách ở [.prettierignore](.prettierignore).
 - ESLint bỏ qua cùng các thư mục đó và `tools/contract-check.mjs`, file môn học phát. Không rule nào trong bộ khuyến nghị bị tắt.
 - Test không gọi VNPay thật và không mở trình duyệt.
