@@ -2537,3 +2537,5 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** `tools/check-test-changes.mjs`, 10 test dựng repo git tạm, một bước trong job `npm test`, mô tả ở `HARNESS.md` mục 2. Một dòng `Test-change:` ở bất kỳ commit nào của nhánh được tính cho mọi file, theo đúng chữ của issue.
 - **Rejected:** Không có đề xuất nào bị bỏ.
 - **Checks:** Test đỏ trước khi có script (8 trong 10), xanh sau đó. `npm run format:check`, `npm run lint`, `npm test` đều thoát mã 0 trên máy: server 181/181, client 12/12. NOT RUN: CI, run đỏ trên nhánh cố ý sửa test, người khác review.
+
+- **Bổ sung 01/01, sau khi push:** CI xanh ở [run 53088395382](https://github.com/TLXT/gradstudio/actions/runs/53088395382); nhánh thử `tan/pa6-t2-red-demo` đỏ đúng ở bước mới ([run 53088402449](https://github.com/TLXT/gradstudio/actions/runs/53088402449)). Người khác review: NOT RUN.
