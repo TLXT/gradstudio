@@ -172,7 +172,7 @@ function findConflicts(schedule, roster, busy, settings) {
 
 function alternatives(schedule, roster, busy, settings) {
   const shootStart = Date.parse(schedule.shoot.startsAt);
-  const day = schedule.shoot.startsAt.slice(0, 10);
+  const day = studioTime(schedule.shoot.startsAt).slice(0, 10);
   const open = Date.parse(`${day}T${settings.openingHours.opensAt}:00+07:00`);
   const close = Date.parse(`${day}T${settings.openingHours.closesAt}:00+07:00`);
   const choices = [];
