@@ -2528,3 +2528,12 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** Tiêu chí 4 từ 17 lên 18, tiêu chí 5 từ 9 lên 10, tổng 90. Con số này thay cho 88 ở mục trước. PR #60 đã đóng vì #64 đã thay.
 - **Rejected:** Tổng 95: hồ sơ còn thiếu run CI của nhiều mốc và một mục nhật ký PA#3, nên không có bằng chứng cho mức đó. Trợ lý khuyên giữ 88; Tân quyết định 90.
 - **Checks:** Cộng sáu dòng trong bảng ra 90, trùng tổng. NOT RUN: Vinh và Nguyên chưa duyệt con số này lúc ghi mục.
+
+### 2027-01-01 — PA#6 · Việc chụp ghi đúng phòng đã đặt, #74 (Tân)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6), PostgreSQL tạm trên máy, GitHub CLI.
+- **Asked for:** Sửa theo issue #74 và commit.
+- **Kept:** Contract `docs/api/08-jobs.md` giữ nguyên vì đã ghi phòng lấy từ booking. Seed của việc và địa điểm trang điểm không đổi.
+- **Changed:** `server/src/modules/jobs/work.js` lấy tên phòng từ `studio_resources` theo `booking.room_id`. Thêm một test R4 đặt lịch ở Phòng A.
+- **Rejected:** Không có đề xuất nào bị bỏ.
+- **Checks:** Test mới đỏ trước khi sửa (nhận `Phòng B`, mong đợi `Phòng A`). Sau khi sửa, `npm run format:check`, `npm run lint`, `npm test` đều thoát mã 0 trên máy. NOT RUN: CI, thử trên trình duyệt, người khác review.
