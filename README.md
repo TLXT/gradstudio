@@ -1,6 +1,87 @@
-# GradStudio — PA03 và bản PA02
+# GradStudio
+
+Ứng dụng đặt lịch chụp ảnh tốt nghiệp: khách xem dịch vụ, chat với studio, thanh toán và chọn ảnh; studio xếp lịch, giao việc và quản lý booking. Client React trong `client/`, API Express trong `server/`, dữ liệu trong PostgreSQL.
+
+## Chạy bản hiện tại
+
+Cần Node 22.13 trở lên, Git và PostgreSQL 17. Mọi lệnh chạy từ thư mục gốc của repo.
+
+> **Cảnh báo:** `npm run seed` và `npm test` **xóa toàn bộ dữ liệu** trong database ở `DATABASE_URL`. Chỉ dùng database local dành riêng, tên kết thúc bằng `_test`.
+
+### 1. Cài đặt, một lần
+
+```sh
+npm ci
+npm --prefix server ci --ignore-scripts
+npm --prefix client ci
+createdb -h 127.0.0.1 -p 5432 -U postgres gradstudio_test
+cp server/.env.example server/.env
+```
+
+`createdb` hỏi mật khẩu PostgreSQL của máy bạn. Nếu máy không tìm thấy lệnh này hoặc PostgreSQL dùng cổng khác, xem [HARNESS mục 3](HARNESS.md#3-how-to-run-them).
+
+Mở `server/.env` và sửa hai dòng, các dòng còn lại giữ như file mẫu:
+
+- `DATABASE_URL`: thay `USER`, `PASSWORD` và cổng bằng thông tin PostgreSQL của bạn.
+- `JWT_SECRET`: một chuỗi ngẫu nhiên dài.
+
+`server/.env` đã được Git bỏ qua, không commit file này.
+
+### 2. Nạp dữ liệu demo
+
+```sh
+npm --prefix server run seed
+```
+
+Chạy lại lệnh này khi muốn đưa dữ liệu về ban đầu.
+
+### 3. Chạy server và client
+
+Terminal 1, API ở cổng 3001:
+
+```sh
+npm --prefix server start
+```
+
+Terminal 2, client:
+
+```sh
+npm --prefix client run dev
+```
+
+Mở <http://127.0.0.1:5173> và đăng nhập bằng một [tài khoản demo](BACKEND.md#demo-accounts). Client chuyển `/api` tới cổng 3001.
+
+Để xem bản build đã commit trong `client/dist/`, thay lệnh ở terminal 2 bằng lệnh dưới rồi mở <http://localhost:4173>:
+
+```sh
+npm --prefix client run preview
+```
+
+Thử thanh toán thì dùng bản build ở đúng địa chỉ `localhost:4173` và điền mã VNPay sandbox vào `server/.env`: cổng thanh toán đưa khách về địa chỉ này. Chi tiết ở [BACKEND](BACKEND.md#payments-and-reminders).
+
+### 4. Kiểm tra
+
+```sh
+npm run format:check
+npm run lint
+npm test
+```
+
+`npm test` xóa dữ liệu demo, nên chạy lại bước 2 trước khi mở ứng dụng.
+
+## Tài liệu
+
+- [BACKEND](BACKEND.md): biến môi trường, tài khoản demo, bảng dữ liệu, luật nghiệp vụ và test.
+- [HARNESS](HARNESS.md): các gate, CI, cách chạy và sự cố đã gặp.
+- [FRONTEND](FRONTEND.md): route theo vai trò. Phần cách chạy ở đó là của PA03, dùng mock.
+- [API](docs/api/README.md): contract. [Nghiệp vụ](docs/pa1/README.md). [DESIGN](DESIGN.md): giao diện.
+- [AGENTS](AGENTS.md): quy tắc làm việc. [AI-LOG](AI-LOG.md): nhật ký. [Báo cáo tự chấm](SELF_ASSESSMENT_REPORT.md).
+
+Lịch sử: [PA03, React với mock API](#pa03--bản-thử-tích-hợp-m01-m02-và-m03) và [PA02, HTML/CSS tĩnh](#pa02--bản-htmlcss-đã-có-giữ-để-tham-khảo-lịch-sử).
 
 ## PA03 — Bản thử tích hợp M01, M02 và M03
+
+> Phần lịch sử. Các lệnh dưới đây chạy mock API của PA03, không phải bản hiện tại.
 
 INDEX-PA02-F3 đã đưa bố cục/tương tác index PA02 vào React: hero/video local,
 Polaroid, kệ album/lật trang/dialog, tư vấn/footer và inline chat; sửa initial/F5
