@@ -166,7 +166,7 @@ Content-Type: application/json
 
 - **Cọc.** Kết quả giao dịch lấy từ API payment của Tân. Khi xác nhận thành công, helper dùng chung recheck lịch trên state hiện tại trước khi cập nhật `booked`, giữ slot và phân công. Recheck bị clash giữ booking chưa được đặt lịch, slot/phân công mới chưa được ghi. Kết quả cụ thể của phiên thanh toán trong ca clash cần chốt với Tân. Request cọc gửi lặp phải giữ một lần cập nhật và một bộ công việc.
 - **Đổi lịch.** Bản nháp cho phép ở `pending_deposit` và `booked`. Chốt với nhóm điều kiện agreement khi đổi lúc Chờ cọc. API kiểm tra lịch mới bằng quy tắc G5, chỉ loại slot của chính booking khỏi phép đối chiếu khi booking đã giữ slot. Nếu trùng, trả `409` kèm lý do và giữ nguyên lịch, công việc và nhắc lịch. Nếu thành công, cập nhật lịch và nhãn tài nguyên trong cùng state, thay slot đã giữ và đồng bộ công việc liên quan khi có. Với booking đã đặt, tính lại nhắc lịch từ mốc bắt đầu mới và offset hiện tại theo [contract settings](11-settings.md). Khách và nhân viên đọc lịch cập nhật qua API tương ứng.
-- **Hủy.** Draft cho phép hủy booking `pending_deposit` hoặc `booked`. Lưu trạng thái hủy, giải phóng slot nếu có và cập nhật công việc liên quan trong cùng lượt ghi. Tân và Nguyên chốt trạng thái công việc và cách API payment xử lý một booking đã hủy. Giao dịch hoàn tiền cần quy tắc riêng nếu rubric yêu cầu.
+- **Hủy.** Draft cho phép hủy booking `pending_deposit` hoặc `booked`. Lưu trạng thái hủy, giải phóng slot nếu có và cập nhật công việc liên quan trong cùng lượt ghi. Job `completed` giữ nguyên. Job `pending` và `in_progress` chuyển thành `cancelled`. Mọi job của booking đã hủy chỉ đọc theo [contract công việc](08-jobs.md). Giao dịch hoàn tiền cần quy tắc riêng nếu rubric yêu cầu.
 - **Lưu link ảnh.** Admin lưu link khi đã hoàn tất thanh toán và ảnh đã sẵn sàng. Chốt với Tân các trường API chứng minh hai điều kiện này. `finalFileUrl` là chuỗi bắt buộc, sau khi trim dài 1–2.048 ký tự, là đường dẫn cùng origin bắt đầu bằng một dấu `/` hoặc URL `https` hợp lệ. Giá trị sai trả `400` theo trường. Dữ liệu chấm dùng đường dẫn cục bộ và cần có tài nguyên tương ứng trong bản build. Sau khi lưu, gallery đọc link từ booking. Chỉ thao tác **Nhận ảnh** của khách đủ điều kiện theo G9 mới cập nhật `completed`. [Final brief · Main flow](../pa3/requirements/GradStudio-final-project-brief.pdf) · [Link ảnh · Issue #15](https://github.com/TLXT/gradstudio/issues/15) · [Nhận ảnh · Issue #22](https://github.com/TLXT/gradstudio/issues/22)
 
 ### Chặn đổi lịch sang khung 09:00 bị trùng (GS-1031 đã cọc)
@@ -279,6 +279,8 @@ Rubric yêu cầu mỗi endpoint có ít nhất một cặp ví dụ `http`. B�
 
 ## Changes
 
+- 02/01/2027 · [#71](https://github.com/TLXT/gradstudio/issues/71): đồng bộ với contract công việc để giữ lịch sử job đã hoàn thành khi hủy booking.
+
 | Ngày | Thay đổi |
 | --- | --- |
 | 30/11/2026 | Tạo bản nháp API booking cho G6/G10 và dữ liệu dùng chung với payment, jobs, gallery. |
@@ -300,7 +302,7 @@ Theo yêu cầu trực tiếp hoàn thiện R7, Nguyên triển khai adapter t�
 - Chỉ booked change/cancel cần adapter; pending không tạo hoặc sửa jobs/reminders. Thiếu bảng jobs/reminders trả 503 BOOKING_WORK_UNAVAILABLE và không ghi dở.
 - Đổi lịch thành công cập nhật/đảm bảo makeup và shoot jobs theo tài nguyên hiện hành (assignee lấy studio_resources.user_id, không suy resource ID là user ID). Giữ ID job hiện có; job cho lịch/assignment mới đặt pending. Bỏ makeup hủy makeup job; thêm lại makeup khôi phục job canonical. Edit job giữ nguyên khi chỉ đổi lịch, không xóa preview/payment/gallery.
 - Nhắc của booking đổi lịch lấy mốc sớm nhất và offset settings mới nhất, cập nhật message, scheduled_at/milestone_at; đặt email_status pending, sent_at null cho lịch mới. Giữ ID/channels và các booking khác; nếu thiếu bản ghi canonical thì tạo. Đổi settings riêng không dời nhắc đã lập.
-- Hủy booked chuyển booking cancelled, hủy mọi job và mọi reminder của đúng booking, giữ dữ liệu ảnh/payment và lịch sử sent_at. Email worker khóa booking trước reminder, nên hủy/đổi và gửi email được tuần tự hóa; thư đã SMTP accept không thu hồi được.
+- Hủy booked chuyển booking cancelled, chuyển job `pending` và `in_progress` thành `cancelled`, giữ nguyên job `completed` và `cancelled`, hủy mọi reminder của đúng booking, giữ dữ liệu ảnh/payment và lịch sử sent_at. Email worker khóa booking trước reminder, nên hủy/đổi và gửi email được tuần tự hóa; thư đã SMTP accept không thu hồi được.
 - Clash 409 xảy ra trước đồng bộ. Bất kỳ lỗi ghi work/reminder nào khiến transaction rollback cả booking, jobs và reminders; lỗi adapter trả 503, không báo thành công từng phần. Hai booked mutations tranh cùng tài nguyên chỉ một request thành công dưới studio lock.
 
 Changes 22/12/2026: bổ sung contract adapter R7 phía Nguyên trước test/implementation, vì helper planBookingWork của Tân chỉ INSERT ON CONFLICT DO NOTHING nên không đồng bộ đổi/hủy. Nghiệm thu code phía booking bằng schema owner thật trong DB tạm không thay review/integration của owner.
