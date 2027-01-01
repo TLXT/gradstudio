@@ -19,7 +19,7 @@ let messages;
 try {
   // "base...HEAD" compares with the point where the branch left base. Without rename detection a renamed
   // test shows up as one deleted file and one new file.
-  changed = git('diff', '--name-status', '--no-renames', '-z', `${base}...HEAD`, '--', ...FOLDERS).split('\0');
+  changed = git('diff', '--name-status', '--no-renames', '-z', `${base}...HEAD`, '--', ...FOLDERS.map((folder) => `:(top)${folder}`)).split('\0');
   messages = git('log', '--format=%B', `${base}..HEAD`);
 } catch (error) {
   process.stderr.write(`Cannot compare with ${base}: ${error.message}\n`);
