@@ -2537,3 +2537,32 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** `server/src/modules/jobs/work.js` lấy tên phòng từ `studio_resources` theo `booking.room_id`. Thêm một test R4 đặt lịch ở Phòng A.
 - **Rejected:** Không có đề xuất nào bị bỏ.
 - **Checks:** Test mới đỏ trước khi sửa (nhận `Phòng B`, mong đợi `Phòng A`). Sau khi sửa, `npm run format:check`, `npm run lint`, `npm test` đều thoát mã 0 trên máy. NOT RUN: CI, thử trên trình duyệt, người khác review.
+
+### 2027-01-01 — PA#6 · CI kiểm dòng Test-change, #75 (Tân)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6), PostgreSQL tạm trên máy, GitHub CLI.
+- **Asked for:** Làm tiếp issue #75.
+- **Kept:** Ba job CI và ba lệnh gate không đổi. Contract không đổi.
+- **Changed:** `tools/check-test-changes.mjs`, 10 test dựng repo git tạm, một bước trong job `npm test`, mô tả ở `HARNESS.md` mục 2. Một dòng `Test-change:` ở bất kỳ commit nào của nhánh được tính cho mọi file, theo đúng chữ của issue.
+- **Rejected:** Không có đề xuất nào bị bỏ.
+- **Checks:** Test đỏ trước khi có script (8 trong 10), xanh sau đó. `npm run format:check`, `npm run lint`, `npm test` đều thoát mã 0 trên máy: server 181/181, client 12/12. NOT RUN: CI, run đỏ trên nhánh cố ý sửa test, người khác review.
+
+- **Bổ sung 01/01, sau khi push:** CI xanh ở [run 53088395382](https://github.com/TLXT/gradstudio/actions/runs/53088395382); nhánh thử `tan/pa6-t2-red-demo` đỏ đúng ở bước mới ([run 53088402449](https://github.com/TLXT/gradstudio/actions/runs/53088402449)). Người khác review: NOT RUN.
+
+### 2027-01-01 — PA#6 · Sửa bước kiểm Test-change theo góp ý của Vinh ở PR #79 (Tân)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6), PostgreSQL tạm trên máy, GitHub CLI.
+- **Asked for:** Sửa theo bốn góp ý của Vinh; bỏ dòng ghi công cụ trong mô tả hai PR của Tân.
+- **Kept:** Cách tính của script không đổi: một dòng `Test-change:` được tính cho mọi file.
+- **Changed:** Bước kiểm chạy sau `npm test`, kể cả khi test đỏ. Script so từ gốc repo nên chạy ở `server/` cũng đúng, thêm 1 test. `HARNESS.md` ghi seed chưa được kiểm. Máy không có git thì chỉ còn một test báo NOT RUN, thay cho 10 test báo qua.
+- **Rejected:** Dùng `t.skip` cho trường hợp không có git: `AGENTS.md` cấm `.skip`.
+- **Checks:** Test chạy từ `server/` đỏ trước khi sửa. Trên máy, `format:check` (sau khi format lại script), `lint`, `npm test` đều qua: server 182/182, client 12/12. NOT RUN: CI lúc ghi mục, trường hợp máy không có git.
+
+### 2027-01-01 — PA#6 · Admin thấy tên dịch vụ thay cho `extra-costume`, #76 (Vinh)
+
+- **Tool:** Claude Code (Claude Opus 5.6), PostgreSQL tạm trên máy, trình duyệt trong app.
+- **Asked for:** Làm issue #76.
+- **Kept:** Khi chưa có danh mục, tin nhắn hiện mã thay cho tên, giống `Transcript.jsx` bên khách. Contract và test cũ không đổi.
+- **Changed:** `thread.jsx` bỏ hai bảng tên viết sẵn, lấy tên dịch vụ thêm và loại buổi chụp từ `/api/catalogue`. Trang chi tiết hội thoại của Admin tải danh mục; tải lỗi thì hiện thông báo kèm Thử lại, tin nhắn vẫn đọc được. Thêm `client/test/request-names.test.js`, dùng Vite có sẵn để render component thật. Build lại `client/dist`.
+- **Rejected:** Chỉ thêm `extra-costume` vào bảng viết sẵn: tên vẫn nằm trong component và sẽ lệch lần nữa khi danh mục đổi.
+- **Checks:** Hai test mới đỏ trước khi sửa (nhận `Makeup, extra-costume`), xanh sau khi sửa. Ba gate qua trên máy: server 171/171, client 15/15, dùng PostgreSQL 18.7 tạm vì `DATABASE_URL` trong `server/.env` không có mật khẩu nên lượt đầu không kết nối được. Trên bản build với seed mới: Linh gửi yêu cầu qua API, Thảo thấy "Makeup, Thuê trang phục"; giả lập `/api/catalogue` trả 500 thì tin nhắn vẫn hiện, bấm Thử lại ra đúng tên; 360, 768, 1280 px không tràn ngang. NOT RUN: CI, PostgreSQL 17.
