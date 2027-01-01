@@ -332,3 +332,28 @@ test('PA6 #73 places later alternatives first and fills remaining places from ne
     ['16:00', '11:00', '10:30', '10:00', '09:30', '09:00'].map((time) => iso('28', time)),
   );
 });
+
+test('PA6 #73 keeps suggestions on the studio date when the UTC date differs', async () => {
+  const localSchedule = schedule('28', '01:30', '04:30', null);
+  const utcSchedule = {
+    makeup: null,
+    shoot: {
+      ...localSchedule.shoot,
+      startsAt: '2026-10-27T18:30:00Z',
+      endsAt: '2026-10-27T21:30:00Z',
+    },
+  };
+
+  const utc = await admin.post('/schedule/check', { schedule: utcSchedule });
+  const local = await admin.post('/schedule/check', { schedule: localSchedule });
+  requireEndpoint(utc);
+  requireEndpoint(local);
+
+  assert.equal(utc.body.available, false);
+  assert.ok(utc.body.conflicts.some((conflict) => conflict.resourceType === 'studio'));
+  assert.ok(utc.body.alternatives.length > 0);
+  for (const { shoot } of utc.body.alternatives) {
+    assert.match(shoot.startsAt, /^2026-10-28T.*\+07:00$/);
+  }
+  assert.deepEqual(utc.body.alternatives, local.body.alternatives);
+});
