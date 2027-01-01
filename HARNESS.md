@@ -26,7 +26,7 @@ CI ở [.github/workflows/ci.yml](.github/workflows/ci.yml) chạy cả ba gate 
 
 ### Bước kiểm sửa test và contract
 
-Job `npm test` chạy thêm `node tools/check-test-changes.mjs` trước `npm test` (#75). Bước này so nhánh với điểm rẽ khỏi `origin/main`: file đã có trong `server/test`, `client/test`, `checks` hoặc `docs/api` mà bị sửa, xóa hay đổi tên thì ít nhất một commit của nhánh phải có dòng `Test-change: <lý do>`. Thiếu thì job đỏ. File mới không cần dòng này. Có thể chạy lệnh đó trên máy sau `git fetch`; `npm test` không tự chạy nó.
+Job `npm test` chạy thêm `node tools/check-test-changes.mjs` trước `npm test` (#75). Bước này so nhánh với điểm rẽ khỏi `origin/main`: file đã có trong `server/test`, `client/test`, `checks` hoặc `docs/api` mà bị sửa, xóa hay đổi tên thì ít nhất một commit của nhánh phải có dòng `Test-change: <lý do>`. Thiếu thì job đỏ. File mới không cần dòng này. Có thể chạy lệnh đó trên máy sau `git fetch`; `npm test` không tự chạy nó. Đã từng đỏ: [run trên nhánh thử `tan/pa6-t2-red-demo`](https://github.com/TLXT/gradstudio/actions/runs/53088402449), sửa `errors.test.js` không ghi lý do; xanh: [run của nhánh làm bước này](https://github.com/TLXT/gradstudio/actions/runs/53088395382).
 
 ### Những gì gate không kiểm
 
