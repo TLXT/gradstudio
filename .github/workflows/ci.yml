@@ -64,4 +64,6 @@ jobs:
       - run: npm ci
       - run: npm --prefix server ci --ignore-scripts
       - run: npm --prefix client ci
+      # AGENTS.md: an edited or deleted test or contract needs a "Test-change: <reason>" commit line.
+      - run: node tools/check-test-changes.mjs
       - run: npm test
