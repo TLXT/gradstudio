@@ -37,7 +37,7 @@ function repo(t) {
     git('add', '-A');
     git('commit', '-q', '--allow-empty', '-m', message);
   };
-  const check = (base = 'main') => spawnSync(process.execPath, [SCRIPT, base], { cwd: dir, encoding: 'utf8' });
+  const check = (base = 'main', cwd = dir) => spawnSync(process.execPath, [SCRIPT, base], { cwd, encoding: 'utf8' });
   git('init', '-q', '-b', 'main');
   for (const file of EXISTING) write(file, 'one\n');
   commit('start');
@@ -45,11 +45,14 @@ function repo(t) {
   return { dir, git, write, commit, check };
 }
 
+// Without git no case can run. One test says so, so that the cases are not counted as passes.
+const GIT = hasGit();
+if (!GIT) {
+  test('test-change check: NOT RUN, git is not installed', (t) => t.diagnostic('the check was not tested'));
+}
+
 function withGit(name, body) {
-  test(name, (t) => {
-    if (!hasGit()) return t.diagnostic('git is not installed: the check was not run');
-    return body(repo(t));
-  });
+  if (GIT) test(name, (t) => body(repo(t)));
 }
 
 for (const file of EXISTING.slice(0, 4)) {
@@ -61,6 +64,14 @@ for (const file of EXISTING.slice(0, 4)) {
     assert.ok(res.stderr.includes(file), res.stderr);
   });
 }
+
+withGit('red: run from a subfolder of the repository', ({ dir, write, commit, check }) => {
+  write('server/test/a.test.js', 'two\n');
+  commit('edit');
+  const res = check('main', path.join(dir, 'server'));
+  assert.equal(res.status, 1, res.stdout);
+  assert.match(res.stderr, /server\/test\/a\.test\.js/);
+});
 
 withGit('red: a deleted or renamed test', ({ git, commit, check }) => {
   git('rm', '-q', 'server/test/a.test.js');
