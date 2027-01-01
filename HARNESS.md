@@ -26,10 +26,11 @@ CI ở [.github/workflows/ci.yml](.github/workflows/ci.yml) chạy cả ba gate 
 
 ### Bước kiểm sửa test và contract
 
-Job `npm test` chạy thêm `node tools/check-test-changes.mjs` trước `npm test` (#75). Bước này so nhánh với điểm rẽ khỏi `origin/main`: file đã có trong `server/test`, `client/test`, `checks` hoặc `docs/api` mà bị sửa, xóa hay đổi tên thì ít nhất một commit của nhánh phải có dòng `Test-change: <lý do>`. Thiếu thì job đỏ. File mới không cần dòng này. Có thể chạy lệnh đó trên máy sau `git fetch`; `npm test` không tự chạy nó. Đã từng đỏ: [run trên nhánh thử `tan/pa6-t2-red-demo`](https://github.com/TLXT/gradstudio/actions/runs/53088402449), sửa `errors.test.js` không ghi lý do; xanh: [run của nhánh làm bước này](https://github.com/TLXT/gradstudio/actions/runs/53088395382).
+Job `npm test` chạy thêm `node tools/check-test-changes.mjs` sau `npm test` (#75), kể cả khi test đỏ. Bước này so nhánh với điểm rẽ khỏi `origin/main`: file đã có trong `server/test`, `client/test`, `checks` hoặc `docs/api` mà bị sửa, xóa hay đổi tên thì ít nhất một commit của nhánh phải có dòng `Test-change: <lý do>`. Thiếu thì job đỏ. File mới không cần dòng này. Có thể chạy lệnh đó trên máy sau `git fetch`; `npm test` không tự chạy nó. Đã từng đỏ: [run trên nhánh thử `tan/pa6-t2-red-demo`](https://github.com/TLXT/gradstudio/actions/runs/53088402449), sửa `errors.test.js` không ghi lý do; xanh: [run của nhánh làm bước này](https://github.com/TLXT/gradstudio/actions/runs/53088395382).
 
 ### Những gì gate không kiểm
 
+- Bước kiểm `Test-change` không xem seed (`server/src/seed.js`, `server/src/modules/*/seed.js`): sửa seed để test qua thì chỉ người review phát hiện được.
 - Bước kiểm `Test-change` không đọc lý do đúng hay sai, và một dòng trong nhánh được tính cho mọi file bị sửa. Người review vẫn phải đọc diff của test. Trên `main` nó luôn qua vì không còn commit nào để so.
 - Prettier bỏ qua Markdown, `docs/` và `checks/`: `AI-LOG.md`, `brief.md` và bằng chứng đã nộp phải giữ nguyên từng chữ. Bản tĩnh PA#2 (`index.html`, `css/`, `js/`...) và `client/dist/` cũng được bỏ qua; danh sách ở [.prettierignore](.prettierignore).
 - ESLint bỏ qua cùng các thư mục đó và `tools/contract-check.mjs`, file môn học phát. Không rule nào trong bộ khuyến nghị bị tắt.
