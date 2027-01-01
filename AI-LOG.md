@@ -2557,3 +2557,12 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** `thread.jsx` bỏ hai bảng tên viết sẵn, lấy tên dịch vụ thêm và loại buổi chụp từ `/api/catalogue`. Trang chi tiết hội thoại của Admin tải danh mục; tải lỗi thì hiện thông báo kèm Thử lại, tin nhắn vẫn đọc được. Thêm `client/test/request-names.test.js`, dùng Vite có sẵn để render component thật. Build lại `client/dist`.
 - **Rejected:** Chỉ thêm `extra-costume` vào bảng viết sẵn: tên vẫn nằm trong component và sẽ lệch lần nữa khi danh mục đổi.
 - **Checks:** Hai test mới đỏ trước khi sửa (nhận `Makeup, extra-costume`), xanh sau khi sửa. Ba gate qua trên máy: server 171/171, client 15/15, dùng PostgreSQL 18.7 tạm vì `DATABASE_URL` trong `server/.env` không có mật khẩu nên lượt đầu không kết nối được. Trên bản build với seed mới: Linh gửi yêu cầu qua API, Thảo thấy "Makeup, Thuê trang phục"; giả lập `/api/catalogue` trả 500 thì tin nhắn vẫn hiện, bấm Thử lại ra đúng tên; 360, 768, 1280 px không tràn ngang. NOT RUN: CI, PostgreSQL 17.
+
+## PA6-N3 · #73 · 02/01/2027
+
+- Tool: Codex.
+- Asked: hoàn thành #73 theo thứ tự gợi ý đã chốt trên GitHub.
+- Kept: thứ tự tìm giờ muộn hơn, bước 30 phút và kiểm tra xung đột bằng cùng quy tắc.
+- Changed: cập nhật contract và bổ sung lượt tìm giờ sớm hơn trong cùng ngày khi còn thiếu gợi ý.
+- Rejected: không có đề xuất nào bị từ chối trong lượt này.
+- Checks: trước khi sửa, ca cuối ngày thiếu gợi ý buổi sáng và ca trộn giờ muộn/sớm thiếu các giờ sớm. Sau khi sửa, 11/11 test trong r1-schedule.test.js qua trên database local riêng, gồm ca Mai bận.
