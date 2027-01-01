@@ -63,7 +63,7 @@ export function MessageText({ text }) {
   );
 }
 
-export function MessageMediaTools({ attachments, onChange, disabled }) {
+export function MessageMediaTools({ attachments, onChange, disabled, children }) {
   const [kind, setKind] = useState(null);
   const [value, setValue] = useState('');
   const [error, setError] = useState('');
@@ -117,6 +117,7 @@ export function MessageMediaTools({ attachments, onChange, disabled }) {
         >
           Thêm ảnh qua link
         </button>
+        {children}
       </div>
       <div id={`${id}-entry`} hidden={!kind}>
         <label className="form-label" htmlFor={`${id}-url`}>

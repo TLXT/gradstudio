@@ -76,6 +76,13 @@ export function ReplyForm({ send, id, onReply }) {
         value={text}
         error={action.error}
         disabled={action.pending}
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing || event.keyCode === 229) {
+            return;
+          }
+          event.preventDefault();
+          if (!event.repeat) event.currentTarget.form.requestSubmit();
+        }}
         onChange={(event) => {
           setText(event.target.value);
           action.clear();
@@ -88,12 +95,11 @@ export function ReplyForm({ send, id, onReply }) {
           action.clear();
         }}
         disabled={action.pending}
-      />
-      <div className="m02-actions">
+      >
         <button className="m02-button" type="submit" disabled={action.pending}>
           Gửi tin nhắn
         </button>
-      </div>
+      </MessageMediaTools>
     </form>
   );
 }

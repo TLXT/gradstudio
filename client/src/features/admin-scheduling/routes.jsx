@@ -167,7 +167,7 @@ function ConversationSchedule({ conversation, api, reload, reloading, loadPackag
 
 function SchedulingPage({ api, loadPackages }) {
   const { conversationId } = useParams();
-  const resource = useResource(api.read, conversationPath(conversationId));
+  const resource = useResource(api.read, conversationPath(conversationId), { background: true });
   return (
     <Page
       title="Tư vấn lịch chụp"

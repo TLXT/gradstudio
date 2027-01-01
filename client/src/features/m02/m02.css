@@ -447,20 +447,53 @@
   background: var(--m02-wine);
   font-family: var(--font-heading);
 }
+.m02-page.m02-conversation-page {
+  max-inline-size: 94rem;
+}
 .m02-consultation {
   display: grid;
-  gap: var(--space-4);
+  gap: clamp(0.75rem, 1.35vw, 1.25rem);
   align-items: start;
 }
 .m02-consultation > .m02-panel {
   margin-block-start: 0;
+  padding: clamp(1rem, 1.6vw, 1.5rem);
 }
 .m02-inbox-side {
   display: none;
 }
+.m02-inbox-side .m02-list {
+  max-block-size: clamp(14rem, 52dvh, 29rem);
+  overflow-y: auto;
+  overflow-anchor: none;
+}
+.m02-inbox-side .m02-contact {
+  gap: 0.55rem;
+  border-inline-start: 0.2rem solid transparent;
+  padding: 0.65rem 0.4rem;
+}
+.m02-inbox-side .m02-contact[aria-current='page'] {
+  border-inline-start-color: var(--m02-brand);
+}
+.m02-inbox-side .m02-initial {
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+}
+.m02-inbox-side .m02-contact-info {
+  line-height: 1.35;
+}
+.m02-inbox-side .m02-contact-info :is(.m02-status, time) {
+  font-size: 0.8rem;
+}
+.m02-inbox-side .m02-status {
+  padding-inline: 0.4rem;
+}
+.m02-inbox-side .m02-list-link:focus-visible {
+  outline-offset: -3px;
+}
 .m02-thread .m02-message {
   inline-size: fit-content;
-  max-inline-size: min(100%, 40rem);
+  max-inline-size: min(100%, 48rem);
   background: var(--m02-surface);
   border-radius: var(--radius-card) var(--radius-card) var(--radius-card) 0.25rem;
 }
@@ -476,9 +509,33 @@
 .m02-thread .m02-message[data-role='admin'][data-type='text'] time {
   color: inherit;
 }
-.m02-thread form {
+.m02-thread > form {
   border-block-start: 1px solid var(--m02-line);
-  padding-block-start: var(--space-4);
+  gap: 0.65rem;
+  padding-block-start: var(--space-3);
+}
+.m02-thread textarea {
+  min-block-size: 4rem;
+}
+.m02-thread .message-media-tools {
+  margin-block-end: 0;
+}
+.m02-thread .message-media-actions {
+  align-items: stretch;
+}
+.m02-thread .message-media-actions > button {
+  min-block-size: 48px;
+  padding-inline: clamp(0.55rem, 1.2vw, 0.85rem);
+}
+.m02-thread .message-media-actions > button[type='submit'] {
+  margin-inline-start: auto;
+}
+.m02-consultation-meta {
+  align-self: start;
+  gap: 0.75rem;
+}
+.m02-consultation-meta .m02-summary > div {
+  grid-template-columns: minmax(0, 1fr);
 }
 .m02-roster {
   border: 1px solid var(--m02-line);
@@ -510,14 +567,80 @@
   border-block-start: 3px solid var(--m02-brand);
 }
 
+.m02-booking-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3) var(--space-4);
+  border-block-start: 1px solid var(--m02-line);
+  padding-block-start: var(--space-3);
+}
+.m02-booking-pagination .m02-field {
+  flex: 0 1 10rem;
+}
+.m02-booking-pagination [role='status'] {
+  align-self: center;
+  font-size: 0.875rem;
+}
+.m02-booking-page-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+.m02-booking-page-current {
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius-control);
+  background: var(--m02-paper);
+  color: var(--m02-brand);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
 @media (min-width: 56rem) {
   .m02-consultation {
-    grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.3fr) minmax(12rem, 1.05fr);
+    grid-template-columns: minmax(14rem, 0.9fr) minmax(0, 2.4fr);
+    align-items: stretch;
+  }
+  .m02-consultation > .m02-panel {
+    align-content: start;
   }
   .m02-inbox-side {
     display: grid;
   }
+  .m02-thread {
+    display: flex;
+    flex-direction: column;
+    min-block-size: clamp(28rem, 70dvh, 43rem);
+  }
+  .m02-thread > .m02-list {
+    align-content: start;
+    flex: 1;
+    min-block-size: 8rem;
+    contain: size;
+    overflow-y: auto;
+    overflow-anchor: none;
+  }
+  .m02-thread > form {
+    margin-block-start: auto;
+  }
+  .m02-consultation-meta {
+    grid-column: 2;
+  }
   .m02-schedule-layout {
     grid-template-columns: minmax(0, 1.6fr) minmax(14rem, 1fr);
+  }
+}
+
+@media (min-width: 72rem) {
+  .m02-consultation {
+    grid-template-columns: minmax(15rem, 0.95fr) minmax(0, 2.5fr) minmax(13rem, 0.85fr);
+  }
+  .m02-consultation-meta {
+    grid-column: auto;
+  }
+  .m02-consultation-meta .m02-actions > * {
+    inline-size: 100%;
   }
 }

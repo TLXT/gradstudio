@@ -1,10 +1,9 @@
 import { useCallback } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { EmptyState, ErrorState, LoadingState } from '../../components/DataState.jsx';
 import { getCatalogue } from '../catalogue/api.js';
 import { BrandMark, Icon } from '../catalogue/services/Symbols.jsx';
 import { bookingRoute } from '../customer-bookings/g7-data.js';
-import { studioFrames } from '../studio-photos/frames.js';
 import { chatApi, statusLabels } from './api.js';
 import { chatPath, conversationPath } from './paths.js';
 import { useResource } from './useResource.js';
@@ -36,36 +35,28 @@ function StudioHeader({ caption, children }) {
   );
 }
 
-function ChatHero({ selectedPackage }) {
-  const photo = studioFrames[0];
+const updatedDate = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' });
+
+function ChatHomeHeader({ selectedPackage }) {
   return (
-    <header className="customer-chat-hero">
-      <div className="customer-chat-hero-copy">
-        <Link className="text-link customer-chat-back" to="/">
-          ← Về trang dịch vụ
-        </Link>
-        <h1>
-          Chat với <em>studio</em>
-        </h1>
-        <p>Hỏi về gói chụp, gửi ngày bạn muốn hoặc mở lại cuộc tư vấn đang có.</p>
-        {selectedPackage && (
-          <p className="customer-chat-intent">
-            Gói đang quan tâm <strong>{selectedPackage}</strong>
-          </p>
-        )}
-        <div className="customer-chat-hero-actions">
-          <a className="button" href="#opening-text-title">
-            <Icon name="chat" /> Nhắn cho studio
-          </a>
-          <a className="button button--secondary" href="#opening-booking_request-title">
-            Lên lịch chụp <Icon />
-          </a>
+    <header className="customer-chat-home-header">
+      <Link className="text-link customer-chat-home-back" to="/">
+        ← Về trang dịch vụ
+      </Link>
+      <div className="customer-chat-home-intro">
+        <span className="customer-chat-mark">
+          <BrandMark />
+        </span>
+        <div>
+          <h1>Chat với studio</h1>
+          <p>Hỏi về gói chụp hoặc gửi ngày bạn muốn để studio tư vấn.</p>
         </div>
       </div>
-      <figure className="customer-chat-hero-photo">
-        <img src={photo.src} alt={photo.alt} width="900" height="1200" />
-        <figcaption>{photo.title}</figcaption>
-      </figure>
+      {selectedPackage && (
+        <p className="customer-chat-intent">
+          Gói đang quan tâm <strong>{selectedPackage}</strong>
+        </p>
+      )}
     </header>
   );
 }
@@ -74,23 +65,58 @@ export function ChatHomePage() {
   const catalogue = useResource(getCatalogue);
   const conversations = useResource(chatApi.list);
   const [query] = useSearchParams();
+  const { pathname, search, hash, state } = useLocation();
+  const navigate = useNavigate();
+  const selectedId = state?.fromConversation;
+  const bookingSelected = hash ? hash === '#opening-booking_request-title' : state?.openingMode === 'booking_request';
+  const mode = bookingSelected ? 'booking_request' : 'text';
+
+  function selectMode(nextMode) {
+    if (nextMode === mode) return;
+    navigate({ pathname, search }, { replace: true, state: { ...state, openingMode: nextMode } });
+  }
+
   return (
-    <div className="page customer-chat">
-      <ChatHero selectedPackage={packageName(catalogue.data, query.get('packageId'))} />
-      <div className="customer-chat-workspace">
+    <div className="page customer-chat customer-chat-home">
+      <ChatHomeHeader selectedPackage={packageName(catalogue.data, query.get('packageId'))} />
+      <div className="customer-chat-workspace customer-chat-workspace--home">
+        <div className="customer-chat-home-actions" role="group" aria-label="Bắt đầu tư vấn">
+          <button
+            type="button"
+            className={`button${mode === 'text' ? '' : ' button--secondary'}`}
+            aria-pressed={mode === 'text'}
+            aria-controls="opening-text-panel"
+            onClick={() => selectMode('text')}
+          >
+            <Icon name="chat" /> Nhắn cho studio
+          </button>
+          <button
+            type="button"
+            className={`button${mode === 'booking_request' ? '' : ' button--secondary'}`}
+            aria-pressed={mode === 'booking_request'}
+            aria-controls="opening-booking_request-panel"
+            onClick={() => selectMode('booking_request')}
+          >
+            Lên lịch chụp <Icon name="camera" />
+          </button>
+        </div>
+        <div className="customer-chat-home-main">
+          <OpeningForms catalogue={catalogue} activeMode={mode} />
+        </div>
         <section className="customer-chat-paper customer-chat-inbox" aria-labelledby="conversation-list-title">
-          <StudioHeader caption="Cuộc tư vấn của bạn">
+          <header className="customer-chat-inbox-header">
+            <h2 id="conversation-list-title">Hội thoại của tôi</h2>
             <button
               type="button"
               className="button button--secondary"
+              aria-label="Làm mới danh sách"
               disabled={conversations.status === 'loading'}
               onClick={conversations.reload}
             >
-              Làm mới danh sách
+              Làm mới
             </button>
-          </StudioHeader>
-          <div className="customer-chat-body">
-            <h2 id="conversation-list-title">Hội thoại của tôi</h2>
+          </header>
+          <div className="customer-chat-inbox-body">
             <ResourceState resource={conversations}>
               {(items) =>
                 items.length ? (
@@ -101,17 +127,27 @@ export function ChatHomePage() {
                           className="customer-chat-entry"
                           to={conversationPath(item.id)}
                           aria-label={`Mở hội thoại ${item.id}`}
+                          aria-describedby={selectedId === item.id ? 'chat-recent-label' : undefined}
+                          data-selected={selectedId === item.id}
                         >
-                          <div>
+                          <div className="customer-chat-entry-copy">
                             <strong>
                               {packageName(catalogue.data, item.packageId) ?? (item.packageId || 'Tư vấn chụp ảnh')}
                             </strong>
-                            <p>
+                            <p className="customer-chat-entry-meta">
                               <span className="customer-chat-status" data-status={item.status}>
                                 {statusLabels[item.status]}
                               </span>
-                              {item.bookingId && ` · ${item.bookingId}`}
+                              {item.bookingId && (
+                                <span className="customer-chat-entry-booking" title={item.bookingId}>
+                                  {item.bookingId}
+                                </span>
+                              )}
+                              {Number.isFinite(Date.parse(item.updatedAt)) && (
+                                <time dateTime={item.updatedAt}>{updatedDate.format(Date.parse(item.updatedAt))}</time>
+                              )}
                             </p>
+                            {selectedId === item.id && <span id="chat-recent-label">Vừa xem</span>}
                           </div>
                           <Icon />
                         </Link>
@@ -125,10 +161,6 @@ export function ChatHomePage() {
             </ResourceState>
           </div>
         </section>
-        <div>
-          <ResourceState resource={catalogue}>{() => null}</ResourceState>
-          <OpeningForms catalogue={catalogue} />
-        </div>
       </div>
     </div>
   );
@@ -141,11 +173,12 @@ function ConversationView({ id }) {
   const data = conversation.data;
   return (
     <div className="page customer-chat customer-chat-detail">
-      <p className="eyebrow">GRADSTUDIO / HỘI THOẠI</p>
-      <h1>Hội thoại với studio</h1>
-      <Link className="text-link" to={chatPath}>
-        Về danh sách hội thoại
-      </Link>
+      <header className="customer-chat-detail-heading">
+        <h1>Hội thoại với studio</h1>
+        <Link className="text-link" to={chatPath} state={{ fromConversation: id }}>
+          Về danh sách hội thoại
+        </Link>
+      </header>
       <div className="customer-chat-workspace customer-chat-workspace--detail">
         <section className="customer-chat-paper" aria-labelledby="conversation-title">
           <StudioHeader
@@ -180,7 +213,18 @@ function ConversationView({ id }) {
                     {statusLabels[data.status]}
                   </span>
                 </p>
-                <Transcript messages={data.messages} activeProposal={data.activeProposal} catalogue={catalogue.data} />
+                {data.activeProposal && (
+                  <a className="text-link customer-chat-proposal-jump" href="#proposal-section-title">
+                    Xem đề xuất lịch
+                  </a>
+                )}
+                <div className="customer-chat-history" role="region" aria-label="Lịch sử tin nhắn" tabIndex={0}>
+                  <Transcript
+                    messages={data.messages}
+                    activeProposal={data.activeProposal}
+                    catalogue={catalogue.data}
+                  />
+                </div>
                 {data.bookingId && (
                   <Link className="button button--secondary" to={bookingRoute(data.bookingId)}>
                     Xem lịch chụp {data.bookingId}

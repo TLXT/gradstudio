@@ -3,13 +3,14 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { EmptyState, FieldError } from '../../components/DataState.jsx';
 import { MessageMediaTools } from '../conversations/MessageMedia.jsx';
 import { outgoingMessage } from '../conversations/message-media.js';
+import { Icon } from '../catalogue/services/Symbols.jsx';
 import { validateOpening, openingBody, preselectedPackage, bookingHelpText } from './validation.js';
 import { chatApi } from './api.js';
 import { conversationPath } from './paths.js';
 import ResourceState from './ResourceState.jsx';
 
 const blank = () => ({ packageId: '', text: '', shootTypeId: '', preferredDate: '', preferredTime: '', extraIds: [] });
-function OpeningForm({ mode, catalogue, busy, onCreate, initialPackage, initialText = '', headingLevel }) {
+function OpeningForm({ mode, active, catalogue, busy, onCreate, initialPackage, initialText = '', headingLevel }) {
   const Heading = headingLevel === 3 ? 'h3' : 'h2';
   const [draft, setDraft] = useState(() => ({ ...blank(), text: initialText })),
     [errors, setErrors] = useState({}),
@@ -71,11 +72,33 @@ function OpeningForm({ mode, catalogue, busy, onCreate, initialPackage, initialT
   }
   const packages = catalogue.data?.services.flatMap((service) => service.packages) ?? [];
   const booking = mode === 'booking_request';
+  const submitButton = (
+    <button
+      type="submit"
+      className="button customer-chat-opening-submit"
+      disabled={
+        busy || intentPending || (booking && (catalogue.status !== 'ready' || !catalogue.data?.shootTypes.length))
+      }
+    >
+      {busy ? 'Đang gửi…' : booking ? 'Gửi yêu cầu đặt chụp' : 'Mở cuộc trò chuyện'}
+    </button>
+  );
   return (
-    <section className="paper customer-chat-form" aria-labelledby={`${prefix}-title`}>
-      <Heading id={`${prefix}-title`}>{booking ? 'Yêu cầu đặt chụp mới' : 'Mở cuộc trò chuyện mới'}</Heading>
+    <section
+      id={`${prefix}-panel`}
+      className="paper customer-chat-form"
+      aria-labelledby={`${prefix}-title`}
+      hidden={!active}
+    >
+      <header className="customer-chat-opening-heading">
+        <span className="customer-chat-opening-icon">
+          <Icon name={booking ? 'camera' : 'chat'} />
+        </span>
+        <Heading id={`${prefix}-title`}>{booking ? 'Yêu cầu đặt chụp mới' : 'Mở cuộc trò chuyện mới'}</Heading>
+      </header>
+      {active && <ResourceState resource={catalogue}>{() => null}</ResourceState>}
       <form onSubmit={submit} noValidate aria-busy={busy}>
-        <fieldset disabled={busy}>
+        <fieldset className="customer-chat-opening-fields" data-mode={mode} disabled={busy}>
           <legend className="visually-hidden">
             {booking ? 'Thông tin yêu cầu chụp' : 'Thông tin cuộc trò chuyện'}
           </legend>
@@ -101,16 +124,18 @@ function OpeningForm({ mode, catalogue, busy, onCreate, initialPackage, initialT
           {!booking ? (
             <>
               <div className="form-field">
-                <label htmlFor={`${prefix}-message.text`}>Tin nhắn mở đầu</label>
+                <div className="customer-chat-reply-label">
+                  <label htmlFor={`${prefix}-message.text`}>Tin nhắn mở đầu</label>
+                  <p className="fine-print">{composed(draft).text.length}/3000</p>
+                </div>
                 <textarea
                   id={`${prefix}-message.text`}
-                  rows={4}
+                  rows={3}
                   value={draft.text}
                   onChange={(e) => change('text', e.target.value, 'message.text')}
                   {...attrs('message.text')}
                 />
                 {fieldError('message.text')}
-                <p className="fine-print">{composed(draft).text.length}/3000</p>
               </div>
               <MessageMediaTools
                 attachments={attachments}
@@ -119,7 +144,9 @@ function OpeningForm({ mode, catalogue, busy, onCreate, initialPackage, initialT
                   setErrors((previous) => ({ ...previous, 'message.text': undefined }));
                 }}
                 disabled={busy}
-              />
+              >
+                {submitButton}
+              </MessageMediaTools>
             </>
           ) : (
             <>
@@ -176,37 +203,39 @@ function OpeningForm({ mode, catalogue, busy, onCreate, initialPackage, initialT
                 }
               >
                 <legend>Dịch vụ thêm</legend>
-                <ResourceState resource={catalogue}>
-                  {(data) =>
-                    data.extras.length ? (
-                      data.extras.map((extra) => (
-                        <label key={extra.id}>
-                          <input
-                            type="checkbox"
-                            checked={draft.extraIds.includes(extra.id)}
-                            onChange={(e) =>
-                              change(
-                                'extraIds',
-                                e.target.checked
-                                  ? [...draft.extraIds, extra.id]
-                                  : draft.extraIds.filter((id) => id !== extra.id),
-                                'message.request.extraIds',
-                              )
-                            }
-                          />
-                          {extra.name}
-                        </label>
-                      ))
-                    ) : (
-                      <EmptyState>Chưa có dịch vụ thêm để chọn.</EmptyState>
-                    )
-                  }
-                </ResourceState>
+                <div className="customer-chat-extras-list">
+                  <ResourceState resource={catalogue}>
+                    {(data) =>
+                      data.extras.length ? (
+                        data.extras.map((extra) => (
+                          <label key={extra.id}>
+                            <input
+                              type="checkbox"
+                              checked={draft.extraIds.includes(extra.id)}
+                              onChange={(e) =>
+                                change(
+                                  'extraIds',
+                                  e.target.checked
+                                    ? [...draft.extraIds, extra.id]
+                                    : draft.extraIds.filter((id) => id !== extra.id),
+                                  'message.request.extraIds',
+                                )
+                              }
+                            />
+                            {extra.name}
+                          </label>
+                        ))
+                      ) : (
+                        <EmptyState>Chưa có dịch vụ thêm để chọn.</EmptyState>
+                      )
+                    }
+                  </ResourceState>
+                </div>
                 {fieldError('message.request.extraIds')}
               </fieldset>
-              <p className="fine-print">
-                Yêu cầu này chưa giữ lịch. Studio cần thống nhất lịch; chỉ giữ slot sau khi cọc thành công và kiểm tra
-                lại tài nguyên.
+              <p className="fine-print customer-chat-opening-note">
+                Studio sẽ tư vấn và thống nhất lịch với bạn. Lịch được giữ sau khi cọc thành công và studio kiểm tra lại
+                nhân sự, phòng chụp.
               </p>
             </>
           )}
@@ -220,20 +249,12 @@ function OpeningForm({ mode, catalogue, busy, onCreate, initialPackage, initialT
         {initialPackage && packageResolved && !preselectedPackage(initialPackage, catalogue.data) && (
           <p>Gói trong liên kết chưa có trong danh mục. Bạn có thể chọn gói khác hoặc để trống.</p>
         )}
-        <button
-          type="submit"
-          className="button"
-          disabled={
-            busy || intentPending || (booking && (catalogue.status !== 'ready' || !catalogue.data?.shootTypes.length))
-          }
-        >
-          {busy ? 'Đang gửi…' : booking ? 'Gửi yêu cầu đặt chụp' : 'Mở cuộc trò chuyện'}
-        </button>
+        {booking && <div className="customer-chat-opening-footer">{submitButton}</div>}
       </form>
     </section>
   );
 }
-export default function OpeningForms({ catalogue, onCreated, headingLevel = 2 }) {
+export default function OpeningForms({ catalogue, activeMode, onCreated, headingLevel = 2 }) {
   const [busy, setBusy] = useState(false),
     lock = useRef(false),
     controller = useRef(null);
@@ -262,6 +283,7 @@ export default function OpeningForms({ catalogue, onCreated, headingLevel = 2 })
       <OpeningForm
         key={initialText}
         mode="text"
+        active={activeMode === 'text'}
         catalogue={catalogue}
         busy={busy}
         onCreate={create}
@@ -271,6 +293,7 @@ export default function OpeningForms({ catalogue, onCreated, headingLevel = 2 })
       />
       <OpeningForm
         mode="booking_request"
+        active={activeMode === 'booking_request'}
         catalogue={catalogue}
         busy={busy}
         onCreate={create}
