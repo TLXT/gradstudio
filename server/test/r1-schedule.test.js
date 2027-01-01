@@ -297,3 +297,38 @@ test('S4 schedule routes require Admin on both list and check, with a successful
     }
   }
 });
+
+test('PA6 #73 offers same-day morning alternatives for the 28 October late conflict', async () => {
+  const requested = schedule('28', '15:00', '19:00', null);
+  const response = await admin.post('/schedule/check', { schedule: requested });
+  requireEndpoint(response);
+  assert.equal(response.body.available, false);
+  assert.ok(response.body.conflicts.some((item) => item.resourceId === 'room-b'));
+
+  const { alternatives } = response.body;
+  assert.ok(
+    alternatives.some((item) => item.shoot.startsAt < iso('28', '12:00')),
+    'Expected a morning alternative',
+  );
+  assert.ok(alternatives.length <= 6);
+  for (const alternative of alternatives) {
+    assert.equal(alternative.makeup, null);
+    assert.equal(alternative.shoot.staffId, requested.shoot.staffId);
+    assert.equal(alternative.shoot.roomId, requested.shoot.roomId);
+    assert.ok(alternative.shoot.startsAt.startsWith('2026-10-28T'));
+    assert.equal(Date.parse(alternative.shoot.endsAt) - Date.parse(alternative.shoot.startsAt), 4 * 3600000);
+    const checked = await admin.post('/schedule/check', { schedule: alternative });
+    requireEndpoint(checked);
+    assert.equal(checked.body.available, true);
+  }
+});
+
+test('PA6 #73 places later alternatives first and fills remaining places from nearest earlier times', async () => {
+  const response = await admin.post('/schedule/check', { schedule: schedule('28', '12:00', '15:00', null) });
+  requireEndpoint(response);
+  assert.equal(response.body.available, false);
+  assert.deepEqual(
+    response.body.alternatives.map((item) => item.shoot.startsAt),
+    ['16:00', '11:00', '10:30', '10:00', '09:30', '09:00'].map((time) => iso('28', time)),
+  );
+});
