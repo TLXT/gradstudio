@@ -2528,3 +2528,12 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** Tiêu chí 4 từ 17 lên 18, tiêu chí 5 từ 9 lên 10, tổng 90. Con số này thay cho 88 ở mục trước. PR #60 đã đóng vì #64 đã thay.
 - **Rejected:** Tổng 95: hồ sơ còn thiếu run CI của nhiều mốc và một mục nhật ký PA#3, nên không có bằng chứng cho mức đó. Trợ lý khuyên giữ 88; Tân quyết định 90.
 - **Checks:** Cộng sáu dòng trong bảng ra 90, trùng tổng. NOT RUN: Vinh và Nguyên chưa duyệt con số này lúc ghi mục.
+
+### 2027-01-01 — PA#6 · CI kiểm dòng Test-change, #75 (Tân)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6), PostgreSQL tạm trên máy, GitHub CLI.
+- **Asked for:** Làm tiếp issue #75.
+- **Kept:** Ba job CI và ba lệnh gate không đổi. Contract không đổi.
+- **Changed:** `tools/check-test-changes.mjs`, 10 test dựng repo git tạm, một bước trong job `npm test`, mô tả ở `HARNESS.md` mục 2. Một dòng `Test-change:` ở bất kỳ commit nào của nhánh được tính cho mọi file, theo đúng chữ của issue.
+- **Rejected:** Không có đề xuất nào bị bỏ.
+- **Checks:** Test đỏ trước khi có script (8 trong 10), xanh sau đó. `npm run format:check`, `npm run lint`, `npm test` đều thoát mã 0 trên máy: server 181/181, client 12/12. NOT RUN: CI, run đỏ trên nhánh cố ý sửa test, người khác review.
