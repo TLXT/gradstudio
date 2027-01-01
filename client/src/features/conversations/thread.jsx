@@ -5,10 +5,10 @@ import { Field, FormNotice, ScheduleSummary, Status } from '../m02/ui.jsx';
 import { MessageMediaTools, MessageText } from './MessageMedia.jsx';
 import { outgoingMessage } from './message-media.js';
 
-const extraLabels = { makeup: 'Makeup', costume: 'Thuê trang phục' };
-const shootLabels = { 'graduation-individual': 'Tốt nghiệp cá nhân' };
+// Without a catalogue the ID stands in, so the message can still be read.
+const nameOf = (items, id) => items?.find((item) => item.id === id)?.name ?? id;
 
-export function Message({ message, activeProposal, children }) {
+export function Message({ message, activeProposal, catalogue, children }) {
   return (
     <li className="m02-message" data-role={message.sender.role} data-type={message.type}>
       <header>
@@ -20,12 +20,12 @@ export function Message({ message, activeProposal, children }) {
       {message.type === 'text' && <MessageText text={message.text} />}
       {message.type === 'booking_request' && (
         <div className="m02-stack">
-          <p>Loại buổi chụp: {shootLabels[message.request.shootTypeId] ?? message.request.shootTypeId}</p>
+          <p>Loại buổi chụp: {nameOf(catalogue?.shootTypes, message.request.shootTypeId)}</p>
           <p>
             Yêu cầu chụp ngày {message.request.preferredDate}, lúc {message.request.preferredTime}.
           </p>
           {message.request.extraIds.length > 0 && (
-            <p>Dịch vụ thêm: {message.request.extraIds.map((id) => extraLabels[id] ?? id).join(', ')}</p>
+            <p>Dịch vụ thêm: {message.request.extraIds.map((id) => nameOf(catalogue?.extras, id)).join(', ')}</p>
           )}
         </div>
       )}
