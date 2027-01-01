@@ -2557,3 +2557,13 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** `thread.jsx` bỏ hai bảng tên viết sẵn, lấy tên dịch vụ thêm và loại buổi chụp từ `/api/catalogue`. Trang chi tiết hội thoại của Admin tải danh mục; tải lỗi thì hiện thông báo kèm Thử lại, tin nhắn vẫn đọc được. Thêm `client/test/request-names.test.js`, dùng Vite có sẵn để render component thật. Build lại `client/dist`.
 - **Rejected:** Chỉ thêm `extra-costume` vào bảng viết sẵn: tên vẫn nằm trong component và sẽ lệch lần nữa khi danh mục đổi.
 - **Checks:** Hai test mới đỏ trước khi sửa (nhận `Makeup, extra-costume`), xanh sau khi sửa. Ba gate qua trên máy: server 171/171, client 15/15, dùng PostgreSQL 18.7 tạm vì `DATABASE_URL` trong `server/.env` không có mật khẩu nên lượt đầu không kết nối được. Trên bản build với seed mới: Linh gửi yêu cầu qua API, Thảo thấy "Makeup, Thuê trang phục"; giả lập `/api/catalogue` trả 500 thì tin nhắn vẫn hiện, bấm Thử lại ra đúng tên; 360, 768, 1280 px không tràn ngang. NOT RUN: CI, PostgreSQL 17.
+
+## PA6-N1 · #71 · 02/01/2027
+
+- Tool: Codex.
+- Asked: hoàn thành #71 theo quy tắc hủy booking đã được Vinh, Tân và Nguyên xác nhận trên issue.
+- Kept: job hoàn thành và dữ liệu ảnh, thanh toán, lịch sử gửi nhắc. Job chưa xong chuyển sang cancelled và lời nhắc vẫn bị hủy cùng booking.
+- Changed: đồng bộ contract booking với contract công việc, thêm test cho GS-1033, commit brief trước khi sửa code và giới hạn câu lệnh cập nhật vào job pending hoặc in_progress.
+- Rejected: không có đề xuất nào bị từ chối trong lượt sửa code.
+- Checks: test hồi quy xác nhận Tuấn vẫn thấy job completed. Toàn bộ 11 test trong r7-booked-work.test.js qua ở local. Contract-check trả 66/81, cùng 15 ví dụ lỗi như main ở cùng cấu hình local.
+- CI: [đỏ trước khi sửa](https://github.com/TLXT/gradstudio/actions/runs/53184619687) với expected completed, actual cancelled, và [xanh sau khi sửa](https://github.com/TLXT/gradstudio/actions/runs/53185293720).
