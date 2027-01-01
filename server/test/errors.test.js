@@ -266,3 +266,5 @@ test('ERR API responses are not cacheable (Cache-Control: no-store), errors incl
   assert.equal(bad.status, 404);
   assert.equal(bad.headers.get('cache-control'), 'no-store');
 });
+
+// Deliberate edit with no reason, to show that CI turns red (#75). This branch is not merged.
