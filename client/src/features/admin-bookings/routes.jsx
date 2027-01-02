@@ -9,13 +9,66 @@ import { Field, FormNotice, Page, Panel, ReadState, ScheduleSummary, Status } fr
 import { bookingPath, bookingRoute, createBookingApi } from './api.js';
 
 const paid = (value) => (value === 'paid' ? 'Đã thanh toán' : 'Chưa thanh toán');
+const pageSizes = [10, 20, 50];
+
+function BookingPagination({ page, pageCount, pageSize, first, last, total, onPageChange, onPageSizeChange }) {
+  return (
+    <nav className="m02-booking-pagination" aria-label="Phân trang booking">
+      <Field
+        as="select"
+        label="Booking mỗi trang"
+        name="bookingPageSize"
+        value={pageSize}
+        onChange={(event) => onPageSizeChange(Number(event.target.value))}
+      >
+        {pageSizes.map((size) => (
+          <option key={size} value={size}>
+            {size}
+          </option>
+        ))}
+      </Field>
+      <p className="m02-muted" role="status">
+        {first}–{last} / {total} booking
+      </p>
+      <div className="m02-booking-page-controls">
+        <button
+          className="m02-button m02-button--quiet"
+          type="button"
+          disabled={page === 1}
+          onClick={() => onPageChange(page - 1)}
+        >
+          Trước
+        </button>
+        <span className="m02-booking-page-current" aria-current="page">
+          Trang {page}/{pageCount}
+        </span>
+        <button
+          className="m02-button m02-button--quiet"
+          type="button"
+          disabled={page === pageCount}
+          onClick={() => onPageChange(page + 1)}
+        >
+          Sau
+        </button>
+      </div>
+    </nav>
+  );
+}
 
 function BookingList({ api }) {
   const { status, params, setFilter } = useListFilters(bookingStates);
   const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(pageSizes[0]);
   const payment = params.get('payment') === 'paid' ? 'paid' : '';
   const url = '/api/bookings' + (status ? `?status=${encodeURIComponent(status)}` : '');
   const resource = useResource(api.read, url);
+
+  function changeFilter(event) {
+    setPage(1);
+    setFilter(event.target.name, event.target.value);
+  }
+
   return (
     <Page title="Lịch và booking">
       <Panel title="Danh sách booking">
@@ -25,15 +78,12 @@ function BookingList({ api }) {
             name="query"
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setPage(1);
+            }}
           />
-          <Field
-            as="select"
-            label="Lọc booking"
-            name="status"
-            value={status}
-            onChange={(event) => setFilter('status', event.target.value)}
-          >
+          <Field as="select" label="Lọc booking" name="status" value={status} onChange={changeFilter}>
             <option value="">Tất cả trạng thái</option>
             {Object.entries(bookingStates).map(([value, label]) => (
               <option key={value} value={value}>
@@ -41,13 +91,7 @@ function BookingList({ api }) {
               </option>
             ))}
           </Field>
-          <Field
-            as="select"
-            label="Lọc thanh toán"
-            name="payment"
-            value={payment}
-            onChange={(event) => setFilter('payment', event.target.value)}
-          >
+          <Field as="select" label="Lọc thanh toán" name="payment" value={payment} onChange={changeFilter}>
             <option value="">Tất cả thanh toán</option>
             <option value="paid">Đã thanh toán đủ</option>
           </Field>
@@ -59,30 +103,55 @@ function BookingList({ api }) {
                 (!payment || isFullyPaid(item.payment)) &&
                 matchesSearch(query, item.id, item.customer.name, item.package.name),
             );
-            return matches.length ? (
-              <ul className="m02-list">
-                {matches.map((booking) => (
-                  <li key={booking.id}>
-                    <Link className="m02-list-link" to={bookingRoute(booking.id)}>
-                      <strong>
-                        {booking.id} · {booking.customer.name}
-                      </strong>
-                      <Status values={bookingStates} value={booking.status} />
-                      <span className="m02-muted">{booking.package.name}</span>
-                      <span className="m02-muted">
-                        {formatDateTime(booking.schedule.shoot.startsAt)} · {booking.resourceLabels.room}
-                      </span>
-                      <span className="m02-muted">
-                        Cọc: {paid(booking.payment.depositStatus)} · Phần còn lại: {paid(booking.payment.balanceStatus)}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="m02-muted">
-                {items.length ? 'Không tìm thấy booking phù hợp.' : 'Chưa có booking trong danh sách này.'}
-              </p>
+            if (!matches.length) {
+              return (
+                <p className="m02-muted">
+                  {items.length ? 'Không tìm thấy booking phù hợp.' : 'Chưa có booking trong danh sách này.'}
+                </p>
+              );
+            }
+
+            const pageCount = Math.ceil(matches.length / pageSize);
+            const currentPage = Math.min(page, pageCount);
+            const start = (currentPage - 1) * pageSize;
+            const end = Math.min(start + pageSize, matches.length);
+
+            return (
+              <>
+                <ul className="m02-list">
+                  {matches.slice(start, end).map((booking) => (
+                    <li key={booking.id}>
+                      <Link className="m02-list-link" to={bookingRoute(booking.id)}>
+                        <strong>
+                          {booking.id} · {booking.customer.name}
+                        </strong>
+                        <Status values={bookingStates} value={booking.status} />
+                        <span className="m02-muted">{booking.package.name}</span>
+                        <span className="m02-muted">
+                          {formatDateTime(booking.schedule.shoot.startsAt)} · {booking.resourceLabels.room}
+                        </span>
+                        <span className="m02-muted">
+                          Cọc: {paid(booking.payment.depositStatus)} · Phần còn lại:{' '}
+                          {paid(booking.payment.balanceStatus)}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <BookingPagination
+                  page={currentPage}
+                  pageCount={pageCount}
+                  pageSize={pageSize}
+                  first={start + 1}
+                  last={end}
+                  total={matches.length}
+                  onPageChange={setPage}
+                  onPageSizeChange={(size) => {
+                    setPageSize(size);
+                    setPage(1);
+                  }}
+                />
+              </>
             );
           }}
         </ReadState>
@@ -242,7 +311,7 @@ function FinalLinkForm({ api, booking, reload }) {
 
 function BookingDetail({ api }) {
   const { bookingId } = useParams();
-  const resource = useResource(api.read, bookingPath(bookingId));
+  const resource = useResource(api.read, bookingPath(bookingId), { background: true });
   return (
     <Page
       title={resource.data?.id ?? 'Chi tiết booking'}

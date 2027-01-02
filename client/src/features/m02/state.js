@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 const emptyLoad = { status: 'idle', data: null, error: null };
 
-export function useResource(read, path) {
+export function useResource(read, path, { background = false, refreshKey } = {}) {
   const [snapshot, setSnapshot] = useState({ path: null, ...emptyLoad });
   const [revision, setRevision] = useState(0);
   const reload = useCallback(() => setRevision((value) => value + 1), []);
@@ -25,13 +25,20 @@ export function useResource(read, path) {
         if (!controller.signal.aborted) setSnapshot({ path, status: 'ready', data, error: null });
       })
       .catch((error) => {
-        if (!controller.signal.aborted) setSnapshot({ path, status: 'error', data: null, error });
+        if (controller.signal.aborted) return;
+        const canKeepData = background && ![401, 403, 404].includes(error?.status);
+        setSnapshot((previous) => ({
+          path,
+          status: 'error',
+          data: canKeepData && previous.path === path ? previous.data : null,
+          error,
+        }));
       });
     return () => controller.abort();
-  }, [read, path, revision]);
+  }, [read, path, revision, background, refreshKey]);
 
   if (!path) return { ...emptyLoad, reload };
-  return snapshot.path === path ? { ...snapshot, reload } : { ...emptyLoad, status: 'loading', reload };
+  return snapshot.path === path ? { ...snapshot, background, reload } : { ...emptyLoad, status: 'loading', reload };
 }
 
 export function useAction() {

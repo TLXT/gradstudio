@@ -8,27 +8,28 @@ export function ScheduleSummary({ schedule, labels = {} }) {
   return (
     <dl className="customer-chat-schedule">
       <div>
-        <dt>Makeup</dt>
+        <dt>Trang điểm</dt>
         <dd>
           {slots.makeup ? (
             <>
-              {slots.makeup.date} · {slots.makeup.time} (giờ Việt Nam)
-              <br />
-              Nhân viên: {labels.makeupStaff ?? slots.makeup.staffId}
+              <strong>
+                {slots.makeup.date} · {slots.makeup.time}
+              </strong>
+              <span>Nhân viên: {labels.makeupStaff ?? slots.makeup.staffId}</span>
             </>
           ) : (
-            'Không có lịch makeup trong đề xuất.'
+            'Không có lịch trang điểm.'
           )}
         </dd>
       </div>
       <div>
-        <dt>Chụp</dt>
+        <dt>Chụp ảnh</dt>
         <dd>
-          {slots.shoot.date} · {slots.shoot.time} (giờ Việt Nam)
-          <br />
-          Nhân viên: {labels.photographer ?? slots.shoot.staffId}
-          <br />
-          Phòng: {labels.room ?? slots.shoot.roomId}
+          <strong>
+            {slots.shoot.date} · {slots.shoot.time}
+          </strong>
+          <span>Nhân viên: {labels.photographer ?? slots.shoot.staffId}</span>
+          <span>Phòng: {labels.room ?? slots.shoot.roomId}</span>
         </dd>
       </div>
     </dl>
@@ -38,19 +39,15 @@ export default function ProposalSummary({ conversation, catalogue, headingLevel 
   const Heading = headingLevel === 6 ? 'h6' : 'h4';
   return (
     <>
-      <ScheduleSummary
-        schedule={conversation.activeProposal.schedule}
-        labels={conversation.activeProposal.resourceLabels}
-      />
       <section className="customer-chat-proposal-package" aria-labelledby="proposal-package-title">
-        <Heading id="proposal-package-title">Gói và giá tham khảo</Heading>
+        <Heading id="proposal-package-title">Giá tham khảo</Heading>
         <ResourceState resource={catalogue}>
           {(data) => {
             const item = proposalPackage(conversation, data);
             return item ? (
               <>
+                <p className="catalogue-price">{formatPrice(item)}</p>
                 <p>{item.name}</p>
-                <p className="catalogue-price">Giá danh mục: {formatPrice(item)}</p>
               </>
             ) : (
               <EmptyState>Chưa có thông tin gói và giá.</EmptyState>
@@ -58,6 +55,11 @@ export default function ProposalSummary({ conversation, catalogue, headingLevel 
           }}
         </ResourceState>
       </section>
+      <p className="customer-chat-timezone">Giờ Việt Nam</p>
+      <ScheduleSummary
+        schedule={conversation.activeProposal.schedule}
+        labels={conversation.activeProposal.resourceLabels}
+      />
     </>
   );
 }

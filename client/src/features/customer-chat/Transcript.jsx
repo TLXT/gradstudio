@@ -1,7 +1,7 @@
 import { EmptyState } from '../../components/DataState.jsx';
 import { MessageText } from '../conversations/MessageMedia.jsx';
 import { ScheduleSummary } from './ProposalSummary.jsx';
-import { historyProposalLabel } from './proposals.js';
+import { historyProposalLabel, scheduleParts } from './proposals.js';
 const when = (value) => {
   const date = new Date(value);
   return Number.isFinite(date.valueOf())
@@ -41,6 +41,37 @@ function ShootRequest({ request, catalogue }) {
     </div>
   );
 }
+
+function ProposalMessage({ message, activeProposal }) {
+  const current = message.proposalId === activeProposal?.id;
+  const { shoot } = scheduleParts(message.schedule);
+  return (
+    <div className="customer-chat-proposal-message" data-current={current}>
+      <div className="customer-chat-proposal-message-title">
+        <strong>Đề xuất {message.proposalId}</strong>
+        <span className="customer-chat-proposal-status" data-status={current ? activeProposal.status : 'history'}>
+          {historyProposalLabel(message.proposalId, activeProposal)}
+        </span>
+      </div>
+      {current ? (
+        <a className="text-link" href="#proposal-section-title">
+          Xem đề xuất hiện tại
+        </a>
+      ) : (
+        <details>
+          <summary>
+            <span>Chi tiết lịch</span>
+            <span>
+              {shoot.date} · {shoot.time}
+            </span>
+          </summary>
+          <ScheduleSummary schedule={message.schedule} labels={message.resourceLabels} />
+        </details>
+      )}
+    </div>
+  );
+}
+
 export default function Transcript({ messages, catalogue, activeProposal }) {
   if (!messages.length) return <EmptyState>Hội thoại chưa có tin nhắn.</EmptyState>;
   return (
@@ -62,14 +93,7 @@ export default function Transcript({ messages, catalogue, activeProposal }) {
           ) : message.type === 'booking_request' ? (
             <ShootRequest request={message.request} catalogue={catalogue} />
           ) : (
-            <>
-              <p>
-                <strong>Đề xuất {message.proposalId}</strong> ·{' '}
-                {historyProposalLabel(message.proposalId, activeProposal)}
-              </p>
-              <ScheduleSummary schedule={message.schedule} labels={message.resourceLabels} />
-              <p>Chỉ phản hồi tại mục Đề xuất lịch hiện tại khi còn chờ.</p>
-            </>
+            <ProposalMessage message={message} activeProposal={activeProposal} />
           )}
         </li>
       ))}

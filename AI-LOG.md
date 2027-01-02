@@ -2623,3 +2623,146 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** Phần đầu `README.md`: cài đặt, tạo database, `server/.env`, seed, server, client, ba gate, cảnh báo xóa dữ liệu, link tài liệu.
 - **Rejected:** Không có đề xuất nào bị bỏ.
 - **Checks:** Chạy các lệnh trong README trên bản clone mới của `main` (`b0b738a`), PostgreSQL 18.7 tạm ở cổng 55432, có mật khẩu: ba gate qua, server 182/182, client 12/12; seed xong thì Thảo đăng nhập và xem được danh sách booking ở cổng 5173, bản build mở được ở `localhost:4173`. Link và anchor ở phần đầu đều có đích. NOT RUN: PostgreSQL 17, thanh toán VNPay sandbox, macOS và Linux.
+
+<a id="pa6-nguyen-admin-inbox-scroll"></a>
+
+### 2027-01-02 · Cuộn danh sách hội thoại Admin (Nguyên)
+
+- **Tool:** Codex, PowerShell, Vite, Chrome headless và API Express local.
+- **Asked:** Giới hạn chiều cao danh sách bên trái, cho cuộn và giải thích vì sao một khách hiện ở nhiều hàng. [Prompt](brief.md#pa6-nguyen-admin-inbox-scroll)
+- **Kept:** Mỗi hàng mở một hội thoại theo ID riêng. Seed tạo năm hội thoại của Linh gắn với năm booking mẫu và một hội thoại riêng để thử tạo booking.
+- **Changed:** Giới hạn phần danh sách ở cột trái màn chi tiết còn tối đa 28 rem hoặc nửa chiều cao khung nhìn, tùy giá trị nào nhỏ hơn. Ô tìm kiếm và lọc nằm ngoài vùng cuộn. Đưa viền focus vào trong liên kết để thấy được khi cuộn bằng bàn phím. Đã build lại `client/dist/`.
+- **Rejected:** Không gộp hội thoại theo tên khách vì mỗi hội thoại có thể gắn với một booking và lịch sử khác nhau.
+- **Checks:** Format, lint và build thành công. Test client đạt 15/15 khi chạy không tách tiến trình sau lỗi `spawn EPERM`. Chrome trên bản build ở 1280 px cuộn đến dòng cuối bằng focus bàn phím, bộ lọc giữ nguyên vị trí và viền focus hiển thị. Không tràn ngang ở 360, 768 và 1280 px. Trang danh sách chính vẫn cuộn theo trang. NOT RUN: bộ test server và CI.
+
+<a id="pa6-nguyen-admin-chat-layout-enter"></a>
+
+### 2027-01-02 · Căn khung chat Admin và gửi bằng Enter (Nguyên)
+
+- **Tool:** Codex, PowerShell, Vite và Chrome headless.
+- **Asked:** Căn các khung chat theo chiều cao cột Danh sách khách và hỗ trợ gửi bằng Enter. [Prompt](brief.md#pa6-nguyen-admin-chat-layout-enter)
+- **Kept:** Bố cục xếp dọc ở màn hẹp, nút Gửi tin nhắn và luồng xác thực, giữ bản nháp khi lỗi và chống gửi đôi hiện có.
+- **Changed:** Ba khung cao bằng nhau trên desktop. Lịch sử tin nhắn có vùng cuộn riêng, ô trả lời đặt cuối khung. Enter gửi qua form hiện có, Shift+Enter xuống dòng. Enter khi đang tổ hợp ký tự hoặc giữ phím không gửi thêm. Đã build lại `client/dist/`.
+- **Rejected:** Không có yêu cầu hoặc đề xuất nào bị từ chối trong lượt này.
+- **Checks:** Format hai file sửa, lint, build và 15/15 test client chạy qua. Chrome trên bản build xác nhận ba khung cùng chiều cao tại 1280 px và không tràn ngang ở 360/768/1280 px. Chặn request gửi trong trình duyệt để kiểm Enter tạo đúng một request, Shift+Enter chèn dòng mới và Enter trong lúc tổ hợp ký tự không gửi. NOT RUN: bộ test server và CI.
+
+<a id="pa6-nguyen-admin-conversation-layout"></a>
+
+### 2027-01-02 · Bố cục quản lý hội thoại Admin (Nguyên)
+
+- **Tool:** Codex, PowerShell, Vite và Chrome headless.
+- **Asked:** Tối ưu ba cột trên màn quản lý hội thoại Admin, giữ phong cách và tính năng, bỏ dòng giải thích phím tắt. [Prompt](brief.md#pa6-nguyen-admin-conversation-layout)
+- **Kept:** Màu, bo góc, tìm và lọc hội thoại, gửi và đính kèm, thao tác với lịch và booking. Enter gửi và Shift+Enter xuống dòng.
+- **Changed:** Cột khách có chiều rộng tối thiểu và hàng gọn hơn. Cột tin nhắn được ưu tiên chiều rộng, lịch sử dài cuộn riêng ở bố cục nhiều cột, thanh soạn tin nằm cuối khung. Khung lịch và booking lấy chiều cao theo nội dung và chuyển xuống dưới tin nhắn ở kích thước trung gian. Màn hẹp cuộn theo trang. Bỏ dòng hướng dẫn phím tắt và build lại `client/dist/`.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Format các file sửa, lint, build và 15/15 test client chạy qua. Chrome kiểm bản build ở 360/768/1024/1152/1280/1536 px, không tràn ngang. Khi thêm 30 tin nhắn vào DOM thử, lịch sử cuộn riêng và thanh soạn tin giữ nguyên vị trí. Kiểm lại Enter, Shift+Enter và tổ hợp ký tự bằng cách chặn request gửi trong trình duyệt. NOT RUN: bộ test server và CI.
+
+<a id="pa6-nguyen-conversation-refresh"></a>
+
+### 2027-01-02 · Giữ trạng thái khi cập nhật hội thoại Admin (Nguyên)
+
+- **Tool:** Codex, PowerShell, Vite, Chrome headless và Express local.
+- **Asked:** Sửa nguyên nhân làm mất hội thoại đang mở, vị trí cuộn và bản nháp khi gửi, chỉnh sửa hoặc cập nhật. [Prompt](brief.md#pa6-nguyen-conversation-refresh)
+- **Kept:** Form đã chặn submit mặc định và gửi qua API client chung. Nút làm mới dùng `type="button"`, liên kết dùng React Router. Bản nháp chỉ được xóa khi gửi thành công hoặc khi chọn hội thoại khác.
+- **Changed:** Làm mới hội thoại, lịch và booking ở chế độ nền. Lỗi tạm thời giữ dữ liệu của cùng đường dẫn và hiện nút Thử lại bên cạnh nội dung đang có. Chỉ báo tải nền không chiếm chỗ. Sau khi gửi thành công hoặc bấm Làm mới hội thoại, tải lại chi tiết và danh sách khách qua API. Giữ bộ lọc trong liên kết hội thoại và tắt scroll anchoring ở hai vùng cuộn của hội thoại. Đã build lại `client/dist/`.
+- **Rejected:** Chỉ thêm `preventDefault()` vì sự cố tái hiện khi bấm nút làm mới với URL giữ nguyên. GET trả 500 làm `useResource` xóa dữ liệu và `ReadState` thay toàn bộ khung bằng thông báo lỗi.
+- **Checks:** Format, lint, build và 15/15 test client qua. Chrome trên bản build tái hiện lỗi cũ rồi xác nhận GET 500 và Thử lại giữ nguyên DOM, URL, bản nháp và vị trí cuộn. Giả lập POST thành công cho đúng một request gửi, theo sau là hai GET thật cho chi tiết và danh sách. Form lịch giữ ngày đã chỉnh khi cập nhật phản hồi gặp 500. NOT RUN: ghi tin nhắn thật trong lượt kiểm trình duyệt, thao tác sửa booking trên trình duyệt, bộ test server và CI.
+
+<a id="pa6-nguyen-booking-pagination"></a>
+
+### 2027-01-02 · Phân trang danh sách booking Admin (Nguyên)
+
+- **Tool:** Codex, PowerShell, Vite và Chrome headless.
+- **Asked:** Thêm phân trang responsive ở cuối `/admin/bookings`, với trang hiện tại, tổng số trang, Trước/Sau và lựa chọn 10/20/50. [Prompt](brief.md#pa6-nguyen-booking-pagination)
+- **Kept:** Tìm kiếm, lọc tình trạng booking và thanh toán, thứ tự dữ liệu và liên kết chi tiết. API và nghiệp vụ giữ nguyên.
+- **Changed:** Chia trang ở frontend sau khi tìm và lọc danh sách đã tải. Mặc định 10 booking mỗi trang, trở về trang đầu khi đổi tìm kiếm, bộ lọc hoặc kích thước trang. Thêm chỉ báo trang hiện tại, khoảng booking đang xem và nút có trạng thái vô hiệu ở hai đầu. Đã build lại `client/dist/`.
+- **Rejected:** Phân trang phía server nằm ngoài phạm vi. Contract danh sách booking hiện chỉ có tham số tùy chọn `status`.
+- **Checks:** Format, lint, build và 15/15 test client qua. Chrome với 57 booking giả lập từ dữ liệu API kiểm Trước/Sau, 10/20/50, trang cuối, tìm kiếm về trang đầu và danh sách rỗng. Chuyển trang và đổi kích thước trang không thêm request danh sách, không tải lại document. Không tràn ngang tại 360/768/1280 px. NOT RUN: bộ test server và CI.
+
+<a id="pa6-nguyen-reply-toolbar"></a>
+
+### 2027-01-02 · Căn hàng nút trả lời Admin (Nguyên)
+
+- **Tool:** Codex, PowerShell, Vite và Chrome headless.
+- **Asked:** Căn nút Thêm liên kết, Thêm ảnh qua link và Gửi tin nhắn cùng hàng. [Prompt](brief.md#pa6-nguyen-reply-toolbar)
+- **Kept:** Hai tùy chọn đính kèm, gửi qua form hiện có và phím tắt của ô trả lời. Màn chat khách tiếp tục dùng nhóm nút đính kèm hiện có.
+- **Changed:** Đặt nút Gửi tin nhắn cùng nhóm với hai nút đính kèm. Ô nhập liên kết và danh sách đính kèm nằm dưới hàng nút. Ba nút có chiều cao tối thiểu 48 px và tự xuống dòng khi thiếu chỗ. Đã build lại `client/dist/`.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Format, lint, build và 15/15 test client qua. Chrome xác nhận ba nút cùng hàng và cùng chiều cao ở 768/1024/1280 px, tự xuống dòng ở 360 px mà không tràn ngang. Hai ô đính kèm mở dưới hàng nút, Enter và Shift+Enter vẫn hoạt động. NOT RUN: bộ test server và CI.
+
+<a id="pa6-nguyen-customer-chat-layout"></a>
+
+### 2027-01-02 · Bố cục hội thoại khách (Nguyên)
+
+- **Tool:** Codex, PowerShell, Vite và Chrome headless.
+- **Asked:** Cải thiện màn chi tiết hội thoại khách, card đề xuất, hành động phản hồi và responsive theo theme hiện tại. [Prompt](brief.md#pa6-nguyen-customer-chat-layout)
+- **Kept:** API, dữ liệu và điều kiện gửi tin, đính kèm, đồng ý/từ chối, ghi nhận phản hồi và mở booking hiện có.
+- **Changed:** Tiêu đề gọn hơn. Khung lịch sử cuộn độc lập, tin của studio và khách khác màu và vị trí. Tin proposal có bản tóm tắt, mở chi tiết được với đề xuất cũ. Card hiện tại làm nổi bật trạng thái và giá tham khảo, nhóm giờ/người/phòng, nêu điều kiện giữ lịch và đặt hai nút phản hồi ở cuối. Tablet/mobile xếp một cột và có lối tắt đến đề xuất. Đã build lại `client/dist/`.
+- **Rejected:** Không có đề xuất nào bị từ chối trong lượt này.
+- **Checks:** Format, lint, build và 15/15 test client qua. Chrome ở 360/768/1024/1280 px kiểm bố cục một/hai cột, không tràn, cuộn lịch sử, màu tin, giá và chi tiết đề xuất cũ. Dùng API giả lập trong trình duyệt để kiểm mỗi nút gửi đúng một quyết định, hiện xử lý và phản hồi tương ứng, cùng link booking khi API trả mã. NOT RUN: ghi dữ liệu thật cho luồng phản hồi, bộ test server và CI.
+
+<a id="pa6-nguyen-customer-chat-refinement"></a>
+
+### 2027-01-02 · Tinh chỉnh lịch sử chat và phản hồi đề xuất (Nguyên)
+
+- **Tool:** Codex, PowerShell, Vite và Chrome headless.
+- **Asked:** Cân lại hai cột, làm rõ đề xuất cũ và hiện tại, gọn vùng nhập và cải thiện phản hồi thao tác. [Prompt](brief.md#pa6-nguyen-customer-chat-refinement)
+- **Kept:** API, điều kiện phản hồi, link booking, đính kèm và bộ đếm ký tự hiện có. Dùng giao diện đang chạy để đối chiếu vì lượt này không có ảnh mới đính kèm.
+- **Changed:** Hai cột cao bằng nhau trên desktop, nội dung dài cuộn trong lịch sử và thanh nhập nằm ngoài vùng cuộn. Đề xuất cũ có nhãn trung tính và chi tiết thu gọn. Tin đề xuất hiện tại dẫn sang panel để đọc lịch. Tăng độ nổi bật của giá và trạng thái, rút gọn điều kiện giữ lịch. Giữ card trên màn hình trong lúc đồng bộ phản hồi, khóa nút đến khi có dữ liệu mới, hiển thị feedback ở cuối card hoặc cạnh hàng gửi tin. Đã build lại `client/dist/`.
+- **Rejected:** Không đưa ghi chú kỹ thuật vào giao diện.
+- **Checks:** Format, lint, build và 15/15 test client qua. Chrome ở 360/768/1024/1280 px kiểm responsive và cuộn lịch sử. Với API giả lập có độ trễ, kiểm Đồng ý/Từ chối không làm mất card khi lấy lại dữ liệu, mở được link booking, gửi tin hiện trạng thái đang gửi rồi thành công và đặt lại bộ đếm. NOT RUN: thao tác ghi dữ liệu thật trong lượt kiểm trình duyệt, bộ test server và CI.
+
+<a id="pa6-nguyen-customer-chat-home"></a>
+
+### 2027-01-02 · Bố cục danh sách và form chat khách (Nguyên)
+
+- **Tool:** Codex, PowerShell, Vite và Chrome headless.
+- **Asked:** Thiết kế lại `/customer/chat` với sidebar hội thoại và hai form mở tư vấn, theo theme xanh rêu, kem và trắng. [Prompt](brief.md#pa6-nguyen-customer-chat-home)
+- **Kept:** Các đường dẫn, làm mới danh sách, gói điền sẵn, bộ đếm, đính kèm, kiểm tra dữ liệu và luồng tạo hội thoại hiện có.
+- **Changed:** Thay phần ảnh đầu trang bằng tiêu đề gọn. Dùng hai cột từ 768 px và đưa nút tắt đến form lên trên danh sách trên mobile. Sidebar hiển thị trạng thái, ngày, mã booking và đánh dấu hội thoại khi quay về từ màn chi tiết. Gom trường form đặt chụp theo cặp, tách nhóm dịch vụ thêm và đặt nút gửi chat cùng hàng đính kèm khi đủ chỗ. Đã build lại `client/dist/`.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Format, lint, build và 15/15 test client qua. Chrome trên bản build kiểm 360/768/1024/1280 px không tràn ngang, lối tắt đến form, đánh dấu hội thoại vừa xem, chọn gói từ URL, lỗi trường bắt buộc và đính kèm. Chặn POST để kiểm dữ liệu gửi từ cả hai form và điều hướng sau tạo. NOT RUN: ghi hội thoại thật, bộ test server và CI.
+
+<a id="pa6-nguyen-customer-chat-proportions"></a>
+
+### 2027-01-02 · Ưu tiên khung chat trên màn hội thoại khách (Nguyên)
+
+- **Tool:** Codex, PowerShell, Vite và Chrome headless.
+- **Asked:** Dành 65–70% chiều rộng cho chat, tăng vùng đọc tin và giữ ô nhập ở cuối khung. [Prompt](brief.md#pa6-nguyen-customer-chat-proportions)
+- **Kept:** Hai cột bằng chiều cao trên desktop, một cột trên màn hẹp, các thao tác gửi tin, phản hồi đề xuất và mở booking hiện có.
+- **Changed:** Chia cột theo tỷ lệ 2,1:1, tăng chiều cao lịch sử và dành kích thước riêng cho ô soạn để nội dung dài không ép ô nhập. Giảm khoảng cách và padding ở panel đề xuất. Chỉ sửa CSS và build lại `client/dist/`.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Format, lint, build và 15/15 test client qua. Chrome ở 1024 và 1280 px đo cột chat 67,7%, hai cột cùng chiều cao và vùng đọc 382 px ở viewport cao 800 px. Cuộn lịch sử không đổi vị trí hoặc chiều cao ô soạn. Chrome ở 360 và 768 px giữ một cột và không tràn ngang. Hồi quy gửi tin, đồng ý/từ chối và link booking qua dữ liệu giả lập đều qua. NOT RUN: bộ test server và CI.
+
+<a id="pa6-nguyen-chat-home-modes"></a>
+
+### 2027-01-02 · Chuyển chế độ mở chat và đặt chụp (Nguyên)
+
+- **Tool:** Codex, PowerShell, Vite và Chrome headless.
+- **Asked:** Làm nổi bật nút đang chọn và chỉ hiển thị form tương ứng. Cân chiều cao form với danh sách hội thoại, xử lý danh sách trống và cuộn khi danh sách dài. [Prompt](brief.md#pa6-nguyen-chat-home-modes)
+- **Kept:** Bản nháp, đính kèm, xác thực, dữ liệu gửi đi, gói từ URL và đường dẫn cũ dẫn vào từng form.
+- **Changed:** Mặc định bật Nhắn cho studio; chế độ đang chọn có nền xanh và form còn lại ẩn. Trên bố cục hai cột, form và sidebar cùng chiều cao theo viewport. Danh sách cuộn bên dưới tiêu đề và nút làm mới. Trên mobile hiển thị form đã chọn trước danh sách. Đã build lại `client/dist/`.
+- **Rejected:** Không có yêu cầu nào bị từ chối.
+- **Checks:** Format, lint, build và 15/15 test client qua. Chrome kiểm 360/768/1024/1280 px, chỉ một form hiện, chuyển chế độ giữ bản nháp và URL gói, link hash cũ mở đúng form. Ở 768/1024/1280 px hai bên cùng cao 528 px trên viewport cao 800 px. Fixture 40 hội thoại cuộn được, danh sách rỗng giữ chiều cao. Chặn POST để kiểm cả hai form vẫn gửi đúng dữ liệu. NOT RUN: ghi dữ liệu thật, bộ test server và CI.
+
+<a id="pa6-nguyen-admin-ui-ux-pr"></a>
+
+### 2027-01-02 · Chuẩn bị PR giao diện Admin và Customer (Nguyên)
+
+- **Tool:** Codex, Git và GitHub CLI.
+- **Asked:** Commit các file đã làm, push và mở PR yêu cầu Tân, Vinh review. [Prompt](brief.md#pa6-nguyen-admin-ui-ux-pr)
+- **Kept:** Lịch sử và phạm vi PR #83. Các thay đổi UI nằm trên `nguyen/admin-ui-ux`.
+- **Changed:** Chọn `nguyen/pa6-73` làm base cho PR UI vì PR #83 vẫn mở. Tách source, bản build, brief và AI log thành các commit riêng.
+- **Rejected:** Không ghép backend của #83 vào diff để review UI.
+- **Checks:** Đối chiếu trạng thái PR #83 và tài khoản Tân (`TLXT`), Vinh (`thVinhne`). Rà diff và hai bundle mới được `index.html` tham chiếu. Kết quả kiểm frontend của từng thay đổi ở các mục phía trên. NOT RUN: CI của PR UI tại thời điểm ghi mục.
+
+<a id="pa6-nguyen-pr-85-review"></a>
+
+### 2027-01-02 · Phản hồi review PR #85 (Nguyên)
+
+- **Tool:** Codex, Git, GitHub CLI, Vite và Chrome headless.
+- **Asked:** Sửa theo review của Vinh trên [PR #85](https://github.com/TLXT/gradstudio/pull/85), gồm hành vi cuộn lịch sử và cập nhật nhánh sau khi #83 merge. [Prompt](brief.md#pa6-nguyen-pr-85-review)
+- **Kept:** API, bản nháp khi gửi lỗi và vị trí đọc khi đồng bộ lúc người dùng đang xem tin cũ. Merge `main` tại `04d7a33`, giữ phiên bản tài liệu từ `main` và toàn bộ phần bổ sung của nhánh PR.
+- **Changed:** Dùng chung logic cuộn lịch sử cho Admin và Customer. Mở hội thoại ở tin mới nhất. Sau khi gửi, cuộn xuống khi tin nhận từ API xuất hiện. Khi đồng bộ, chỉ cuộn xuống nếu trước đó đang ở cuối. Thêm vùng cuộn cho lịch sử Admin ở màn hẹp và build lại `client/dist/`.
+- **Rejected:** Cuộn xuống mỗi lần có dữ liệu mới vì sẽ ngắt vị trí đang đọc tin cũ.
+- **Checks:** Format, lint, build và 15/15 test client qua. Chrome trên bản build dùng 30 tin giả lập cho mỗi vai ở 360/768/1280 px. Kiểm mở ở cuối, giữ cuộn khi đọc tin cũ, gửi lỗi giữ bản nháp, gửi thành công và đồng bộ khi ở cuối hiện tin mới. NOT RUN: bộ test server local, ghi tin thật trên trình duyệt và CI tại thời điểm ghi mục.

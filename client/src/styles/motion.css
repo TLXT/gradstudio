@@ -7,9 +7,6 @@
   .account-menu-list:not([hidden]) {
     animation: menu-entry 180ms var(--motion-enter) both;
   }
-  .customer-chat-hero-photo {
-    animation: photo-entry 520ms var(--motion-enter) both;
-  }
   .customer-chat-message {
     animation: message-entry 250ms var(--motion-enter) var(--chat-delay) both;
   }
@@ -64,18 +61,6 @@
   to {
     opacity: 1;
     translate: 0 0;
-  }
-}
-@keyframes photo-entry {
-  from {
-    opacity: 0.68;
-    translate: 0 10px;
-    rotate: -2deg;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-    rotate: 3deg;
   }
 }
 @keyframes viewer-entry {

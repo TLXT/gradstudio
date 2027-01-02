@@ -3,6 +3,7 @@ import { Link, NavLink, useParams } from 'react-router-dom';
 import { bookingRoute } from '../admin-bookings/api.js';
 import { getCatalogue } from '../catalogue/api.js';
 import { Message, ReplyForm } from '../conversations/thread.jsx';
+import { useTranscriptScroll } from '../conversations/useTranscriptScroll.js';
 import { conversationStates, formatDateTime } from '../m02/format.js';
 import { matchesSearch, useListFilters } from '../m02/list-filter.js';
 import { useResource } from '../m02/state.js';
@@ -11,11 +12,11 @@ import { conversationPath, conversationRoute, createConversationApi } from './ap
 
 const readCatalogue = (_path, { signal }) => getCatalogue(signal);
 
-function ConversationInbox({ api, className }) {
-  const { status, setFilter } = useListFilters(conversationStates);
+function ConversationInbox({ api, className, refreshKey }) {
+  const { status, params, setFilter } = useListFilters(conversationStates);
   const [query, setQuery] = useState('');
   const path = '/api/conversations' + (status ? `?status=${encodeURIComponent(status)}` : '');
-  const resource = useResource(api.read, path);
+  const resource = useResource(api.read, path, { background: true, refreshKey });
   return (
     <Panel title="Danh sách khách" className={className}>
       <div className="m02-filterbar">
@@ -48,7 +49,11 @@ function ConversationInbox({ api, className }) {
             <ul className="m02-list">
               {matches.map((item) => (
                 <li key={item.id}>
-                  <NavLink className="m02-list-link m02-contact" to={conversationRoute(item.id)} end>
+                  <NavLink
+                    className="m02-list-link m02-contact"
+                    to={{ pathname: conversationRoute(item.id), search: params.toString() }}
+                    end
+                  >
                     <span className="m02-initial" aria-hidden="true">
                       {item.customer.name.trim().split(/\s+/).at(-1)?.[0]}
                     </span>
@@ -86,8 +91,20 @@ function ConversationList({ api }) {
 
 function ConversationDetail({ api }) {
   const { conversationId } = useParams();
-  const resource = useResource(api.read, conversationPath(conversationId));
+  const resource = useResource(api.read, conversationPath(conversationId), { background: true });
   const catalogue = useResource(readCatalogue, '/api/catalogue');
+  const transcript = useTranscriptScroll(conversationId, resource.data?.messages);
+  const [inboxRevision, setInboxRevision] = useState(0);
+
+  function refreshConversation() {
+    resource.reload();
+    setInboxRevision((value) => value + 1);
+  }
+
+  function refreshAfterReply(messageId) {
+    transcript.revealSentMessage(messageId);
+    refreshConversation();
+  }
   const links = (
     <>
       <Link className="m02-button m02-button--quiet" to="/admin/conversations">
@@ -101,15 +118,21 @@ function ConversationDetail({ api }) {
     </>
   );
   return (
-    <Page title={resource.data?.customer.name ?? 'Chi tiết hội thoại'} tools={links}>
+    <Page title={resource.data?.customer.name ?? 'Chi tiết hội thoại'} tools={links} className="m02-conversation-page">
       <ReadState resource={resource} label="hội thoại">
         {(conversation) => (
           <div className="m02-consultation">
-            <ConversationInbox api={api} className="m02-inbox-side" />
+            <ConversationInbox api={api} className="m02-inbox-side" refreshKey={inboxRevision} />
             <Panel title="Tin nhắn" className="m02-thread">
               {catalogue.status === 'error' && <ReadState resource={catalogue} label="danh mục dịch vụ" />}
               {conversation.messages.length ? (
-                <ol className="m02-list m02-stack">
+                <ol
+                  className="m02-list m02-stack"
+                  ref={transcript.history}
+                  onScroll={transcript.onScroll}
+                  aria-label="Lịch sử tin nhắn"
+                  tabIndex={0}
+                >
                   {conversation.messages.map((message) => (
                     <Message
                       key={message.id}
@@ -122,7 +145,7 @@ function ConversationDetail({ api }) {
               ) : (
                 <p className="m02-muted">Hội thoại chưa có tin nhắn.</p>
               )}
-              <ReplyForm key={conversation.id} send={api.reply} id={conversation.id} onReply={resource.reload} />
+              <ReplyForm key={conversation.id} send={api.reply} id={conversation.id} onReply={refreshAfterReply} />
             </Panel>
             <Panel title="Hẹn lịch và booking" className="m02-consultation-meta">
               <p>
@@ -143,7 +166,7 @@ function ConversationDetail({ api }) {
                 <button
                   className="m02-button m02-button--quiet"
                   type="button"
-                  onClick={resource.reload}
+                  onClick={refreshConversation}
                   disabled={resource.status === 'loading'}
                 >
                   Làm mới hội thoại

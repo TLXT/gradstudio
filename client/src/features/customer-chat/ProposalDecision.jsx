@@ -60,67 +60,86 @@ export default function ProposalDecision({ conversationId, resource, catalogue, 
       }
     }
   }
+  const notice = (error || (receipt && !pending)) && (
+    <div
+      ref={feedback}
+      className={`state customer-chat-decision-feedback${error ? ' state--error' : ''}`}
+      role={error ? 'alert' : 'status'}
+      tabIndex={-1}
+    >
+      <p>{error ? error.message : receipt}</p>
+      {error?.status === 409 && (
+        <p>
+          Đề xuất đã thay đổi hoặc có phản hồi khác. Đang tải trạng thái mới; chưa ghi nhận lựa chọn này thành công.
+        </p>
+      )}
+      {error?.status === 404 && <p>Không còn tìm thấy hội thoại hoặc đề xuất. Đang tải lại trạng thái.</p>}
+    </div>
+  );
+  const refreshing = resource.status === 'loading';
   return (
     <section className="customer-chat-proposal" aria-labelledby="proposal-section-title">
-      <Heading id="proposal-section-title">Đề xuất lịch hiện tại</Heading>
-      {(error || receipt) && (
-        <div
-          ref={feedback}
-          className={`state${error ? ' state--error' : ''}`}
-          role={error ? 'alert' : 'status'}
-          tabIndex={-1}
-        >
-          <p>{error ? error.message : receipt}</p>
-          {error?.status === 409 && (
-            <p>
-              Đề xuất đã thay đổi hoặc có phản hồi khác. Đang tải trạng thái mới; chưa ghi nhận lựa chọn này thành công.
-            </p>
-          )}
-          {error?.status === 404 && <p>Không còn tìm thấy hội thoại hoặc đề xuất. Đang tải lại trạng thái.</p>}
-        </div>
-      )}
-      <ResourceState resource={resource}>
+      <Heading id="proposal-section-title" tabIndex={-1}>
+        Đề xuất lịch hiện tại
+      </Heading>
+      {(resource.status === 'error' || !resource.data?.activeProposal) && notice}
+      <ResourceState resource={resource} keepContentWhileLoading>
         {(conversation) => {
           const proposal = conversation.activeProposal;
           if (!proposal) return <EmptyState>Studio chưa gửi đề xuất lịch.</EmptyState>;
           return (
-            <article className="paper" aria-labelledby="active-proposal-title">
-              <ProposalHeading id="active-proposal-title">Đề xuất {proposal.id}</ProposalHeading>
-              <p className="customer-chat-proposal-status">{proposalLabels[proposal.status]}</p>
+            <article className="paper customer-chat-proposal-card" aria-labelledby="active-proposal-title">
+              <header className="customer-chat-proposal-heading">
+                <ProposalHeading id="active-proposal-title">Đề xuất {proposal.id}</ProposalHeading>
+                <span className="customer-chat-proposal-status" data-status={proposal.status}>
+                  {proposalLabels[proposal.status]}
+                </span>
+              </header>
               <ProposalSummary
                 conversation={conversation}
                 catalogue={catalogue}
                 headingLevel={headingLevel === 4 ? 6 : 4}
               />
-              <p>
-                Đồng ý đề xuất chưa giữ lịch và không tự tạo booking. Lịch chỉ được giữ sau khi cọc thành công và tài
-                nguyên được kiểm tra lại.
-              </p>
-              {canRespond(conversation) ? (
-                <fieldset
-                  disabled={!!pending}
-                  aria-busy={!!pending}
-                  aria-describedby={error?.fieldErrors?.decision ? 'proposal-decision-error' : undefined}
-                >
-                  <legend>Phản hồi của bạn</legend>
-                  <div className="customer-chat-proposal-actions">
-                    <button type="button" className="button" onClick={() => decide('accept')}>
-                      Đồng ý
-                    </button>
-                    <button type="button" className="button button--secondary" onClick={() => decide('decline')}>
-                      Từ chối
-                    </button>
-                  </div>
-                  <FieldError id="proposal-decision-error">{error?.fieldErrors?.decision}</FieldError>
-                  {pending && <p role="status">Đang xử lý phản hồi và cập nhật trạng thái…</p>}
-                </fieldset>
-              ) : (
-                <p>
-                  {proposal.status === 'pending'
-                    ? 'Hội thoại đã có booking; không phản hồi thêm đề xuất này.'
-                    : 'Đề xuất này đã có phản hồi; không gửi lại như đang chờ.'}
-                </p>
-              )}
+              <footer className="customer-chat-proposal-footer">
+                <div className="customer-chat-confirmation-note">
+                  <strong>Điều kiện giữ lịch</strong>
+                  <p>
+                    Studio tạo booking sau khi bạn đồng ý và giữ lịch khi đã nhận cọc, kiểm tra lại nhân sự và phòng.
+                  </p>
+                </div>
+                {canRespond(conversation) && (
+                  <fieldset
+                    className="customer-chat-proposal-response"
+                    disabled={!!pending || refreshing}
+                    aria-busy={!!pending || refreshing}
+                    aria-describedby={error?.fieldErrors?.decision ? 'proposal-decision-error' : undefined}
+                  >
+                    <legend>Phản hồi của bạn</legend>
+                    <div className="customer-chat-proposal-actions">
+                      <button type="button" className="button" onClick={() => decide('accept')}>
+                        Đồng ý
+                      </button>
+                      <button
+                        type="button"
+                        className="button button--secondary customer-chat-decline"
+                        onClick={() => decide('decline')}
+                      >
+                        Từ chối
+                      </button>
+                    </div>
+                    <FieldError id="proposal-decision-error">{error?.fieldErrors?.decision}</FieldError>
+                  </fieldset>
+                )}
+                {(pending || refreshing) && (
+                  <p className="customer-chat-reply-feedback" role="status">
+                    {pending ? 'Đang xử lý phản hồi…' : 'Đang cập nhật đề xuất…'}
+                  </p>
+                )}
+                {notice}
+                {conversation.bookingId && proposal.status === 'pending' && (
+                  <p>Hội thoại đã có booking. Bạn có thể xem lịch chụp trong hội thoại.</p>
+                )}
+              </footer>
             </article>
           );
         }}

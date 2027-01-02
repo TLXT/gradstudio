@@ -35,13 +35,13 @@ export default function MessageComposer({ conversationId, disabled, onPosted, he
     setPending(true);
     controller.current = new AbortController();
     try {
-      await chatApi.send(conversationId, message, controller.current.signal);
+      const sent = await chatApi.send(conversationId, message, controller.current.signal);
       if (!controller.current.signal.aborted) {
         setText('');
         setAttachments([]);
         setField('');
         setSuccess('Tin nhắn đã được gửi.');
-        onPosted();
+        onPosted(sent.id);
       }
     } catch (e) {
       if (e.name !== 'AbortError') {
@@ -58,16 +58,21 @@ export default function MessageComposer({ conversationId, disabled, onPosted, he
     <section className="paper customer-chat-composer" aria-labelledby="composer-title">
       <Heading id="composer-title">Gửi tin nhắn</Heading>
       <form onSubmit={submit} noValidate aria-busy={pending}>
-        <div className="form-field">
-          <label htmlFor="reply-text">Nội dung tin nhắn</label>
+        <div className="form-field customer-chat-reply-field">
+          <div className="customer-chat-reply-label">
+            <label htmlFor="reply-text">Nội dung tin nhắn</label>
+            <p id="reply-length" className="fine-print">
+              {message.length}/3000
+            </p>
+          </div>
           <textarea
             ref={input}
             id="reply-text"
-            rows={4}
+            rows={2}
             value={text}
             disabled={disabled || pending}
             aria-invalid={!!field}
-            aria-describedby={field ? 'reply-error' : undefined}
+            aria-describedby={field ? 'reply-length reply-error' : 'reply-length'}
             onChange={(e) => {
               setText(e.target.value);
               setError('');
@@ -76,7 +81,6 @@ export default function MessageComposer({ conversationId, disabled, onPosted, he
             }}
           />
           <FieldError id="reply-error">{field}</FieldError>
-          <p className="fine-print">{message.length}/3000</p>
         </div>
         <MessageMediaTools
           attachments={attachments}
@@ -86,16 +90,19 @@ export default function MessageComposer({ conversationId, disabled, onPosted, he
             if (tried.current) setField(validateText(outgoingMessage(text, items)) || '');
           }}
           disabled={disabled || pending}
-        />
+        >
+          <button type="submit" className="button customer-chat-send" disabled={disabled || pending}>
+            {pending ? 'Đang gửi…' : 'Gửi tin nhắn'}
+          </button>
+        </MessageMediaTools>
         {error && (
           <p ref={summary} role="alert" className="state state--error" tabIndex={-1}>
             {error}
           </p>
         )}
-        {success && <p role="status">{success}</p>}
-        <button type="submit" className="button" disabled={disabled || pending}>
-          {pending ? 'Đang gửi…' : 'Gửi tin nhắn'}
-        </button>
+        <div role="status" className={pending || success ? 'customer-chat-reply-feedback' : 'visually-hidden'}>
+          {pending ? 'Đang gửi tin nhắn…' : success}
+        </div>
       </form>
     </section>
   );

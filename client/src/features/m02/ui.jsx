@@ -19,11 +19,11 @@ const navigation = {
   superadmin: { links: superadminLinks, label: 'Quản trị hệ thống' },
 };
 
-export function Page({ title, role = 'admin', summary, tools, children }) {
+export function Page({ title, role = 'admin', summary, tools, className = '', children }) {
   const id = useId();
   const { links, label } = navigation[role];
   return (
-    <section className="m02-page" aria-labelledby={id}>
+    <section className={`m02-page ${className}`} aria-labelledby={id}>
       <nav className="m02-nav" aria-label={label}>
         {links.map(([path, text], index) => (
           <NavLink key={path} to={path} end={index === 0}>
@@ -61,25 +61,26 @@ export function ReadState({ resource, label, children }) {
       </p>
     );
   }
-  if (resource.status === 'error') {
-    return (
+  const failure =
+    resource.status === 'error' ? (
       <div className="m02-feedback m02-feedback--error">
         <p role="alert">{errorMessage(resource.error)}</p>
         <button className="m02-button m02-button--quiet" type="button" onClick={resource.reload}>
           Thử lại
         </button>
       </div>
-    );
-  }
+    ) : null;
+  if (failure && (!resource.background || resource.data === null)) return failure;
   if (resource.data === null) return null;
   return (
     <>
       {resource.status === 'loading' && (
-        <p className="m02-muted" role="status">
+        <p className={resource.background ? 'visually-hidden' : 'm02-muted'} role="status">
           Đang cập nhật {label}…
         </p>
       )}
       {children(resource.data)}
+      {failure}
     </>
   );
 }
