@@ -2755,3 +2755,14 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** Chọn `nguyen/pa6-73` làm base cho PR UI vì PR #83 vẫn mở. Tách source, bản build, brief và AI log thành các commit riêng.
 - **Rejected:** Không ghép backend của #83 vào diff để review UI.
 - **Checks:** Đối chiếu trạng thái PR #83 và tài khoản Tân (`TLXT`), Vinh (`thVinhne`). Rà diff và hai bundle mới được `index.html` tham chiếu. Kết quả kiểm frontend của từng thay đổi ở các mục phía trên. NOT RUN: CI của PR UI tại thời điểm ghi mục.
+
+<a id="pa6-nguyen-pr-85-review"></a>
+
+### 2027-01-02 · Phản hồi review PR #85 (Nguyên)
+
+- **Tool:** Codex, Git, GitHub CLI, Vite và Chrome headless.
+- **Asked:** Sửa theo review của Vinh trên [PR #85](https://github.com/TLXT/gradstudio/pull/85), gồm hành vi cuộn lịch sử và cập nhật nhánh sau khi #83 merge. [Prompt](brief.md#pa6-nguyen-pr-85-review)
+- **Kept:** API, bản nháp khi gửi lỗi và vị trí đọc khi đồng bộ lúc người dùng đang xem tin cũ. Merge `main` tại `04d7a33`, giữ phiên bản tài liệu từ `main` và toàn bộ phần bổ sung của nhánh PR.
+- **Changed:** Dùng chung logic cuộn lịch sử cho Admin và Customer. Mở hội thoại ở tin mới nhất. Sau khi gửi, cuộn xuống khi tin nhận từ API xuất hiện. Khi đồng bộ, chỉ cuộn xuống nếu trước đó đang ở cuối. Thêm vùng cuộn cho lịch sử Admin ở màn hẹp và build lại `client/dist/`.
+- **Rejected:** Cuộn xuống mỗi lần có dữ liệu mới vì sẽ ngắt vị trí đang đọc tin cũ.
+- **Checks:** Format, lint, build và 15/15 test client qua. Chrome trên bản build dùng 30 tin giả lập cho mỗi vai ở 360/768/1280 px. Kiểm mở ở cuối, giữ cuộn khi đọc tin cũ, gửi lỗi giữ bản nháp, gửi thành công và đồng bộ khi ở cuối hiện tin mới. NOT RUN: bộ test server local, ghi tin thật trên trình duyệt và CI tại thời điểm ghi mục.
