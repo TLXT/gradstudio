@@ -497,6 +497,14 @@
   background: var(--m02-surface);
   border-radius: var(--radius-card) var(--radius-card) var(--radius-card) 0.25rem;
 }
+.m02-thread > .m02-list {
+  max-block-size: min(55dvh, 28rem);
+  overflow-y: auto;
+  overflow-anchor: none;
+}
+.m02-thread > .m02-list:focus-visible {
+  outline-offset: -3px;
+}
 .m02-thread .m02-message[data-role='admin'] {
   margin-inline-start: auto;
   background: var(--m02-paper);
@@ -618,9 +626,8 @@
     align-content: start;
     flex: 1;
     min-block-size: 8rem;
+    max-block-size: none;
     contain: size;
-    overflow-y: auto;
-    overflow-anchor: none;
   }
   .m02-thread > form {
     margin-block-start: auto;

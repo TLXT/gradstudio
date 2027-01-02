@@ -35,13 +35,13 @@ export default function MessageComposer({ conversationId, disabled, onPosted, he
     setPending(true);
     controller.current = new AbortController();
     try {
-      await chatApi.send(conversationId, message, controller.current.signal);
+      const sent = await chatApi.send(conversationId, message, controller.current.signal);
       if (!controller.current.signal.aborted) {
         setText('');
         setAttachments([]);
         setField('');
         setSuccess('Tin nhắn đã được gửi.');
-        onPosted();
+        onPosted(sent.id);
       }
     } catch (e) {
       if (e.name !== 'AbortError') {

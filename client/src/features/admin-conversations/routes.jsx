@@ -3,6 +3,7 @@ import { Link, NavLink, useParams } from 'react-router-dom';
 import { bookingRoute } from '../admin-bookings/api.js';
 import { getCatalogue } from '../catalogue/api.js';
 import { Message, ReplyForm } from '../conversations/thread.jsx';
+import { useTranscriptScroll } from '../conversations/useTranscriptScroll.js';
 import { conversationStates, formatDateTime } from '../m02/format.js';
 import { matchesSearch, useListFilters } from '../m02/list-filter.js';
 import { useResource } from '../m02/state.js';
@@ -92,11 +93,17 @@ function ConversationDetail({ api }) {
   const { conversationId } = useParams();
   const resource = useResource(api.read, conversationPath(conversationId), { background: true });
   const catalogue = useResource(readCatalogue, '/api/catalogue');
+  const transcript = useTranscriptScroll(conversationId, resource.data?.messages);
   const [inboxRevision, setInboxRevision] = useState(0);
 
   function refreshConversation() {
     resource.reload();
     setInboxRevision((value) => value + 1);
+  }
+
+  function refreshAfterReply(messageId) {
+    transcript.revealSentMessage(messageId);
+    refreshConversation();
   }
   const links = (
     <>
@@ -119,7 +126,13 @@ function ConversationDetail({ api }) {
             <Panel title="Tin nhắn" className="m02-thread">
               {catalogue.status === 'error' && <ReadState resource={catalogue} label="danh mục dịch vụ" />}
               {conversation.messages.length ? (
-                <ol className="m02-list m02-stack">
+                <ol
+                  className="m02-list m02-stack"
+                  ref={transcript.history}
+                  onScroll={transcript.onScroll}
+                  aria-label="Lịch sử tin nhắn"
+                  tabIndex={0}
+                >
                   {conversation.messages.map((message) => (
                     <Message
                       key={message.id}
@@ -132,7 +145,7 @@ function ConversationDetail({ api }) {
               ) : (
                 <p className="m02-muted">Hội thoại chưa có tin nhắn.</p>
               )}
-              <ReplyForm key={conversation.id} send={api.reply} id={conversation.id} onReply={refreshConversation} />
+              <ReplyForm key={conversation.id} send={api.reply} id={conversation.id} onReply={refreshAfterReply} />
             </Panel>
             <Panel title="Hẹn lịch và booking" className="m02-consultation-meta">
               <p>

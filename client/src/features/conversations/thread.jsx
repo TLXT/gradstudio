@@ -59,10 +59,14 @@ export function ReplyForm({ send, id, onReply }) {
       action.invalidate({ text: 'Nhập tin nhắn từ 1 đến 3.000 ký tự.' });
       return;
     }
-    if (await action.run(() => send(id, message), 'Đã gửi tin nhắn.')) {
+    if (
+      await action.run(async () => {
+        const sent = await send(id, message);
+        onReply(sent.id);
+      }, 'Đã gửi tin nhắn.')
+    ) {
       setText('');
       setAttachments([]);
-      onReply();
     }
   }
 

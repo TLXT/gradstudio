@@ -4,6 +4,7 @@ import { EmptyState, ErrorState, LoadingState } from '../../components/DataState
 import { getCatalogue } from '../catalogue/api.js';
 import { BrandMark, Icon } from '../catalogue/services/Symbols.jsx';
 import { bookingRoute } from '../customer-bookings/g7-data.js';
+import { useTranscriptScroll } from '../conversations/useTranscriptScroll.js';
 import { chatApi, statusLabels } from './api.js';
 import { chatPath, conversationPath } from './paths.js';
 import { useResource } from './useResource.js';
@@ -171,6 +172,7 @@ function ConversationView({ id }) {
   const loadConversation = useCallback((signal) => chatApi.detail(id, signal), [id]);
   const conversation = useResource(loadConversation);
   const data = conversation.data;
+  const transcript = useTranscriptScroll(id, data?.messages);
   return (
     <div className="page customer-chat customer-chat-detail">
       <header className="customer-chat-detail-heading">
@@ -218,7 +220,14 @@ function ConversationView({ id }) {
                     Xem đề xuất lịch
                   </a>
                 )}
-                <div className="customer-chat-history" role="region" aria-label="Lịch sử tin nhắn" tabIndex={0}>
+                <div
+                  className="customer-chat-history"
+                  ref={transcript.history}
+                  onScroll={transcript.onScroll}
+                  role="region"
+                  aria-label="Lịch sử tin nhắn"
+                  tabIndex={0}
+                >
                   <Transcript
                     messages={data.messages}
                     activeProposal={data.activeProposal}
@@ -237,7 +246,10 @@ function ConversationView({ id }) {
             <MessageComposer
               conversationId={id}
               disabled={conversation.status !== 'ready'}
-              onPosted={() => conversation.reload(true)}
+              onPosted={(messageId) => {
+                transcript.revealSentMessage(messageId);
+                conversation.reload(true);
+              }}
             />
           )}
         </section>
