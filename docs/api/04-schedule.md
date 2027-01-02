@@ -212,6 +212,8 @@ Các cặp HTTP dùng ID seed và giữ nguyên `schedule` từ gợi ý sang ch
 
 ## Changes
 
+- 02/01/2027 · [#73](https://github.com/TLXT/gradstudio/issues/73): thêm lượt tìm giờ sớm hơn để gợi ý khung còn trống khi lịch bị trùng vào cuối ngày.
+
 | Ngày | Thay đổi |
 | --- | --- |
 | 30/11/2026 | Tạo bản nháp G5 cho danh sách tài nguyên, kiểm tra xung đột, gợi ý giờ và quy tắc recheck dùng chung. |
@@ -225,7 +227,7 @@ Các cặp HTTP dùng ID seed và giữ nguyên `schedule` từ gợi ý sang ch
 
 Giữ quyền Admin, payload và response ở trên. Khoảng được so theo thời điểm dưới dạng `[start,end)`, timestamp phải hợp lệ và có offset; các khoảng nối tiếp không xung đột. Kiểm tra staff hỗ trợ đúng loại việc, phòng tồn tại, makeup kết thúc không sau lúc chụp và khung nằm trong giờ mở cửa.
 
-Lịch bận đến từ DB, bao gồm lịch bận cố định và booking đã giữ lịch; pending_deposit/cancelled không chiếm tài nguyên. GET tài nguyên và POST check không ghi hoặc giữ slot. Gợi ý phải qua cùng bộ kiểm tra, giữ tài nguyên và thời lượng, không phải mảng giờ hardcode.
+Lịch bận đến từ DB, bao gồm lịch bận cố định và booking đã giữ lịch; pending_deposit/cancelled không chiếm tài nguyên. GET tài nguyên và POST check không ghi hoặc giữ slot. Gợi ý phải qua cùng bộ kiểm tra, giữ tài nguyên và thời lượng, không phải mảng giờ hardcode. Khi khung được yêu cầu bị trùng, API trả tối đa 6 gợi ý trong ngày chụp theo múi giờ studio. Trước tiên thử dời lịch muộn hơn theo bước 30 phút, từ gần nhất đến giờ đóng cửa. Nếu chưa đủ 6 gợi ý, thử dời sớm hơn theo bước 30 phút, từ gần nhất lùi đến giờ mở cửa. Nếu có makeup, cả hai phần dịch chuyển cùng một khoảng để giữ nguyên thời lượng và khoảng cách giữa hai phần.
 
 Helper đề xuất để Tân review: `checkClash(client, { bookingId, excludeBookingId = bookingId })`, export cùng các helper booking tại `server/src/modules/bookings/service.js`; trả conflict array như schema hiện có hoặc `[]`. Đây là helper nội bộ, không phải API endpoint mới. Hàm theo schedule trực tiếp dùng cho check/proposal/G10 được tách bên schedule, không ghi booking tạm để kiểm tra.
 

@@ -172,7 +172,8 @@ function findConflicts(schedule, roster, busy, settings) {
 
 function alternatives(schedule, roster, busy, settings) {
   const shootStart = Date.parse(schedule.shoot.startsAt);
-  const day = schedule.shoot.startsAt.slice(0, 10);
+  const day = studioTime(schedule.shoot.startsAt).slice(0, 10);
+  const open = Date.parse(`${day}T${settings.openingHours.opensAt}:00+07:00`);
   const close = Date.parse(`${day}T${settings.openingHours.closesAt}:00+07:00`);
   const choices = [];
   const move = (part, delta) =>
@@ -181,9 +182,16 @@ function alternatives(schedule, roster, busy, settings) {
       startsAt: studioTime(Date.parse(part.startsAt) + delta),
       endsAt: studioTime(Date.parse(part.endsAt) + delta),
     };
-  for (let at = shootStart + HALF_HOUR; at < close && choices.length < 6; at += HALF_HOUR) {
-    const candidate = { makeup: move(schedule.makeup, at - shootStart), shoot: move(schedule.shoot, at - shootStart) };
+  const consider = (at) => {
+    const delta = at - shootStart;
+    const candidate = { makeup: move(schedule.makeup, delta), shoot: move(schedule.shoot, delta) };
     if (!findConflicts(candidate, roster, busy, settings).length) choices.push(candidate);
+  };
+  for (let at = shootStart + HALF_HOUR; at < close && choices.length < 6; at += HALF_HOUR) {
+    consider(at);
+  }
+  for (let at = shootStart - HALF_HOUR; at >= open && choices.length < 6; at -= HALF_HOUR) {
+    if (at < close) consider(at);
   }
   return choices;
 }

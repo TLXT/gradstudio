@@ -2529,6 +2529,15 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Rejected:** Tổng 95: hồ sơ còn thiếu run CI của nhiều mốc và một mục nhật ký PA#3, nên không có bằng chứng cho mức đó. Trợ lý khuyên giữ 88; Tân quyết định 90.
 - **Checks:** Cộng sáu dòng trong bảng ra 90, trùng tổng. NOT RUN: Vinh và Nguyên chưa duyệt con số này lúc ghi mục.
 
+### 2027-01-01 — PA#6 · Việc chụp ghi đúng phòng đã đặt, #74 (Tân)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6), PostgreSQL tạm trên máy, GitHub CLI.
+- **Asked for:** Sửa theo issue #74 và commit.
+- **Kept:** Contract `docs/api/08-jobs.md` giữ nguyên vì đã ghi phòng lấy từ booking. Seed của việc và địa điểm trang điểm không đổi.
+- **Changed:** `server/src/modules/jobs/work.js` lấy tên phòng từ `studio_resources` theo `booking.room_id`. Thêm một test R4 đặt lịch ở Phòng A.
+- **Rejected:** Không có đề xuất nào bị bỏ.
+- **Checks:** Test mới đỏ trước khi sửa (nhận `Phòng B`, mong đợi `Phòng A`). Sau khi sửa, `npm run format:check`, `npm run lint`, `npm test` đều thoát mã 0 trên máy. NOT RUN: CI, thử trên trình duyệt, người khác review.
+
 ### 2027-01-01 — PA#6 · CI kiểm dòng Test-change, #75 (Tân)
 
 - **Tool:** Claude Code (Claude Sonnet 5.6), PostgreSQL tạm trên máy, GitHub CLI.
@@ -2557,6 +2566,35 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** `thread.jsx` bỏ hai bảng tên viết sẵn, lấy tên dịch vụ thêm và loại buổi chụp từ `/api/catalogue`. Trang chi tiết hội thoại của Admin tải danh mục; tải lỗi thì hiện thông báo kèm Thử lại, tin nhắn vẫn đọc được. Thêm `client/test/request-names.test.js`, dùng Vite có sẵn để render component thật. Build lại `client/dist`.
 - **Rejected:** Chỉ thêm `extra-costume` vào bảng viết sẵn: tên vẫn nằm trong component và sẽ lệch lần nữa khi danh mục đổi.
 - **Checks:** Hai test mới đỏ trước khi sửa (nhận `Makeup, extra-costume`), xanh sau khi sửa. Ba gate qua trên máy: server 171/171, client 15/15, dùng PostgreSQL 18.7 tạm vì `DATABASE_URL` trong `server/.env` không có mật khẩu nên lượt đầu không kết nối được. Trên bản build với seed mới: Linh gửi yêu cầu qua API, Thảo thấy "Makeup, Thuê trang phục"; giả lập `/api/catalogue` trả 500 thì tin nhắn vẫn hiện, bấm Thử lại ra đúng tên; 360, 768, 1280 px không tràn ngang. NOT RUN: CI, PostgreSQL 17.
+
+## PA6-N3 · #73 · 02/01/2027
+
+- Tool: Codex.
+- Asked: hoàn thành #73 theo thứ tự gợi ý đã chốt trên GitHub.
+- Kept: thứ tự tìm giờ muộn hơn, bước 30 phút và kiểm tra xung đột bằng cùng quy tắc.
+- Changed: cập nhật contract và bổ sung lượt tìm giờ sớm hơn trong cùng ngày khi còn thiếu gợi ý.
+- Rejected: không có đề xuất nào bị từ chối trong lượt này.
+- Checks: trước khi sửa, ca cuối ngày thiếu gợi ý buổi sáng và ca trộn giờ muộn/sớm thiếu các giờ sớm. Sau khi sửa, 11/11 test trong r1-schedule.test.js qua trên database local riêng, gồm ca Mai bận.
+
+<a id="pa6-n3-pr-83"></a>
+
+### 2027-01-02 · PA#6-N3 · Phản hồi review PR #83 (Nguyên)
+
+- **Tool:** Codex, GitHub CLI, Node 22.20 và PostgreSQL 18.3 tạm trên máy.
+- **Asked:** Sửa `POST /api/schedule/check` theo [review của Tân](https://github.com/TLXT/gradstudio/pull/83#pullrequestreview-6585527862). [Prompt nguyên văn](brief.md#pa6-n3-pr-83)
+- **Kept:** Contract hiện có quy định gợi ý nằm trong ngày chụp theo giờ studio. Giữ thứ tự thử giờ muộn rồi đến giờ sớm, bước 30 phút và giới hạn 6 gợi ý.
+- **Changed:** `alternatives()` lấy ngày từ `studioTime()` trước khi tính giờ mở và đóng cửa. Thêm test HTTP cho lịch ngày 28/10 giờ studio khi biểu diễn bằng `Z` rơi vào ngày 27/10. Test yêu cầu có gợi ý, tất cả thuộc ngày 28/10 và khớp với request `+07:00` tương đương.
+- **Rejected:** Báo cáo review ban đầu của trợ lý đã bỏ sót việc `validateSchedule()` chuẩn hóa timestamp trước khi gọi `alternatives()`. Test mới đã qua trên code gốc của PR (`1e2c379d`) trước khi sửa. Không ghi nhận ca đỏ cho thay đổi này.
+- **Checks:** Cài lại dependencies server với `npm ci --ignore-scripts --offline`, chạy `format:check` và `lint` thành công. `npm test` đạt 185/185 server và 15/15 client. Seed mới và kiểm contract trên PostgreSQL local riêng: 3/3 ví dụ lịch đạt. Toàn bộ contract đạt 66/81 trên cả code gốc và bản sửa, cùng 15 ví dụ lỗi ngoài phần lịch. NOT RUN: PostgreSQL 17 và CI cho bản sửa local.
+
+### 2027-01-02 · PA#6-N3 · Đưa bản sửa review lên PR #83 (Nguyên)
+
+- **Tool:** Codex, Git và GitHub CLI.
+- **Asked:** Commit và push bản sửa lên PR #83. [Prompt nguyên văn](brief.md#pa6-n3-pr-83)
+- **Kept:** Phạm vi bản sửa và các kết quả kiểm tra của lượt trước.
+- **Changed:** Tách test bảo vệ hành vi, cập nhật server, bản ghi prompt và nhật ký thành các commit riêng trên nhánh `nguyen/pa6-73`.
+- **Rejected:** Không có đề xuất nào bị từ chối trong lượt này.
+- **Checks:** Đối chiếu nhánh, trạng thái index và phạm vi diff trước khi commit. CI của lượt push này chưa chạy tại thời điểm ghi mục.
 
 ## PA6-N2 · #72 · 02/01/2027
 

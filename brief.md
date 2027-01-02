@@ -6249,3 +6249,25 @@ Rà tiếp task của tôi
 ~~~~text
 Hãy check tổng hợp tất cả các việc còn lại của tôi và hoàn thành
 ~~~~
+
+<a id="pa6-n3-pr-83"></a>
+
+### 2027-01-02 · PA#6-N3 · Review PR #83 · Nguyễn Đặng Khôi Nguyên (24120394)
+
+Ghi nhận ngày 02/01/2027 theo giờ Việt Nam. [Nhật ký thực hiện](AI-LOG.md#pa6-n3-pr-83)
+
+~~~~text
+Sửa API `POST /api/schedule/check`  theo gợi ý của Tân trên PR83
+~~~~
+
+Xác nhận khi chọn cách chuyển nhánh:
+
+~~~~text
+Tạo nhánh local theo PR #83 và chuyển sang đó
+~~~~
+
+Yêu cầu đưa bản sửa lên PR:
+
+~~~~text
+Commit và push lên PR 
+~~~~
