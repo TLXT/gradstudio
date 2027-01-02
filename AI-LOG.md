@@ -2614,3 +2614,12 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - Rejected: không có đề xuất nào bị từ chối trong lượt sửa code.
 - Checks: test hồi quy xác nhận Tuấn vẫn thấy job completed. Toàn bộ 11 test trong r7-booked-work.test.js qua ở local. Contract-check trả 66/81, cùng 15 ví dụ lỗi như main ở cùng cấu hình local.
 - CI: [đỏ trước khi sửa](https://github.com/TLXT/gradstudio/actions/runs/53184619687) với expected completed, actual cancelled, và [xanh sau khi sửa](https://github.com/TLXT/gradstudio/actions/runs/53185293720).
+
+### 2027-01-01 — PA#6 · README hướng dẫn chạy bản hiện tại, #77 (Vinh)
+
+- **Tool:** Claude Code (Claude Opus 5.6), PostgreSQL tạm trên máy, trình duyệt trong app.
+- **Asked for:** Làm issue #77.
+- **Kept:** Nội dung phần PA03 và PA02 giữ nguyên, chuyển xuống dưới và ghi rõ là lịch sử. `BACKEND.md`, `HARNESS.md` không đổi.
+- **Changed:** Phần đầu `README.md`: cài đặt, tạo database, `server/.env`, seed, server, client, ba gate, cảnh báo xóa dữ liệu, link tài liệu.
+- **Rejected:** Không có đề xuất nào bị bỏ.
+- **Checks:** Chạy các lệnh trong README trên bản clone mới của `main` (`b0b738a`), PostgreSQL 18.7 tạm ở cổng 55432, có mật khẩu: ba gate qua, server 182/182, client 12/12; seed xong thì Thảo đăng nhập và xem được danh sách booking ở cổng 5173, bản build mở được ở `localhost:4173`. Link và anchor ở phần đầu đều có đích. NOT RUN: PostgreSQL 17, thanh toán VNPay sandbox, macOS và Linux.
