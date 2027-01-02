@@ -212,3 +212,25 @@ test('R7 missing work schema returns 503 and wrong role cannot mutate the aggreg
   status(await change('GS-1031', schedule('31')), 503);
   assert.deepEqual((await db.query('select * from bookings where id=$1', ['GS-1031'])).rows, before.booking);
 });
+
+test('PA6 #71 keeps the completed GS-1033 shoot when admin cancels the booking', async () => {
+  await resetDb();
+  const id = 'GS-1033';
+  await db.query(
+    `insert into jobs (id, booking_id, assignee_id, title, task_type, status)
+     values ($1, $3, 'staff-mai', 'Makeup', 'makeup', 'pending'),
+            ($2, $3, 'staff-tuan', 'Edit', 'edit', 'in_progress')`,
+    ['job-GS-1033-makeup', 'job-GS-1033-edit', id],
+  );
+  const before = await snapshot(id);
+  const shoot = jobOf(before, 'shoot');
+  assert.equal(shoot.status, 'completed');
+
+  assert.equal(status(await admin().post('/bookings/GS-1033/cancel')).status, 'cancelled');
+  const saved = await snapshot(id);
+  assert.equal(jobOf(saved, 'makeup').status, 'cancelled');
+  assert.equal(jobOf(saved, 'edit').status, 'cancelled');
+  const staffJobs = status(await api(tokenFor('tuan')).get('/me/jobs'));
+  assert.equal(staffJobs.find((job) => job.id === shoot.id).status, 'completed');
+  assert.deepEqual(jobOf(saved, 'shoot'), shoot);
+});

@@ -134,3 +134,30 @@ test('S4 booking mutations require Admin and reject missing entities without mod
   status(await admin().post(path('GS-UNKNOWN') + '/cancel'), 404);
   assert.deepEqual((await db.query('select * from bookings order by id')).rows, previous);
 });
+
+test('PA6 #72 rejects rescheduling a fully paid booking without changing it or its work', async () => {
+  const id = 'GS-1032';
+  const before = await snapshot(id);
+  const jobs = () => db.query('select * from jobs where booking_id=$1 order by id', [id]);
+  const reminders = () => db.query('select * from reminders where booking_id=$1 order by id', [id]);
+  const beforeJobs = (await jobs()).rows;
+  const beforeReminders = (await reminders()).rows;
+  assert.equal(before.balance_status, 'paid');
+  assert.ok(beforeJobs.some((job) => job.task_type === 'shoot' && job.status === 'completed'));
+
+  const response = await admin().patch(path(id) + '/schedule', { schedule: schedule() });
+  status(response, 409);
+  assert.equal(response.body.error.code, 'CONFLICT');
+  assert.match(response.body.error.message, /đã thanh toán đủ/i);
+  assert.deepEqual(await snapshot(id), before);
+  assert.deepEqual((await jobs()).rows, beforeJobs);
+  assert.deepEqual((await reminders()).rows, beforeReminders);
+});
+
+test('PA6 #72 still allows cancelling a fully paid booked booking', async () => {
+  const id = 'GS-1032';
+  assert.equal((await snapshot(id)).balance_status, 'paid');
+  const response = await admin().post(path(id) + '/cancel');
+  status(response);
+  assert.equal(response.body.status, 'cancelled');
+});

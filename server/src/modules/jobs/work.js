@@ -24,6 +24,7 @@ async function planBookingWork(client, booking) {
       location: 'Phòng trang điểm',
     });
   }
+  const { rows } = await client.query('select name from studio_resources where id = $1', [booking.room_id]);
   await addJob(client, {
     booking,
     taskType: 'shoot',
@@ -31,7 +32,7 @@ async function planBookingWork(client, booking) {
     title: 'Chụp ảnh',
     startsAt: booking.shoot_starts_at,
     endsAt: booking.shoot_ends_at,
-    location: 'Phòng B',
+    location: rows[0].name,
   });
 
   const milestone = booking.makeup_starts_at ?? booking.shoot_starts_at;

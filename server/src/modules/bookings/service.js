@@ -110,6 +110,9 @@ async function rescheduleBooking(client, id, value) {
   await lockBookingResources(client);
   const row = await getBooking(client, id, true);
   requireMutable(row);
+  if (row.balance_status === 'paid') {
+    throw new AppError(409, 'CONFLICT', 'Booking đã thanh toán đủ nên không thể đổi lịch.');
+  }
   const schedule = await validateSchedule(client, value);
   const { conflicts } = await checkSchedule(client, schedule, { excludeBookingId: id, suggest: false });
   if (conflicts.length) throw new AppError(409, 'RESOURCE_CONFLICT', conflicts[0].reason, {}, { conflicts });

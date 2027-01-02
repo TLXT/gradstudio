@@ -6249,3 +6249,33 @@ Rà tiếp task của tôi
 ~~~~text
 Hãy check tổng hợp tất cả các việc còn lại của tôi và hoàn thành
 ~~~~
+
+<a id="pa6-n3-pr-83"></a>
+
+### 2027-01-02 · PA#6-N3 · Review PR #83 · Nguyễn Đặng Khôi Nguyên (24120394)
+
+Ghi nhận ngày 02/01/2027 theo giờ Việt Nam. [Nhật ký thực hiện](AI-LOG.md#pa6-n3-pr-83)
+
+~~~~text
+Sửa API `POST /api/schedule/check`  theo gợi ý của Tân trên PR83
+~~~~
+
+Xác nhận khi chọn cách chuyển nhánh:
+
+~~~~text
+Tạo nhánh local theo PR #83 và chuyển sang đó
+~~~~
+
+Yêu cầu đưa bản sửa lên PR:
+
+~~~~text
+Commit và push lên PR 
+~~~~
+
+### PA6-N1 · Issue #71 · Yêu cầu triển khai
+
+Khi Admin hủy GS-1033, giữ nguyên job chụp đã hoàn thành để Tuấn vẫn thấy lịch sử công việc. Job đang chờ hoặc đang làm chuyển sang cancelled. Tuân theo contract đã commit trong docs/api/05-bookings.md và docs/api/08-jobs.md.
+
+Sau khi CI của commit test đỏ báo lỗi đúng vì mất trạng thái completed, chỉ sửa server/src/modules/bookings/work-sync.js. Giữ nguyên test hồi quy, contract và seed ở bước sửa code.
+
+Hoàn thành khi test xác nhận cả ba trạng thái, Tuấn vẫn thấy job chụp completed, CI của bản sửa xanh, và có link tới cả hai lượt CI.
