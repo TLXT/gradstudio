@@ -165,7 +165,7 @@ Content-Type: application/json
 ## Cọc, đổi lịch, hủy và giao ảnh
 
 - **Cọc.** Kết quả giao dịch lấy từ API payment của Tân. Khi xác nhận thành công, helper dùng chung recheck lịch trên state hiện tại trước khi cập nhật `booked`, giữ slot và phân công. Recheck bị clash giữ booking chưa được đặt lịch, slot/phân công mới chưa được ghi. Kết quả cụ thể của phiên thanh toán trong ca clash cần chốt với Tân. Request cọc gửi lặp phải giữ một lần cập nhật và một bộ công việc.
-- **Đổi lịch.** Bản nháp cho phép ở `pending_deposit` và `booked`. Chốt với nhóm điều kiện agreement khi đổi lúc Chờ cọc. API kiểm tra lịch mới bằng quy tắc G5, chỉ loại slot của chính booking khỏi phép đối chiếu khi booking đã giữ slot. Nếu trùng, trả `409` kèm lý do và giữ nguyên lịch, công việc và nhắc lịch. Nếu thành công, cập nhật lịch và nhãn tài nguyên trong cùng state, thay slot đã giữ và đồng bộ công việc liên quan khi có. Với booking đã đặt, tính lại nhắc lịch từ mốc bắt đầu mới và offset hiện tại theo [contract settings](11-settings.md). Khách và nhân viên đọc lịch cập nhật qua API tương ứng.
+- **Đổi lịch.** Admin có thể đổi lịch ở `pending_deposit` hoặc `booked` khi `payment.balanceStatus` chưa là `paid`. Nếu đã thanh toán đủ, API trả `409 CONFLICT` kèm lý do và giữ nguyên booking, công việc và nhắc lịch. Chốt với nhóm điều kiện agreement khi đổi lúc Chờ cọc. API kiểm tra lịch mới bằng quy tắc G5, chỉ loại slot của chính booking khỏi phép đối chiếu khi booking đã giữ slot. Nếu trùng, trả `409` kèm lý do và giữ nguyên lịch, công việc và nhắc lịch. Nếu thành công, cập nhật lịch và nhãn tài nguyên trong cùng state, thay slot đã giữ và đồng bộ công việc liên quan khi có. Với booking đã đặt, tính lại nhắc lịch từ mốc bắt đầu mới và offset hiện tại theo [contract settings](11-settings.md). Khách và nhân viên đọc lịch cập nhật qua API tương ứng.
 - **Hủy.** Draft cho phép hủy booking `pending_deposit` hoặc `booked`. Lưu trạng thái hủy, giải phóng slot nếu có và cập nhật công việc liên quan trong cùng lượt ghi. Job `completed` giữ nguyên. Job `pending` và `in_progress` chuyển thành `cancelled`. Mọi job của booking đã hủy chỉ đọc theo [contract công việc](08-jobs.md). Giao dịch hoàn tiền cần quy tắc riêng nếu rubric yêu cầu.
 - **Lưu link ảnh.** Admin lưu link khi đã hoàn tất thanh toán và ảnh đã sẵn sàng. Chốt với Tân các trường API chứng minh hai điều kiện này. `finalFileUrl` là chuỗi bắt buộc, sau khi trim dài 1–2.048 ký tự, là đường dẫn cùng origin bắt đầu bằng một dấu `/` hoặc URL `https` hợp lệ. Giá trị sai trả `400` theo trường. Dữ liệu chấm dùng đường dẫn cục bộ và cần có tài nguyên tương ứng trong bản build. Sau khi lưu, gallery đọc link từ booking. Chỉ thao tác **Nhận ảnh** của khách đủ điều kiện theo G9 mới cập nhật `completed`. [Final brief · Main flow](../pa3/requirements/GradStudio-final-project-brief.pdf) · [Link ảnh · Issue #15](https://github.com/TLXT/gradstudio/issues/15) · [Nhận ảnh · Issue #22](https://github.com/TLXT/gradstudio/issues/22)
 
@@ -244,7 +244,7 @@ Content-Type: application/json
 | `401` | Thiếu token hoặc token không hợp lệ. |
 | `403` | Role không được thực hiện thao tác, ví dụ Khách gửi yêu cầu đổi/hủy bằng endpoint Admin. |
 | `404` | Không tìm thấy booking/hội thoại/đề xuất, proposal thuộc hội thoại khác hoặc khách tra booking của người khác. |
-| `409` | Chưa có agreement hiệu lực, thiếu gói hợp lệ trong hội thoại, đã có booking, clash khi đổi hoặc trạng thái hiện tại chặn thao tác. Khi clash có lý do tài nguyên theo contract G5. |
+| `409` | Chưa có agreement hiệu lực, thiếu gói hợp lệ trong hội thoại, đã có booking, clash khi đổi, đã thanh toán đủ khi yêu cầu đổi lịch, hoặc trạng thái hiện tại chặn thao tác. Khi clash có lý do tài nguyên theo contract G5. |
 
 Envelope, trường lỗi và mã máy đọc được theo quy ước API chung của Vinh.
 
@@ -279,6 +279,7 @@ Rubric yêu cầu mỗi endpoint có ít nhất một cặp ví dụ `http`. B�
 
 ## Changes
 
+- 02/01/2027 · [#72](https://github.com/TLXT/gradstudio/issues/72): chặn đổi lịch sau khi khách thanh toán hết số tiền còn lại để bảo toàn trạng thái công việc và nhận ảnh. Booking còn đủ điều kiện theo trạng thái vẫn có thể hủy.
 - 02/01/2027 · [#71](https://github.com/TLXT/gradstudio/issues/71): đồng bộ với contract công việc để giữ lịch sử job đã hoàn thành khi hủy booking.
 
 | Ngày | Thay đổi |
@@ -312,7 +313,7 @@ Giữ method/path, role và JSON response trên. Dữ liệu lưu DB thật; cre
 - Giá và quota lấy từ catalogue DB của Vinh, snapshot vào booking. Tổng là integer VND hợp lệ; cọc đề xuất `Math.round(total * 30 / 100)`, còn lại `total - deposit`, Premium 1800000/540000/1260000. Tên bảng/query catalogue chưa được bàn giao ở baseline, không thay bằng giá hardcode trong service.
 - Create kiểm accepted proposal hiện hành đúng hội thoại trong transaction, unique conversation/proposal ngăn tạo đôi. Thành công pending_deposit, chưa giữ slot; create lặp trả 409.
 - Helper đề xuất cho Tân: `applyBookingTransition(bookingId, to, client)` trả row sau cập nhật; chỉ cho pending_deposit→booked, booked→completed, pending_deposit/booked→cancelled. Trạng thái nguồn khác trả 409. Helper dùng transaction của caller, không tự commit; cọc phải recheck R1 dưới cơ chế khóa chung trước khi booked.
-- Change/cancel chỉ ở pending_deposit/booked; cancel lặp trả 409. G10 kiểm lại tài nguyên, cập nhật booking/jobs/reminders cùng transaction. Chưa có adapter backend của Tân thì mutation cần adapter trả 503 BOOKING_WORK_UNAVAILABLE và rollback, không giả đồng bộ thành công.
+- Change/cancel chỉ ở pending_deposit/booked; đổi lịch khi `balance_status = paid` hoặc hủy lặp trả 409. Điều kiện thanh toán chỉ áp dụng cho đổi lịch. G10 kiểm lại tài nguyên, cập nhật booking/jobs/reminders cùng transaction. Chưa có adapter backend của Tân thì mutation cần adapter trả 503 BOOKING_WORK_UNAVAILABLE và rollback, không giả đồng bộ thành công.
 - Final link chỉ lưu khi đã trả đủ và photos_ready=true; sai field/URL trả 400, chưa đủ điều kiện trả 409. Không complete booking chỉ vì thêm link. Khách đọc link qua gallery theo điều kiện G9.
 
 ### Seed PA4 và ví dụ tạo booking
