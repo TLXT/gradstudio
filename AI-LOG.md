@@ -2529,6 +2529,15 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Rejected:** Tổng 95: hồ sơ còn thiếu run CI của nhiều mốc và một mục nhật ký PA#3, nên không có bằng chứng cho mức đó. Trợ lý khuyên giữ 88; Tân quyết định 90.
 - **Checks:** Cộng sáu dòng trong bảng ra 90, trùng tổng. NOT RUN: Vinh và Nguyên chưa duyệt con số này lúc ghi mục.
 
+### 2027-01-01 — PA#6 · Việc chụp ghi đúng phòng đã đặt, #74 (Tân)
+
+- **Tool:** Claude Code (Claude Sonnet 5.6), PostgreSQL tạm trên máy, GitHub CLI.
+- **Asked for:** Sửa theo issue #74 và commit.
+- **Kept:** Contract `docs/api/08-jobs.md` giữ nguyên vì đã ghi phòng lấy từ booking. Seed của việc và địa điểm trang điểm không đổi.
+- **Changed:** `server/src/modules/jobs/work.js` lấy tên phòng từ `studio_resources` theo `booking.room_id`. Thêm một test R4 đặt lịch ở Phòng A.
+- **Rejected:** Không có đề xuất nào bị bỏ.
+- **Checks:** Test mới đỏ trước khi sửa (nhận `Phòng B`, mong đợi `Phòng A`). Sau khi sửa, `npm run format:check`, `npm run lint`, `npm test` đều thoát mã 0 trên máy. NOT RUN: CI, thử trên trình duyệt, người khác review.
+
 ### 2027-01-01 — PA#6 · CI kiểm dòng Test-change, #75 (Tân)
 
 - **Tool:** Claude Code (Claude Sonnet 5.6), PostgreSQL tạm trên máy, GitHub CLI.
@@ -2586,6 +2595,34 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** Tách test bảo vệ hành vi, cập nhật server, bản ghi prompt và nhật ký thành các commit riêng trên nhánh `nguyen/pa6-73`.
 - **Rejected:** Không có đề xuất nào bị từ chối trong lượt này.
 - **Checks:** Đối chiếu nhánh, trạng thái index và phạm vi diff trước khi commit. CI của lượt push này chưa chạy tại thời điểm ghi mục.
+
+## PA6-N2 · #72 · 02/01/2027
+
+- Tool: Codex.
+- Asked: hoàn thành #72 theo quy tắc đã chốt trên GitHub.
+- Kept: điều kiện hủy booking và xử lý tiến độ job hiện có.
+- Changed: cập nhật contract, thêm test hồi quy HTTP và chặn đổi lịch trong rescheduleBooking khi balance_status là paid.
+- Rejected: không có đề xuất nào bị từ chối trong lượt này.
+- Checks: trước khi sửa, GS-1032 trả 200 thay vì 409, còn ca hủy đã qua. Sau khi sửa, 8/8 test trong n4-booking-mutations.test.js qua trên database local riêng.
+
+## PA6-N1 · #71 · 02/01/2027
+
+- Tool: Codex.
+- Asked: hoàn thành #71 theo quy tắc hủy booking đã được Vinh, Tân và Nguyên xác nhận trên issue.
+- Kept: job hoàn thành và dữ liệu ảnh, thanh toán, lịch sử gửi nhắc. Job chưa xong chuyển sang cancelled và lời nhắc vẫn bị hủy cùng booking.
+- Changed: đồng bộ contract booking với contract công việc, thêm test cho GS-1033, commit brief trước khi sửa code và giới hạn câu lệnh cập nhật vào job pending hoặc in_progress.
+- Rejected: không có đề xuất nào bị từ chối trong lượt sửa code.
+- Checks: test hồi quy xác nhận Tuấn vẫn thấy job completed. Toàn bộ 11 test trong r7-booked-work.test.js qua ở local. Contract-check trả 66/81, cùng 15 ví dụ lỗi như main ở cùng cấu hình local.
+- CI: [đỏ trước khi sửa](https://github.com/TLXT/gradstudio/actions/runs/53184619687) với expected completed, actual cancelled, và [xanh sau khi sửa](https://github.com/TLXT/gradstudio/actions/runs/53185293720).
+
+### 2027-01-01 — PA#6 · README hướng dẫn chạy bản hiện tại, #77 (Vinh)
+
+- **Tool:** Claude Code (Claude Opus 5.6), PostgreSQL tạm trên máy, trình duyệt trong app.
+- **Asked for:** Làm issue #77.
+- **Kept:** Nội dung phần PA03 và PA02 giữ nguyên, chuyển xuống dưới và ghi rõ là lịch sử. `BACKEND.md`, `HARNESS.md` không đổi.
+- **Changed:** Phần đầu `README.md`: cài đặt, tạo database, `server/.env`, seed, server, client, ba gate, cảnh báo xóa dữ liệu, link tài liệu.
+- **Rejected:** Không có đề xuất nào bị bỏ.
+- **Checks:** Chạy các lệnh trong README trên bản clone mới của `main` (`b0b738a`), PostgreSQL 18.7 tạm ở cổng 55432, có mật khẩu: ba gate qua, server 182/182, client 12/12; seed xong thì Thảo đăng nhập và xem được danh sách booking ở cổng 5173, bản build mở được ở `localhost:4173`. Link và anchor ở phần đầu đều có đích. NOT RUN: PostgreSQL 17, thanh toán VNPay sandbox, macOS và Linux.
 
 <a id="pa6-nguyen-admin-inbox-scroll"></a>
 

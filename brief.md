@@ -6272,6 +6272,14 @@ Yêu cầu đưa bản sửa lên PR:
 Commit và push lên PR 
 ~~~~
 
+### PA6-N1 · Issue #71 · Yêu cầu triển khai
+
+Khi Admin hủy GS-1033, giữ nguyên job chụp đã hoàn thành để Tuấn vẫn thấy lịch sử công việc. Job đang chờ hoặc đang làm chuyển sang cancelled. Tuân theo contract đã commit trong docs/api/05-bookings.md và docs/api/08-jobs.md.
+
+Sau khi CI của commit test đỏ báo lỗi đúng vì mất trạng thái completed, chỉ sửa server/src/modules/bookings/work-sync.js. Giữ nguyên test hồi quy, contract và seed ở bước sửa code.
+
+Hoàn thành khi test xác nhận cả ba trạng thái, Tuấn vẫn thấy job chụp completed, CI của bản sửa xanh, và có link tới cả hai lượt CI.
+
 <a id="pa6-nguyen-admin-inbox-scroll"></a>
 
 ### 2027-01-02 · Cuộn danh sách hội thoại Admin · Nguyễn Đặng Khôi Nguyên (24120394)

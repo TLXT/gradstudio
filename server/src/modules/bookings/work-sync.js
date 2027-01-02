@@ -19,7 +19,10 @@ async function syncBookingWork(client, previous, next) {
     ).rows;
     const now = config.now();
     if (next.status === 'cancelled') {
-      await client.query("update jobs set status='cancelled',updated_at=$2 where booking_id=$1", [next.id, now]);
+      await client.query(
+        "update jobs set status='cancelled',updated_at=$2 where booking_id=$1 and status in ('pending','in_progress')",
+        [next.id, now],
+      );
       await client.query("update reminders set email_status='cancelled' where booking_id=$1", [next.id]);
       return;
     }
