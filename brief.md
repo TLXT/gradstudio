@@ -6551,3 +6551,13 @@ Không sửa đổi logic nghiệp vụ, chỉ sửa UI/UX
 ~~~~text
 Thực hiện commit các file, push lên và tạo PR cho Tân và Vinh request hộ tui nhé
 ~~~~
+
+<a id="pa6-nguyen-pr-85-review"></a>
+
+### 2027-01-02 · Phản hồi review PR #85 · Nguyễn Đặng Khôi Nguyên (24120394)
+
+[Nhật ký thực hiện](AI-LOG.md#pa6-nguyen-pr-85-review)
+
+~~~~text
+Đọc feedback của Vinh trên PR và sửa theo gợi ý
+~~~~
