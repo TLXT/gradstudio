@@ -2595,3 +2595,12 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - **Changed:** Tách test bảo vệ hành vi, cập nhật server, bản ghi prompt và nhật ký thành các commit riêng trên nhánh `nguyen/pa6-73`.
 - **Rejected:** Không có đề xuất nào bị từ chối trong lượt này.
 - **Checks:** Đối chiếu nhánh, trạng thái index và phạm vi diff trước khi commit. CI của lượt push này chưa chạy tại thời điểm ghi mục.
+
+## PA6-N2 · #72 · 02/01/2027
+
+- Tool: Codex.
+- Asked: hoàn thành #72 theo quy tắc đã chốt trên GitHub.
+- Kept: điều kiện hủy booking và xử lý tiến độ job hiện có.
+- Changed: cập nhật contract, thêm test hồi quy HTTP và chặn đổi lịch trong rescheduleBooking khi balance_status là paid.
+- Rejected: không có đề xuất nào bị từ chối trong lượt này.
+- Checks: trước khi sửa, GS-1032 trả 200 thay vì 409, còn ca hủy đã qua. Sau khi sửa, 8/8 test trong n4-booking-mutations.test.js qua trên database local riêng.
