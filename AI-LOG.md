@@ -2604,3 +2604,13 @@ Mười một mục còn lại không ghi đề xuất nào bị bỏ: Điều t
 - Changed: cập nhật contract, thêm test hồi quy HTTP và chặn đổi lịch trong rescheduleBooking khi balance_status là paid.
 - Rejected: không có đề xuất nào bị từ chối trong lượt này.
 - Checks: trước khi sửa, GS-1032 trả 200 thay vì 409, còn ca hủy đã qua. Sau khi sửa, 8/8 test trong n4-booking-mutations.test.js qua trên database local riêng.
+
+## PA6-N1 · #71 · 02/01/2027
+
+- Tool: Codex.
+- Asked: hoàn thành #71 theo quy tắc hủy booking đã được Vinh, Tân và Nguyên xác nhận trên issue.
+- Kept: job hoàn thành và dữ liệu ảnh, thanh toán, lịch sử gửi nhắc. Job chưa xong chuyển sang cancelled và lời nhắc vẫn bị hủy cùng booking.
+- Changed: đồng bộ contract booking với contract công việc, thêm test cho GS-1033, commit brief trước khi sửa code và giới hạn câu lệnh cập nhật vào job pending hoặc in_progress.
+- Rejected: không có đề xuất nào bị từ chối trong lượt sửa code.
+- Checks: test hồi quy xác nhận Tuấn vẫn thấy job completed. Toàn bộ 11 test trong r7-booked-work.test.js qua ở local. Contract-check trả 66/81, cùng 15 ví dụ lỗi như main ở cùng cấu hình local.
+- CI: [đỏ trước khi sửa](https://github.com/TLXT/gradstudio/actions/runs/53184619687) với expected completed, actual cancelled, và [xanh sau khi sửa](https://github.com/TLXT/gradstudio/actions/runs/53185293720).
